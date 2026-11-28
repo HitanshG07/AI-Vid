@@ -24,3 +24,13 @@ stories/*/audit_take*/
 # V6 OAuth client + token (never commit)
 secrets/
 ledger/pipeline.db
+
+# V7 Blender (heavy files)
+blender_v7/assets_cache/
+blender_v7/episodes/*/output/frames/
+blender_v7/addons/*.zip
+*.blend1
+_ref/
+blender_v7/tests/_smoke_v72/
+blender_v7/episodes/*/qa_stills/
+blender_v7/episodes/*/output/

@@ -1,0 +1,367 @@
+id: '011'
+format: story
+set: living_room
+title: In This Town, Never Answer a Knock After Midnight
+description: Sam and Toby hear knocks after midnight, until Sam peeks outside.
+bgm_mood: mystery
+lighting: dark_mystery
+engine: ironic_reframe
+rule_type: curse
+opening_variant: rule_first
+ending_type: ironic_flip
+rule: Never answer a knock or look outside after midnight.
+visible_proof: The doorknob turns alone and the mimic vanishes from the porch.
+personal_stake: Toby thinks Mom is outside while Sam tries to keep him inside.
+motivated_choice: Sam peeks through the curtain to check if the mimic left.
+rule_payoff: The mimic is already inside wearing Toby's face with glowing eyes.
+cta: Would you have looked out that window?
+thumb_beat: 20
+cast:
+- name: Sam
+  gender: boy
+  default_face: determined
+  spot: center_rug
+  shirt: 103563275612563
+  pants: 116353650458826
+  hair: 99108607984694
+- name: Toby
+  gender: boy
+  default_face: scared
+  spot: at_door
+  counter: 'TIME: 12:00'
+  shirt: 129422303410511
+  pants: 104188026702554
+  hair: 120646937583722
+- name: Mimic
+  gender: boy
+  default_face: grin
+  spot: beside_bed
+  shirt: 107012021823651
+  pants: 105149194488742
+  hair: 139671521768286
+props:
+- name: Phone
+  kit: phone
+  spot: center_rug
+  attach: Sam
+beats:
+- dur: 2.4
+  set: living_room
+  cam: wide
+  motion: push_in
+  target: Toby
+  snap_spot: at_door
+  action: idle
+  face: scared
+  counter: 'TIME: 12:00'
+  with:
+  - name: Sam
+    snap_spot: center_rug
+    action: idle
+    face: determined
+  sfx: tick
+  speaker: narrator
+  line: In this town, never answer knocks after *midnight*.
+  shot: "wide | cast: Sam, Toby | pose: idle | face: Nervous.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Toby
+  snap_spot: at_door
+  action: recoil
+  face: scared
+  sfx: glass_clink
+  speaker: boy
+  line: Sam, someone is tapping on our *glass*.
+  shot: "closeup | cast: Toby | pose: scared | face: Classic Scared Noob.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: ots
+  motion: static
+  target: Sam
+  snap_spot: center_rug
+  action: point
+  face: determined
+  face_mid: scared
+  with:
+  - name: Toby
+    snap_spot: at_door
+    action: recoil
+    face: scared
+  speaker: boy
+  line: Stay away from the curtains, *Toby*.
+  shot: "ots | cast: Sam, Toby | pose: point | face: Fearless.png -> Nervous.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: wide
+  motion: shake
+  target: Toby
+  snap_spot: at_door
+  action: recoil
+  face: scared
+  counter: 'KNOCKS: 1'
+  with:
+  - name: Sam
+    snap_spot: center_rug
+    action: idle
+    face: scared
+  sfx: thud
+  speaker: narrator
+  line: One knock means something wants to come *inside*.
+  shot: "wide | cast: Toby, Sam | pose: scared | face: Classic Scared Noob.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Toby
+  snap_spot: at_door
+  action: talk
+  face: scared
+  overlay: bubble
+  overlay_text: MOM?!
+  speaker: boy
+  line: Wait. That sounds just like *Mom*!
+  shot: "closeup | cast: Toby | pose: look_left | face: Concerned.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: reverse_ots
+  motion: static
+  target: Sam
+  snap_spot: center_rug
+  action: point
+  face: determined
+  with:
+  - name: Toby
+    snap_spot: at_door
+    action: idle
+    face: scared
+  speaker: boy
+  line: Mom is at work. Don't look *outside*!
+  shot: "reverse_ots | cast: Sam, Toby | pose: point | face: Fearless.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Sam
+  snap_spot: center_rug
+  action: talk
+  face: scared
+  overlay: phone_card
+  overlay_text: MOM | Locked in traffic. Do NOT open the door.
+  sfx: ding
+  speaker: boy
+  line: My phone buzzed. Look at this *text*.
+  shot: "closeup | cast: Sam | pose: nod_down | face: Nervous.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: shake
+  target: Toby
+  snap_spot: at_door
+  action: recoil
+  face: shocked
+  counter: 'KNOCKS: 2'
+  sfx: thud
+  speaker: boy
+  line: Then who is knocking right *now*?
+  shot: "closeup | cast: Toby | pose: scared | face: Absolutely Shocked.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: low_hero
+  motion: push_in
+  target: Toby
+  snap_spot: at_door
+  action: recoil
+  face: scared
+  overlay: crimson_vignette
+  sfx: rope_creak
+  speaker: narrator
+  line: The front doorknob started turning all *alone*.
+  shot: "low_hero | cast: Toby | pose: scared | face: Classic Scared Noob.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: ots
+  motion: shake
+  target: Sam
+  snap_spot: center_rug
+  action: point
+  face: scared
+  with:
+  - name: Toby
+    snap_spot: at_door
+    action: recoil
+    face: scared
+  sfx: heartbeat_fast
+  speaker: boy
+  line: Grab the flashlight. Run to the *hallway*!
+  shot: "ots | cast: Sam, Toby | pose: scared | face: Nervous.png | mood: night_horror"
+- dur: 2.4
+  set: street
+  cam: wide
+  motion: push_in
+  target: Mimic
+  snap_spot: sidewalk_left
+  action: wave
+  face: grin
+  sfx: whoosh
+  speaker: villain
+  line: Sam! Let me in! It's freezing *out*!
+  shot: "wide | cast: Mimic | pose: wave | face: Awkward Grin.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Toby
+  snap_spot: rug_left
+  action: recoil
+  face: shocked
+  face_mid: scared
+  speaker: boy
+  line: Sam... why does that voice sound like *me*?
+  shot: "closeup | cast: Toby | pose: look_left | face: Absolutely Shocked.png -> Classic Scared Noob.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: ots
+  motion: static
+  target: Sam
+  snap_spot: center_rug
+  action: block
+  face: scared
+  with:
+  - name: Toby
+    snap_spot: rug_left
+    action: recoil
+    face: scared
+  speaker: boy
+  line: Don't answer it! Keep your mouth *shut*!
+  shot: "ots | cast: Sam, Toby | pose: scared | face: Nervous.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: wide
+  motion: static
+  target: Sam
+  snap_spot: center_rug
+  action: idle
+  face: neutral
+  counter: 'KNOCKS: 0'
+  with:
+  - name: Toby
+    snap_spot: rug_left
+    action: idle
+    face: neutral
+  speaker: narrator
+  line: Suddenly, the knocking stopped. Everything went *quiet*.
+  shot: "wide | cast: Sam, Toby | pose: idle | face: Default Roblox Face.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Toby
+  snap_spot: rug_left
+  action: talk
+  face: neutral
+  speaker: boy
+  line: Wait. Did it finally go *away*?
+  shot: "closeup | cast: Toby | pose: look_right | face: Default Roblox Face.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: ots
+  motion: push_in
+  target: Sam
+  snap_spot: center_rug
+  action: walk
+  face: scared
+  with:
+  - name: Toby
+    snap_spot: rug_left
+    action: idle
+    face: neutral
+  sfx: footsteps_wood
+  speaker: boy
+  line: Let's check the window just one *time*.
+  shot: "ots | cast: Sam, Toby | pose: step | face: Concerned.png | mood: night_horror"
+- dur: 2.4
+  set: street
+  cam: wide
+  motion: shake
+  target: Mimic
+  snap_spot: sidewalk_left
+  action: idle
+  face: grin
+  invisible: true
+  overlay: speedlines
+  sfx: impact_whoosh
+  speaker: narrator
+  line: Nobody was standing on the porch at *all*.
+  shot: "wide | cast: Mimic (invisible) | pose: idle | face: Awkward Grin.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: push_in
+  target: Sam
+  snap_spot: at_door
+  action: recoil
+  face: shocked
+  speaker: boy
+  line: Wait. Where did that thing *go*?
+  shot: "closeup | cast: Sam | pose: look_left | face: Shocked.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: reverse_ots
+  motion: push_in
+  target: Toby
+  snap_spot: rug_left
+  action: idle
+  face: neutral
+  face_mid: grin
+  with:
+  - name: Sam
+    snap_spot: at_door
+    action: idle
+    face: shocked
+  sfx: piano_note
+  speaker: villain
+  line: It didn't leave, Sam. Look *behind*!
+  shot: "reverse_ots | cast: Toby, Sam | pose: idle | face: Default Roblox Face.png -> Red Glowing Eyes.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: closeup
+  motion: shake
+  target: Sam
+  snap_spot: at_door
+  action: recoil
+  face: shocked
+  overlay: crimson_vignette
+  sfx: bass_hit
+  speaker: boy
+  line: Toby?! Why are your eyes glowing *now*?!
+  shot: "closeup | cast: Sam | pose: scared | face: Absolutely Shocked.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: low_hero
+  motion: push_in
+  target: Toby
+  snap_spot: rug_left
+  action: cheer
+  face: grin
+  sfx: drone_smash
+  speaker: villain
+  line: Because you just opened the *curtain*.
+  shot: "low_hero | cast: Toby | pose: arms_up | face: Red Glowing Eyes.png | mood: night_horror"
+- dur: 2.4
+  set: living_room
+  cam: high_angle
+  motion: pull_out
+  target: Sam
+  snap_spot: at_door
+  action: recoil
+  face: shocked
+  with:
+  - name: Toby
+    snap_spot: rug_left
+    action: idle
+    face: grin
+  speaker: narrator
+  line: Would you have looked out that *window*?
+  shot: "high_angle | cast: Sam, Toby | pose: scared | face: Absolutely Shocked.png | mood: night_horror"

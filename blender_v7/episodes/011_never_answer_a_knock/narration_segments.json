@@ -1,0 +1,156 @@
+[
+  {
+    "beat": 1,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "In this town, never answer knocks after *midnight*.",
+    "text": "In this town, never answer knocks after midnight."
+  },
+  {
+    "beat": 2,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Sam, someone is tapping on our *glass*.",
+    "text": "Sam, someone is tapping on our glass."
+  },
+  {
+    "beat": 3,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Stay away from the curtains, *Toby*.",
+    "text": "Stay away from the curtains, Toby."
+  },
+  {
+    "beat": 4,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "One knock means something wants to come *inside*.",
+    "text": "One knock means something wants to come inside."
+  },
+  {
+    "beat": 5,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Wait. That sounds just like *Mom*!",
+    "text": "Wait. That sounds just like Mom!"
+  },
+  {
+    "beat": 6,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Mom is at work. Don't look *outside*!",
+    "text": "Mom is at work. Don't look outside!"
+  },
+  {
+    "beat": 7,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "My phone buzzed. Look at this *text*.",
+    "text": "My phone buzzed. Look at this text."
+  },
+  {
+    "beat": 8,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Then who is knocking right *now*?",
+    "text": "Then who is knocking right now?"
+  },
+  {
+    "beat": 9,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "The front doorknob started turning all *alone*.",
+    "text": "The front doorknob started turning all alone."
+  },
+  {
+    "beat": 10,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Grab the flashlight. Run to the *hallway*!",
+    "text": "Grab the flashlight. Run to the hallway!"
+  },
+  {
+    "beat": 11,
+    "speaker": "villain",
+    "pause_before": 0.0,
+    "raw_line": "Sam! Let me in! It's freezing *out*!",
+    "text": "Sam! Let me in! It's freezing out!"
+  },
+  {
+    "beat": 12,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Sam... why does that voice sound like *me*?",
+    "text": "Sam... why does that voice sound like me?"
+  },
+  {
+    "beat": 13,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Don't answer it! Keep your mouth *shut*!",
+    "text": "Don't answer it! Keep your mouth shut!"
+  },
+  {
+    "beat": 14,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "Suddenly, the knocking stopped. Everything went *quiet*.",
+    "text": "Suddenly, the knocking stopped. Everything went quiet."
+  },
+  {
+    "beat": 15,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Wait. Did it finally go *away*?",
+    "text": "Wait. Did it finally go away?"
+  },
+  {
+    "beat": 16,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Let's check the window just one *time*.",
+    "text": "Let's check the window just one time."
+  },
+  {
+    "beat": 17,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "Nobody was standing on the porch at *all*.",
+    "text": "Nobody was standing on the porch at all."
+  },
+  {
+    "beat": 18,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Wait. Where did that thing *go*?",
+    "text": "Wait. Where did that thing go?"
+  },
+  {
+    "beat": 19,
+    "speaker": "villain",
+    "pause_before": 0.0,
+    "raw_line": "It didn't leave, Sam. Look *behind*!",
+    "text": "It didn't leave, Sam. Look behind!"
+  },
+  {
+    "beat": 20,
+    "speaker": "boy",
+    "pause_before": 0.0,
+    "raw_line": "Toby?! Why are your eyes glowing *now*?!",
+    "text": "Toby?! Why are your eyes glowing now?!"
+  },
+  {
+    "beat": 21,
+    "speaker": "villain",
+    "pause_before": 0.0,
+    "raw_line": "Because you just opened the *curtain*.",
+    "text": "Because you just opened the curtain."
+  },
+  {
+    "beat": 22,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "Would you have looked out that *window*?",
+    "text": "Would you have looked out that window?"
+  }
+]

@@ -1,0 +1,757 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "word": "this",
+  "start": 0.12,
+  "end": 0.3
+ },
+ {
+  "word": "town,",
+  "start": 0.3,
+  "end": 0.7
+ },
+ {
+  "word": "never",
+  "start": 0.94,
+  "end": 1.14
+ },
+ {
+  "word": "answer",
+  "start": 1.14,
+  "end": 1.62
+ },
+ {
+  "word": "knocks",
+  "start": 1.62,
+  "end": 1.92
+ },
+ {
+  "word": "after",
+  "start": 1.92,
+  "end": 2.3
+ },
+ {
+  "word": "midnight.",
+  "start": 2.3,
+  "end": 2.74
+ },
+ {
+  "word": "Sam,",
+  "start": 3.34,
+  "end": 3.34
+ },
+ {
+  "word": "someone",
+  "start": 3.5,
+  "end": 3.64
+ },
+ {
+  "word": "is",
+  "start": 3.64,
+  "end": 3.8
+ },
+ {
+  "word": "tapping",
+  "start": 3.8,
+  "end": 4.02
+ },
+ {
+  "word": "on",
+  "start": 4.02,
+  "end": 4.22
+ },
+ {
+  "word": "our",
+  "start": 4.22,
+  "end": 4.36
+ },
+ {
+  "word": "glass.",
+  "start": 4.36,
+  "end": 4.68
+ },
+ {
+  "word": "Stay",
+  "start": 5.3,
+  "end": 5.44
+ },
+ {
+  "word": "away",
+  "start": 5.44,
+  "end": 5.64
+ },
+ {
+  "word": "from",
+  "start": 5.64,
+  "end": 5.82
+ },
+ {
+  "word": "the",
+  "start": 5.82,
+  "end": 5.94
+ },
+ {
+  "word": "curtains,",
+  "start": 5.94,
+  "end": 6.22
+ },
+ {
+  "word": "Toby.",
+  "start": 6.48,
+  "end": 6.54
+ },
+ {
+  "word": "One",
+  "start": 7.24,
+  "end": 7.44
+ },
+ {
+  "word": "knock",
+  "start": 7.44,
+  "end": 7.74
+ },
+ {
+  "word": "means",
+  "start": 7.74,
+  "end": 8.04
+ },
+ {
+  "word": "something",
+  "start": 8.04,
+  "end": 8.4
+ },
+ {
+  "word": "wants",
+  "start": 8.4,
+  "end": 8.66
+ },
+ {
+  "word": "to",
+  "start": 8.66,
+  "end": 8.88
+ },
+ {
+  "word": "come",
+  "start": 8.88,
+  "end": 9.04
+ },
+ {
+  "word": "inside.",
+  "start": 9.04,
+  "end": 9.5
+ },
+ {
+  "word": "Wait.",
+  "start": 10.02,
+  "end": 10.14
+ },
+ {
+  "word": "That",
+  "start": 10.28,
+  "end": 10.4
+ },
+ {
+  "word": "sounds",
+  "start": 10.4,
+  "end": 10.62
+ },
+ {
+  "word": "just",
+  "start": 10.62,
+  "end": 10.82
+ },
+ {
+  "word": "like",
+  "start": 10.82,
+  "end": 11.06
+ },
+ {
+  "word": "Mom!",
+  "start": 11.06,
+  "end": 11.26
+ },
+ {
+  "word": "Mom",
+  "start": 11.9,
+  "end": 12.04
+ },
+ {
+  "word": "is",
+  "start": 12.04,
+  "end": 12.18
+ },
+ {
+  "word": "at",
+  "start": 12.18,
+  "end": 12.3
+ },
+ {
+  "word": "work.",
+  "start": 12.3,
+  "end": 12.48
+ },
+ {
+  "word": "Don't",
+  "start": 12.6,
+  "end": 12.68
+ },
+ {
+  "word": "look",
+  "start": 12.68,
+  "end": 12.82
+ },
+ {
+  "word": "outside!",
+  "start": 12.82,
+  "end": 13.22
+ },
+ {
+  "word": "My",
+  "start": 13.88,
+  "end": 14.0
+ },
+ {
+  "word": "phone",
+  "start": 14.0,
+  "end": 14.24
+ },
+ {
+  "word": "buzzed.",
+  "start": 14.24,
+  "end": 14.68
+ },
+ {
+  "word": "Look",
+  "start": 14.7,
+  "end": 14.78
+ },
+ {
+  "word": "at",
+  "start": 14.78,
+  "end": 14.9
+ },
+ {
+  "word": "this",
+  "start": 14.9,
+  "end": 15.06
+ },
+ {
+  "word": "text.",
+  "start": 15.06,
+  "end": 15.42
+ },
+ {
+  "word": "Then",
+  "start": 15.9,
+  "end": 16.02
+ },
+ {
+  "word": "who",
+  "start": 16.02,
+  "end": 16.12
+ },
+ {
+  "word": "is",
+  "start": 16.12,
+  "end": 16.24
+ },
+ {
+  "word": "knocking",
+  "start": 16.24,
+  "end": 16.5
+ },
+ {
+  "word": "right",
+  "start": 16.5,
+  "end": 16.76
+ },
+ {
+  "word": "now?",
+  "start": 16.76,
+  "end": 17.1
+ },
+ {
+  "word": "The",
+  "start": 17.5,
+  "end": 17.66
+ },
+ {
+  "word": "front",
+  "start": 17.66,
+  "end": 17.9
+ },
+ {
+  "word": "doorknob",
+  "start": 17.9,
+  "end": 18.36
+ },
+ {
+  "word": "started",
+  "start": 18.36,
+  "end": 18.74
+ },
+ {
+  "word": "turning",
+  "start": 18.74,
+  "end": 19.16
+ },
+ {
+  "word": "all",
+  "start": 19.16,
+  "end": 19.5
+ },
+ {
+  "word": "alone.",
+  "start": 19.5,
+  "end": 19.94
+ },
+ {
+  "word": "Grab",
+  "start": 20.34,
+  "end": 20.5
+ },
+ {
+  "word": "the",
+  "start": 20.5,
+  "end": 20.68
+ },
+ {
+  "word": "flashlight.",
+  "start": 20.68,
+  "end": 21.08
+ },
+ {
+  "word": "Run",
+  "start": 21.28,
+  "end": 21.42
+ },
+ {
+  "word": "to",
+  "start": 21.42,
+  "end": 21.6
+ },
+ {
+  "word": "the",
+  "start": 21.6,
+  "end": 21.7
+ },
+ {
+  "word": "hallway!",
+  "start": 21.7,
+  "end": 21.98
+ },
+ {
+  "word": "Sam!",
+  "start": 22.74,
+  "end": 22.84
+ },
+ {
+  "word": "Let",
+  "start": 22.96,
+  "end": 23.04
+ },
+ {
+  "word": "me",
+  "start": 23.04,
+  "end": 23.16
+ },
+ {
+  "word": "in!",
+  "start": 23.16,
+  "end": 23.28
+ },
+ {
+  "word": "It's",
+  "start": 23.28,
+  "end": 23.46
+ },
+ {
+  "word": "freezing",
+  "start": 23.46,
+  "end": 23.66
+ },
+ {
+  "word": "out!",
+  "start": 23.66,
+  "end": 24.02
+ },
+ {
+  "word": "Sam...",
+  "start": 24.58,
+  "end": 24.82
+ },
+ {
+  "word": "why",
+  "start": 24.98,
+  "end": 25.08
+ },
+ {
+  "word": "does",
+  "start": 25.08,
+  "end": 25.2
+ },
+ {
+  "word": "that",
+  "start": 25.2,
+  "end": 25.36
+ },
+ {
+  "word": "voice",
+  "start": 25.36,
+  "end": 25.58
+ },
+ {
+  "word": "sound",
+  "start": 25.58,
+  "end": 25.82
+ },
+ {
+  "word": "like",
+  "start": 25.82,
+  "end": 26.04
+ },
+ {
+  "word": "me?",
+  "start": 26.04,
+  "end": 26.28
+ },
+ {
+  "word": "Don't",
+  "start": 26.74,
+  "end": 26.98
+ },
+ {
+  "word": "answer",
+  "start": 26.98,
+  "end": 27.22
+ },
+ {
+  "word": "it!",
+  "start": 27.22,
+  "end": 27.42
+ },
+ {
+  "word": "Keep",
+  "start": 27.46,
+  "end": 27.58
+ },
+ {
+  "word": "your",
+  "start": 27.58,
+  "end": 27.72
+ },
+ {
+  "word": "mouth",
+  "start": 27.72,
+  "end": 27.86
+ },
+ {
+  "word": "shut!",
+  "start": 27.86,
+  "end": 28.16
+ },
+ {
+  "word": "Suddenly,",
+  "start": 28.16,
+  "end": 28.9
+ },
+ {
+  "word": "the",
+  "start": 29.2,
+  "end": 29.28
+ },
+ {
+  "word": "knocking",
+  "start": 29.28,
+  "end": 29.58
+ },
+ {
+  "word": "stopped.",
+  "start": 29.58,
+  "end": 30.02
+ },
+ {
+  "word": "Everything",
+  "start": 30.62,
+  "end": 30.62
+ },
+ {
+  "word": "went",
+  "start": 30.62,
+  "end": 30.98
+ },
+ {
+  "word": "quiet.",
+  "start": 30.98,
+  "end": 31.38
+ },
+ {
+  "word": "Wait.",
+  "start": 31.9,
+  "end": 32.0
+ },
+ {
+  "word": "Did",
+  "start": 32.14,
+  "end": 32.16
+ },
+ {
+  "word": "it",
+  "start": 32.16,
+  "end": 32.28
+ },
+ {
+  "word": "finally",
+  "start": 32.28,
+  "end": 32.48
+ },
+ {
+  "word": "go",
+  "start": 32.48,
+  "end": 32.74
+ },
+ {
+  "word": "away?",
+  "start": 32.74,
+  "end": 33.04
+ },
+ {
+  "word": "Let's",
+  "start": 33.56,
+  "end": 33.76
+ },
+ {
+  "word": "check",
+  "start": 33.76,
+  "end": 33.9
+ },
+ {
+  "word": "the",
+  "start": 33.9,
+  "end": 34.06
+ },
+ {
+  "word": "window",
+  "start": 34.06,
+  "end": 34.28
+ },
+ {
+  "word": "just",
+  "start": 34.28,
+  "end": 34.52
+ },
+ {
+  "word": "one",
+  "start": 34.52,
+  "end": 34.82
+ },
+ {
+  "word": "time.",
+  "start": 34.82,
+  "end": 35.14
+ },
+ {
+  "word": "Nobody",
+  "start": 35.84,
+  "end": 36.06
+ },
+ {
+  "word": "was",
+  "start": 36.06,
+  "end": 36.42
+ },
+ {
+  "word": "standing",
+  "start": 36.42,
+  "end": 36.72
+ },
+ {
+  "word": "on",
+  "start": 36.72,
+  "end": 36.96
+ },
+ {
+  "word": "the",
+  "start": 36.96,
+  "end": 37.08
+ },
+ {
+  "word": "porch",
+  "start": 37.08,
+  "end": 37.3
+ },
+ {
+  "word": "at",
+  "start": 37.3,
+  "end": 37.48
+ },
+ {
+  "word": "all.",
+  "start": 37.48,
+  "end": 37.76
+ },
+ {
+  "word": "Wait.",
+  "start": 38.2,
+  "end": 38.32
+ },
+ {
+  "word": "Where",
+  "start": 38.42,
+  "end": 38.5
+ },
+ {
+  "word": "did",
+  "start": 38.5,
+  "end": 38.62
+ },
+ {
+  "word": "that",
+  "start": 38.62,
+  "end": 38.78
+ },
+ {
+  "word": "thing",
+  "start": 38.78,
+  "end": 38.96
+ },
+ {
+  "word": "go?",
+  "start": 38.96,
+  "end": 39.24
+ },
+ {
+  "word": "It",
+  "start": 39.74,
+  "end": 39.9
+ },
+ {
+  "word": "didn't",
+  "start": 39.9,
+  "end": 40.12
+ },
+ {
+  "word": "leave,",
+  "start": 40.12,
+  "end": 40.36
+ },
+ {
+  "word": "Sam.",
+  "start": 40.52,
+  "end": 40.64
+ },
+ {
+  "word": "Look",
+  "start": 40.82,
+  "end": 40.9
+ },
+ {
+  "word": "behind!",
+  "start": 40.9,
+  "end": 41.32
+ },
+ {
+  "word": "Toby?!",
+  "start": 42.0,
+  "end": 42.08
+ },
+ {
+  "word": "Why",
+  "start": 42.32,
+  "end": 42.38
+ },
+ {
+  "word": "are",
+  "start": 42.38,
+  "end": 42.5
+ },
+ {
+  "word": "your",
+  "start": 42.5,
+  "end": 42.54
+ },
+ {
+  "word": "eyes",
+  "start": 42.54,
+  "end": 42.7
+ },
+ {
+  "word": "glowing",
+  "start": 42.7,
+  "end": 42.98
+ },
+ {
+  "word": "now?!",
+  "start": 42.98,
+  "end": 43.34
+ },
+ {
+  "word": "Because",
+  "start": 43.82,
+  "end": 44.06
+ },
+ {
+  "word": "you",
+  "start": 44.06,
+  "end": 44.22
+ },
+ {
+  "word": "just",
+  "start": 44.22,
+  "end": 44.4
+ },
+ {
+  "word": "opened",
+  "start": 44.4,
+  "end": 44.66
+ },
+ {
+  "word": "the",
+  "start": 44.66,
+  "end": 44.84
+ },
+ {
+  "word": "curtain.",
+  "start": 44.84,
+  "end": 45.08
+ },
+ {
+  "word": "Would",
+  "start": 45.68,
+  "end": 45.84
+ },
+ {
+  "word": "you",
+  "start": 45.84,
+  "end": 45.96
+ },
+ {
+  "word": "have",
+  "start": 45.96,
+  "end": 46.08
+ },
+ {
+  "word": "looked",
+  "start": 46.08,
+  "end": 46.26
+ },
+ {
+  "word": "out",
+  "start": 46.26,
+  "end": 46.52
+ },
+ {
+  "word": "that",
+  "start": 46.52,
+  "end": 46.74
+ },
+ {
+  "word": "window?",
+  "start": 46.74,
+  "end": 47.14
+ }
+]

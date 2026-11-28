@@ -1,0 +1,11 @@
+{
+  "episode_id": "012",
+  "stage": "pre",
+  "reasons": [
+    "Unknown spot 'sidewalk_left' for set 'living_room' (valid: ['at_door', 'beside_bed', 'by_bookshelf', 'center_rug', 'desk_side', 'in_front_of_desk', 'rug_left', 'rug_right']).",
+    "Narration mentions a phone but story.yaml shows none (add a matching prop/kit).",
+    "bgm_mood 'dark' -> assets/sfx/bgm_dark.mp3 is missing on disk (add the track or pick another mood).",
+    "Missing judge_result.json (story must pass independent model judge)."
+  ],
+  "source_dir": "C:\\AI-Vid\\blender_v7\\episodes\\012_never_answer_a_knock"
+}

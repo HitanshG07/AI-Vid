@@ -266,6 +266,10 @@ def build_ass(words, style, max_words=2, max_chars=12, font="Arial Black", size=
     return ass_header(font, size, margin_v) + "\n".join(lines) + "\n"
 
 
+# caption presets: (max words per card, max chars per card, min seconds per card)
+CAPTION_MODES = {"punchy_2word": (2, 10, 0.30)}   # V7.2: 1-2 word bursts that keep up with ~1 s cuts
+
+
 def main():
     cfg = load_config()
     vc, cc = cfg["voice"], cfg["captions"]
@@ -278,6 +282,8 @@ def main():
     p.add_argument("--kokoro-voice", default=vc["kokoro_voice"])
     p.add_argument("--margin-v", type=int, default=None, help="Override caption MarginV (else story.yaml caption_margin_v, else config)")
     p.add_argument("--subs-only", action="store_true")
+    p.add_argument("--align-only", action="store_true", help="Keep an existing voice.mp3 (e.g. stitched Fish Audio), only run Whisper + captions")
+    p.add_argument("--caption-mode", default="default", choices=["default", *CAPTION_MODES])
     a = p.parse_args()
 
     d = Path(a.story_dir); d.mkdir(parents=True, exist_ok=True)
@@ -296,6 +302,12 @@ def main():
 
     if a.subs_only:
         words = script_lock(json.loads((d / "words.json").read_text(encoding="utf-8")), text)
+    elif a.align_only:
+        if not (d / "voice.mp3").exists():
+            raise SystemExit(f"--align-only needs {d / 'voice.mp3'}")
+        raw_words = word_timestamps(d / "voice.mp3", text)
+        (d / "raw_transcript.txt").write_text(" ".join(w["word"] for w in raw_words), encoding="utf-8")
+        words = script_lock(raw_words, text)
     else:
         if segments and not a.text:
             synth_segments(segments, d / "voice.mp3", a.engine, vc, af, a.kokoro_voice, a.speed)
@@ -308,7 +320,8 @@ def main():
         words = script_lock(raw_words, text)
 
     (d / "words.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
-    (d / "subs.ass").write_text(build_ass(words, a.style, cc["max_words_per_card"], cc["max_chars_per_card"], cc["font"], cc["font_size"], margin_v, float(cc.get("min_card_sec", 0.55)), starred), encoding="utf-8")
+    mw, mc, mcs = CAPTION_MODES.get(a.caption_mode, (cc["max_words_per_card"], cc["max_chars_per_card"], float(cc.get("min_card_sec", 0.55))))
+    (d / "subs.ass").write_text(build_ass(words, a.style, mw, mc, cc["font"], cc["font_size"], margin_v, mcs, starred), encoding="utf-8")
     dur = words[-1]["end"] if words else 0.0
     wpm = (len(words) / (dur / 60.0)) if dur > 0 else 0.0
     print(f"done: {d} | {len(words)} words | {dur:.1f}s ({wpm:.0f} WPM) | style={a.style} MarginV={margin_v}")
