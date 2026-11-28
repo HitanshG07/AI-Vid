@@ -266,8 +266,9 @@ def build_ass(words, style, max_words=2, max_chars=12, font="Arial Black", size=
     return ass_header(font, size, margin_v) + "\n".join(lines) + "\n"
 
 
-# caption presets: (max words per card, max chars per card, min seconds per card)
-CAPTION_MODES = {"punchy_2word": (2, 10, 0.30)}   # V7.2: 1-2 word bursts that keep up with ~1 s cuts
+# caption presets: (max words per card, max chars per card, min seconds per card, MarginV)
+# V7.2 punchy_2word: 1-2 word bursts for ~1 s cuts. A 450 MarginV was tried and landed ON close-up mouths, so 560 stays.
+CAPTION_MODES = {"punchy_2word": (2, 10, 0.30, None)}   # None = keep story/config MarginV (560)
 
 
 def main():
@@ -320,7 +321,9 @@ def main():
         words = script_lock(raw_words, text)
 
     (d / "words.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
-    mw, mc, mcs = CAPTION_MODES.get(a.caption_mode, (cc["max_words_per_card"], cc["max_chars_per_card"], float(cc.get("min_card_sec", 0.55))))
+    mw, mc, mcs, mode_mv = CAPTION_MODES.get(a.caption_mode, (cc["max_words_per_card"], cc["max_chars_per_card"], float(cc.get("min_card_sec", 0.55)), None))
+    if mode_mv is not None and a.margin_v is None:
+        margin_v = mode_mv                      # the mode's placement beats story.yaml/config; --margin-v still wins
     (d / "subs.ass").write_text(build_ass(words, a.style, mw, mc, cc["font"], cc["font_size"], margin_v, mcs, starred), encoding="utf-8")
     dur = words[-1]["end"] if words else 0.0
     wpm = (len(words) / (dur / 60.0)) if dur > 0 else 0.0

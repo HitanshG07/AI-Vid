@@ -146,5 +146,5 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
 - **Assets on demand:** `python tools/fetch_assets.py polyfork search|get` (CC BY 4.0, auto-credited) and `roblox <id>` (ROBLOX_API_KEY in `.env`).
 - **Voice and captions:**
   - `run_voice(ep, voice="fish_manual")` writes `audio/fish_inbox/chunk1.txt` and `chunk2.txt`. Drop `chunk1.mp3` and `chunk2.mp3` there, run it again, and it stitches them and aligns with Whisper.
-  - `caption_mode="punchy_2word"` gives 2-word, 0.30 s cards.
+  - `caption_mode="punchy_2word"` gives 2-word, 0.30 s cards (MarginV stays 560: 450 was tested and covered close-up mouths).
 - **Story rules** for the fast town-story format: `prompts/v72_story_rules.md`. The skill files are read-only, so it wasn't merged into them.

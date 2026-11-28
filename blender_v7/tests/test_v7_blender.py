@@ -168,7 +168,8 @@ def t_fish_captions():
         assert abs(dur - 2.0) < 0.15, dur
     sys.path.insert(0, str(V7.parent / "pipeline"))
     import voice_subs
-    mw, mc, mcs = voice_subs.CAPTION_MODES["punchy_2word"]
+    mw, mc, mcs, mv = voice_subs.CAPTION_MODES["punchy_2word"]
+    assert mv is None, mv
     words = [{"word": w, "start": i * 0.23, "end": i * 0.23 + 0.2} for i, w in enumerate(t.replace("?", "? ").split())]
     cards = voice_subs.chunk_words(words, mw, mc, mcs)
     assert all(len(c) <= 2 for c in cards), [len(c) for c in cards]
@@ -205,8 +206,8 @@ def t_v72_smoke(keep_dir):
         (audio / "words.json").write_text(json.dumps(words))
         sys.path.insert(0, str(V7.parent / "pipeline"))
         import voice_subs
-        mw, mc, mcs = voice_subs.CAPTION_MODES["punchy_2word"]
-        (audio / "subs.ass").write_text(voice_subs.build_ass(words, "SafeCenterPop", mw, mc, min_card_sec=mcs),
+        mw, mc, mcs, mv = voice_subs.CAPTION_MODES["punchy_2word"]
+        (audio / "subs.ass").write_text(voice_subs.build_ass(words, "SafeCenterPop", mw, mc, margin_v=mv or 560, min_card_sec=mcs),
                                         encoding="utf-8")
         from engine.lipsync_dsp import write_mouth_json
         mj = write_mouth_json(ep, FPS)

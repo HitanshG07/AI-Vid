@@ -34,3 +34,9 @@ _ref/
 blender_v7/tests/_smoke_v72/
 blender_v7/episodes/*/qa_stills/
 blender_v7/episodes/*/output/
+.agent-inbox/
+.bridge-backups/
+quarantine/
+workspace_tree.txt
+project_tree.txt
+**/__pycache__/

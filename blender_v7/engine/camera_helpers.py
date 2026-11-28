@@ -52,6 +52,8 @@ def frame_shot(cam, rig, kind="medium", side_deg=None, dist_scale=1.0):
     cam.location = head + d * dist * dist_scale + Vector((0, 0, dz))
     cam.data.lens = lens
     aim = head - Vector((0, 0, 1.2)) if kind == "wide" else head
+    if kind == "closeup":  # aim below the head so the face rides high, leaving the bottom third for captions
+        aim = head - Vector((0, 0, 0.9 * rig.scale.z))
     look_at(cam, aim)
     return cam
 
