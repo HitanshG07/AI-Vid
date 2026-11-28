@@ -1,0 +1,27 @@
+﻿id: "012"
+title: Never Blush at the Midnight Diner
+description: A late shift at Starlight Diner takes a turn when the clock strikes twelve.
+set: cozy_room
+bgm_mood: mystery
+beats:
+  - dur: 3
+    line: Never blush... on the night shift at Starlight Diner.
+  - dur: 3
+    line: Once the clock hits midnight, the doors lock.
+  - dur: 4
+    line: And if your heart rate spikes... the waiter in the kitchen wakes up.
+  - dur: 4
+    line: I only took this shift to hang out with Clara, my crush.
+  - dur: 5
+    line: Then she slid me a milkshake with two straws and winked... and I couldn't stop myself!
+  - dur: 2
+    line: The meter hit RED!
+  - dur: 4
+    line: And a seven-foot waiter with a painted smile stepped out of the kitchen.
+  - dur: 7
+    line: I jumped in front of Clara to protect her—but the waiter grabbed me and slammed me right under his silver platter!
+  - dur: 4
+    line: Then he bowed... and served me straight to Clara.
+  - dur: 4
+    speaker: woman
+    line: Dinner's served... and you're still blushing.
