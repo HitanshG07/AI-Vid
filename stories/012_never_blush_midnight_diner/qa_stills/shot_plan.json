@@ -1,0 +1,74 @@
+[
+ {
+  "shot": 1,
+  "camera": "01 Neon warning",
+  "start": 0,
+  "end": 76
+ },
+ {
+  "shot": 2,
+  "camera": "02 Midnight shift",
+  "start": 77,
+  "end": 117
+ },
+ {
+  "shot": 3,
+  "camera": "03 Deadbolt",
+  "start": 118,
+  "end": 156
+ },
+ {
+  "shot": 4,
+  "camera": "04 Pulse green",
+  "start": 157,
+  "end": 225
+ },
+ {
+  "shot": 5,
+  "camera": "05 Two straws",
+  "start": 226,
+  "end": 347
+ },
+ {
+  "shot": 6,
+  "camera": "06 Clara winks",
+  "start": 348,
+  "end": 381
+ },
+ {
+  "shot": 7,
+  "camera": "07 Server blushes",
+  "start": 382,
+  "end": 416
+ },
+ {
+  "shot": 8,
+  "camera": "08 Pulse red",
+  "start": 417,
+  "end": 448
+ },
+ {
+  "shot": 9,
+  "camera": "09 Kitchen silhouette",
+  "start": 449,
+  "end": 535
+ },
+ {
+  "shot": 10,
+  "camera": "10 Shield",
+  "start": 536,
+  "end": 682
+ },
+ {
+  "shot": 11,
+  "camera": "11 The bow",
+  "start": 683,
+  "end": 744
+ },
+ {
+  "shot": 12,
+  "camera": "12 Main course",
+  "start": 745,
+  "end": 831
+ }
+]

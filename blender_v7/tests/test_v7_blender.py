@@ -199,7 +199,7 @@ def t_v72_smoke(keep_dir):
         ep = keep_dir
         audio = ep / "audio"
         audio.mkdir(parents=True, exist_ok=True)
-        src = V7 / "episodes" / "011_never_answer_a_knock" / "audio"
+        src = V7.parent / "stories" / "011_never_answer_a_knock" / "audio"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src / "voice.mp3"), "-t", "2", "-ac", "2",
                         str(audio / "voice.mp3")], check=True)
         words = [w for w in json.loads((src / "words.json").read_text(encoding="utf-8")) if w["end"] <= 2.0]

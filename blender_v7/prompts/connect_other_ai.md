@@ -32,7 +32,7 @@ Before doing anything, read in this order:
 2. C:\AI-Vid\blender_v7\PROJECT_RULES.md (V7 rules, render targets, lean storage, handoff protocol)
 3. C:\AI-Vid\blender_v7\RIG_FACTS.md (rigs face +Y, 5.1 studs, Head bone not Head.001, face node names)
 4. C:\AI-Vid\blender_v7\prompts\README.md (the 7 stage prompts)
-5. The current episode's C:\AI-Vid\blender_v7\episodes\<EP>\HANDOFF.md, if one exists
+5. The current episode's C:\AI-Vid\stories\<EP>\HANDOFF.md, if one exists
 
 Hard rules:
 - Never edit pipeline/, engines/roblox/, assets/, templates/, secrets/, ledger/, and never delete/move files

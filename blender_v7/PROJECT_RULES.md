@@ -27,7 +27,7 @@ The V6 rules (`CORE.md`, `config.yaml`, owner approval, publishing-only automati
   `raw.mp4` are purged automatically. Measured: 2 s 1080x1920 at 16 samples renders in about 20 s.
 
 ## 2. Staging and animation
-1. Every stage is a reproducible script in `episodes/<ep>/scripts/`:
+1. Every stage is a reproducible script in `../stories/<ep>/scripts/`:
    `01_world.py`, `02_cast.py`, `03_animate.py` (run inside Blender, they build and save `scene.blend`)
    and `04_render.py` (normal Python: QA stills, preview, final). Never hand-edit `scene.blend` without
    writing the change back into a script.
@@ -65,7 +65,7 @@ The V6 rules (`CORE.md`, `config.yaml`, owner approval, publishing-only automati
   appended because they get posed, and their vendor textures (~1 MB) come packed.
 - **Post-approval cleanup.** Once the owner approves (or the episode is uploaded), set
   `STATUS: APPROVED` (or `STATUS: UPLOADED`) in `HANDOFF.md` and run
-  `python -c "from engine.render_helpers import cleanup_episode; print(cleanup_episode('episodes/<ep>'))"`
+  `python -c "from engine.render_helpers import cleanup_episode; print(cleanup_episode('../stories/<ep>'))"`
   from `blender_v7/`. It deletes `output/frames/`, `scene.blend`, `output/raw.mp4` and `output/final_*.mp4`,
   keeping `story.yaml`, `scripts/*.py`, `audio/`, `output/thumbnail.jpg` and `HANDOFF.md`
   (a few MB per episode; the scripts rebuild `scene.blend` any time). It refuses unmarked episodes.
@@ -73,7 +73,7 @@ The V6 rules (`CORE.md`, `config.yaml`, owner approval, publishing-only automati
 
 ## 4. Episode layout
 ```
-episodes/<ID>_<slug>/
+stories/<ID>_<slug>/   (C:\AI-Vid\stories: every story lives here, not blender_v7/episodes)
   story.yaml          same schema as V6 stories (compile_story.py reads it)
   audio/              voice.mp3, words.json, subs.ass, beats.json, cuts.json
   scripts/            01_world.py 02_cast.py 03_animate.py 04_render.py
@@ -82,7 +82,7 @@ episodes/<ID>_<slug>/
   output/             final_<ID>.mp4, thumbnail.jpg (frames/ is temporary)
   HANDOFF.md
 ```
-Start a new episode by copying `episodes/_template/`.
+Start a new episode by copying `blender_v7/episodes/_template/` to `C:\AI-Vid\stories\<ID>_<slug>\`.
 
 ## 5. Stages and the AI-to-AI handoff protocol
 | # | Stage | Main output |
@@ -95,7 +95,7 @@ Start a new episode by copying `episodes/_template/`.
 | 6 | 3-still visual QA and targeted fixes | `render_qa_stills` -> inspect `contact_sheet.png`, fix, repeat |
 | 7 | Final Eevee render + FFmpeg composite | `render_final_and_composite` -> `output/final_<ID>.mp4` + thumbnail |
 
-At the end of **every** stage or QA round, the active AI updates `episodes/<ep>/HANDOFF.md` with:
+At the end of **every** stage or QA round, the active AI updates `../stories/<ep>/HANDOFF.md` with:
 - **a) Current stage and status**: what passed, and the exact paths created or updated.
 - **b) Visual / technical QA findings**: a shot-by-shot list of anything that still needs a fix.
 - **c) Ready-to-paste next-step prompt**: a self-contained block the owner can paste into a different AI,
@@ -118,7 +118,7 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
      writes `<name>.blend` (mesh `Hair_<name>`) plus `hair_catalog.json`.
 - Use a hair with `rig.attach_hair(arm, "<name>", color_tint=None)`. It is linked, never packed, parented to the `Head` bone,
   and scaled from the catalog head to this rig's head, so kid-scaled rigs fit too. A name missing from the catalog falls
-  back to the box hair. Visual check: `episodes/<ep>/scripts/qa_hair_fit.py` (Front, 3/4, Left and Right views).
+  back to the box hair. Visual check: `../stories/<ep>/scripts/qa_hair_fit.py` (Front, 3/4, Left and Right views).
 - The names and IDs live in the `HAIRS` table at the top of the Lua script, which is the single source of truth.
 
 ## V7.2 additions (2026-11-28)

@@ -1,0 +1,92 @@
+[
+  {
+    "beat": 1,
+    "speaker": "narrator",
+    "text": "Never blush... on the night shift at Starlight Diner.",
+    "raw_line": "Never blush... on the night shift at Starlight Diner.",
+    "voice": "am_fenrir",
+    "speed": 0.88,
+    "pause_before": 0
+  },
+  {
+    "beat": 2,
+    "speaker": "narrator",
+    "text": "Once the clock hits midnight, the doors lock.",
+    "raw_line": "Once the clock hits midnight, the doors lock.",
+    "voice": "am_fenrir",
+    "speed": 0.98,
+    "pause_before": 0.4
+  },
+  {
+    "beat": 3,
+    "speaker": "narrator",
+    "text": "And if your heart rate spikes... the waiter in the kitchen wakes up.",
+    "raw_line": "And if your heart rate spikes... the waiter in the kitchen wakes up.",
+    "voice": "am_fenrir",
+    "speed": 0.94,
+    "pause_before": 0.28
+  },
+  {
+    "beat": 4,
+    "speaker": "narrator",
+    "text": "I only took this shift to hang out with Clara, my crush.",
+    "raw_line": "I only took this shift to hang out with Clara, my crush.",
+    "voice": "am_fenrir",
+    "speed": 1.02,
+    "pause_before": 0.4
+  },
+  {
+    "beat": 5,
+    "speaker": "narrator",
+    "text": "Then she slid me a milkshake with two straws and winked... and I couldn't stop myself!",
+    "raw_line": "Then she slid me a milkshake with two straws and winked... and I couldn't stop myself!",
+    "voice": "am_fenrir",
+    "speed": 1.06,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 6,
+    "speaker": "narrator",
+    "text": "The meter hit RED!",
+    "raw_line": "The meter hit RED!",
+    "voice": "am_fenrir",
+    "speed": 1.08,
+    "pause_before": 0.35
+  },
+  {
+    "beat": 7,
+    "speaker": "narrator",
+    "text": "And a seven-foot waiter with a painted smile stepped out of the kitchen.",
+    "raw_line": "And a seven-foot waiter with a painted smile stepped out of the kitchen.",
+    "voice": "am_fenrir",
+    "speed": 1.08,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 8,
+    "speaker": "narrator",
+    "text": "I jumped in front of Clara to protect her\u2014but the waiter grabbed me and slammed me right under his silver platter!",
+    "raw_line": "I jumped in front of Clara to protect her\u2014but the waiter grabbed me and slammed me right under his silver platter!",
+    "voice": "am_fenrir",
+    "speed": 1.1,
+    "pause_before": 0.32
+  },
+  {
+    "beat": 9,
+    "speaker": "narrator",
+    "text": "Then he bowed... and served me straight to Clara.",
+    "raw_line": "Then he bowed... and served me straight to Clara.",
+    "voice": "am_fenrir",
+    "speed": 0.93,
+    "pause_before": 0.3
+  },
+  {
+    "beat": 10,
+    "speaker": "woman",
+    "text": "Dinner's served... and you're still blushing.",
+    "raw_line": "Dinner's served... and you're still blushing.",
+    "voice": "af_heart",
+    "speed": 0.84,
+    "pause_before": 0.5
+  }
+]

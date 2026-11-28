@@ -1,0 +1,134 @@
+[
+ {
+  "shot": 1,
+  "camera": "CAM_B01",
+  "start": 0,
+  "end": 79
+ },
+ {
+  "shot": 2,
+  "camera": "CAM_B02",
+  "start": 80,
+  "end": 126
+ },
+ {
+  "shot": 3,
+  "camera": "CAM_B03",
+  "start": 127,
+  "end": 173
+ },
+ {
+  "shot": 4,
+  "camera": "CAM_B04",
+  "start": 174,
+  "end": 239
+ },
+ {
+  "shot": 5,
+  "camera": "CAM_B05",
+  "start": 240,
+  "end": 285
+ },
+ {
+  "shot": 6,
+  "camera": "CAM_B06",
+  "start": 286,
+  "end": 332
+ },
+ {
+  "shot": 7,
+  "camera": "CAM_B07",
+  "start": 333,
+  "end": 381
+ },
+ {
+  "shot": 8,
+  "camera": "CAM_B08",
+  "start": 382,
+  "end": 419
+ },
+ {
+  "shot": 9,
+  "camera": "CAM_B09",
+  "start": 420,
+  "end": 487
+ },
+ {
+  "shot": 10,
+  "camera": "CAM_B10",
+  "start": 488,
+  "end": 545
+ },
+ {
+  "shot": 11,
+  "camera": "CAM_B11",
+  "start": 546,
+  "end": 589
+ },
+ {
+  "shot": 12,
+  "camera": "CAM_B12",
+  "start": 590,
+  "end": 641
+ },
+ {
+  "shot": 13,
+  "camera": "CAM_B13",
+  "start": 642,
+  "end": 675
+ },
+ {
+  "shot": 14,
+  "camera": "CAM_B14",
+  "start": 676,
+  "end": 765
+ },
+ {
+  "shot": 15,
+  "camera": "CAM_B15",
+  "start": 766,
+  "end": 804
+ },
+ {
+  "shot": 16,
+  "camera": "CAM_B16",
+  "start": 805,
+  "end": 859
+ },
+ {
+  "shot": 17,
+  "camera": "CAM_B17",
+  "start": 860,
+  "end": 916
+ },
+ {
+  "shot": 18,
+  "camera": "CAM_B18",
+  "start": 917,
+  "end": 953
+ },
+ {
+  "shot": 19,
+  "camera": "CAM_B19",
+  "start": 954,
+  "end": 1007
+ },
+ {
+  "shot": 20,
+  "camera": "CAM_B20",
+  "start": 1008,
+  "end": 1051
+ },
+ {
+  "shot": 21,
+  "camera": "CAM_B21",
+  "start": 1052,
+  "end": 1095
+ },
+ {
+  "shot": 22,
+  "camera": "CAM_B22",
+  "start": 1096,
+  "end": 1143
+ }
+]

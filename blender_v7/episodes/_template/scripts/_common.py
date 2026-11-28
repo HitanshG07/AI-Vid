@@ -7,7 +7,7 @@ import bpy
 
 EP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLEND = os.path.join(EP, "scene.blend")
-sys.path.insert(0, os.path.abspath(os.path.join(EP, "..", "..")))   # blender_v7/
+sys.path.insert(0, os.path.abspath(os.path.join(EP, "..", "..", "blender_v7")))   # stories/<ep> -> AI-Vid/blender_v7
 
 
 def open_scene():

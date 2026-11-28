@@ -5,10 +5,10 @@ Replace `<EP>` with the episode folder name (e.g. `012_never_answer_a_knock`).
 ```
 You are working on AI-Vid V7.0 (Blender 4.2 LTS Eevee). First read C:\AI-Vid\CORE.md, C:\AI-Vid\config.yaml,
 C:\AI-Vid\blender_v7\PROJECT_RULES.md, C:\AI-Vid\blender_v7\RIG_FACTS.md and
-C:\AI-Vid\blender_v7\episodes\<EP>\HANDOFF.md. Episode folder: C:\AI-Vid\blender_v7\episodes\<EP>\
+C:\AI-Vid\stories\<EP>\HANDOFF.md. Episode folder: C:\AI-Vid\stories\<EP>\
 
 Do Stage 7 (Final):
-1. Run: python blender_v7/episodes/<EP>/scripts/04_render.py final <bgm_mood>
+1. Run: python stories/<EP>/scripts/04_render.py final <bgm_mood>
    (100% 1080x1920 24 fps 16 samples -> finish_video: voice, captions, BGM, SFX, progress bar -> verified
    -> output\final_<EP>.mp4 + output\thumbnail.jpg; frames purged).
 2. Watch the MP4 and check the thumbnail. Set HANDOFF STATUS: RENDERED.

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 EP = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(EP.parent.parent))
+sys.path.insert(0, str(EP.parent.parent / "blender_v7"))   # stories/<ep> -> AI-Vid/blender_v7
 from engine import render_helpers as rh  # noqa: E402
 
 mode = sys.argv[1] if len(sys.argv) > 1 else "qa"
