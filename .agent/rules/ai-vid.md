@@ -9,4 +9,5 @@ Read `CORE.md` and `config.yaml` first. `CORE.md` is the single source of truth 
 - Skills are owner-only: never edit `.claude/skills`, `.agents/skills` or `.agent/skills` (read-only; the owner edits `.claude/skills` and runs `.claude/sync_skills.ps1`).
 
 - Model Parity Gate: before any story, follow "Model Parity Gate" in `CORE.md` (3 pitches then STOP for the owner pick, self-kill tests, hard numbers, verified prop and SFX lists; enforced by `preflight_lint.py`).
+- V7 story location (owner rule): every new story and ALL its files (story.yaml, scripts, audio, scene.blend, renders, logs, HANDOFF.md) go in `stories/<ID>_<slug>/` - NEVER `blender_v7/episodes/` (that holds only `_template/`, the copy source).
 - V7 Blender Episodes: read `blender_v7/PROJECT_RULES.md` and `blender_v7/RIG_FACTS.md` first; verify the next episode ID against `stories/` and `ledger/pipeline.db`, and run `upload_queue.py` before `cleanup_episode()`.

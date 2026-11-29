@@ -40,3 +40,7 @@ quarantine/
 workspace_tree.txt
 project_tree.txt
 **/__pycache__/
+stories/*/output/frames/
+stories/*/qa_stills/
+stories/*/scene.blend*
+stories/*/*.log

@@ -192,7 +192,8 @@ ARCHIVE_KEEP = ("story.yaml", "HANDOFF.md", "scripts", "audio", "output/thumbnai
 
 
 def cleanup_episode(episode_dir, force=False):
-    """After approval/upload: delete output/frames/, scene.blend(+.blend1), output/final_*.mp4, output/raw.mp4.
+    """After approval/upload: delete output/frames/, qa_stills/, scene.blend(+.blend1), output/*.mp4, *.log, *.zip,
+    extra output/*.jpg (keeps thumbnail.jpg).
     Keeps story.yaml, scripts/*.py (they rebuild scene.blend), audio/, output/thumbnail.jpg, HANDOFF.md.
     Refuses unless HANDOFF.md says 'STATUS: APPROVED' or 'STATUS: UPLOADED' (or force=True)."""
     ep = Path(episode_dir)
@@ -201,8 +202,10 @@ def cleanup_episode(episode_dir, force=False):
     if not force and "STATUS: APPROVED" not in text and "STATUS: UPLOADED" not in text:
         raise PermissionError(f"{ep.name}: HANDOFF.md is not marked APPROVED/UPLOADED; refusing to clean")
     gone = []
-    for p in [ep / "output" / "frames", ep / "scene.blend", ep / "scene.blend1",
-              ep / "output" / "raw.mp4", *(ep / "output").glob("final_*.mp4")]:
+    out = ep / "output"
+    for p in [out / "frames", ep / "qa_stills", ep / "scene.blend", ep / "scene.blend1", out / "raw.mp4",
+              *out.glob("*.mp4"), *ep.glob("*.log"), *ep.glob("*.zip"), *out.glob("*.zip"),
+              ep.with_suffix(".zip"), *(j for j in out.glob("*.jpg") if j.name != "thumbnail.jpg")]:
         if p.is_dir():
             shutil.rmtree(p)
         elif p.exists():

@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 EP = Path(__file__).resolve().parents[1]
-SOURCE = EP.parents[1]/"assets_cache"/"faces_layered"
+SOURCE = EP.parents[1]/"blender_v7"/"assets_cache"/"faces_layered"
 OUT = EP/"assets_cache"/"shop_face"
 OUT.mkdir(parents=True, exist_ok=True)
 pack = json.loads((SOURCE/"pack.json").read_text(encoding="utf-8"))

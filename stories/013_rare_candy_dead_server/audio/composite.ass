@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: SafeCenterPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: SafeCenterWhite,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: UpperThirdPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.40,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H003B3BFF&}NEVER{\c&H00FFFFFF&} TAKE
+Dialogue: 0,0:00:00.40,0:00:00.94,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FREE CANDY
+Dialogue: 0,0:00:00.94,0:00:01.30,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FROM A
+Dialogue: 0,0:00:01.30,0:00:01.52,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CRYING
+Dialogue: 0,0:00:01.52,0:00:02.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}NPC.
+Dialogue: 0,0:00:02.70,0:00:03.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AT 2
+Dialogue: 0,0:00:03.04,0:00:03.54,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AM
+Dialogue: 0,0:00:03.54,0:00:03.84,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ON AN
+Dialogue: 0,0:00:03.84,0:00:04.16,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EMPTY
+Dialogue: 0,0:00:04.16,0:00:04.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ROBLOX SERVER,
+Dialogue: 0,0:00:05.08,0:00:05.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE CORNER
+Dialogue: 0,0:00:05.36,0:00:06.02,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STORE CLERK
+Dialogue: 0,0:00:06.02,0:00:06.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WASN'T SMILING
+Dialogue: 0,0:00:06.82,0:00:07.40,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HE LOOKED
+Dialogue: 0,0:00:07.40,0:00:07.94,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EXHAUSTED.
+Dialogue: 0,0:00:08.36,0:00:08.54,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HE PUSHED
+Dialogue: 0,0:00:08.54,0:00:08.98,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}A GLOWING
+Dialogue: 0,0:00:08.98,0:00:09.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}RED-AND-GOLD
+Dialogue: 0,0:00:09.70,0:00:10.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CANDY TOWARD
+Dialogue: 0,0:00:10.26,0:00:10.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME AND
+Dialogue: 0,0:00:10.62,0:00:10.92,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WHISPERED...
+Dialogue: 0,0:00:11.28,0:00:11.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}PLEASE...
+Dialogue: 0,0:00:12.08,0:00:12.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I'VE BEEN
+Dialogue: 0,0:00:12.26,0:00:12.72,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STUCK HERE
+Dialogue: 0,0:00:12.72,0:00:13.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THREE YEARS.
+Dialogue: 0,0:00:13.62,0:00:14.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}JUST CLICK
+Dialogue: 0,0:00:14.06,0:00:14.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT.
+Dialogue: 0,0:00:14.63,0:00:14.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I FELT
+Dialogue: 0,0:00:14.86,0:00:15.16,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BAD,
+Dialogue: 0,0:00:15.18,0:00:15.40,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SO I
+Dialogue: 0,0:00:15.40,0:00:15.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CLICKED IT!
+Dialogue: 0,0:00:16.04,0:00:16.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}INSTANTLY,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.40,0:00:16.78,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HIS STRIPED
+Dialogue: 0,0:00:16.78,0:00:17.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}APRON VANISHED
+Dialogue: 0,0:00:17.44,0:00:17.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}OFF HIM
+Dialogue: 0,0:00:17.86,0:00:18.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND SNAPPED
+Dialogue: 0,0:00:18.26,0:00:18.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ONTO MY
+Dialogue: 0,0:00:18.70,0:00:19.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AVATAR!
+Dialogue: 0,0:00:19.48,0:00:19.68,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HIS WHITE
+Dialogue: 0,0:00:19.68,0:00:20.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EYES TURNED
+Dialogue: 0,0:00:20.10,0:00:20.42,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}NORMAL,
+Dialogue: 0,0:00:20.54,0:00:20.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HE WHISPERED...
+Dialogue: 0,0:00:21.38,0:00:21.92,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FINALLY FREE!
+Dialogue: 0,0:00:22.36,0:00:22.72,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}...AND SPRINTED
+Dialogue: 0,0:00:22.72,0:00:23.02,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STRAIGHT OUT
+Dialogue: 0,0:00:23.02,0:00:23.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE DOOR.
+Dialogue: 0,0:00:23.78,0:00:24.12,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I TRIED
+Dialogue: 0,0:00:24.12,0:00:24.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TO CHASE
+Dialogue: 0,0:00:24.44,0:00:24.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HIM
+Dialogue: 0,0:00:24.70,0:00:25.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BUT AN
+Dialogue: 0,0:00:25.06,0:00:25.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}INVISIBLE
+Dialogue: 0,0:00:25.44,0:00:26.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WALL TRAPPED
+Dialogue: 0,0:00:26.04,0:00:26.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME BEHIND
+Dialogue: 0,0:00:26.44,0:00:26.94,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE REGISTER.
+Dialogue: 0,0:00:27.10,0:00:27.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MY LEAVE
+Dialogue: 0,0:00:27.36,0:00:27.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GAME BUTTON
+Dialogue: 0,0:00:27.86,0:00:28.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H003B3BFF&}DISAPPEARED,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.36,0:00:28.92,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND MY
+Dialogue: 0,0:00:28.92,0:00:29.20,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FACE
+Dialogue: 0,0:00:29.20,0:00:29.52,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H003B3BFF&}FROZE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.52,0:00:29.98,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}INTO A
+Dialogue: 0,0:00:29.98,0:00:30.32,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WIDE,
+Dialogue: 0,0:00:30.56,0:00:30.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}UNBLINKING
+Dialogue: 0,0:00:30.90,0:00:31.32,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SMILE.
+Dialogue: 0,0:00:31.80,0:00:32.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THEN THE
+Dialogue: 0,0:00:32.08,0:00:32.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FRONT
+Dialogue: 0,0:00:32.28,0:00:32.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BELL RANG.
+Dialogue: 0,0:00:33.24,0:00:33.52,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}A NEW
+Dialogue: 0,0:00:33.52,0:00:34.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}PLAYER WALKED
+Dialogue: 0,0:00:34.24,0:00:34.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN STARING
+Dialogue: 0,0:00:34.82,0:00:35.14,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AT THE
+Dialogue: 0,0:00:35.14,0:00:35.42,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GLOWING
+Dialogue: 0,0:00:35.42,0:00:35.77,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CANDY
+Dialogue: 0,0:00:35.77,0:00:36.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND MY
+Dialogue: 0,0:00:36.26,0:00:36.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CHAT
+Dialogue: 0,0:00:36.50,0:00:37.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BOX TYPED
+Dialogue: 0,0:00:37.10,0:00:37.72,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BY ITSELF...
+Dialogue: 0,0:00:38.22,0:00:39.00,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HEY TRAVELER...
+Dialogue: 0,0:00:39.00,0:00:39.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WANT A
+Dialogue: 0,0:00:39.34,0:00:40.12,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}RARE BADGE?
+Dialogue: 1,0:00:27.10,0:00:27.88,SafeCenterPop,,0,0,0,,{\an7\pos(170,165)\bord0\shad0\1c&H22232B&\p1}m 0 0 l 740 0 740 250 0 250{\p0}
+Dialogue: 1,0:00:27.10,0:00:27.88,SafeCenterPop,,0,0,0,,{\an7\pos(170,165)\bord0\shad0\1c&H555969&\p1}m 0 0 l 740 0 740 7 0 7{\p0}
+Dialogue: 2,0:00:27.10,0:00:27.88,SafeCenterPop,,0,0,0,,{\an5\pos(540,224)\fnArial\fs53\bord4\shad0\1c&HFFFFFF&}ESCAPE MENU
+Dialogue: 1,0:00:27.10,0:00:27.88,SafeCenterPop,,0,0,0,,{\an7\pos(222,275)\bord0\shad0\1c&H201DBF&\p1}m 0 0 l 636 0 636 104 0 104{\p0}
+Dialogue: 2,0:00:27.10,0:00:27.88,SafeCenterPop,,0,0,0,,{\an5\pos(540,327)\fnArial\fs54\bord4\shad0\1c&HFFFFFF&}Leave Game
+Dialogue: 1,0:00:27.88,0:00:27.92,SafeCenterPop,,0,0,0,,{\an7\pos(170,165)\bord0\shad0\1c&H2114FF&\p1}m 0 0 l 740 0 740 250 0 250{\p0}
+Dialogue: 2,0:00:27.88,0:00:27.92,SafeCenterPop,,0,0,0,,{\an5\pos(550,327)\fnArial\fs54\bord4\shad0\1c&HFFFFFF&}Leave Game
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(184,170,69,100)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 161 0 146 32 13 27{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(402,211,378,120)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 252 0 237 26 13 21{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(700,179,816,132)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 178 0 163 36 13 31{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(222,281,100,337)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 178 0 163 53 13 48{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(436,279,447,397)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 224 0 209 47 13 42{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(698,319,844,387)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 146 0 131 45 13 40{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(328,371,255,467)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 178 0 163 23 13 18{\p0}
+Dialogue: 2,0:00:27.92,0:00:28.12,SafeCenterPop,,0,0,0,,{\an7\move(615,378,683,496)\bord0\shad0\1c&H3327FF&\fad(0,130)\p1}m 0 0 l 194 0 179 27 13 22{\p0}
+Dialogue: 1,0:00:38.21,0:00:40.83,SafeCenterPop,,0,0,0,,{\an7\pos(155,205)\fscy76\bord0\shad0\1c&HF9F9F9&\p1}m 26 0 l 744 0 b 758 0 770 12 770 26 l 770 86 b 770 100 758 112 744 112 l 412 112 380 138 388 112 26 112 b 12 112 0 100 0 86 l 0 26 b 0 12 12 0 26 0{\p0}
+Dialogue: 2,0:00:38.21,0:00:40.83,SafeCenterPop,,0,0,0,,{\an5\pos(540,247)\fnArial\fs43\bord0\shad0\1c&H191919&}Hey traveler... want a rare badge?

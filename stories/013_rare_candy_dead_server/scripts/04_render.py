@@ -8,8 +8,8 @@ import numpy as np
 import soundfile as sf
 
 EP = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(EP.parents[1]))
-sys.path.insert(0, str(EP.parents[2]/"pipeline"))
+sys.path.insert(0, str(EP.parents[1]/"blender_v7"))
+sys.path.insert(0, str(EP.parents[1]/"pipeline"))
 from engine import render_helpers as rh
 from voice_subs import t_ass
 
