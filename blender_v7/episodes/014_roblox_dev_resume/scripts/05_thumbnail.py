@@ -16,28 +16,28 @@ def composite_text():
     im = Image.open(RAW_PNG).convert("RGBA")
     W, H = im.size  # 1080 x 1920
 
-    # Subtle top navy vignette so headline pops cleanly without washing out the skyline
+    # Top navy gradient covering upper safe zone
     grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gdr = ImageDraw.Draw(grad)
-    for y in range(0, 500):
-        alpha = int(165 * (1.0 - y / 500.0) ** 1.4)
+    for y in range(0, 620):
+        alpha = int(175 * (1.0 - y / 620.0) ** 1.35)
         gdr.line([(0, y), (W, y)], fill=(12, 20, 36, alpha))
     im = Image.alpha_composite(im, grad)
 
     dr = ImageDraw.Draw(im)
     try:
-        font_badge = ImageFont.truetype("arialbd.ttf", 42)
-        font_big = ImageFont.truetype("arialbd.ttf", 122)
-        font_huge = ImageFont.truetype("arialbd.ttf", 130)
+        font_badge = ImageFont.truetype("arialbd.ttf", 40)
+        font_big = ImageFont.truetype("arialbd.ttf", 116)
+        font_huge = ImageFont.truetype("arialbd.ttf", 124)
     except OSError:
         font_badge = font_big = font_huge = ImageFont.load_default()
 
-    # Top red pill badge: "ROBLOX INTERVIEW"
+    # Lowered into YouTube Shorts safe zone so top crop never hides the badge
     badge_text = "ROBLOX INTERVIEW"
     bbox = dr.textbbox((0, 0), badge_text, font=font_badge)
     bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    bx0, by0 = (W - bw) // 2 - 32, 66
-    bx1, by1 = (W + bw) // 2 + 32, by0 + bh + 30
+    bx0, by0 = (W - bw) // 2 - 30, 175
+    bx1, by1 = (W + bw) // 2 + 30, by0 + bh + 28
     dr.rounded_rectangle((bx0 + 4, by0 + 6, bx1 + 4, by1 + 6), radius=18, fill=(0, 0, 0, 180))
     dr.rounded_rectangle((bx0, by0, bx1, by1), radius=18, fill=(215, 28, 28, 255), outline=(255, 255, 255, 255), width=4)
     dr.text((W // 2, (by0 + by1) // 2), badge_text, font=font_badge, fill=(255, 255, 255, 255), anchor="mm")
@@ -48,8 +48,8 @@ def composite_text():
         dr.text((W // 2, y_pos), text, font=font, fill=fill_col, anchor="mm",
                 stroke_width=stroke_w, stroke_fill=(10, 12, 18, 255))
 
-    draw_stroked_center(238, "LIED ON", font_big, (255, 255, 255, 255), stroke_w=11)
-    draw_stroked_center(372, "EVERY LINE", font_huge, (255, 220, 25, 255), stroke_w=12)
+    draw_stroked_center(325, "LIED ON", font_big, (255, 255, 255, 255), stroke_w=11)
+    draw_stroked_center(452, "EVERY LINE", font_huge, (255, 220, 25, 255), stroke_w=12)
 
     im.convert("RGB").save(OUT_JPG, quality=95)
     RAW_PNG.unlink(missing_ok=True)
@@ -162,10 +162,10 @@ def render_blender_frame():
     scene.frame_set(frame)
     bpy.context.view_layer.update()
 
-    # Frame from warm-wood conference table up to the high-rise skyline, with zero side-edge clipping
+    # Frame characters cleanly in middle-lower 2/3 so lowered safe-zone title clears all hair
     cam = camera.make_camera("Thumbnail", lens=19)
-    cam.location = (0.0, -12.4, 4.55)
-    camera.look_at(cam, (0.0, -0.2, 4.15))
+    cam.location = (0.0, -12.6, 4.45)
+    camera.look_at(cam, (0.0, -0.2, 4.55))
     cam.data.dof.use_dof = True
     cam.data.dof.focus_distance = (cam.location - Vector((0.0, -2.5, 4.2))).length
     cam.data.dof.aperture_fstop = 3.5
