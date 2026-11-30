@@ -17,3 +17,11 @@ FINAL_SAMPLES = 16
 def sec_to_frame(sec: float) -> int:
     """Scenes start at frame 0 = t 0.0 s (set by lighting_helpers.setup_scene)."""
     return round(sec * FPS)
+
+
+def assert_story_dir(episode_dir):
+    """Owner rule: stories live in C:\AI-Vid\stories\<ID>_<slug>\, never blender_v7/episodes/ (template only)."""
+    p = Path(episode_dir).resolve()
+    if "episodes" in p.parts and p.name != "_template":
+        raise RuntimeError(f"{p} is under blender_v7/episodes - move it to {ROOT / 'stories' / p.name} (owner rule)")
+    return p

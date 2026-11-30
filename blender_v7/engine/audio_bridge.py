@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import FPS, ROOT, sec_to_frame
+from . import FPS, ROOT, assert_story_dir, sec_to_frame
 
 PIPE = ROOT / "pipeline"
 
@@ -57,7 +57,7 @@ def stitch_fish(episode_dir):
 def run_voice(episode_dir, voice="kokoro", caption_mode="default"):
     """voice='kokoro' ($0 local TTS, default) | 'fish_manual' (first call writes audio/fish_inbox/chunk1.txt +
     chunk2.txt to paste into Fish Audio; once chunk1.mp3 + chunk2.mp3 are dropped there, stitch + Whisper-align)."""
-    ep = Path(episode_dir)
+    ep = assert_story_dir(episode_dir)
     audio = ep / "audio"
     audio.mkdir(exist_ok=True)
     _py(PIPE / "compile_story.py", "--story", ep / "story.yaml")       # narration.txt, segments, beats.json

@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 ep = Path(__file__).resolve().parents[1]
-v7 = ep.parent.parent
+v7 = ep.parent.parent / "blender_v7"
 sys.path.insert(0, str(v7))
 sys.path.insert(0, str(v7.parent / "pipeline"))
 import yaml

@@ -14,7 +14,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from . import BLENDER_EXE, FINAL_SAMPLES, FPS, PREVIEW_PCT, PREVIEW_SAMPLES, RES, ROOT
+from . import assert_story_dir, BLENDER_EXE, FINAL_SAMPLES, FPS, PREVIEW_PCT, PREVIEW_SAMPLES, RES, ROOT
 
 WORKER = Path(__file__).with_name("_bl_render.py")
 QA_PCT, QA_SAMPLES = 50, 8
@@ -151,7 +151,7 @@ def render_final_and_composite(blend, episode_dir, bgm_mood="mystery", thumb_at=
     """[QA gate: collisions/floor/face occlusion, refuses on any issue] -> 100% 1080x1920 24fps 16-sample PNG
     frames -> raw mp4 -> finish_video (voice, ASS captions, BGM, SFX, overlays, progress bar) -> verify ->
     thumbnail -> purge frames."""
-    ep = Path(episode_dir)
+    ep = assert_story_dir(episode_dir)
     if gate:
         run_gate(blend, ep / "qa_stills")
     out = ep / "output"

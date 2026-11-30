@@ -8,7 +8,7 @@ import numpy as np
 import soundfile as sf
 
 EP = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(EP.parents[1]))
+sys.path.insert(0, str(EP.parents[1] / "blender_v7"))
 from engine import render_helpers as rh
 
 BLEND = EP / "scene.blend"

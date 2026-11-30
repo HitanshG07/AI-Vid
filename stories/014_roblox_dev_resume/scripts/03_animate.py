@@ -9,7 +9,7 @@ import bpy
 from mathutils import Vector
 
 EP = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(EP.parents[1]), str(EP / "scripts")]
+sys.path[:0] = [str(EP.parents[1] / "blender_v7"), str(EP / "scripts")]
 from engine import camera_helpers as camera
 from engine import qa_gate
 from engine import rig_helpers as rig
