@@ -1,0 +1,146 @@
+[
+  {
+    "beat": 0,
+    "speaker": "Narrator",
+    "text": "He lied on every line of his Roblox job interview\u2014and somehow kept passing.",
+    "raw_line": "He lied on every line of his Roblox job interview\u2014and somehow kept passing.",
+    "voice": "am_adam",
+    "speed": 0.98,
+    "pause_before": 0.0
+  },
+  {
+    "beat": 1,
+    "speaker": "Interviewer1",
+    "text": "Your job application says you built Adopt Me?!",
+    "raw_line": "Your job application says you built Adopt Me?!",
+    "voice": "af_bella",
+    "speed": 0.98,
+    "pause_before": 0.25
+  },
+  {
+    "beat": 2,
+    "speaker": "Applicant",
+    "text": "Well, I played it for six hours.",
+    "raw_line": "Well, I played it for six hours.",
+    "voice": "am_michael",
+    "speed": 0.98,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 3,
+    "speaker": "Marcus",
+    "text": "Respectable. Hands-on research.",
+    "raw_line": "Respectable. Hands-on research.",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 4,
+    "speaker": "Interviewer1",
+    "text": "It says you know FIVE coding languages!",
+    "raw_line": "It says you know FIVE coding languages!",
+    "voice": "af_bella",
+    "speed": 0.98,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 5,
+    "speaker": "Applicant",
+    "text": "Copy, paste, Control-Z, panic, and pray.",
+    "raw_line": "Copy, paste, Control-Z, panic, and pray.",
+    "voice": "am_michael",
+    "speed": 0.98,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 6,
+    "speaker": "Marcus",
+    "text": "Impressive. Full-stack.",
+    "raw_line": "Impressive. Full-stack.",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 7,
+    "speaker": "Interviewer2",
+    "text": "Your last game got banned in FOUR minutes!",
+    "raw_line": "Your last game got banned in FOUR minutes!",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 8,
+    "speaker": "Applicant",
+    "text": "Speedrun record. You're welcome.",
+    "raw_line": "Speedrun record. You're welcome.",
+    "voice": "am_michael",
+    "speed": 0.98,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 9,
+    "speaker": "Marcus",
+    "text": "Smart. Fast turnaround.",
+    "raw_line": "Smart. Fast turnaround.",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 10,
+    "speaker": "Interviewer2",
+    "text": "And he wants TEN MILLION Robux a month!",
+    "raw_line": "And he wants TEN MILLION Robux a month!",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 11,
+    "speaker": "Marcus",
+    "text": "Not bad. Budget checks out.",
+    "raw_line": "Not bad. Budget checks out.",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.24
+  },
+  {
+    "beat": 12,
+    "speaker": "Interviewer1",
+    "text": "Marcus, he doesn't even know how to script!",
+    "raw_line": "Marcus, he doesn't even know how to script!",
+    "voice": "af_bella",
+    "speed": 0.98,
+    "pause_before": 0.26
+  },
+  {
+    "beat": 13,
+    "speaker": "Interviewer2",
+    "text": "You're seriously hiring this guy?!",
+    "raw_line": "You're seriously hiring this guy?!",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "pause_before": 0.22
+  },
+  {
+    "beat": 14,
+    "speaker": "Marcus",
+    "text": "Wait... hire him?",
+    "raw_line": "Wait... hire him?",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.26
+  },
+  {
+    "beat": 15,
+    "speaker": "Marcus",
+    "text": "I'm just delivering the pizza.",
+    "raw_line": "I'm just delivering the pizza.",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "pause_before": 0.4
+  }
+]

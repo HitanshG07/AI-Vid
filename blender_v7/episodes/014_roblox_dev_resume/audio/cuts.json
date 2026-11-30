@@ -1,0 +1,135 @@
+{
+  "fps": 24,
+  "duration_sec": 36.166666666666664,
+  "end_frame": 867,
+  "cuts": [
+    {
+      "beat": 0,
+      "speaker": "Narrator",
+      "t0": 0.0,
+      "frame": 0,
+      "speech_start": 0.0,
+      "speech_end": 4.33
+    },
+    {
+      "beat": 1,
+      "speaker": "Interviewer1",
+      "t0": 4.33,
+      "frame": 104,
+      "speech_start": 4.58,
+      "speech_end": 7.18
+    },
+    {
+      "beat": 2,
+      "speaker": "Applicant",
+      "t0": 7.18,
+      "frame": 172,
+      "speech_start": 7.4,
+      "speech_end": 9.26
+    },
+    {
+      "beat": 3,
+      "speaker": "Marcus",
+      "t0": 9.26,
+      "frame": 222,
+      "speech_start": 9.5,
+      "speech_end": 11.36
+    },
+    {
+      "beat": 4,
+      "speaker": "Interviewer1",
+      "t0": 11.36,
+      "frame": 273,
+      "speech_start": 11.6,
+      "speech_end": 13.59
+    },
+    {
+      "beat": 5,
+      "speaker": "Applicant",
+      "t0": 13.59,
+      "frame": 326,
+      "speech_start": 13.81,
+      "speech_end": 16.51
+    },
+    {
+      "beat": 6,
+      "speaker": "Marcus",
+      "t0": 16.51,
+      "frame": 396,
+      "speech_start": 16.75,
+      "speech_end": 18.04
+    },
+    {
+      "beat": 7,
+      "speaker": "Interviewer2",
+      "t0": 18.04,
+      "frame": 433,
+      "speech_start": 18.28,
+      "speech_end": 20.19
+    },
+    {
+      "beat": 8,
+      "speaker": "Applicant",
+      "t0": 20.19,
+      "frame": 485,
+      "speech_start": 20.41,
+      "speech_end": 22.47
+    },
+    {
+      "beat": 9,
+      "speaker": "Marcus",
+      "t0": 22.47,
+      "frame": 539,
+      "speech_start": 22.71,
+      "speech_end": 24.02
+    },
+    {
+      "beat": 10,
+      "speaker": "Interviewer2",
+      "t0": 24.02,
+      "frame": 576,
+      "speech_start": 24.26,
+      "speech_end": 26.21
+    },
+    {
+      "beat": 11,
+      "speaker": "Marcus",
+      "t0": 26.21,
+      "frame": 629,
+      "speech_start": 26.45,
+      "speech_end": 27.94
+    },
+    {
+      "beat": 12,
+      "speaker": "Interviewer1",
+      "t0": 27.94,
+      "frame": 671,
+      "speech_start": 28.2,
+      "speech_end": 30.42
+    },
+    {
+      "beat": 13,
+      "speaker": "Interviewer2",
+      "t0": 30.42,
+      "frame": 730,
+      "speech_start": 30.64,
+      "speech_end": 32.22
+    },
+    {
+      "beat": 14,
+      "speaker": "Marcus",
+      "t0": 32.22,
+      "frame": 773,
+      "speech_start": 32.48,
+      "speech_end": 33.52
+    },
+    {
+      "beat": 15,
+      "speaker": "Marcus",
+      "t0": 33.52,
+      "frame": 804,
+      "speech_start": 33.92,
+      "speech_end": 35.45
+    }
+  ]
+}
