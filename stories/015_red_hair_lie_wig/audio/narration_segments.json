@@ -1,0 +1,51 @@
+[
+  {
+    "beat": 1,
+    "speaker": "narrator",
+    "pause_before": 0.0,
+    "raw_line": "In this town, every lie turns your hair *bright* *red*. Hers *never* *changed* once.",
+    "text": "In this town, every lie turns your hair bright red. Hers never changed once."
+  },
+  {
+    "beat": 2,
+    "speaker": "narrator",
+    "pause_before": 0.22,
+    "raw_line": "Mine turned *red* every week pretending I wasn't broke just to buy Maya gifts.",
+    "text": "Mine turned red every week pretending I wasn't broke just to buy Maya gifts."
+  },
+  {
+    "beat": 3,
+    "speaker": "narrator",
+    "pause_before": 0.22,
+    "raw_line": "Everyone called her the most honest girl alive, with pure *golden* hair.",
+    "text": "Everyone called her the most honest girl alive, with pure golden hair."
+  },
+  {
+    "beat": 4,
+    "speaker": "narrator",
+    "pause_before": 0.22,
+    "raw_line": "On my birthday, I asked her, do you actually love me?",
+    "text": "On my birthday, I asked her, do you actually love me?"
+  },
+  {
+    "beat": 5,
+    "speaker": "girl",
+    "pause_before": 0.18,
+    "raw_line": "More than anything.",
+    "text": "More than anything."
+  },
+  {
+    "beat": 6,
+    "speaker": "narrator",
+    "pause_before": 0.22,
+    "raw_line": "Her hair stayed completely *golden*. I felt like the luckiest guy in the world.",
+    "text": "Her hair stayed completely golden. I felt like the luckiest guy in the world."
+  },
+  {
+    "beat": 7,
+    "speaker": "narrator",
+    "pause_before": 0.4,
+    "raw_line": "Until a gust of wind blew her *blonde* *wig* off, revealing *bright* *red* *hair* underneath!",
+    "text": "Until a gust of wind blew her blonde wig off, revealing bright red hair underneath!"
+  }
+]

@@ -1,0 +1,73 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: SafeCenterPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: SafeCenterWhite,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: UpperThirdPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN THIS TOWN,
+Dialogue: 0,0:00:00.74,0:00:01.16,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERY LIE
+Dialogue: 0,0:00:01.16,0:00:01.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TURNS
+Dialogue: 0,0:00:01.38,0:00:01.68,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YOUR {\c&H0015CCFA&}HAIR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.68,0:00:02.18,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}BRIGHT{\c&H00FFFFFF&} RED,
+Dialogue: 0,0:00:02.56,0:00:02.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HERS {\c&H0015CCFA&}NEVER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.86,0:00:03.54,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}CHANGED{\c&H00FFFFFF&} ONCE.
+Dialogue: 0,0:00:03.94,0:00:04.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MINE TURNED
+Dialogue: 0,0:00:04.26,0:00:04.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}RED{\c&H00FFFFFF&} EVERY
+Dialogue: 0,0:00:04.80,0:00:05.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WEEK PRETENDING
+Dialogue: 0,0:00:05.28,0:00:05.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I WASN'T
+Dialogue: 0,0:00:05.70,0:00:06.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BROKE JUST
+Dialogue: 0,0:00:06.08,0:00:06.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TO BUY
+Dialogue: 0,0:00:06.34,0:00:06.84,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MAYA GIFTS.
+Dialogue: 0,0:00:07.36,0:00:07.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERYONE CALLED
+Dialogue: 0,0:00:07.80,0:00:08.16,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HER THE MOST
+Dialogue: 0,0:00:08.16,0:00:08.68,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}HONEST{\c&H00FFFFFF&} GIRL
+Dialogue: 0,0:00:08.68,0:00:09.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ALIVE,
+Dialogue: 0,0:00:09.06,0:00:09.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WITH PURE
+Dialogue: 0,0:00:09.74,0:00:10.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}GOLDEN{\c&H00FFFFFF&} HAIR.
+Dialogue: 0,0:00:10.80,0:00:11.32,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ON MY BIRTHDAY,
+Dialogue: 0,0:00:11.58,0:00:12.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I ASKED HER,
+Dialogue: 0,0:00:12.40,0:00:12.58,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}DO YOU
+Dialogue: 0,0:00:12.58,0:00:13.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ACTUALLY LOVE
+Dialogue: 0,0:00:13.10,0:00:13.40,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME?
+Dialogue: 0,0:00:13.54,0:00:13.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MORE THAN
+Dialogue: 0,0:00:13.82,0:00:14.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ANYTHING.
+Dialogue: 0,0:00:14.58,0:00:14.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HER {\c&H0015CCFA&}HAIR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.82,0:00:15.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STAYED COMPLETELY
+Dialogue: 0,0:00:15.44,0:00:15.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}GOLDEN.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.18,0:00:16.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I FELT
+Dialogue: 0,0:00:16.38,0:00:17.02,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LIKE THE LUCKIEST
+Dialogue: 0,0:00:17.02,0:00:17.22,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GUY
+Dialogue: 0,0:00:17.22,0:00:17.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN THE WORLD.
+Dialogue: 0,0:00:18.22,0:00:18.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}UNTIL A GUST
+Dialogue: 0,0:00:18.80,0:00:19.20,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}OF WIND
+Dialogue: 0,0:00:19.20,0:00:19.94,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BLEW HER {\c&H0015CCFA&}BLONDE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.94,0:00:20.46,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}WIG{\c&H00FFFFFF&} OFF,
+Dialogue: 0,0:00:20.64,0:00:21.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}REVEALING {\c&H0015CCFA&}BRIGHT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.28,0:00:21.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}RED{\c&H00FFFFFF&} HAIR
+Dialogue: 0,0:00:21.74,0:00:22.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}UNDERNEATH!
+Dialogue: 0,0:00:22.50,0:00:22.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HER ENTIRE
+Dialogue: 0,0:00:22.90,0:00:23.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HEAD WAS {\c&H0015CCFA&}RED,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.80,0:00:24.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}NOT A SINGLE
+Dialogue: 0,0:00:24.38,0:00:25.02,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}HONEST{\c&H00FFFFFF&} WORD.
+Dialogue: 0,0:00:25.32,0:00:25.66,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I DROPPED
+Dialogue: 0,0:00:25.66,0:00:26.12,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE CUPCAKE
+Dialogue: 0,0:00:26.12,0:00:26.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AT HER FEET
+Dialogue: 0,0:00:26.50,0:00:26.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND SAID...
+Dialogue: 0,0:00:27.04,0:00:27.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I {\c&H0015CCFA&}NEVER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.44,0:00:27.84,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WANT TO SEE
+Dialogue: 0,0:00:27.84,0:00:28.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YOU AGAIN.
+Dialogue: 0,0:00:28.24,0:00:28.76,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND
+Dialogue: 0,0:00:28.76,0:00:29.12,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FOR THE FIRST
+Dialogue: 0,0:00:29.12,0:00:29.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TIME...
+Dialogue: 0,0:00:29.72,0:00:30.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MY {\c&H0015CCFA&}HAIR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.04,0:00:30.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STAYED COMPLETELY
+Dialogue: 0,0:00:30.74,0:00:31.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}BROWN.{\c&H00FFFFFF&}

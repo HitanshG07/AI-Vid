@@ -43,17 +43,24 @@ def _world():
 
 
 def mood(name):
-    """Sun + flat world colour for one of MOODS. Returns the sun object."""
+    """Sun + flat world colour for one of MOODS. Ensures punchy AgX contrast for daytime moods."""
+    sc = bpy.context.scene
     energy, col, rot, wcol, wstr = MOODS[name]
     sun = bpy.data.objects.get("KeySun") or bpy.data.objects.new("KeySun", bpy.data.lights.new("KeySun", "SUN"))
-    if sun.name not in bpy.context.scene.collection.objects:
-        bpy.context.scene.collection.objects.link(sun)
+    if sun.name not in sc.collection.objects:
+        sc.collection.objects.link(sun)
     sun.data.energy, sun.data.color = energy, col
     sun.data.angle = math.radians(3)
     sun.rotation_euler = [math.radians(a) for a in rot]
     bg = _world().node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (*wcol, 1)
     bg.inputs["Strength"].default_value = wstr
+    sc.view_settings.view_transform = "AgX"
+    if name in ("day_bright", "golden_hour"):
+        if sc.view_settings.look in ("None", "NONE", "", "AgX - Medium High Contrast"):
+            sc.view_settings.look = "AgX - Punchy"
+    elif sc.view_settings.look in ("None", "NONE", ""):
+        sc.view_settings.look = "AgX - Medium High Contrast"
     return sun
 
 
