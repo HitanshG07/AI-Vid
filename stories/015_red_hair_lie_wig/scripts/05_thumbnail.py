@@ -23,15 +23,17 @@ def main():
 
     with tempfile.TemporaryDirectory() as td:
         raw_png = Path(td) / "thumb.png"
+        graded_png = Path(td) / "thumb_graded.png"
         expr = (
-            f"import bpy; sc=bpy.context.scene; "
-            f"sc.camera=bpy.data.objects['CAM_THUMB']; "
-            f"sc.render.engine='BLENDER_EEVEE_NEXT'; "
-            f"sc.render.resolution_percentage=100; "
-            f"sc.eevee.taa_render_samples=32; "
-            f"sc.render.image_settings.file_format='PNG'; "
-            f"sc.render.image_settings.color_mode='RGB'; "
+            f"import bpy; from mathutils import Vector; sc=bpy.context.scene; "
             f"sc.frame_set({thumb_frame}); "
+            f"[ (o.animation_data_clear(), setattr(o,'hide_render',True)) for o in bpy.data.objects if o.name.startswith(('WindStreak_','WindLeaf_')) ]; "
+            f"cam=bpy.data.objects['CAM_THUMB']; cam.data.lens=18; "
+            f"cam.location=(-0.55, 16.0, 3.95); "
+            f"cam.rotation_euler=(Vector((-0.20, 2.2, 3.95))-cam.location).to_track_quat('-Z','Y').to_euler(); "
+            f"sc.camera=cam; sc.render.engine='BLENDER_EEVEE_NEXT'; "
+            f"sc.render.resolution_percentage=100; sc.eevee.taa_render_samples=32; "
+            f"sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGB'; "
             f"sc.render.filepath={str(raw_png)!r}; "
             f"bpy.ops.render.render(write_still=True)"
         )
@@ -39,7 +41,15 @@ def main():
             [BLENDER_EXE, "-b", str(EP / "scene.blend"), "--python-exit-code", "1", "--python-expr", expr],
             check=True,
         )
-        im = Image.open(raw_png).convert("RGBA")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_png),
+                "-vf", "eq=contrast=1.15:brightness=0.03:saturation=1.30:gamma=1.02,unsharp=5:5:0.45:5:5:0.0",
+                str(graded_png),
+            ],
+            check=True,
+        )
+        im = Image.open(graded_png).convert("RGBA")
 
     dr = ImageDraw.Draw(im)
     font_path = V7 / "assets_cache" / "v38_pack" / "fonts" / "LilitaOne-Regular.ttf"
