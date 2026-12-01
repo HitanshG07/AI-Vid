@@ -29,8 +29,8 @@ def main():
             f"sc.frame_set({thumb_frame}); "
             f"[ (o.animation_data_clear(), setattr(o,'hide_render',True)) for o in bpy.data.objects if o.name.startswith(('WindStreak_','WindLeaf_')) ]; "
             f"cam=bpy.data.objects['CAM_THUMB']; cam.data.lens=18; "
-            f"cam.location=(-0.55, 16.0, 3.95); "
-            f"cam.rotation_euler=(Vector((-0.20, 2.2, 3.95))-cam.location).to_track_quat('-Z','Y').to_euler(); "
+            f"cam.location=(-0.55, 16.2, 4.15); "
+            f"cam.rotation_euler=(Vector((-0.20, 2.2, 4.35))-cam.location).to_track_quat('-Z','Y').to_euler(); "
             f"sc.camera=cam; sc.render.engine='BLENDER_EEVEE_NEXT'; "
             f"sc.render.resolution_percentage=100; sc.eevee.taa_render_samples=32; "
             f"sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGB'; "
@@ -57,8 +57,8 @@ def main():
     text = "SHE NEVER LIED?!"
     bbox = dr.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    cx, cy = 540, 175
-    pad_x, pad_y = 48, 28
+    cx, cy = 540, 335
+    pad_x, pad_y = 46, 26
     dr.rounded_rectangle(
         [cx - tw / 2 - pad_x, cy - th / 2 - pad_y, cx + tw / 2 + pad_x, cy + th / 2 + pad_y],
         radius=30, fill=(14, 16, 26, 232), outline=(255, 212, 48, 255), width=7,
