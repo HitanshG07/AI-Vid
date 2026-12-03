@@ -7,6 +7,10 @@
 V7.2: 9 lip-sync DSP  10 fish_manual split/stitch + punchy captions  11 engine (kits, glb hair, outfit, faces,
 walk/turn/wave)  12 QA gate (forced clips caught, allow works)  13 2 s smoke: kit room + hair + outfit + lip-sync,
 gate 0 issues, full final render
+V7.3: 14 engine (12 acting presets pass the gate, living camera never keys a cut, dolly/track/ots, emotion-locked
+lip-sync, 2D decals, ceiling/floor cover every frustum, hair chest nudge, crowd outfits unique)
+15 3 s smoke: Cycles OptiX + Punchy, 3 x 1.0 s living-camera cuts, crouch/cross-arms/look-at, 2-speaker lip-sync,
+crowd, gate 0, final render kept in tests/_smoke_v73/output/
 """
 import json
 import shutil
@@ -230,6 +234,44 @@ def t_v72_smoke(keep_dir):
     return run
 
 
+def t_v73_engine():
+    return _blender_check("v73_check.py", "V73_OK")
+
+
+def t_v73_smoke(keep_dir):
+    """3 s V7.3 clip: Cycles OptiX + Punchy, 3 living-camera cuts, acting, 2-speaker lip-sync, crowd, gate 0."""
+    def run():
+        ep = keep_dir
+        audio = ep / "audio"
+        audio.mkdir(parents=True, exist_ok=True)
+        src = V7.parent / "stories" / "011_never_answer_a_knock" / "audio"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src / "voice.mp3"), "-t", "3", "-ac", "2",
+                        str(audio / "voice.mp3")], check=True)
+        words = [w for w in json.loads((src / "words.json").read_text(encoding="utf-8")) if w["end"] <= 3.0]
+        (audio / "words.json").write_text(json.dumps(words))
+        sys.path.insert(0, str(V7.parent / "pipeline"))
+        import voice_subs
+        mw, mc, mcs, mv = voice_subs.CAPTION_MODES["punchy_2word"]
+        (audio / "subs.ass").write_text(voice_subs.build_ass(words, "SafeCenterPop", mw, mc, margin_v=mv or 560, min_card_sec=mcs),
+                                        encoding="utf-8")
+        from engine.lipsync_dsp import write_mouth_json
+        mj = write_mouth_json(ep, FPS)
+        blend = ep / "scene.blend"
+        r = subprocess.run([BLENDER_EXE, "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                            str(V7 / "tests" / "smoke_v73.py"), "--", str(blend), str(mj), str(ep / "work")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        assert r.returncode == 0 and "SMOKE73_OK" in r.stdout, (r.stdout + r.stderr)[-3000:]
+        gate_line = next(l for l in r.stdout.splitlines() if l.startswith("SMOKE73_GATE"))
+        eng = next(l for l in r.stdout.splitlines() if l.startswith("SMOKE73_ENGINE"))
+        assert gate_line.split()[1] == "0", gate_line
+        assert "AgX - Punchy" in eng, eng
+        rh.render_qa_stills(blend, None, ep / "qa_stills")
+        final, info = rh.render_final_and_composite(blend, ep, keep_frames=False)     # gate=True: refuses on any clip
+        assert (info["w"], info["h"]) == RES and abs(info["dur"] - 3.0) < 0.1, info
+        return f"{eng} | {gate_line} | {final.name} {info}"
+    return run
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="v7smoke_"))
     blend, qa, ep = tmp / "smoke.blend", tmp / "qa_stills", tmp / "ep_smoke"
@@ -248,6 +290,8 @@ def main():
     check("12 QA gate", t_gate)
     smoke72 = V7 / "tests" / "_smoke_v72"
     check("13 V7.2 smoke render", t_v72_smoke(smoke72))
+    check("14 V7.3 engine (acting / living camera / lip-sync / sets)", t_v73_engine)
+    check("15 V7.3 3s dynamic smoke render", t_v73_smoke(V7 / "tests" / "_smoke_v73"))
     ok = all(r[1] for r in results)
     print(f"\n{sum(r[1] for r in results)}/{len(results)} passed")
     if KEEP:

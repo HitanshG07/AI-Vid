@@ -7,7 +7,7 @@ Runs 100% locally (0 AI tokens) to verify:
   4. Post-upload raw capture purger & 14-day quarantine video pruner
 """
 from __future__ import annotations
-import json, os, subprocess, sys, tempfile, time
+import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 import yaml
 
@@ -192,7 +192,26 @@ def run_tests():
     t10, d10, g10 = uq.build_metadata({"title": "Big Twist 🍀", "description": "D", "cta": "Fair?", "rule_type": "curse"}, mcfg)
     assert t10 == "Big Twist 🍀" and "Fair?" in d10 and "StudVerse Tales" in d10
     assert uq.tag_cost(g10) <= uq.TAG_BUDGET and g10.count("roblox") == 1 and "curse" in g10, g10
-    print("[PASS] Test 10: Thumbnail beat picker/headline + upload tags/description")
+    # V7.3 thumbnail fix: V7 stories keep output/thumbnail.jpg; set_thumbnail verifies the response, never silent
+    td10 = Path(tempfile.mkdtemp()); (td10 / "output").mkdir()
+    assert uq.find_thumbnail(td10) is None
+    (td10 / "output" / "thumbnail.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+    assert uq.find_thumbnail(td10) == td10 / "output" / "thumbnail.jpg"
+
+    class _YT:
+        def __init__(self, resp): self.resp = resp
+        def thumbnails(self): return self
+        def set(self, **k): return self
+        def execute(self):
+            if isinstance(self.resp, Exception): raise self.resp
+            return self.resp
+    assert uq.set_thumbnail(_YT({"items": [{"default": {"url": "https://i.ytimg.com/x.jpg"}}]}), "v1", uq.find_thumbnail(td10), td10)
+    assert json.loads((td10 / "youtube_receipt.json").read_text(encoding="utf-8"))["thumbnail_ok"] is True
+    assert not uq.set_thumbnail(_YT({"items": []}), "v1", uq.find_thumbnail(td10), td10)
+    assert not uq.set_thumbnail(_YT(RuntimeError("403 forbidden")), "v1", uq.find_thumbnail(td10), td10)
+    assert "403" in json.loads((td10 / "youtube_receipt.json").read_text(encoding="utf-8"))["thumbnail_error"]
+    shutil.rmtree(td10, ignore_errors=True)
+    print("[PASS] Test 10: Thumbnail beat picker/headline + upload tags/description + verified thumbnail upload")
 
     # 11. Camera targets: cast member, Crowd (needs crowd_cheer), or a story prop; partners must be cast
     tg = make_valid_story("019", "Target Story")

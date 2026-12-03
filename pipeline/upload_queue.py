@@ -151,6 +151,47 @@ def add_to_playlist(yt, playlist_id: str, vid_id: str) -> bool:
     return True
 
 
+def find_thumbnail(sdir: Path):
+    """V7 stories write output/thumbnail.jpg; V6 stories wrote <story>/thumbnail.jpg. First that exists, else None."""
+    return next((t for t in (sdir / "output" / "thumbnail.jpg", sdir / "thumbnail.jpg") if t.exists()), None)
+
+
+def thumbnail_banner(vid_id: str, reason: str) -> str:
+    bar = "!" * 78
+    return (f"\n{bar}\n[THUMBNAIL NOT SET] {reason}\n"
+            f"  10-second manual swap: https://studio.youtube.com/video/{vid_id}/edit -> Thumbnail -> Upload file\n"
+            f"  (Shorts feed may still show a frame picked in the YouTube app; the custom thumbnail shows on the channel,\n"
+            f"   search and suggested surfaces once set.)\n{bar}\n")
+
+
+def set_thumbnail(yt, vid_id: str, thumb, sdir: Path) -> bool:
+    """thumbnails.set + verify the response; never fails silently. Writes thumbnail_ok to youtube_receipt.json."""
+    from googleapiclient.http import MediaFileUpload
+    ok, reason = False, ""
+    if thumb is None:
+        reason = f"no thumbnail.jpg in {sdir} or {sdir / 'output'}"
+    else:
+        try:
+            resp = yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            url = ((resp.get("items") or [{}])[0].get("default") or {}).get("url", "")
+            ok = bool(url)
+            reason = "" if ok else f"thumbnails.set returned no thumbnail URL: {json.dumps(resp)[:300]}"
+        except Exception as e:     # typical: 403 (channel not phone-verified) / 400 invalid image
+            reason = f"thumbnails.set failed: {e}"
+    if ok:
+        print(f"[THUMBNAIL] set from {thumb} (verified)")
+    else:
+        print(thumbnail_banner(vid_id, reason))
+    rec = sdir / "youtube_receipt.json"
+    try:
+        data = json.loads(rec.read_text(encoding="utf-8")) if rec.exists() else {"id": vid_id}
+        data.update({"thumbnail_ok": ok, "thumbnail_file": str(thumb) if thumb else None, "thumbnail_error": reason or None})
+        rec.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    except (OSError, ValueError) as e:
+        print(f"[WARN] could not update {rec.name}: {e}")
+    return ok
+
+
 def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = False, refresh_metadata: bool = False,
                         refresh_only: bool = False):
     """refresh_only: already scheduled/published -> update metadata/thumbnail/playlist, never touch the schedule."""
@@ -159,7 +200,7 @@ def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = Fal
     spec = yaml.safe_load((sdir / "story.yaml").read_text(encoding="utf-8"))
     ep_id = ep["episode_id"]
     video_file = sdir / f"{ep_id}_FINAL.mp4"
-    thumb_file = sdir / "thumbnail.jpg"
+    thumb_file = find_thumbnail(sdir)
     if not video_file.exists():
         raise FileNotFoundError(f"Missing final MP4: {video_file}")
 
@@ -185,6 +226,7 @@ def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = Fal
             if refresh_metadata:
                 print(json.dumps(snippet, indent=2, ensure_ascii=False))
         else:
+            print(f"[DRY-RUN] thumbnail: {thumb_file or 'MISSING -> would print the manual-swap banner'}")
             print(f"[DRY-RUN] Would upload {video_file.name} ({video_file.stat().st_size / 1e6:.1f} MB) with body:")
             print(json.dumps(body, indent=2, ensure_ascii=False))
         print(f"[DRY-RUN] tags: {len(tags)} ({tag_cost(tags)}/{TAG_BUDGET} chars) | playlist: '{yt_cfg.get('playlist_name', '')}'")
@@ -201,11 +243,7 @@ def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = Fal
         print(f"[RESUME] {ep_id} already uploaded as {vid_id}; skipping insert")
         if refresh_metadata:
             yt.videos().update(part="snippet", body={"id": vid_id, "snippet": snippet}).execute()
-            if thumb_file.exists():
-                try:
-                    yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumb_file))).execute()
-                except Exception as e:
-                    print(f"[WARN] Thumbnail refresh skipped: {e}")
+            set_thumbnail(yt, vid_id, thumb_file, sdir)
             print(f"[REFRESHED] {ep_id} title/description/{len(tags)} tags/thumbnail")
     else:
         media = MediaFileUpload(str(video_file), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
@@ -216,11 +254,7 @@ def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = Fal
         vid_id = resp["id"]
         db.set_status(ep_id, "UPLOADED_PRIVATE", youtube_video_id=vid_id)
 
-        if thumb_file.exists():
-            try:
-                yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumb_file))).execute()
-            except Exception as e:
-                print(f"[WARN] Thumbnail upload skipped (channel may need phone verification): {e}")
+        set_thumbnail(yt, vid_id, thumb_file, sdir)
 
     pname = yt_cfg.get("playlist_name", "")
     if pname or yt_cfg.get("playlist_id"):

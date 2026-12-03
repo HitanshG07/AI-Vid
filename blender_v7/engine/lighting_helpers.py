@@ -1,4 +1,4 @@
-"""Scene setup (Eevee Next, 1080x1920, 24 fps), mood presets, HDRI, per-character fill lights."""
+"""Scene setup (Cycles OptiX default / Eevee Next fallback, 1080x1920, 24 fps), mood presets, HDRI, per-character fill lights."""
 import math
 import os
 
@@ -17,11 +17,35 @@ MOODS = {
 }
 
 
-def setup_scene(duration_sec, samples=16, name=None):
+def use_optix(sc=None):
+    """Cycles on the OptiX GPU (RTX 4060) with the OptiX denoiser. Returns False (scene untouched) when no OptiX
+    device exists, so callers can fall back to Eevee. Set OPTIX_CACHE_PATH before launching Blender (render_helpers
+    does) so kernels compile once."""
+    sc = sc or bpy.context.scene
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "OPTIX"
+        prefs.refresh_devices()
+        devs = [d for d in prefs.devices if d.type == "OPTIX"]
+    except (KeyError, TypeError, AttributeError):
+        return False
+    if not devs:
+        return False
+    for d in prefs.devices:
+        d.use = d.type == "OPTIX"
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "GPU"
+    sc.cycles.use_denoising = True
+    sc.cycles.denoiser = "OPTIX"
+    sc.cycles.use_animated_seed = False      # static noise pattern = no shimmer on a still set
+    return True
+
+
+def setup_scene(duration_sec, samples=16, name=None, engine="CYCLES"):
+    """1080x1920 @ 24 fps, frame 0 = 0.0 s. V7.3 default: Cycles OptiX + AgX - Punchy (Eevee Next fallback / opt-in)."""
     sc = bpy.context.scene
     if name:
         sc.name = name
-    sc.render.engine = "BLENDER_EEVEE_NEXT"
     sc.render.resolution_x, sc.render.resolution_y = RES
     sc.render.resolution_percentage = 100
     sc.render.fps = FPS
@@ -29,8 +53,14 @@ def setup_scene(duration_sec, samples=16, name=None):
     sc.frame_end = max(1, math.ceil(duration_sec * FPS) - 1)
     sc.eevee.taa_render_samples = samples
     sc.eevee.use_shadows = True
+    if not (engine == "CYCLES" and use_optix(sc)):
+        sc.render.engine = "BLENDER_EEVEE_NEXT"
+    sc.cycles.samples = samples
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
+    try:
+        sc.view_settings.look = "AgX - Punchy"
+    except TypeError:
+        sc.view_settings.look = "AgX - Medium High Contrast"
     return sc
 
 

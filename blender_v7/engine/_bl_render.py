@@ -35,9 +35,16 @@ if args["mode"] == "gate":
     sys.stdout.flush()
     os._exit(3 if issues else 0)
 
-sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.render.resolution_percentage = args.get("pct", 100)
 sc.eevee.taa_render_samples = args.get("samples", 16)
+sc.cycles.samples = args.get("samples", 16)
+if sc.render.engine == "CYCLES":            # V7.3 scenes: keep Cycles, re-enable the OptiX GPU on this machine
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from engine.lighting_helpers import use_optix
+    if not use_optix(sc):
+        sc.render.engine = "BLENDER_EEVEE_NEXT"
+else:
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGB"
 sc.render.image_settings.compression = 0

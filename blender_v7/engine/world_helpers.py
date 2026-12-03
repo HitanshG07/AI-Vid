@@ -182,3 +182,247 @@ def load_kit_asset(rel_path, loc=(0, 0, 0), rot_z=0.0, target_height=None, name=
     if target_height and h > 1e-6:
         inst.scale = (target_height / h,) * 3
     return inst
+
+
+# ---------------------------------------------------------------- V7.3 lived-in set dressing (primitives / linked kits only)
+def _mat(name, color, emit=0.0, rough=0.7):
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*color[:3], 1)
+    b.inputs["Roughness"].default_value = rough
+    if emit:
+        b.inputs["Emission Color"].default_value = (*color[:3], 1)
+        b.inputs["Emission Strength"].default_value = emit
+    return m
+
+
+def _box(name, loc, size, mat, rot_z=0.0, parent=None):
+    import math
+    me = bpy.data.meshes.new(name)
+    x, y, z = (s / 2 for s in size)
+    v = [(-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z), (-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z)]
+    f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    me.from_pydata(v, [], f)
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location, ob.rotation_euler.z = loc, math.radians(rot_z)
+    if parent:
+        ob.parent = parent
+    return ob
+
+
+def _group(name):
+    g = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(g)
+    return g
+
+
+PALETTE = [(0.95, 0.30, 0.35), (0.20, 0.60, 0.95), (1.0, 0.78, 0.15), (0.35, 0.85, 0.45), (0.70, 0.40, 0.95),
+           (1.0, 0.55, 0.20), (0.15, 0.80, 0.80), (0.95, 0.45, 0.75)]
+
+
+def add_string_lights(p0, p1, count=14, sag=0.6, color=(1.0, 0.82, 0.45), strength=12.0, name="StringLights"):
+    """Glowing bulbs hanging on a sagging wire between p0 and p1 (emissive only: no lamps, no flicker)."""
+    g = _group(name)
+    p0, p1 = Vector(p0), Vector(p1)
+    wire = _mat("StringWire", (0.05, 0.05, 0.05))
+    bulb = _mat(f"{name}_bulb", color, emit=strength)
+    for i in range(count + 1):
+        t = i / count
+        p = p0.lerp(p1, t) - Vector((0, 0, sag * 4 * t * (1 - t)))
+        _box(f"{name}_b{i}", p - Vector((0, 0, 0.18)), (0.16, 0.16, 0.24), bulb, parent=g)
+        if i < count:
+            q = p0.lerp(p1, (i + 1) / count) - Vector((0, 0, sag * 4 * ((i + 1) / count) * (1 - (i + 1) / count)))
+            mid, d = (p + q) / 2, q - p
+            w = _box(f"{name}_w{i}", mid, (0.03, 0.03, d.length), wire, parent=g)
+            w.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    return g
+
+
+def add_wall_posters(wall_center, wall_width, count=4, normal_deg=0.0, z=4.2, seed=1, name="Posters"):
+    """Colourful posters along a wall. normal_deg = direction the wall faces (0 = +Y)."""
+    import math
+    import random
+    rnd = random.Random(seed)
+    g = _group(name)
+    a = math.radians(normal_deg)
+    along, out = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    for i in range(count):
+        t = (i + 0.5) / count - 0.5
+        w, h = rnd.uniform(1.2, 1.8), rnd.uniform(1.6, 2.3)
+        c = Vector(wall_center) + along * t * wall_width + out * 0.06 + Vector((0, 0, z - wall_center[2] + rnd.uniform(-0.3, 0.3)))
+        p = _box(f"{name}_{i}", c, (w, 0.04, h), _mat(f"Poster_{i % len(PALETTE)}", PALETTE[(i + seed) % len(PALETTE)], rough=0.5),
+                 rot_z=normal_deg, parent=g)
+        stripe = _mat("PosterInk", (0.97, 0.97, 0.95), rough=0.5)
+        _box(f"{name}_{i}_t", c + out * 0.03 + Vector((0, 0, h * 0.25)), (w * 0.7, 0.03, h * 0.12), stripe, rot_z=normal_deg, parent=g)
+        p.rotation_euler.y = math.radians(rnd.uniform(-3, 3))
+    return g
+
+
+def add_bookshelf_row(start, count=3, spacing=2.6, rot_z=0.0, key="kk-shelf_B_large_decorated"):
+    """A row of linked decorated KayKit shelves (never packed)."""
+    import math
+    a = math.radians(rot_z)
+    return [load_kit_asset(key, loc=(start[0] + math.cos(a) * spacing * i, start[1] + math.sin(a) * spacing * i, 0),
+                           rot_z=rot_z) for i in range(count)]
+
+
+def add_locker_bank(start, count=6, rot_z=0.0, color=(0.20, 0.45, 0.80), name="Lockers"):
+    """School lockers: tall doors with vents + handles, alternating slightly so the row is not one flat slab."""
+    import math
+    g = _group(name)
+    a = math.radians(rot_z)
+    along, out = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    body, dark = _mat(f"{name}_body", color, rough=0.4), _mat(f"{name}_vent", tuple(c * 0.4 for c in color))
+    metal = _mat("LockerHandle", (0.8, 0.8, 0.82), rough=0.25)
+    for i in range(count):
+        c = Vector(start) + along * 1.25 * i + Vector((0, 0, 3.6))
+        _box(f"{name}_{i}", c, (1.2, 1.0, 7.2), body, rot_z=rot_z, parent=g)
+        for k in range(3):
+            _box(f"{name}_{i}_v{k}", c + out * 0.51 + Vector((0, 0, 2.6 - k * 0.25)), (0.8, 0.02, 0.08), dark, rot_z=rot_z, parent=g)
+        _box(f"{name}_{i}_h", c + out * 0.53 + along * 0.4, (0.08, 0.06, 0.5), metal, rot_z=rot_z, parent=g)
+    return g
+
+
+def add_bus_interior(center=(0, 0, 0), rows=5, name="Bus"):
+    """School-bus cabin: floor, aisle, two seat columns, side walls with window band, ceiling (faces +Y = front)."""
+    g = _group(name)
+    cx, cy, cz = center
+    L = rows * 3.2 + 4
+    floor_m, wall_m = _mat("BusFloor", (0.22, 0.22, 0.25), rough=0.9), _mat("BusWall", (0.95, 0.70, 0.10), rough=0.5)
+    seat_m, glass = _mat("BusSeat", (0.15, 0.35, 0.75), rough=0.6), _mat("BusGlass", (0.75, 0.88, 1.0), emit=1.5, rough=0.1)
+    roof = _mat("BusRoof", (0.92, 0.92, 0.90))
+    _box(f"{name}_floor", (cx, cy, cz - 0.1), (9.0, L, 0.2), floor_m, parent=g)
+    _box(f"{name}_roof", (cx, cy, cz + 8.6), (9.0, L, 0.2), roof, parent=g)
+    for s in (-1, 1):
+        _box(f"{name}_wall{s}", (cx + s * 4.5, cy, cz + 2.0), (0.2, L, 4.0), wall_m, parent=g)
+        _box(f"{name}_win{s}", (cx + s * 4.5, cy, cz + 5.4), (0.15, L, 2.8), glass, parent=g)
+        _box(f"{name}_top{s}", (cx + s * 4.5, cy, cz + 7.8), (0.2, L, 1.6), wall_m, parent=g)
+        for r in range(rows):
+            y = cy - L / 2 + 3 + r * 3.2
+            _box(f"{name}_seat{s}_{r}", (cx + s * 2.6, y, cz + 1.2), (3.2, 1.4, 0.5), seat_m, parent=g)
+            _box(f"{name}_back{s}_{r}", (cx + s * 2.6, y - 0.75, cz + 2.4), (3.2, 0.35, 2.6), seat_m, parent=g)
+    return g
+
+
+def _frustum_rays(cam):
+    """World-space (origin, direction) for the 4 corner rays of a camera (sensor_fit VERTICAL, 9:16)."""
+    sc = bpy.context.scene
+    frame = cam.data.view_frame(scene=sc)
+    mw = cam.matrix_world
+    o = mw.translation.copy()
+    return [(o, (mw @ Vector(c) - o).normalized()) for c in frame]
+
+
+def add_ceiling_lights(center, size, height, spacing=8.0, energy=600.0, color=(1.0, 0.95, 0.88), name="CeilLight"):
+    """Grid of modest (size 3) shadow-casting area panels under the ceiling: the indoor key once a ceiling blocks the
+    sun. Static lights on a static set = zero flicker. (Never giant size 10-14 washed-out bounce lights.)"""
+    nx, ny = max(1, round(size[0] / spacing)), max(1, round(size[1] / spacing))
+    out = []
+    for i in range(nx):
+        for j in range(ny):
+            nm = f"{name}_{i}_{j}"
+            lamp = bpy.data.objects.new(nm, bpy.data.lights.new(nm, "AREA"))
+            bpy.context.scene.collection.objects.link(lamp)
+            lamp.data.energy, lamp.data.color, lamp.data.size = energy, color, 3.0
+            lamp.location = (center[0] - size[0] / 2 + (i + 0.5) * size[0] / nx,
+                             center[1] - size[1] / 2 + (j + 0.5) * size[1] / ny, height - 0.3)
+            panel = _box(nm + "_panel", lamp.location + Vector((0, 0, 0.2)), (3.0, 3.0, 0.08),
+                         _mat("CeilPanel", (1.0, 0.97, 0.9), emit=3.0))
+            panel.visible_shadow = False
+            out.append(lamp)
+    return out
+
+
+def add_ceiling_and_floor_safe(center=(0.0, 0.0), size=(30.0, 30.0), height=11.0, cams=None, margin=1.5,
+                               floor_color=(0.55, 0.42, 0.32), ceiling_color=(0.93, 0.92, 0.88), name="Room",
+                               lights=True):
+    """Floor (Z=0) + ceiling (Z=height) sized so NO camera corner ray can see past their edge (no sky void at the top
+    or bottom of 9:16 frames). Extent = max(room size x margin, every camera's corner-ray hits x margin).
+    cams defaults to every camera in the scene. lights=True adds add_ceiling_lights() panels. Returns (floor, ceiling)."""
+    cams = cams if cams is not None else [o for o in bpy.context.scene.objects if o.type == "CAMERA"]
+    bpy.context.view_layer.update()
+    hx, hy = size[0] / 2 * margin, size[1] / 2 * margin
+    for cam in cams:
+        for o, d in _frustum_rays(cam):
+            for zp in (0.0, height):
+                if abs(d.z) < 1e-6:
+                    continue
+                t = (zp - o.z) / d.z
+                if 0 < t < 400:
+                    p = o + d * min(t, 200)
+                    hx = max(hx, abs(p.x - center[0]) * margin)
+                    hy = max(hy, abs(p.y - center[1]) * margin)
+    out = []
+    for nm, z, col in ((f"{name}_Floor", 0.0, floor_color), (f"{name}_Ceiling", height, ceiling_color)):
+        me = bpy.data.meshes.new(nm)
+        cx, cy = center
+        me.from_pydata([(cx - hx, cy - hy, z), (cx + hx, cy - hy, z), (cx + hx, cy + hy, z), (cx - hx, cy + hy, z)], [],
+                       [(0, 1, 2, 3)])
+        me.materials.append(_mat(nm, col, rough=0.85))
+        ob = bpy.data.objects.new(nm, me)
+        bpy.context.scene.collection.objects.link(ob)
+        out.append(ob)
+    if lights:                       # the ceiling blocks the sun: light the room from its own ceiling panels
+        add_ceiling_lights(center, size, height)
+    return tuple(out)
+
+
+def covers_frustum(plane_ob, cam):
+    """True when every corner ray of cam that hits the plane's Z lands inside the plane (test/QA helper)."""
+    z = plane_ob.data.vertices[0].co.z
+    xs = [v.co.x for v in plane_ob.data.vertices]
+    ys = [v.co.y for v in plane_ob.data.vertices]
+    for o, d in _frustum_rays(cam):
+        if abs(d.z) < 1e-6:
+            continue
+        t = (z - o.z) / d.z
+        if 0 < t < 200:
+            p = o + d * t
+            if not (min(xs) <= p.x <= max(xs) and min(ys) <= p.y <= max(ys)):
+                return False
+    return True
+
+
+CROWD_STYLES = ("plain_tee", "polo", "band_tee", "jacket_open", "striped_hoodie")   # never the "+" graphic_tee
+
+
+def spawn_background_crowd(positions, hair_pool=(), out_dir=None, start=0, end=None, look_at=None, seed=7, kind="Blocky"):
+    """Lightweight background extras: each gets a DIFFERENT outfit (style x colour, no repeats, never the '+' tee),
+    hair from hair_pool (cycled, may be empty), and keeps breathing/glancing. positions = [(x, y, facing_deg)], keep them
+    >= 4.5 studs apart (an R6 is ~4 wide). Registers a QA allow for EXTRAS' faces being blocked (never the leads').
+    Returns the rigs."""
+    import random
+    import tempfile
+    from . import rig_helpers as rig
+    rnd = random.Random(seed)
+    end = end if end is not None else bpy.context.scene.frame_end
+    out_dir = out_dir or tempfile.mkdtemp(prefix="crowd_")
+    rigs, used = [], set()
+    for i, (x, y, face) in enumerate(positions):
+        style = CROWD_STYLES[i % len(CROWD_STYLES)]
+        col = PALETTE[(i * 3 + seed) % len(PALETTE)]
+        while (style, col) in used:
+            col = PALETTE[rnd.randrange(len(PALETTE))]
+        used.add((style, col))
+        a = rig.spawn_rig(f"Extra{i + 1:02d}", kind, location=(x, y, 0), facing_deg=face)
+        d = os.path.join(out_dir, f"extra{i + 1:02d}")
+        sh, pa = rig.make_outfit_textures(style, d, primary=col, accent=PALETTE[(i + 4) % len(PALETTE)],
+                                          pants_color=rnd.choice(((0.14, 0.16, 0.24), (0.30, 0.22, 0.15), (0.22, 0.22, 0.22),
+                                                                  (0.35, 0.40, 0.55))))
+        rig.apply_outfit_template(a, sh, pa, skin=rnd.choice(((0.96, 0.80, 0.69), (0.80, 0.60, 0.45), (0.55, 0.38, 0.26),
+                                                              (1.0, 0.86, 0.75))))
+        if hair_pool:
+            rig.attach_hair(a, hair_pool[i % len(hair_pool)])
+        if look_at is not None:
+            rig.look_at_actor(a, look_at, start, ease_frames=8, head_only=True)
+        rig.animate_idle_talk(a, start, end, speaking=False, head_turn_deg=rnd.uniform(-14, 14), preserve_arms=False)
+        rigs.append(a)
+    from . import qa_gate
+    qa_gate.allow("*: Extra*_rig face blocked by *")     # extras may pass behind the leads; leads' faces stay gated
+    return rigs

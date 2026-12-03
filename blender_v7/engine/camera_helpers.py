@@ -36,9 +36,17 @@ def look_at(cam, target):
     cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def frame_shot(cam, rig, kind="medium", side_deg=None, dist_scale=1.0):
+CLOSEUP_MIN_SCALE = 1.18   # V7.3: tighter than this slices hair tops / floating head counters
+
+
+def frame_shot(cam, rig, kind="medium", side_deg=None, dist_scale=None):
     """Place cam relative to rig's facing. side_deg overrides the preset's orbit angle
-    (0 = straight in front, 90 = rig's left, 180 = behind)."""
+    (0 = straight in front, 90 = rig's left, 180 = behind). Close-ups default to dist_scale 1.18 (never less)
+    and get f/2.8 depth of field on the subject."""
+    if dist_scale is None:
+        dist_scale = CLOSEUP_MIN_SCALE if kind == "closeup" else 1.0
+    if kind == "closeup":
+        dist_scale = max(dist_scale, CLOSEUP_MIN_SCALE)
     dist, dz, lens, side = FRAMING[kind]
     side = side if side_deg is None else side_deg
     fwd = forward(rig)
@@ -55,6 +63,8 @@ def frame_shot(cam, rig, kind="medium", side_deg=None, dist_scale=1.0):
     if kind == "closeup":  # aim below the head so the face rides high, leaving the bottom third for captions
         aim = head - Vector((0, 0, 0.9 * rig.scale.z))
     look_at(cam, aim)
+    if kind == "closeup":
+        set_dof(cam, rig, 2.8)
     return cam
 
 
@@ -164,3 +174,111 @@ def shot_plan():
 def vertical_render(scene=None):
     sc = scene or bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = RES
+
+
+# ---------------------------------------------------------------- V7.3 living camera
+# Every move keys only inside the shot (f0 + 1 .. f1 - 1), so assert_no_key_on_cuts() still holds when f0/f1 are
+# the shot's cut frames. Moves stack: frame the shot first, then add_dolly / add_track / add_impact_bump.
+def _span(f0, f1):
+    a, b = f0 + 1, f1 - 1
+    if b <= a:
+        raise ValueError(f"shot {f0}-{f1} too short for a camera move")
+    return a, b
+
+
+def _key_loc(cam, frame, loc, interp="BEZIER"):
+    cam.location = loc
+    cam.keyframe_insert("location", frame=frame)
+    for fc in cam.animation_data.action.fcurves:
+        if fc.data_path == "location":
+            for k in fc.keyframe_points:
+                if int(round(k.co.x)) == frame:
+                    k.interpolation = interp
+
+
+def _loc_at(cam, frame):
+    ad = cam.animation_data
+    if not (ad and ad.action):
+        return cam.location.copy()
+    v = cam.location.copy()
+    for fc in ad.action.fcurves:
+        if fc.data_path == "location":
+            v[fc.array_index] = fc.evaluate(frame)
+    return v
+
+
+def add_dolly(cam, f0, f1, delta_dist=0.45, mode="in"):
+    """Smooth subtle push-in (mode='in') or pull-out along the camera's view axis across one shot."""
+    a, b = _span(f0, f1)
+    view = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+    start = _loc_at(cam, a)
+    _key_loc(cam, a, start)
+    _key_loc(cam, b, start + view * (delta_dist if mode == "in" else -delta_dist))
+    return cam
+
+
+def add_track(cam, f0, f1, delta_xy=(0.8, 0.0)):
+    """Smooth lateral tracking move (world X/Y) following walking/running actors; aim is kept parallel."""
+    a, b = _span(f0, f1)
+    start = _loc_at(cam, a)
+    _key_loc(cam, a, start)
+    _key_loc(cam, b, start + Vector((delta_xy[0], delta_xy[1], 0.0)))
+    return cam
+
+
+def add_impact_bump(cam, frame, amplitude=0.10, duration_frames=6):
+    """One brief decaying jolt (falls, door slams, twists). Use this, never continuous shake on close-ups."""
+    base = _loc_at(cam, frame)
+    _key_loc(cam, frame, base)
+    for i in range(1, duration_frames + 1):
+        decay = 1.0 - i / duration_frames
+        sgn = 1.0 if i % 2 else -1.0
+        _key_loc(cam, frame + i, base + Vector((0.4 * amplitude * decay * sgn, 0.0, -amplitude * decay * sgn)))
+    _key_loc(cam, frame + duration_frames + 1, base)
+    return cam
+
+
+def frame_ots(cam, speaker, listener, f0=None, dist_scale=1.25, lens=40):
+    """Over-the-shoulder: camera behind the listener's shoulder, the speaker's face framed past it.
+    f0 (optional) keys the placement at f0 + 1 so it never lands on the cut."""
+    hs, hl = head_world(speaker), head_world(listener)
+    axis = hs - hl
+    axis.z = 0
+    axis.normalize()
+    side = Vector((-axis.y, axis.x, 0))
+    cam.data.lens = lens
+    # far enough back that the listener's shoulder is a thin foreground edge (not half the frame), high enough to
+    # look down past their head, aimed below the speaker's face so the face rides in the upper third
+    cam.location = hl - axis * 3.0 * dist_scale + side * 2.9 * dist_scale + Vector((0, 0, 1.4))
+    look_at(cam, hs - Vector((0, 0, 0.9 * speaker.scale.z)))
+    if f0 is not None:
+        cam.keyframe_insert("location", frame=f0 + 1)
+        cam.keyframe_insert("rotation_euler", frame=f0 + 1)
+    return cam
+
+
+def frame_prop_insert(cam, prop, f0, f1, spin_deg=0, dist=2.2, lens=60):
+    """Tight insert on a hero prop (bottle flip, clock, note) with an optional slow orbit of spin_deg."""
+    bpy.context.view_layer.update()
+    c = sum((prop.matrix_world @ Vector(v) for v in prop.bound_box), Vector()) / 8
+    cam.data.lens = lens
+    a, b = _span(f0, f1)
+    for fr, ang in ((a, 0.0), (b, math.radians(spin_deg))):
+        cam.location = c + Vector((math.sin(ang) * dist, -math.cos(ang) * dist, 0.35))
+        look_at(cam, c)
+        cam.keyframe_insert("location", frame=fr)
+        cam.keyframe_insert("rotation_euler", frame=fr)
+        if not spin_deg:
+            break
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_distance = dist
+    cam.data.dof.aperture_fstop = 2.8
+    return cam
+
+
+def shake_mad(cam, f0, f1):
+    """Median absolute frame-to-frame JITTER (cm, 2nd difference of camera position) inside a shot.
+    A smooth dolly/track scores ~0; continuous shake scores high. > 2 = banned on close-ups (V7.3 rule: <= 1.5)."""
+    p = [_loc_at(cam, f) for f in range(f0, f1 + 1)]
+    j = sorted(((p[i + 1] - p[i]) - (p[i] - p[i - 1])).length * 100 for i in range(1, len(p) - 1))
+    return j[len(j) // 2] if j else 0.0

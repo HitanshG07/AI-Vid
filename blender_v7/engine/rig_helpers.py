@@ -295,7 +295,7 @@ def _key_layer(arm, prefix, schedule):
     """schedule = [(frame, name), ...]: hard (CONSTANT) swaps between the layers of one group."""
     masks = _layer_masks(arm, prefix)
     for fr, cur in schedule:
-        if cur not in masks:
+        if cur is not None and cur not in masks:
             raise KeyError(f"{arm.name}: no {prefix} layer '{cur}' (have {sorted(masks)})")
         for name, sock in masks.items():
             sock.default_value = 1.0 if name == cur else 0.0
@@ -336,6 +336,12 @@ def eyes_schedule(arm, schedule):
 
 def mouth_schedule(arm, schedule):
     _key_layer(arm, "mouth", schedule)
+
+
+def decal_schedule(arm, schedule):
+    """[(frame, 'tears_blue' | 'blush_heavy' | 'sweat_drop' | 'angry_vein' | 'stitched_grin' | None)] 2D emotion overlay
+    swaps (None = no decal). Use instead of any 3D tear/blush mesh on the face."""
+    _key_layer(arm, "decal", schedule)
 
 
 def expression_schedule(arm, schedule, pack_dir=None):
@@ -870,9 +876,9 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
         _fill(sh, *rect, p_col)
     for arm_key in ("right", "left"):
         for x, y, w, h in TEMPLATE[arm_key].values():
-            if style == "graphic_tee":
+            if style in ("graphic_tee", "plain_tee", "polo", "band_tee"):       # short sleeves
                 _fill(sh, x, y, w, int(h * 0.42), p_col)
-                _fill(sh, x, y + int(h * 0.36), w, int(h * 0.06), a_col)
+                _fill(sh, x, y + int(h * 0.36), w, int(h * 0.06), a_col if style != "plain_tee" else dark_p)
             else:
                 _fill(sh, x, y, w, int(h * 0.84), p_col)
                 _fill(sh, x, y + int(h * 0.74), w, int(h * 0.10), dark_p)
@@ -889,6 +895,16 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
         _fill(sh, fx + 44, fy, 40, 8, a_col)
         _fill(sh, fx + 54, fy + 34, 20, 48, a_col)
         _fill(sh, fx + 40, fy + 50, 48, 16, a_col)
+    elif style == "polo":                                          # collar + 2-button placket
+        _fill(sh, fx + 34, fy, 60, 12, a_col)
+        _fill(sh, fx + 60, fy + 12, 8, 30, dark_p)
+    elif style == "band_tee":                                      # wide chest band + thin stripe
+        _fill(sh, fx, fy + 44, fw, 26, a_col)
+        _fill(sh, fx, fy + 76, fw, 6, dark_p)
+    elif style == "jacket_open":                                   # open jacket over a contrasting tee
+        _fill(sh, fx + 40, fy, 48, fh, a_col)
+        _fill(sh, fx + 38, fy, 3, fh, dark_p)
+        _fill(sh, fx + 87, fy, 3, fh, dark_p)
     shirt_path = os.path.abspath(os.path.join(out_dir, f"shirt_{style}.png"))
     _save_buf(sh, shirt_path)
 
@@ -1012,7 +1028,8 @@ def animate_wave(arm, start_frame, end_frame, xy=None, period=10, swing_deg=28.0
 
 
 def animate_idle_talk(arm, start_frame, end_frame, speaking=True, head_turn_deg=0.0, preserve_arms=False):
-    """Subtle breathing, head glances (Head bone, never Head.001), and optional talking arm gestures.
+    """V7.3: arms rest in REST_ARMS (relaxed hang, never an inverted-V A-pose); listeners keep breathing/swaying.
+    Subtle breathing, head glances (Head bone, never Head.001), and optional talking arm gestures.
     When preserve_arms=True, only Head & Uppertorso are keyed so explicit poses (wave/point/block/etc.) stay intact."""
     if end_frame <= start_frame:
         return
@@ -1024,11 +1041,18 @@ def animate_idle_talk(arm, start_frame, end_frame, speaking=True, head_turn_deg=
         pose(arm, start_frame, bones={"Head": (0, head_turn_deg, 0), "Upperarm.R": (22, 0, -4), "Lowerarm.R": (-32, 0, 0), "Upperarm.L": (4, 0, -2), "Lowerarm.L": (-10, 0, 0), "Uppertorso": (2, 0, 0)})
         pose(arm, q1, bones={"Head": (4, head_turn_deg * 0.5, 0), "Upperarm.R": (42, 0, -8), "Lowerarm.R": (-48, 0, 0), "Upperarm.L": (18, 0, 4), "Lowerarm.L": (-18, 0, 0), "Uppertorso": (-2, 0, 0)})
         pose(arm, q2, bones={"Head": (-3, -head_turn_deg * 0.4, 0), "Upperarm.R": (26, 0, -4), "Lowerarm.R": (-28, 0, 0), "Upperarm.L": (32, 0, 6), "Lowerarm.L": (-28, 0, 0), "Uppertorso": (2, 0, 0)})
-        pose(arm, end_frame, bones={"Head": (0, 0, 0), "Upperarm.R": (4, 0, 2), "Lowerarm.R": (-10, 0, 0), "Upperarm.L": (4, 0, -2), "Lowerarm.L": (-10, 0, 0), "Uppertorso": (0, 0, 0)})
+        pose(arm, end_frame, bones={"Head": (0, 0, 0), "Uppertorso": (0, 0, 0)} | REST_ARMS)
     else:
-        pose(arm, start_frame, bones={"Head": (0, head_turn_deg, 0), "Uppertorso": (1.5, 0, 0)})
-        pose(arm, mid, bones={"Head": (-2, head_turn_deg * 0.6, 0), "Uppertorso": (-1.5, 0, 0)})
-        pose(arm, end_frame, bones={"Head": (0, 0, 0), "Uppertorso": (0, 0, 0)})
+        rest = {} if preserve_arms else REST_ARMS
+        pose(arm, start_frame, bones={"Head": (0, head_turn_deg, 0), "Uppertorso": (1.5, 0, 0)} | rest)
+        pose(arm, mid, bones={"Head": (-2, head_turn_deg * 0.6, 0), "Uppertorso": (-1.5, 0, 1.5)} | rest)
+        pose(arm, end_frame, bones={"Head": (0, 0, 0), "Uppertorso": (0, 0, 0)} | rest)
+        fr, sgn = start_frame + 24, 1.0          # listeners keep breathing / shifting weight every ~1 s
+        while fr < end_frame - 6:
+            if fr != mid:
+                pose(arm, fr, bones={"Uppertorso": (1.2 * sgn, 0, 1.5 * sgn)})
+            fr += 24
+            sgn = -sgn
 
 
 def animate_recoil(arm, frame, intensity=1.0):
@@ -1050,3 +1074,317 @@ def animate_recoil(arm, frame, intensity=1.0):
         "Lowerarm.R": (-20, 0, 0),
         "Lowerarm.L": (-20, 0, 0),
     })
+
+
+
+# ---------------------------------------------------------------- V7.3 physical acting presets
+# Head X: - = look down (POSES nod_down), + = chin up. Uppertorso bends move arms/head but NOT the torso mesh.
+# R6 shoulders are tucked into the torso: any Z (sideways) rotation on a RAISED arm (X > ~45) clips the torso box,
+# so raised poses keep Z = 0 and lean with Uppertorso Y instead.
+REST_ARMS = {"Upperarm.R": (3, 0, 3), "Upperarm.L": (3, 0, -3), "Lowerarm.R": (-8, 0, 0), "Lowerarm.L": (-8, 0, 0)}
+ACT_BONES = ("Uppertorso", "Head", "Upperarm.R", "Upperarm.L", "Lowerarm.R", "Lowerarm.L", "Upperleg.R", "Upperleg.L",
+             "Lowerleg.R", "Lowerleg.L")
+NEUTRAL = {b: (0, 0, 0) for b in ACT_BONES} | REST_ARMS
+
+
+def _min_z(arm, frame, legs_only=True):
+    """Lowest evaluated leg vertex at frame (what qa_gate's floor check measures; legs_only=False = whole body)."""
+    bpy.context.scene.frame_set(frame)
+    dg = bpy.context.evaluated_depsgraph_get()
+    zmin = math.inf
+    for o in body_parts(arm):
+        if legs_only and "Leg" not in o.name:
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        zmin = min([zmin] + [(e.matrix_world @ v.co).z for v in me.vertices])
+        e.to_mesh_clear()
+    return zmin
+
+
+def _key_root(arm, frame, z=None, pitch=None, roll=None):
+    if z is not None:
+        arm.location.z = z
+        arm.keyframe_insert("location", index=2, frame=frame)
+    for i, v in ((0, pitch), (1, roll)):
+        if v is not None:
+            arm.rotation_euler[i] = math.radians(v)
+            arm.keyframe_insert("rotation_euler", index=i, frame=frame)
+
+
+def _root_z(arm, frame):
+    act = arm.animation_data.action if arm.animation_data else None
+    fc = act.fcurves.find("location", index=2) if act else None
+    return fc.evaluate(frame) if fc else arm.location.z
+
+
+def _ground(arm, frames):
+    """Key root Z at each frame so the lowest body point touches Z=0 (no sinking/floating after the body pitches).
+    Two passes: the first key changes the curve between frames, the second settles it."""
+    for _ in range(2):
+        for fr in frames:
+            _key_root(arm, fr, z=_root_z(arm, fr) - _min_z(arm, fr))
+
+
+def _act(arm, f0, f1, keys, ground=False):
+    """keys = [(t 0..1, bones, root{z,pitch,roll} or None)] -> pose keys between f0 and f1."""
+    frames = []
+    for t, bones, root in keys:
+        fr = round(f0 + t * (f1 - f0))
+        pose(arm, fr, bones=bones)
+        if root:
+            _key_root(arm, fr, **root)
+        frames.append(fr)
+    if ground:
+        _ground(arm, range(f0, f1 + 1, 2))
+    return frames
+
+
+def look_at_actor(arm, target_arm, f0, ease_frames=6, head_only=False):
+    """Eye-line: turn toward another actor over ease_frames (head_only = a glance, body stays)."""
+    t = target_arm.matrix_world.translation
+    if not head_only:
+        return face_target(arm, (t.x, t.y), f0, turn_frames=ease_frames)
+    d = arm.matrix_world.inverted() @ t
+    yaw = max(-45.0, min(45.0, math.degrees(math.atan2(-d.x, d.y))))
+    pose(arm, f0, bones={"Head": (0, 0, 0)})
+    pose(arm, f0 + ease_frames, bones={"Head": (0, yaw, 0)})
+
+
+CROSS = {"Upperarm.R": (74, 0, 0), "Lowerarm.R": (-95, 0, 0), "Upperarm.L": (82, 0, 0), "Lowerarm.L": (-95, 0, 0),
+         "Head": (6, 0, 0), "Uppertorso": (-3, 0, 0)}     # Z: + = right arm inward / left arm outward
+
+
+def animate_cross_arms(arm, f0, f1):
+    """Folded arms (annoyed / tsundere): forearms stacked IN FRONT of the chest, never through it."""
+    _act(arm, f0, f1, [(0, REST_ARMS, None), (0.25 if f1 - f0 > 16 else 0.5, CROSS, None),
+                       (1, CROSS | {"Head": (2, 6, 0)}, None)])
+
+
+def animate_crouch_pickup(arm, f0, f1, prop=None):
+    """Knee bend + torso fold + reach, then stand. prop (optional) is grabbed at the bottom and stays parented."""
+    low = {"Upperleg.R": (70, 0, 0), "Upperleg.L": (70, 0, 0), "Lowerleg.R": (-95, 0, 0), "Lowerleg.L": (-95, 0, 0),
+           "Uppertorso": (32, 0, 0), "Head": (-12, 0, 0), "Upperarm.R": (60, 0, -6), "Lowerarm.R": (-10, 0, 0),
+           "Upperarm.L": (20, 0, -4), "Lowerarm.L": (-20, 0, 0)}
+    up = NEUTRAL | {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (-60, 0, 0)}
+    frames = _act(arm, f0, f1, [(0, NEUTRAL, None), (0.4, low, None), (0.55, low, None), (1, up, None)], ground=True)
+    if prop is not None:
+        attach_prop(arm, prop, frames[1], hand="R")
+    return frames
+
+
+def attach_prop(arm, prop, frame, hand="R"):
+    """Continuous parenting: prop follows the forearm from `frame` on (Child Of, influence keyed 0 -> 1). Never hidden."""
+    c = prop.constraints.new("CHILD_OF")
+    c.target, c.subtarget = arm, f"Lowerarm.{hand}"
+    bpy.context.scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    c.inverse_matrix = (arm.matrix_world @ arm.pose.bones[c.subtarget].matrix).inverted()
+    for fr, v in ((frame - 1, 0.0), (frame, 1.0)):
+        c.influence = v
+        c.keyframe_insert("influence", frame=fr)
+    return c
+
+
+def animate_fall_flat(arm, f0, f1):
+    """Slapstick faceplant: trip, pitch forward onto the floor, small impact bounce, lie there."""
+    fr = f0 + max(4, (f1 - f0) // 3)
+    trip = {"Upperarm.R": (60, 0, 0), "Upperarm.L": (60, 0, 0), "Upperleg.R": (-25, 0, 0), "Head": (-15, 0, 0)}
+    flat = {"Upperarm.R": (170, 0, 0), "Upperarm.L": (170, 0, 0), "Upperleg.R": (0, 0, 0), "Head": (25, 0, 0)}
+    pose(arm, f0, bones=NEUTRAL)
+    _key_root(arm, f0, z=0.0, pitch=0)
+    pose(arm, f0 + 3, bones=trip)
+    _key_root(arm, f0 + 3, pitch=-15)
+    pose(arm, fr, bones=flat)
+    _key_root(arm, fr, pitch=-90)
+    _ground(arm, range(f0, fr + 1))
+    zf = _root_z(arm, fr)
+    _key_root(arm, min(f1, fr + 3), z=zf + 0.3, pitch=-84)
+    _key_root(arm, min(f1, fr + 6), z=zf, pitch=-90)
+    _key_root(arm, f1, z=zf, pitch=-90)
+
+
+def animate_lie_down(arm, f0, f1, face_up=True):
+    """Lie on the back (sleepover / collapse). Rotates about the feet, then grounds the body."""
+    p = 90 if face_up else -90
+    lie = NEUTRAL | {"Upperarm.R": (0, 0, -8), "Upperarm.L": (0, 0, 8), "Head": (-8 if face_up else 8, 0, 0)}
+    fr = f0 + max(6, (f1 - f0) // 3)
+    _act(arm, f0, f1, [(0, NEUTRAL, {"pitch": 0}), ((fr - f0) / max(1, f1 - f0), lie, {"pitch": p}), (1, lie, {"pitch": p})])
+    _ground(arm, range(f0, f1 + 1))
+
+
+def animate_sit_floor(arm, f0, f1):
+    """Sit on the floor: legs forward, torso upright, hands on knees."""
+    sit = {"Upperleg.R": (88, 0, 0), "Upperleg.L": (88, 0, 0), "Lowerleg.R": (0, 0, 0), "Lowerleg.L": (0, 0, 0),
+           "Uppertorso": (-4, 0, 0), "Upperarm.R": (40, 0, 4), "Upperarm.L": (40, 0, -4), "Lowerarm.R": (-20, 0, 0),
+           "Lowerarm.L": (-20, 0, 0), "Head": (0, 0, 0)}
+    return _act(arm, f0, f1, [(0, NEUTRAL, None), (0.35, sit, None), (1, sit | {"Head": (4, 8, 0)}, None)], ground=True)
+
+
+def animate_crawl(arm, f0, f1, start_xy, end_xy):
+    """Prone crawl (under beds/tables): body pitched flat, alternating arm/leg strokes, root slides LINEAR."""
+    dx, dy = end_xy[0] - start_xy[0], end_xy[1] - start_xy[1]
+    _key_yaw(arm, f0, math.atan2(-dx, dy))
+    fr, sgn, frames = f0, 1.0, []
+    while fr <= f1:
+        pose(arm, fr, bones={"Upperarm.R": (150 + sgn * 25, 0, 0), "Upperarm.L": (150 - sgn * 25, 0, 0),
+                             "Upperleg.R": (sgn * 18, 0, 0), "Upperleg.L": (-sgn * 18, 0, 0), "Head": (35, 0, 0),
+                             "Lowerarm.R": (0, 0, 0), "Lowerarm.L": (0, 0, 0)})
+        _key_root(arm, fr, pitch=-90)
+        frames.append(fr)
+        fr += 8
+        sgn = -sgn
+    for f, (x, y) in ((f0, start_xy), (f1, end_xy)):
+        arm.location.x, arm.location.y = x, y
+        arm.keyframe_insert("location", index=0, frame=f)
+        arm.keyframe_insert("location", index=1, frame=f)
+    for i in (0, 1):
+        for k in arm.animation_data.action.fcurves.find("location", index=i).keyframe_points:
+            if int(round(k.co.x)) == f0:
+                k.interpolation = "LINEAR"
+    _ground(arm, range(f0, f1 + 1, 2))
+
+
+def animate_panic_run(arm, f0, f1, start_xy, end_xy):
+    """Exaggerated arm-pumping sprint: run cycle + big arm swing + pelvis bob + forward lean."""
+    animate_walk(arm, f0, f1, start_xy, end_xy, run=True, bob=0.32)
+    fr, sgn = f0, 1.0
+    while fr < f1:
+        pose(arm, fr, bones={"Upperarm.R": (-sgn * 70, 0, -10), "Upperarm.L": (sgn * 70, 0, 10),
+                             "Lowerarm.R": (-75, 0, 0), "Lowerarm.L": (-75, 0, 0), "Uppertorso": (16, 0, sgn * 4),
+                             "Head": (-10, 0, 0)})
+        fr += 6
+        sgn = -sgn
+
+
+def animate_lean_shoulder(arm, f0, f1, side=1):
+    """Lean the head onto a neighbour's shoulder (side=1 -> character's right)."""
+    lean = {"Uppertorso": (4, 0, -8 * side), "Head": (6, 0, -22 * side)}
+    _act(arm, f0, f1, [(0, {"Uppertorso": (0, 0, 0), "Head": (0, 0, 0)}, None), (0.4, lean, None), (1, lean, None)])
+
+
+def animate_head_on_desk(arm, f0, f1):
+    """Embarrassed/defeated: whole body tips forward, forearms folded on the desk, head drops onto them.
+    (Uppertorso bends do not move the R6 torso mesh, so the lean comes from the root pitch.)"""
+    down = {"Upperarm.R": (74, 0, 0), "Lowerarm.R": (-95, 0, 0), "Upperarm.L": (80, 0, 0), "Lowerarm.L": (-95, 0, 0),
+            "Head": (-28, 0, 0)}
+    _act(arm, f0, f1, [(0, NEUTRAL, {"pitch": 0}), (0.3, down, {"pitch": -22}), (0.65, down | {"Head": (-32, 0, 0)}, {"pitch": -24}),
+                       (1, down, {"pitch": -22})], ground=True)
+
+
+def animate_peek_window(arm, f0, f1):
+    """Sneaky peek: slight crouch, lean sideways, head pops out, hands up on the frame."""
+    peek = {"Uppertorso": (10, 10, 0), "Head": (-6, 14, 10), "Upperarm.R": (70, 0, 0), "Lowerarm.R": (-40, 0, 0),
+            "Upperarm.L": (70, 0, 0), "Lowerarm.L": (-40, 0, 0), "Upperleg.R": (20, 0, 0), "Upperleg.L": (20, 0, 0),
+            "Lowerleg.R": (-30, 0, 0), "Lowerleg.L": (-30, 0, 0)}
+    return _act(arm, f0, f1, [(0, NEUTRAL, None), (0.35, peek, None), (0.7, peek | {"Head": (-6, 18, 12)}, None),
+                              (1, peek, None)], ground=True)
+
+
+def animate_grab_sleeve(arm, target_arm, f0, f1):
+    """Turn to the other actor and tug their sleeve twice."""
+    look_at_actor(arm, target_arm, f0, ease_frames=5)
+    reach = {"Upperarm.R": (75, 0, 4), "Lowerarm.R": (-12, 0, 0), "Head": (-4, 0, 0)}
+    tug = {"Upperarm.R": (62, 0, 4), "Lowerarm.R": (-30, 0, 0), "Head": (-8, 0, 0)}
+    _act(arm, f0 + 5, f1, [(0, REST_ARMS, None), (0.3, reach, None), (0.5, tug, None), (0.7, reach, None), (1, tug, None)])
+
+
+def animate_drink_prop(arm, prop, f0, f1):
+    """Raise a held bottle to the mouth, tilt the head back, lower it. Prop parented to the right forearm."""
+    attach_prop(arm, prop, f0, hand="R")
+    hold = {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (-60, 0, 0), "Head": (0, 0, 0)}
+    sip = {"Upperarm.R": (100, 0, 0), "Lowerarm.R": (-100, 0, 0), "Head": (22, 0, 0)}      # Head +X = chin up
+    _act(arm, f0, f1, [(0, hold, None), (0.3, sip, None), (0.7, sip, None), (1, hold, None)])
+
+
+def animate_inspect_prop_flip(arm, prop, f0, f1):
+    """Hold a note/bottle up to the face and flip it 180 deg to reveal its back label."""
+    attach_prop(arm, prop, f0, hand="R")
+    up = {"Upperarm.R": (80, 0, -8), "Lowerarm.R": (-55, 0, 0), "Head": (-6, 0, 0)}
+    _act(arm, f0, f1, [(0, REST_ARMS, None), (0.25, up, None), (1, up | {"Head": (-6, 4, 0)}, None)])
+    a, b = round(f0 + 0.45 * (f1 - f0)), round(f0 + 0.75 * (f1 - f0))
+    z0 = prop.rotation_euler.z
+    for fr, z in ((a, z0), (b, z0 + math.pi)):
+        prop.rotation_euler.z = z
+        prop.keyframe_insert("rotation_euler", index=2, frame=fr)
+
+
+# ---------------------------------------------------------------- V7.3 full-episode lip-sync
+MOOD_VISEMES = {          # emotion-locked lip-sync: spoken frames only ever use these mouths
+    "sad": ("sad", "o", "a"),
+    "scared": ("o", "wide", "s"),
+    "angry": ("wide", "a", "s", "e"),
+    "happy": ("e", "a", "o", "s", "wide"),
+}
+_NEAREST = {"s": "o", "a": "o", "e": "a", "o": "a", "wide": "a"}
+
+
+def mood_viseme(shape, mood):
+    """Map one talk shape into the mood's allowed pool ('closed' passes through -> rest mouth)."""
+    pool = MOOD_VISEMES.get(mood)
+    if not pool or shape == "closed" or shape in pool:
+        return shape
+    alt = _NEAREST.get(shape, "a")
+    return alt if alt in pool else pool[0]
+
+
+def apply_dialogue_lipsync(cast, mouth_json, speaker_ranges, mood=None, fps=24):
+    """Full-episode active-speaker lip-sync in one call.
+    cast = {"Mia": arm, ...}; speaker_ranges = [(speaker, start_sec, end_sec), ...] or a path to a JSON list of
+    {"speaker", "start", "end"} (narration_segments.json / cuts.json); mood = "sad" or {"Mia": "sad"}.
+    Every actor talks on every one of its lines and rests otherwise. Returns {name: mouth keys}."""
+    import json
+    from .lipsync_dsp import talk_frame
+    if isinstance(speaker_ranges, (str, os.PathLike)):
+        with open(speaker_ranges, encoding="utf-8") as f:
+            speaker_ranges = [(r["speaker"], r["start"], r["end"]) for r in json.load(f)]
+    with open(mouth_json, encoding="utf-8") as f:
+        frames = json.load(f)["frames"]
+    out = {}
+    for name, arm in cast.items():
+        m = mood.get(name) if isinstance(mood, dict) else mood
+        rest = "sad" if m == "sad" else arm.get("face_rest", "closed")
+        sched, last = [(0, rest)], rest
+        for s, a, b in speaker_ranges:
+            if s != name:
+                continue
+            f0, f1 = round(a * fps), min(round(b * fps), len(frames) - 1)
+            for fr in range(max(0, f0), f1 + 1):
+                shape = mood_viseme(talk_frame(*frames[fr]), m)
+                shape = rest if shape == "closed" else shape
+                if shape != last:
+                    sched.append((fr, shape))
+                    last = shape
+            if last != rest:
+                sched.append((f1 + 1, rest))
+                last = rest
+        mouth_schedule(arm, sched)
+        out[name] = len(sched)
+    return out
+
+
+def hair_chest_clear(arm, hair_ob, margin=0.05, step=0.04, max_push=0.6):
+    """Long front hair (girl_long...) must not pass through the chest: nudge it forward off the torso until no hair
+    vertex sits inside the chest slab. Returns the push in studs (0 = already clear)."""
+    bpy.context.view_layer.update()
+    torso = part(arm, "Torso")
+    inv = arm.matrix_world.inverted()
+    pts = [inv @ torso.matrix_world @ Vector(c) for c in torso.bound_box]
+    front, back = max(p.y for p in pts), min(p.y for p in pts)
+    top, half_w = max(p.z for p in pts), max(abs(p.x) for p in pts)
+
+    def clipping():
+        e = hair_ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = e.to_mesh()
+        n = 0
+        for v in me.vertices:
+            p = inv @ e.matrix_world @ v.co
+            n += p.z < top - 0.1 and back < p.y < front + margin and abs(p.x) < half_w
+        e.to_mesh_clear()
+        return n
+    pushed = 0.0
+    while pushed < max_push and clipping():
+        hair_ob.matrix_world.translation += arm.matrix_world.to_3x3() @ Vector((0, step, 0))
+        pushed += step
+        bpy.context.view_layer.update()
+    return round(pushed, 3)

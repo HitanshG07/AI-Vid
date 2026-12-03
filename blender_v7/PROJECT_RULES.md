@@ -148,3 +148,31 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
   - `run_voice(ep, voice="fish_manual")` writes `audio/fish_inbox/chunk1.txt` and `chunk2.txt`. Drop `chunk1.mp3` and `chunk2.mp3` there, run it again, and it stitches them and aligns with Whisper.
   - `caption_mode="punchy_2word"` gives 2-word, 0.30 s cards (MarginV stays 560: 450 was tested and covered close-up mouths).
 - **Story rules** for the fast town-story format: `prompts/v72_story_rules.md`. The skill files are read-only, so it wasn't merged into them.
+
+## V7.3 additions (2026-12-03)
+- **Render defaults:** `lighting_helpers.setup_scene()` defaults to Cycles OptiX (OptiX denoiser, static seed) with AgX - Punchy. It falls back to Eevee Next when no OptiX device exists (`engine="EEVEE"` opts in). `render_helpers` sets `OPTIX_CACHE_PATH=assets_cache/optix_cache`. The render worker keeps whatever engine the scene was saved with.
+- **Acting (`rig_helpers`):**
+  - Presets: `animate_cross_arms`, `animate_crouch_pickup(prop=)`, `animate_fall_flat`, `animate_crawl`, `animate_sit_floor`, `animate_lie_down`, `animate_lean_shoulder`, `animate_head_on_desk`, `animate_peek_window`, `animate_grab_sleeve`, `animate_drink_prop`, `animate_inspect_prop_flip`, `animate_panic_run`.
+  - `look_at_actor(arm, other, f0, ease_frames=6, head_only=False)`.
+  - `attach_prop` (Child Of, continuous).
+  - Every preset passes the QA gate. Body-pitching presets ground the legs on every frame.
+- **Rig facts:**
+  - Any Z rotation on a raised arm clips the torso.
+  - Uppertorso bends do not move the torso mesh (lean with the root pitch instead).
+  - Head +X = chin up.
+  - The idle rests in `REST_ARMS` and listeners keep breathing.
+- **Lip-sync:**
+  - `apply_dialogue_lipsync(cast, mouth.json, [(speaker, t0, t1)] | json_path, mood=)` covers the whole episode.
+  - Mood pools are set in `MOOD_VISEMES`.
+  - 2D emotion decals: `decal_schedule(arm, [(f, "tears_blue" | "blush_heavy" | "sweat_drop" | "angry_vein" | "stitched_grin" | None)])`. The new expressions crying, flustered, nervous, furious and creepy are in `pack.json`.
+- **Camera (`camera_helpers`):**
+  - Moves: `add_dolly`, `add_track`, `add_impact_bump`, `frame_ots`, `frame_prop_insert`. They key only inside the shot, so `assert_no_key_on_cuts` still holds.
+  - `shake_mad()` measures jitter.
+  - Close-ups are clamped to `dist_scale >= 1.18`, with f/2.8 depth of field.
+- **Sets (`world_helpers`):**
+  - Dressing helpers: `add_string_lights`, `add_wall_posters`, `add_bookshelf_row`, `add_locker_bank`, `add_bus_interior`.
+  - `add_ceiling_and_floor_safe` sizes from the camera frusta and adds `add_ceiling_lights` panels. `covers_frustum` is the matching check.
+  - `spawn_background_crowd`: distinct outfit styles, no `+` tee. Extras' faces may be blocked; the leads' faces stay gated.
+  - `hair_chest_clear` nudges long front hair off the chest.
+- **Post-grade:** `render_helpers.vibrant_grade(mp4)` is for non-Punchy renders only.
+- **Story rules** for both formats (`short_dense` / `epic_story`): `prompts/v73_story_rules.md`.

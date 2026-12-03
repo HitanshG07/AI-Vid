@@ -7,6 +7,7 @@
     cleanup_episode(episode_dir)                         archive-slim an approved/uploaded episode
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,11 +19,15 @@ from . import assert_story_dir, BLENDER_EXE, FINAL_SAMPLES, FPS, PREVIEW_PCT, PR
 
 WORKER = Path(__file__).with_name("_bl_render.py")
 QA_PCT, QA_SAMPLES = 50, 8
+OPTIX_CACHE = ROOT / "blender_v7" / "assets_cache" / "optix_cache"     # compiled OptiX kernels, shared by all episodes
+VIBRANT_EQ = "eq=contrast=1.08:saturation=1.12"   # post-grade for Eevee/non-Punchy renders: vibrant_grade(mp4)
 
 
 def _blender(blend, **args):
     cmd = [BLENDER_EXE, "-b", str(blend), "--python-exit-code", "1", "--python", str(WORKER), "--", json.dumps(args)]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    OPTIX_CACHE.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env={**os.environ, "OPTIX_CACHE_PATH": str(OPTIX_CACHE)})
     if r.returncode != 0:
         raise RuntimeError(f"blender failed ({r.returncode}):\n{(r.stdout + r.stderr)[-3000:]}")
     return r
@@ -32,6 +37,15 @@ def _encode(frames_dir, out_mp4, crf=18, preset="medium"):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(Path(frames_dir) / "f%05d.png"),
                     "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p", "-threads", "4",
                     str(out_mp4)], check=True)
+
+
+def vibrant_grade(mp4):
+    """Optional 1-pass post-grade (only when the scene did NOT render with AgX - Punchy). Re-encodes in place."""
+    tmp = Path(mp4).with_suffix(".grade.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", VIBRANT_EQ, "-c:v", "libx264", "-crf", "16",
+                    "-pix_fmt", "yuv420p", "-c:a", "copy", str(tmp)], check=True)
+    tmp.replace(mp4)
+    return mp4
 
 
 def probe(mp4):

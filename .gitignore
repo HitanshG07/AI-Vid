@@ -44,3 +44,4 @@ stories/*/output/frames/
 stories/*/qa_stills/
 stories/*/scene.blend*
 stories/*/*.log
+blender_v7/tests/_smoke_v73/
