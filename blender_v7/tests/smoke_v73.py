@@ -75,11 +75,11 @@ c1.data.lens = 24
 c1.location = (-3.0, 13.5, 5.0)
 cam.look_at(c1, Vector((-0.4, -1.5, 2.4)))
 cam.add_track(c1, 0, 24, delta_xy=(0.9, 0.0))
-cam.frame_ots(c2, bo, ari, dist_scale=1.25)
+cam.frame_ots(c2, bo, ari)
 cam.set_dof(c2, bo, 2.8)
 cam.add_dolly(c2, 24, 48, delta_dist=0.45, mode="in")
 bpy.context.scene.frame_set(60)
-cam.frame_ots(c3, ari, bo, dist_scale=1.0)            # reverse OTS: Ari faces Bo, so a straight close-up shoots through Bo
+cam.frame_ots(c3, ari, bo)            # reverse OTS: Ari faces Bo, so a straight close-up shoots through Bo
 cam.set_dof(c3, ari, 2.8)
 cam.add_dolly(c3, 48, 72, delta_dist=0.35, mode="out")
 cam.add_impact_bump(c3, 52, amplitude=0.08, duration_frames=6)

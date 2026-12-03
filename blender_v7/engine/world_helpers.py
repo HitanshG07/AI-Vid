@@ -244,22 +244,102 @@ def add_string_lights(p0, p1, count=14, sag=0.6, color=(1.0, 0.82, 0.45), streng
     return g
 
 
+POSTER_DIR = ROOT / "blender_v7" / "assets_cache" / "posters"
+
+
+def poster_texture(seed, w=256, h=360):
+    """Generate (once) a simple graphic poster PNG with numpy -> bpy image: coloured background, diagonal stripes or
+    bold shape (circle / star / triangle / bolt), a dark title bar with white 'text' blocks and a footer strip.
+    Cached in assets_cache/posters/ (never packed). Returns the absolute path."""
+    import math
+    import random
+
+    import numpy as np
+    POSTER_DIR.mkdir(parents=True, exist_ok=True)
+    path = POSTER_DIR / f"poster_{seed:03d}.png"
+    if path.exists():
+        return str(path)
+    rnd = random.Random(seed)
+    bg, fg, ac = (np.array([*PALETTE[(seed + k) % len(PALETTE)], 1.0]) for k in (0, 3, 5))
+    ink, white = np.array([0.08, 0.08, 0.12, 1.0]), np.array([0.98, 0.98, 0.96, 1.0])
+    img = np.ones((h, w, 4)) * bg
+    yy, xx = np.mgrid[0:h, 0:w]                        # row 0 = BOTTOM (Blender pixel order)
+    art = (yy > h * 0.22) & (yy < h * 0.74)
+    kind = seed % 5
+    cx, cy, r = w / 2, h * 0.48, w * 0.30
+    if kind == 0:                                      # diagonal stripes
+        img[art & (((xx + yy) // 18) % 2 == 0)] = fg
+    elif kind == 1:                                    # bold circle with ring
+        d = np.hypot(xx - cx, yy - cy)
+        img[d < r] = fg
+        img[(d > r * 1.15) & (d < r * 1.3)] = ac
+    elif kind == 2:                                    # 5-point star
+        ang = np.arctan2(yy - cy, xx - cx) + math.pi / 2
+        rr = r * (0.55 + 0.45 * np.cos(5 * ang) ** 8)
+        img[np.hypot(xx - cx, yy - cy) < rr] = fg
+    elif kind == 3:                                    # triangle (mountain) + sun
+        img[art & (yy - h * 0.25 < (w * 0.45 - np.abs(xx - cx)) * 1.2)] = fg
+        img[np.hypot(xx - w * 0.75, yy - h * 0.66) < w * 0.09] = ac
+    else:                                              # lightning bolt
+        bolt = (np.abs((xx - cx) - (yy - cy) * 0.35) < w * 0.07) & art
+        img[bolt] = fg
+        img[(np.abs((xx - cx) + (yy - cy) * 0.35 - w * 0.12) < w * 0.05) & art & (yy > cy)] = fg
+    img[yy > h * 0.80] = ink                           # title bar
+    for k in range(rnd.randint(2, 4)):                 # big title "letters"
+        x0 = int(w * 0.10 + k * w * 0.21)
+        img[int(h * 0.84):int(h * 0.94), x0:x0 + int(w * 0.16)] = white if k % 2 == 0 else ac
+    img[yy < h * 0.15] = ink                           # footer strip with small text rows
+    for row in (0.04, 0.09):
+        img[int(h * row):int(h * row) + 6, int(w * 0.12):int(w * rnd.uniform(0.55, 0.88))] = white
+    bi = bpy.data.images.new(f"_poster_{seed}", width=w, height=h, alpha=True)
+    bi.pixels.foreach_set(img.astype(np.float32).ravel())
+    bi.filepath_raw, bi.file_format = str(path), "PNG"
+    bi.save()
+    bpy.data.images.remove(bi)
+    return str(path)
+
+
+def _poster_plane(name, center, w, h, rot_z, tex_path, parent=None):
+    import math
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for loop, co in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        loop.uv = co
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(tex_path, check_existing=True)
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Roughness"].default_value = 0.55
+    nt.links.new(tex.outputs["Color"], b.inputs["Base Color"])
+    me.materials.append(m)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location, ob.rotation_euler.z = center, math.radians(rot_z + 180)   # plane faces -Y; flip to face the room
+    if parent:
+        ob.parent = parent
+    return ob
+
+
 def add_wall_posters(wall_center, wall_width, count=4, normal_deg=0.0, z=4.2, seed=1, name="Posters"):
-    """Colourful posters along a wall. normal_deg = direction the wall faces (0 = +Y)."""
+    """Graphic posters (stripes / shapes / title bars, generated textures) along a wall. normal_deg = direction the
+    wall faces (0 = +Y). Each poster sits on a thin dark backing board so it reads as a real print."""
     import math
     import random
     rnd = random.Random(seed)
     g = _group(name)
     a = math.radians(normal_deg)
     along, out = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    board = _mat("PosterBoard", (0.12, 0.12, 0.14), rough=0.6)
     for i in range(count):
         t = (i + 0.5) / count - 0.5
-        w, h = rnd.uniform(1.2, 1.8), rnd.uniform(1.6, 2.3)
-        c = Vector(wall_center) + along * t * wall_width + out * 0.06 + Vector((0, 0, z - wall_center[2] + rnd.uniform(-0.3, 0.3)))
-        p = _box(f"{name}_{i}", c, (w, 0.04, h), _mat(f"Poster_{i % len(PALETTE)}", PALETTE[(i + seed) % len(PALETTE)], rough=0.5),
-                 rot_z=normal_deg, parent=g)
-        stripe = _mat("PosterInk", (0.97, 0.97, 0.95), rough=0.5)
-        _box(f"{name}_{i}_t", c + out * 0.03 + Vector((0, 0, h * 0.25)), (w * 0.7, 0.03, h * 0.12), stripe, rot_z=normal_deg, parent=g)
+        w = rnd.uniform(1.3, 1.8)
+        h = w * 1.4
+        c = Vector(wall_center) + along * t * wall_width + Vector((0, 0, z - wall_center[2] + rnd.uniform(-0.3, 0.3)))
+        _box(f"{name}_{i}_board", c + out * 0.03, (w + 0.12, 0.04, h + 0.12), board, rot_z=normal_deg, parent=g)
+        p = _poster_plane(f"{name}_{i}", c + out * 0.06, w, h, normal_deg, poster_texture(seed * 10 + i), parent=g)
         p.rotation_euler.y = math.radians(rnd.uniform(-3, 3))
     return g
 

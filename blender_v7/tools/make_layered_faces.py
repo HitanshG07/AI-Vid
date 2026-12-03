@@ -148,12 +148,13 @@ def decal(kind):
                 x1, y1 = px(ex - 0.07 + k * 0.035 + (0.04 if ex > 0.5 else -0.04), 0.575)
                 d.line([(x0, y0), (x1, y1)], fill=(220, 40, 70, 230), width=lw)
     elif kind == "sweat_drop":                               # one big anime sweat drop on the temple
-        cx, cy = 0.80, 0.22
-        d.polygon([px(cx, cy - 0.09), px(cx + 0.045, cy + 0.01), px(cx - 0.045, cy + 0.01)], fill=(150, 215, 255, 245))
-        d.ellipse(box(cx, cy + 0.02, 0.095, 0.085), fill=(150, 215, 255, 245), outline=(40, 120, 210, 255), width=lw // 2)
-        d.ellipse(box(cx - 0.015, cy + 0.01, 0.022, 0.03), fill=(255, 255, 255, 250))
+        cx, cy, k = 0.79, 0.43, 1.4      # outer temple / upper cheek, BELOW the bangs line; 1.4x for phone screens
+        d.polygon([px(cx, cy - 0.09 * k), px(cx + 0.045 * k, cy + 0.01 * k), px(cx - 0.045 * k, cy + 0.01 * k)],
+                  fill=(150, 215, 255, 250))
+        d.ellipse(box(cx, cy + 0.02 * k, 0.095 * k, 0.085 * k), fill=(150, 215, 255, 250), outline=(30, 110, 205, 255), width=lw)
+        d.ellipse(box(cx - 0.015 * k, cy + 0.01 * k, 0.022 * k, 0.03 * k), fill=(255, 255, 255, 255))
     elif kind == "angry_vein":                               # red cross-popping vein mark, upper forehead corner
-        cx, cy, r = 0.76, 0.17, 0.075
+        cx, cy, r = 0.80, 0.27, 0.075 * 1.4    # outer temple below the bangs line, 1.4x
         for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
             d.arc(box(cx + sx * r * 0.9, cy + sy * r * 0.9, r * 1.4, r * 1.4),
                   {(-1, -1): 0, (1, -1): 90, (-1, 1): 270, (1, 1): 180}[(sx, sy)],

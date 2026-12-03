@@ -44,7 +44,16 @@ bottle = bpy.context.active_object
 bottle.name = "Bottle"
 b2 = rig.spawn_rig("Drinker", "Blocky", location=(-20.0, 0, 0))
 rig.animate_drink_prop(b2, bottle, 2, 40)
-assert bottle.constraints[0].type == "CHILD_OF" and not bottle.hide_render
+assert bottle.constraints[0].type == "COPY_LOCATION" and not bottle.hide_render
+sc.frame_set(20)                                         # the bottle is IN the visible hand mid-sip
+grip = rig.part(b2, "Right Arm")
+dg = bpy.context.evaluated_depsgraph_get()
+ev = grip.evaluated_get(dg); me = ev.to_mesh()
+gi = grip.vertex_groups["PropGrip"].index
+pts = [ev.matrix_world @ v.co for v in me.vertices if any(g.group == gi for g in v.groups)]
+ev.to_mesh_clear()
+centre = sum(pts, Vector()) / len(pts)
+assert (bottle.matrix_world.translation - centre).length < 0.05, (bottle.matrix_world.translation, centre)
 issues = qa_gate.check(step=4, occlusion=False)
 assert not issues, qa_gate.summarize(issues)[:8]
 # the faceplant really lies flat, and the listener idle never freezes (keys every ~1 s)

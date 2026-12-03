@@ -238,19 +238,35 @@ def add_impact_bump(cam, frame, amplitude=0.10, duration_frames=6):
     return cam
 
 
-def frame_ots(cam, speaker, listener, f0=None, dist_scale=1.25, lens=40):
-    """Over-the-shoulder: camera behind the listener's shoulder, the speaker's face framed past it.
-    f0 (optional) keys the placement at f0 + 1 so it never lands on the cut."""
+def frame_ots(cam, speaker, listener, f0=None, dist_scale=1.4, lens=55, edge=0.80):
+    """Over-the-shoulder: camera behind and above the listener, the speaker's face in the upper third.
+    The lateral offset is SOLVED so the listener's head centre sits `edge` (0.80) from screen centre, i.e. well past the frame
+    edge on the side opposite the camera offset: only their
+    shoulder shows, as a ~15% lower corner, whatever the staging distance. f0 (optional) keys the placement at
+    f0 + 1 so it never lands on the cut."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
     hs, hl = head_world(speaker), head_world(listener)
     axis = hs - hl
     axis.z = 0
     axis.normalize()
     side = Vector((-axis.y, axis.x, 0))
     cam.data.lens = lens
-    # far enough back that the listener's shoulder is a thin foreground edge (not half the frame), high enough to
-    # look down past their head, aimed below the speaker's face so the face rides in the upper third
-    cam.location = hl - axis * 3.0 * dist_scale + side * 2.9 * dist_scale + Vector((0, 0, 1.4))
-    look_at(cam, hs - Vector((0, 0, 0.9 * speaker.scale.z)))
+
+    def place(s):
+        cam.location = hl - axis * 4.6 * dist_scale + side * s + Vector((0, 0, 2.2))   # far back + long lens = small listener
+        look_at(cam, hs - Vector((0, 0, 1.1 * speaker.scale.z)))
+        bpy.context.view_layer.update()
+        return abs(world_to_camera_view(sc, cam, hl).x - 0.5)
+
+    lo, hi = 0.0, 8.0                                   # bigger offset -> listener slides further from centre
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        if place(mid) < edge:
+            lo = mid
+        else:
+            hi = mid
+    place((lo + hi) / 2)
     if f0 is not None:
         cam.keyframe_insert("location", frame=f0 + 1)
         cam.keyframe_insert("rotation_euler", frame=f0 + 1)

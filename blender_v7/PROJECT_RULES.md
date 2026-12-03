@@ -158,7 +158,8 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
   - Every preset passes the QA gate. Body-pitching presets ground the legs on every frame.
 - **Rig facts:**
   - Any Z rotation on a raised arm clips the torso.
-  - Uppertorso bends do not move the torso mesh (lean with the root pitch instead).
+  - Head/Uppertorso X - = pitch forward; Lowerarm X 0..125 (+ bends), Lowerleg -125..0; fold arms by rolling Upperarm Y (V7.3.1).
+  - Props grip the deformed hand via the PropGrip vertex group (the Hand bones do not sit on the visible hand).
   - Head +X = chin up.
   - The idle rests in `REST_ARMS` and listeners keep breathing.
 - **Lip-sync:**

@@ -490,7 +490,7 @@ POSES = {
     "hold_phone": {"Upperarm.R": (72, 0, -10), "Lowerarm.R": (-55, 0, 12), "Upperarm.L": (4, 0, -2), "Lowerarm.L": (-10, 0, 0), "Head": (-14, -6, 0)},
     "hold_flashlight": {"Upperarm.R": (78, 0, 4), "Lowerarm.R": (-14, 0, 0), "Upperarm.L": (6, 0, -2), "Lowerarm.L": (-10, 0, 0)},
     "pull_curtain": {"Upperarm.R": (95, 0, -8), "Lowerarm.R": (-14, 0, 0), "Upperarm.L": (20, 0, -8), "Lowerarm.L": (-12, 0, 0)},
-    "menacing_loom": {"Uppertorso": (12, 0, 0), "Head": (-10, 0, 0), "Upperarm.R": (22, 0, 4), "Upperarm.L": (22, 0, -4), "Lowerarm.R": (-28, 0, 0), "Lowerarm.L": (-28, 0, 0)},
+    "menacing_loom": {"Uppertorso": (-12, 0, 0), "Head": (-10, 0, 0), "Upperarm.R": (22, 0, 4), "Upperarm.L": (22, 0, -4), "Lowerarm.R": (-28, 0, 0), "Lowerarm.L": (-28, 0, 0)},
     "scared": {"Upperarm.R": (60, 0, -18), "Upperarm.L": (60, 0, 24), "Lowerarm.R": (-25, 0, 0), "Lowerarm.L": (-25, 0, 0), "Head": (10, 0, 0)},
     "look_left": {"Head": (0, 35, 0)},     # 'Head' twists about its local Y (+ = character's left);
     "look_right": {"Head": (0, -35, 0)},   # never key 'Head.001' (Stretch-To constraint overrides it)
@@ -972,8 +972,8 @@ def animate_walk(arm, start_frame, end_frame, start_pos, end_pos, run=False, aut
     half = 6 if run else 9                     # frames per step (contact -> next contact)
     leg_amp = 40.0 if run else 28.0
     arm_amp = 36.0 if run else 22.0
-    elbow = -40.0 if run else -14.0
-    lean = 10.0 if run else 3.0
+    elbow = 40.0 if run else 14.0          # Lowerarm X + bends the elbow (negatives are clamped to 0)
+    lean = -10.0 if run else -3.0          # Uppertorso X - = lean forward
     bob = (0.22 if run else 0.12) if bob is None else bob
     arm.location.z = 0.0
     arm.keyframe_insert("location", index=2, frame=start_frame)
@@ -1059,29 +1059,32 @@ def animate_recoil(arm, frame, intensity=1.0):
     """Quick lean-back + arms-up flinch on shock/scare beats."""
     pose(arm, frame, bones={"Uppertorso": (0, 0, 0), "Head": (0, 0, 0), "Upperarm.R": (0, 0, 0), "Upperarm.L": (0, 0, 0)})
     pose(arm, frame + 5, bones={
-        "Uppertorso": (-12 * intensity, 0, 0),
+        "Uppertorso": (12 * intensity, 0, 0),
         "Head": (12 * intensity, 0, 0),
         "Upperarm.R": (58 * intensity, 0, -32 * intensity),
         "Upperarm.L": (58 * intensity, 0, 32 * intensity),
-        "Lowerarm.R": (-35, 0, 0),
-        "Lowerarm.L": (-35, 0, 0),
+        "Lowerarm.R": (35, 0, 0),
+        "Lowerarm.L": (35, 0, 0),
     })
     pose(arm, frame + 16, bones={
-        "Uppertorso": (-5 * intensity, 0, 0),
+        "Uppertorso": (5 * intensity, 0, 0),
         "Head": (5 * intensity, 0, 0),
         "Upperarm.R": (28 * intensity, 0, -15),
         "Upperarm.L": (28 * intensity, 0, 15),
-        "Lowerarm.R": (-20, 0, 0),
-        "Lowerarm.L": (-20, 0, 0),
+        "Lowerarm.R": (20, 0, 0),
+        "Lowerarm.L": (20, 0, 0),
     })
 
 
 
 # ---------------------------------------------------------------- V7.3 physical acting presets
-# Head X: - = look down (POSES nod_down), + = chin up. Uppertorso bends move arms/head but NOT the torso mesh.
+# Sign facts (verified by side renders, V7.3.1): Head/Uppertorso X - = pitch FORWARD (look down / lean in), + = back.
+# Upperarm/Upperleg X + = swing forward. Lowerarm X is limited to 0..125 (+ = elbow bends forward; negatives do
+# nothing); Lowerleg X is limited to -125..0 (- = knee bends). Lowerarm Z is locked: fold arms inward by rolling
+# the Upperarm on Y.
 # R6 shoulders are tucked into the torso: any Z (sideways) rotation on a RAISED arm (X > ~45) clips the torso box,
-# so raised poses keep Z = 0 and lean with Uppertorso Y instead.
-REST_ARMS = {"Upperarm.R": (3, 0, 3), "Upperarm.L": (3, 0, -3), "Lowerarm.R": (-8, 0, 0), "Lowerarm.L": (-8, 0, 0)}
+# so raised poses keep Z = 0 (lean sideways with Uppertorso Y instead).
+REST_ARMS = {"Upperarm.R": (3, 0, 3), "Upperarm.L": (3, 0, -3), "Lowerarm.R": (8, 0, 0), "Lowerarm.L": (8, 0, 0)}
 ACT_BONES = ("Uppertorso", "Head", "Upperarm.R", "Upperarm.L", "Lowerarm.R", "Lowerarm.L", "Upperleg.R", "Upperleg.L",
              "Lowerleg.R", "Lowerleg.L")
 NEUTRAL = {b: (0, 0, 0) for b in ACT_BONES} | REST_ARMS
@@ -1151,35 +1154,55 @@ def look_at_actor(arm, target_arm, f0, ease_frames=6, head_only=False):
     pose(arm, f0 + ease_frames, bones={"Head": (0, yaw, 0)})
 
 
-CROSS = {"Upperarm.R": (74, 0, 0), "Lowerarm.R": (-95, 0, 0), "Upperarm.L": (82, 0, 0), "Lowerarm.L": (-95, 0, 0),
-         "Head": (6, 0, 0), "Uppertorso": (-3, 0, 0)}     # Z: + = right arm inward / left arm outward
+CROSS = {"Upperarm.R": (35, -70, 0), "Lowerarm.R": (110, 0, 0), "Upperarm.L": (40, 70, 0), "Lowerarm.L": (110, 0, 0),
+         "Head": (6, 0, 0), "Uppertorso": (3, 0, 0)}     # upper-arm Y roll turns the elbow bend inward across the chest
 
 
 def animate_cross_arms(arm, f0, f1):
     """Folded arms (annoyed / tsundere): forearms stacked IN FRONT of the chest, never through it."""
-    _act(arm, f0, f1, [(0, REST_ARMS, None), (0.25 if f1 - f0 > 16 else 0.5, CROSS, None),
-                       (1, CROSS | {"Head": (2, 6, 0)}, None)])
+    t = 0.25 if f1 - f0 > 16 else 0.5
+    _act(arm, f0, f1, [(0, REST_ARMS, None), (t, CROSS, None), (1, CROSS | {"Head": (2, 6, 0)}, None)])
+    from . import qa_gate     # folded forearms rest ON the chest: the arm's single OBB touches the torso by design
+    qa_gate.allow(f"{arm.name}: * Arm in Torso", frames=(f0 + 2, bpy.context.scene.frame_end))   # pose holds after f1
 
 
 def animate_crouch_pickup(arm, f0, f1, prop=None):
     """Knee bend + torso fold + reach, then stand. prop (optional) is grabbed at the bottom and stays parented."""
     low = {"Upperleg.R": (70, 0, 0), "Upperleg.L": (70, 0, 0), "Lowerleg.R": (-95, 0, 0), "Lowerleg.L": (-95, 0, 0),
-           "Uppertorso": (32, 0, 0), "Head": (-12, 0, 0), "Upperarm.R": (60, 0, -6), "Lowerarm.R": (-10, 0, 0),
-           "Upperarm.L": (20, 0, -4), "Lowerarm.L": (-20, 0, 0)}
-    up = NEUTRAL | {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (-60, 0, 0)}
+           "Uppertorso": (-35, 0, 0), "Head": (-10, 0, 0), "Upperarm.R": (70, 0, 0), "Lowerarm.R": (10, 0, 0),
+           "Upperarm.L": (20, 0, -4), "Lowerarm.L": (20, 0, 0)}
+    up = NEUTRAL | {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (60, 0, 0)}
     frames = _act(arm, f0, f1, [(0, NEUTRAL, None), (0.4, low, None), (0.55, low, None), (1, up, None)], ground=True)
     if prop is not None:
         attach_prop(arm, prop, frames[1], hand="R")
     return frames
 
 
+def _grip_group(arm, hand="R"):
+    """Vertex group 'PropGrip' on the arm mesh = its hand end (lowest 12% in rest pose). Constraints that target it
+    follow the DEFORMED hand (the R6 Hand bones do not sit on the visible hand)."""
+    ob = part(arm, "Right Arm" if hand == "R" else "Left Arm")
+    vg = ob.vertex_groups.get("PropGrip")
+    if vg is None:
+        zs = [v.co.z for v in ob.data.vertices]
+        lo, hi = min(zs), max(zs)
+        vg = ob.vertex_groups.new(name="PropGrip")
+        vg.add([v.index for v in ob.data.vertices if v.co.z <= lo + 0.12 * (hi - lo)], 1.0, "REPLACE")
+    return ob
+
+
 def attach_prop(arm, prop, frame, hand="R"):
-    """Continuous parenting: prop follows the forearm from `frame` on (Child Of, influence keyed 0 -> 1). Never hidden."""
-    c = prop.constraints.new("CHILD_OF")
-    c.target, c.subtarget = arm, f"Lowerarm.{hand}"
-    bpy.context.scene.frame_set(frame)
-    bpy.context.view_layer.update()
-    c.inverse_matrix = (arm.matrix_world @ arm.pose.bones[c.subtarget].matrix).inverted()
+    """Continuous parenting: from `frame` the prop SNAPS into the visible hand (Copy Location onto the deformed
+    hand-end vertices) and travels with it; before `frame` it stays where it was (influence keyed 0 -> 1).
+    Calling it again for the same actor reuses the grip (never stacks). Rotation stays the prop's own, so
+    inspect/flip keys still work."""
+    ob = _grip_group(arm, hand)
+    c = next((k for k in prop.constraints if k.type == "COPY_LOCATION" and k.target == ob), None)
+    if c is not None:
+        return c
+    c = prop.constraints.new("COPY_LOCATION")
+    c.name = f"grip_{arm.name}"
+    c.target, c.subtarget = ob, "PropGrip"
     for fr, v in ((frame - 1, 0.0), (frame, 1.0)):
         c.influence = v
         c.keyframe_insert("influence", frame=fr)
@@ -1216,8 +1239,8 @@ def animate_lie_down(arm, f0, f1, face_up=True):
 def animate_sit_floor(arm, f0, f1):
     """Sit on the floor: legs forward, torso upright, hands on knees."""
     sit = {"Upperleg.R": (88, 0, 0), "Upperleg.L": (88, 0, 0), "Lowerleg.R": (0, 0, 0), "Lowerleg.L": (0, 0, 0),
-           "Uppertorso": (-4, 0, 0), "Upperarm.R": (40, 0, 4), "Upperarm.L": (40, 0, -4), "Lowerarm.R": (-20, 0, 0),
-           "Lowerarm.L": (-20, 0, 0), "Head": (0, 0, 0)}
+           "Uppertorso": (4, 0, 0), "Upperarm.R": (40, 0, 4), "Upperarm.L": (40, 0, -4), "Lowerarm.R": (20, 0, 0),
+           "Lowerarm.L": (20, 0, 0), "Head": (0, 0, 0)}
     return _act(arm, f0, f1, [(0, NEUTRAL, None), (0.35, sit, None), (1, sit | {"Head": (4, 8, 0)}, None)], ground=True)
 
 
@@ -1251,7 +1274,7 @@ def animate_panic_run(arm, f0, f1, start_xy, end_xy):
     fr, sgn = f0, 1.0
     while fr < f1:
         pose(arm, fr, bones={"Upperarm.R": (-sgn * 70, 0, -10), "Upperarm.L": (sgn * 70, 0, 10),
-                             "Lowerarm.R": (-75, 0, 0), "Lowerarm.L": (-75, 0, 0), "Uppertorso": (16, 0, sgn * 4),
+                             "Lowerarm.R": (75, 0, 0), "Lowerarm.L": (75, 0, 0), "Uppertorso": (-16, 0, sgn * 4),
                              "Head": (-10, 0, 0)})
         fr += 6
         sgn = -sgn
@@ -1259,14 +1282,14 @@ def animate_panic_run(arm, f0, f1, start_xy, end_xy):
 
 def animate_lean_shoulder(arm, f0, f1, side=1):
     """Lean the head onto a neighbour's shoulder (side=1 -> character's right)."""
-    lean = {"Uppertorso": (4, 0, -8 * side), "Head": (6, 0, -22 * side)}
+    lean = {"Uppertorso": (-4, 0, -8 * side), "Head": (6, 0, -22 * side)}
     _act(arm, f0, f1, [(0, {"Uppertorso": (0, 0, 0), "Head": (0, 0, 0)}, None), (0.4, lean, None), (1, lean, None)])
 
 
 def animate_head_on_desk(arm, f0, f1):
     """Embarrassed/defeated: whole body tips forward, forearms folded on the desk, head drops onto them.
-    (Uppertorso bends do not move the R6 torso mesh, so the lean comes from the root pitch.)"""
-    down = {"Upperarm.R": (74, 0, 0), "Lowerarm.R": (-95, 0, 0), "Upperarm.L": (80, 0, 0), "Lowerarm.L": (-95, 0, 0),
+    (A root pitch tips the whole body, legs included, so it reads at any camera angle.)"""
+    down = {"Upperarm.R": (74, 0, 0), "Lowerarm.R": (95, 0, 0), "Upperarm.L": (80, 0, 0), "Lowerarm.L": (95, 0, 0),
             "Head": (-28, 0, 0)}
     _act(arm, f0, f1, [(0, NEUTRAL, {"pitch": 0}), (0.3, down, {"pitch": -22}), (0.65, down | {"Head": (-32, 0, 0)}, {"pitch": -24}),
                        (1, down, {"pitch": -22})], ground=True)
@@ -1274,8 +1297,8 @@ def animate_head_on_desk(arm, f0, f1):
 
 def animate_peek_window(arm, f0, f1):
     """Sneaky peek: slight crouch, lean sideways, head pops out, hands up on the frame."""
-    peek = {"Uppertorso": (10, 10, 0), "Head": (-6, 14, 10), "Upperarm.R": (70, 0, 0), "Lowerarm.R": (-40, 0, 0),
-            "Upperarm.L": (70, 0, 0), "Lowerarm.L": (-40, 0, 0), "Upperleg.R": (20, 0, 0), "Upperleg.L": (20, 0, 0),
+    peek = {"Uppertorso": (-10, 10, 0), "Head": (-6, 14, 10), "Upperarm.R": (70, 0, 0), "Lowerarm.R": (40, 0, 0),
+            "Upperarm.L": (70, 0, 0), "Lowerarm.L": (40, 0, 0), "Upperleg.R": (20, 0, 0), "Upperleg.L": (20, 0, 0),
             "Lowerleg.R": (-30, 0, 0), "Lowerleg.L": (-30, 0, 0)}
     return _act(arm, f0, f1, [(0, NEUTRAL, None), (0.35, peek, None), (0.7, peek | {"Head": (-6, 18, 12)}, None),
                               (1, peek, None)], ground=True)
@@ -1284,23 +1307,23 @@ def animate_peek_window(arm, f0, f1):
 def animate_grab_sleeve(arm, target_arm, f0, f1):
     """Turn to the other actor and tug their sleeve twice."""
     look_at_actor(arm, target_arm, f0, ease_frames=5)
-    reach = {"Upperarm.R": (75, 0, 4), "Lowerarm.R": (-12, 0, 0), "Head": (-4, 0, 0)}
-    tug = {"Upperarm.R": (62, 0, 4), "Lowerarm.R": (-30, 0, 0), "Head": (-8, 0, 0)}
+    reach = {"Upperarm.R": (75, 0, 4), "Lowerarm.R": (12, 0, 0), "Head": (-4, 0, 0)}
+    tug = {"Upperarm.R": (62, 0, 4), "Lowerarm.R": (30, 0, 0), "Head": (-8, 0, 0)}
     _act(arm, f0 + 5, f1, [(0, REST_ARMS, None), (0.3, reach, None), (0.5, tug, None), (0.7, reach, None), (1, tug, None)])
 
 
 def animate_drink_prop(arm, prop, f0, f1):
     """Raise a held bottle to the mouth, tilt the head back, lower it. Prop parented to the right forearm."""
     attach_prop(arm, prop, f0, hand="R")
-    hold = {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (-60, 0, 0), "Head": (0, 0, 0)}
-    sip = {"Upperarm.R": (100, 0, 0), "Lowerarm.R": (-100, 0, 0), "Head": (22, 0, 0)}      # Head +X = chin up
+    hold = {"Upperarm.R": (55, 0, -6), "Lowerarm.R": (60, 0, 0), "Head": (0, 0, 0)}
+    sip = {"Upperarm.R": (100, 0, 0), "Lowerarm.R": (100, 0, 0), "Head": (22, 0, 0)}      # Head +X = chin up
     _act(arm, f0, f1, [(0, hold, None), (0.3, sip, None), (0.7, sip, None), (1, hold, None)])
 
 
 def animate_inspect_prop_flip(arm, prop, f0, f1):
     """Hold a note/bottle up to the face and flip it 180 deg to reveal its back label."""
     attach_prop(arm, prop, f0, hand="R")
-    up = {"Upperarm.R": (80, 0, -8), "Lowerarm.R": (-55, 0, 0), "Head": (-6, 0, 0)}
+    up = {"Upperarm.R": (80, 0, -8), "Lowerarm.R": (55, 0, 0), "Head": (-6, 0, 0)}
     _act(arm, f0, f1, [(0, REST_ARMS, None), (0.25, up, None), (1, up | {"Head": (-6, 4, 0)}, None)])
     a, b = round(f0 + 0.45 * (f1 - f0)), round(f0 + 0.75 * (f1 - f0))
     z0 = prop.rotation_euler.z
