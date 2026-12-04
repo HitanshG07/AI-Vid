@@ -1,0 +1,14 @@
+id: "018"
+slug: kindness_zero_gold
+title: "In This Town, My Kindness Score Was 0... Until It Rolled Over ✨🔥"
+description: "In this town, a glowing number above your head shows your kindness from 0 to 999. Everyone treated Eli like trash for his grey 0 — until the crosswalk accident exposed the truth."
+cta: "Subscribe to StudVerse Tales for more Roblox animated stories!"
+hashtags: ["#shorts", "#roblox", "#robloxstory", "#inthisworld", "#robloxanimation"]
+format: short_dense
+voice: fish_manual
+renderer: cycles_optix
+logline: Everyone mocks Eli's grey 0 until he saves a kid while Vance films it, and the counter overflows past 999 to 1,000.
+cast:
+  eli: {role: narrator, hair: short_wavy_brown}
+  vance: {role: bully, hair: vintage_50s_brown, voice: kokoro am_michael 1.00x}
+  kid: {role: kid, hair: beanie_hat, scale: 0.78}

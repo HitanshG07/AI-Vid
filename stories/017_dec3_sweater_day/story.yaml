@@ -1,0 +1,29 @@
+id: "017"
+title: "In This World, On December 3rd, His Sweater Chooses Your Soulmate 🥺 #shorts #roblox"
+description: "On December 3rd, whoever gives you their sweater at the bonfire becomes your soulmate — only if it glows gold. What happens when it turns grey instead?"
+cta: "Subscribe to StudVerse Tales for more Roblox animated stories!"
+hashtags: ["#shorts", "#roblox", "#robloxstory", "#december3rd", "#sweaterday", "#robloxanimation", "#studversetales"]
+tags: [roblox story, december 3rd, sweater day, soulmate, roblox animation, bonfire]
+genre: romance
+format: short_dense
+set: courtyard_bonfire
+renderer: cycles_optix
+duration_target_sec: [75, 85]
+caption_margin_v: 560
+voice_script: scripts/00_audio.py
+cast:
+  maya: {role: lead, gender: female, hair: beautiful_brown, skin: warm_tan, variants: [pastel_blue_cardigan, burgundy_sweater]}
+  leo: {role: love_interest, gender: male, hair: messy_brown, skin: light_medium, variants: [burgundy_knit, white_long_sleeve]}
+  chloe: {role: rival, gender: female, hair: girl_long, skin: light, outfit: cream_puffer_plaid_skirt}
+  crowd: {role: extras, count: 6}
+zones:
+  A: sunset snowy courtyard, CLASS OF 2026 facade, bonfire pit (0,3) - main scene and ending
+  B: winter hallway with lockers and string lights - opening "everyone at school" beat
+  C: snowy path under warm streetlamp, 20-stud walking track - "Leo walked me home" flashback
+shots:
+  - Zone B opening, everyone at school knows the December 3rd rule
+  - Zone C flashback, Leo walks Maya home
+  - Zone A bonfire, Chloe stops Leo, he hesitates and hands over the sweater
+  - Sweater turns grey, Chloe screams and flings it into the snow
+  - Leo scoops it up, wraps it on Maya, it bursts gold
+  - Maya kisses Leo's cheek, Leo blushes, crowd cheers

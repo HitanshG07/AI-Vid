@@ -1,0 +1,132 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: SafeCenterPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: SafeCenterWhite,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,90,90,560,1
+Style: UpperThirdPop,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN THIS
+Dialogue: 0,0:00:00.26,0:00:00.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WORLD, ON
+Dialogue: 0,0:00:00.86,0:00:01.64,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}DECEMBER{\c&H00FFFFFF&} {\c&H0015CCFA&}3RD,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.76,0:00:02.14,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERYONE AT
+Dialogue: 0,0:00:02.14,0:00:02.64,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SCHOOL GATHERS
+Dialogue: 0,0:00:02.64,0:00:03.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AROUND THE
+Dialogue: 0,0:00:03.04,0:00:03.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BONFIRE AT
+Dialogue: 0,0:00:03.62,0:00:04.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SUNSET TO
+Dialogue: 0,0:00:04.08,0:00:04.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SEE WHO
+Dialogue: 0,0:00:04.38,0:00:04.72,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GETS THEIR
+Dialogue: 0,0:00:04.72,0:00:05.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CRUSH'S {\c&H0015CCFA&}SWEATER.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.66,0:00:06.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WHOEVER GIVES
+Dialogue: 0,0:00:06.06,0:00:06.42,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YOU THEIRS
+Dialogue: 0,0:00:06.42,0:00:06.94,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BECOMES YOUR
+Dialogue: 0,0:00:06.94,0:00:07.56,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}SOULMATE — IF{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.56,0:00:07.98,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT GLOWS
+Dialogue: 0,0:00:07.98,0:00:08.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}GOLD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.76,0:00:09.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERY WINTER,
+Dialogue: 0,0:00:09.62,0:00:09.96,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LEO WALKED
+Dialogue: 0,0:00:09.96,0:00:10.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME HOME
+Dialogue: 0,0:00:10.28,0:00:10.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN THE
+Dialogue: 0,0:00:10.50,0:00:10.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SNOW AND
+Dialogue: 0,0:00:10.88,0:00:11.18,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MADE ME
+Dialogue: 0,0:00:11.18,0:00:11.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LAUGH UNTIL
+Dialogue: 0,0:00:11.62,0:00:12.02,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MY CHEEKS
+Dialogue: 0,0:00:12.02,0:00:12.32,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HURT.
+Dialogue: 0,0:00:12.76,0:00:12.98,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT WAS
+Dialogue: 0,0:00:12.98,0:00:13.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}OUR SENIOR
+Dialogue: 0,0:00:13.34,0:00:14.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YEAR — OUR
+Dialogue: 0,0:00:14.08,0:00:14.66,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LAST DECEMBER
+Dialogue: 0,0:00:14.66,0:00:15.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}3RD TOGETHER.
+Dialogue: 0,0:00:15.58,0:00:15.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I THOUGHT
+Dialogue: 0,0:00:15.88,0:00:16.20,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THIS YEAR
+Dialogue: 0,0:00:16.20,0:00:16.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WAS FINALLY
+Dialogue: 0,0:00:16.70,0:00:17.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}OURS...
+Dialogue: 0,0:00:17.08,0:00:17.92,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}UNTIL CHLOE
+Dialogue: 0,0:00:17.92,0:00:18.48,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STOPPED HIM
+Dialogue: 0,0:00:18.48,0:00:18.92,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}RIGHT BESIDE
+Dialogue: 0,0:00:18.92,0:00:19.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE FIRE.
+Dialogue: 0,0:00:19.70,0:00:20.22,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LEO, I'M
+Dialogue: 0,0:00:20.22,0:00:20.52,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FREEZING...
+Dialogue: 0,0:00:21.14,0:00:21.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GIVE ME
+Dialogue: 0,0:00:21.34,0:00:21.76,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YOUR {\c&H0015CCFA&}SWEATER.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.06,0:00:22.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERYONE'S WATCHING.
+Dialogue: 0,0:00:23.26,0:00:23.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}MY CHEST
+Dialogue: 0,0:00:23.62,0:00:24.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TIGHTENED AS
+Dialogue: 0,0:00:24.10,0:00:24.60,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE BONFIRE
+Dialogue: 0,0:00:24.60,0:00:25.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CRACKLED AND
+Dialogue: 0,0:00:25.10,0:00:25.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE SUN
+Dialogue: 0,0:00:25.36,0:00:25.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}DIPPED LOW.
+Dialogue: 0,0:00:26.32,0:00:26.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LEO GLANCED
+Dialogue: 0,0:00:26.70,0:00:27.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BACK AT
+Dialogue: 0,0:00:27.06,0:00:27.76,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME, HESITATED...
+Dialogue: 0,0:00:27.76,0:00:28.58,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND HANDED
+Dialogue: 0,0:00:28.58,0:00:29.08,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HIS BURGUNDY
+Dialogue: 0,0:00:29.08,0:00:29.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}SWEATER{\c&H00FFFFFF&} TO
+Dialogue: 0,0:00:29.50,0:00:29.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HER.
+Dialogue: 0,0:00:30.32,0:00:30.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVERYONE AROUND
+Dialogue: 0,0:00:30.70,0:00:31.06,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE FIRE
+Dialogue: 0,0:00:31.06,0:00:31.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WENT DEAD
+Dialogue: 0,0:00:31.50,0:00:31.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SILENT.
+Dialogue: 0,0:00:32.34,0:00:32.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}INSTEAD OF
+Dialogue: 0,0:00:32.74,0:00:33.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}{\c&H0015CCFA&}GOLD,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.20,0:00:33.52,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT TURNED
+Dialogue: 0,0:00:33.52,0:00:34.00,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}COLD,
+Dialogue: 0,0:00:34.30,0:00:34.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LIFELESS {\c&H0015CCFA&}GREY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.62,0:00:36.14,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CHLOE SCREAMED
+Dialogue: 0,0:00:36.14,0:00:36.56,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN PURE
+Dialogue: 0,0:00:36.56,0:00:37.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}PANIC AND
+Dialogue: 0,0:00:37.04,0:00:37.50,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HUMILIATION,
+Dialogue: 0,0:00:37.96,0:00:38.18,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FLUNG IT
+Dialogue: 0,0:00:38.18,0:00:38.46,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}INTO THE
+Dialogue: 0,0:00:38.46,0:00:38.98,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SNOW, AND
+Dialogue: 0,0:00:38.98,0:00:39.46,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BACKED AWAY.
+Dialogue: 0,0:00:40.06,0:00:40.44,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}LEO DIDN'T
+Dialogue: 0,0:00:40.44,0:00:40.78,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVEN LOOK
+Dialogue: 0,0:00:40.78,0:00:41.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AT HER — HE
+Dialogue: 0,0:00:41.36,0:00:41.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SCOOPED IT
+Dialogue: 0,0:00:41.74,0:00:42.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}UP, RAN
+Dialogue: 0,0:00:42.26,0:00:42.74,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}STRAIGHT TO
+Dialogue: 0,0:00:42.74,0:00:43.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME, AND
+Dialogue: 0,0:00:43.26,0:00:43.60,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WRAPPED IT
+Dialogue: 0,0:00:43.60,0:00:43.96,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AROUND MY
+Dialogue: 0,0:00:43.96,0:00:44.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SHOULDERS.
+Dialogue: 0,0:00:44.76,0:00:45.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT EXPLODED
+Dialogue: 0,0:00:45.28,0:00:45.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN WARM,
+Dialogue: 0,0:00:46.00,0:00:46.88,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BLINDING {\c&H0015CCFA&}GOLD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.16,0:00:47.54,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SHE BET
+Dialogue: 0,0:00:47.54,0:00:47.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ME IT
+Dialogue: 0,0:00:47.90,0:00:48.42,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WOULDN'T GLOW
+Dialogue: 0,0:00:48.42,0:00:49.10,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FOR ANYONE.
+Dialogue: 0,0:00:49.66,0:00:50.04,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I ONLY
+Dialogue: 0,0:00:50.04,0:00:50.62,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EVER WANTED
+Dialogue: 0,0:00:50.62,0:00:50.90,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IT TO
+Dialogue: 0,0:00:50.90,0:00:51.40,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}GLOW FOR
+Dialogue: 0,0:00:51.40,0:00:51.70,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}YOU.
+Dialogue: 0,0:00:51.92,0:00:52.30,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}SNOW AND
+Dialogue: 0,0:00:52.30,0:00:52.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}EMBERS DRIFTED
+Dialogue: 0,0:00:52.82,0:00:53.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ALL AROUND
+Dialogue: 0,0:00:53.24,0:00:53.56,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}US AS
+Dialogue: 0,0:00:53.56,0:00:53.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}I LEANED
+Dialogue: 0,0:00:53.86,0:00:54.24,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}IN AND
+Dialogue: 0,0:00:54.24,0:00:54.56,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}KISSED HIS
+Dialogue: 0,0:00:54.56,0:00:54.86,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}CHEEK.
+Dialogue: 0,0:00:55.06,0:00:55.38,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HIS WHOLE
+Dialogue: 0,0:00:55.38,0:00:55.80,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}FACE TURNED
+Dialogue: 0,0:00:55.80,0:00:56.34,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BRIGHT RED,
+Dialogue: 0,0:00:56.34,0:00:56.76,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AND THE
+Dialogue: 0,0:00:56.76,0:00:57.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ENTIRE CROWD
+Dialogue: 0,0:00:57.36,0:00:57.66,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}AROUND THE
+Dialogue: 0,0:00:57.66,0:00:58.36,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}BONFIRE CHEERED.
+Dialogue: 0,0:00:58.90,0:00:59.26,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TURNS OUT...
+Dialogue: 0,0:00:59.52,0:00:59.84,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}THE {\c&H0015CCFA&}SWEATER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.84,0:01:00.48,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}ALWAYS KNOWS
+Dialogue: 0,0:01:00.48,0:01:00.82,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}WHO YOUR
+Dialogue: 0,0:01:00.82,0:01:01.28,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}HEART BELONGS
+Dialogue: 0,0:01:01.28,0:01:01.58,SafeCenterPop,,0,0,0,,{\fscx116\fscy116\t(0,80,\fscx100\fscy100)}TO.

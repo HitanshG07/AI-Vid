@@ -1,0 +1,15 @@
+{
+  "fps": 24,
+  "ranges": [
+    {
+      "speaker": "chloe",
+      "start_frame": 471,
+      "end_frame": 553
+    },
+    {
+      "speaker": "leo",
+      "start_frame": 1131,
+      "end_frame": 1238
+    }
+  ]
+}
