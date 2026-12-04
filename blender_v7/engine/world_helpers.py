@@ -511,9 +511,9 @@ def spawn_background_crowd(positions, hair_pool=(), out_dir=None, start=0, end=N
 # ---------------------------------------------------------------- V7.4 instanced particles (ONE object, Geometry Nodes)
 PARTICLE_LOOK = {   # mode: (prototype kind, colour, emission, fall studs/s, sway)
     "snow": ("ico", (0.96, 0.98, 1.0), 0.6, 0.9, 0.3),
-    "leaves": ("leaf", (0.95, 0.55, 0.15), 0.0, 0.7, 0.8),
+    "leaves": ("leaf", (1.0, 0.50, 0.08), 0.35, 0.7, 0.8),
     "embers": ("ico", (1.0, 0.45, 0.10), 6.0, -0.6, 0.3),     # embers rise
-    "petals": ("leaf", (1.0, 0.62, 0.78), 0.0, 0.5, 0.9),
+    "petals": ("leaf", (1.0, 0.55, 0.80), 0.35, 0.5, 0.9),
     "rain": ("streak", (0.75, 0.85, 1.0), 0.3, 9.0, 0.0),
 }
 
@@ -544,7 +544,10 @@ def _seg_dist(p, a, b):
     return (a + ab * t - p).length
 
 
-def drift_particles_fast(name, bounds, count=200, material=None, radius_range=(0.025, 0.048), cam_clearance=3.5,
+RADIUS_BY_MODE = {"leaves": (0.08, 0.13), "petals": (0.08, 0.13)}    # V7.4.1: readable on a phone; snow/embers stay tiny
+
+
+def drift_particles_fast(name, bounds, count=200, material=None, radius_range=None, cam_clearance=3.5,
                          mode="snow", freeze_at_frame=None, cams=None, seed=3):
     """ONE emitter object + ONE hidden prototype (Geometry Nodes Instance on Points), never `count` objects.
     bounds = ((xmin, ymin, zmin), (xmax, ymax, zmax)). The whole cloud drifts (keyed emitter offset, LINEAR) for the
@@ -554,6 +557,7 @@ def drift_particles_fast(name, bounds, count=200, material=None, radius_range=(0
     import random
     sc = bpy.context.scene
     kind, col, emit, fall, sway = PARTICLE_LOOK[mode]
+    radius_range = radius_range or RADIUS_BY_MODE.get(mode, (0.025, 0.048))
     rnd = random.Random(seed)
     dur = (sc.frame_end - sc.frame_start + 1) / sc.render.fps
     drift = Vector((sway * dur * 0.5, sway * dur * 0.3, -fall * dur))

@@ -14,8 +14,8 @@ MOODS = {
     "day_bright": (4.0, (1.0, 0.97, 0.92), (40, 0, 30), (0.55, 0.70, 1.0), 1.0),
     "night_horror": (0.4, (0.55, 0.65, 1.0), (60, 0, 200), (0.02, 0.03, 0.07), 0.25),
     "cozy_indoor": (1.2, (1.0, 0.78, 0.55), (50, 0, 60), (0.35, 0.25, 0.18), 0.5),
-    # V7.4: pure white sun + bright sky-blue fill = clean pale shadows (viral Roblox street look)
-    "sunny_vibrant": (4.2, (1.0, 1.0, 1.0), (42, 0, 35), (0.38, 0.72, 1.0), 1.15),
+    # V7.4: near-white warm sun + soft sky fill = clean bright shadows; the camera still sees a deep blue sky
+    "sunny_vibrant": (4.5, (1.0, 0.96, 0.90), (42, 0, 35), (0.60, 0.80, 1.0), 0.90),   # V7.4.1: warm skin in shade
     # V7.4: cool moonlight key over a deep royal-indigo sky (never muddy brown); pair with a warm rim light
     "magical_night": (1.1, (0.62, 0.72, 1.0), (55, 0, 210), (0.05, 0.06, 0.18), 0.45),
 }

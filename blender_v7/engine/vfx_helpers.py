@@ -256,7 +256,7 @@ def status_window(arm, title, lines, color="#4CC9F0", f0=0, f1=48, width=2.6, he
     panel = _link(bpy.data.objects.new(name, me))
     h, f = head_world(arm), forward(arm)
     right = Vector((f.y, -f.x, 0))
-    panel.location = h + f * 1.6 + right * side * 1.35 + Vector((0, 0, 0.1))
+    panel.location = h + f * 1.6 + right * side * 1.70 + Vector((0, 0, 0.1))   # clear of hair/ears
     cam = _active_cam(f0)                                              # readable side (-Y) faces the shot camera
     look = (cam.matrix_world.translation - panel.location) if cam else f
     panel.rotation_euler = (0, 0, math.atan2(look.x, -look.y))

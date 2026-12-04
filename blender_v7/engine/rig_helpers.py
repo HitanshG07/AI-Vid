@@ -692,6 +692,7 @@ def attach_hair_mesh(arm, hair_name, color_tint=None, inner_fill=False):
         add_inner_fill(ob, color=color_tint)
     if hair_name in OPEN_BACK:
         add_skull_cap(arm, ob, color_tint or _avg_hair_color(ob))
+        ob.visible_shadow = False            # thick long bangs would cast a hard dark bar across the forehead
     return ob
 
 
@@ -970,8 +971,8 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
 
     # --- Shirt PNG (585x559) ---
     sh = np.zeros((TH, TW, 4), dtype=np.float32)
-    for rect in TEMPLATE["torso"].values():
-        _fill(sh, *rect, p_col)
+    for x, y, w, h in TEMPLATE["torso"].values():          # 3 px bleed: no skin-coloured sliver at the waist seam
+        _fill(sh, x - 3, y - 3, w + 6, h + 6, p_col)
     for arm_key in ("right", "left"):
         for x, y, w, h in TEMPLATE[arm_key].values():
             if style in ("graphic_tee", "plain_tee", "polo", "band_tee"):       # short sleeves
@@ -1012,7 +1013,7 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
         _fill(pa, x, y + int(h * 0.85), w, int(h * 0.15), dark_leg)
     for arm_key in ("right", "left"):
         for x, y, w, h in TEMPLATE[arm_key].values():
-            _fill(pa, x, y, w, int(h * 0.86), leg_col)
+            _fill(pa, x - 3, y - 3, w + 6, int(h * 0.86) + 3, leg_col)
             _fill(pa, x + w // 2 - 1, y + 6, 2, int(h * 0.78), dark_leg)
             _fill(pa, x, y + int(h * 0.86), w, int(h * 0.14), (0.14, 0.14, 0.16, 1.0))
             _fill(pa, x, y + h - 6, w, 6, (0.88, 0.88, 0.90, 1.0))
