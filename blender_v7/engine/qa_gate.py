@@ -200,8 +200,14 @@ def check(step=1, frames=None, scene=None, occlusion=True):
             owner_of[c.name] = arm
     markers = sorted((m for m in sc.timeline_markers if m.camera), key=lambda m: m.frame)
     base = {arm: rest_baseline(arm) for arm in chars}
+
+    def _moves(a):
+        act = a.animation_data and a.animation_data.action
+        return bool(act and any(fc.data_path == "location" for fc in act.fcurves))
+    static_extra = {a for a in chars if a.name.startswith("Extra") and not _moves(a)}
     issues = []
-    for fr in (frames or range(sc.frame_start, sc.frame_end + 1, step)):
+    todo = list(frames or range(sc.frame_start, sc.frame_end + 1, step))
+    for fr in todo:
         sc.frame_set(fr)
         dg = bpy.context.evaluated_depsgraph_get()
         bodies = {arm: _parts(arm) for arm in chars}
@@ -228,7 +234,9 @@ def check(step=1, frames=None, scene=None, occlusion=True):
                 boxes[(arm, p)] = obb(pts_cache[(arm, p)], RIG_SHRINK, part_axes(arm, p))
         for i, a1 in enumerate(chars):
             for a2 in chars[i + 1:]:
-                reach = 14.0 * max(a1.scale.x, a2.scale.x)
+                if fr != todo[0] and a1 in static_extra and a2 in static_extra:
+                    continue                                   # V7.4.3: static extras can't start touching later
+                reach = 4.5 * max(a1.scale.x, a2.scale.x)      # V7.4.3: R6 rigs > 4.5 studs apart can't touch
                 if (a1.matrix_world.translation - a2.matrix_world.translation).length > reach:
                     continue
                 for p1 in bodies[a1]:

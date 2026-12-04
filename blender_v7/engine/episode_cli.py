@@ -62,17 +62,33 @@ def _blend(ep):
 def preview(ep, engine=None):
     blend = _blend(ep)
     qa = ep / "qa_stills"
-    lines = rh.run_gate(blend, qa)
+    gj = qa / "qa_gate.json"
+    if gj.exists() and gj.stat().st_mtime > blend.stat().st_mtime and json.loads(gj.read_text()).get("count") == 0:
+        lines = []
+        print("GATE skipped: qa_gate.json is clean and newer than scene.blend")
+    else:
+        lines = rh.run_gate(blend, qa, step=2)               # V7.4.3: preview gates every 2nd frame; final keeps step=1
     out = ep / "output"
     out.mkdir(exist_ok=True)
     mp4 = out / "preview.mp4"
     if mp4.exists():
         shutil.move(str(mp4), out / "preview_prev.mp4")      # never lose the previous preview
     secs = rh.render_preview(blend, mp4, engine)
+    _mux_preview(ep, mp4)
     sheet = rh.render_qa_stills(blend, None, qa)
     luma = rh.mean_luma(mp4, min(1.0, rh.probe(mp4)["dur"] / 2))
     print(f"PREVIEW {mp4} ({secs:.0f}s) luma={luma:.0f} gate=0 issues={len(lines)} sheet={sheet}")
     return mp4
+
+
+def _mux_preview(ep, mp4):
+    """V7.4.3: preview.mp4 at 540x960 with review_mix.wav (fallback voice.mp3) + burned subs.ass, for audio/caption audit."""
+    audio = next((p for p in (ep / "audio" / "review_mix.wav", ep / "audio" / "voice.mp3") if p.exists()), None)
+    vf = "scale=540:960" + (",subtitles=audio/subs.ass" if (ep / "audio" / "subs.ass").exists() else "")
+    tmp = mp4.with_name("_preview_mux.mp4")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4)] + (["-i", str(audio)] if audio else []) +           ["-map", "0:v"] + (["-map", "1:a", "-c:a", "aac", "-b:a", "128k", "-shortest"] if audio else []) +           ["-vf", vf, "-c:v", "libx264", "-crf", "24", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(tmp)]
+    subprocess.run(cmd, check=True, cwd=ep)                    # cwd=ep keeps the subtitles path free of 'C:' escaping
+    tmp.replace(mp4)
 
 
 def final(ep, engine=None, resume=False):

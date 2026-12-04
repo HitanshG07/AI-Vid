@@ -307,10 +307,33 @@ def shockwave_ring(loc, f0, f1, color="#FFD700", max_radius=8.0, name="Shockwave
     return ob
 
 
-def aura_glow(arm, f0, f1, color="#FFD700", thickness=0.09, strength=3.0):
-    """Inflated translucent glowing shell around every body part (copies follow the pose via their armature
+def _rim_material(name, color, strength):
+    """V7.4.3 silhouette-only glow: Layer Weight Facing -> fully transparent where the shell faces the camera,
+    bright emission only at grazing edges, so the clothes underneath keep their true colour."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    lw, ramp = nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeValToRGB")
+    em, tr = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix, out = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeOutputMaterial")
+    lw.inputs["Blend"].default_value = 0.5
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.55, 0.9
+    em.inputs["Color"].default_value = (*_hex(color), 1)
+    em.inputs["Strength"].default_value = strength
+    nt.links.new(lw.outputs["Facing"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    m.blend_method = "BLEND"
+    return m
+
+
+def aura_glow(arm, f0, f1, color="#FFD700", thickness=0.09, strength=5.0):
+    """Inflated glowing shell (V7.4.3: transparent centre, gold rim on the silhouette only) around every body part (copies follow the pose via their armature
     modifier + a Displace push). Visible only f0..f1, with a soft pulse."""
-    mat = _glow_material(f"{arm.name}_aura_mat", color, strength, transparency=0.78)
+    mat = _rim_material(f"{arm.name}_aura_mat", color, strength)
     out = []
     for p in body_parts(arm):
         if p.get("is_vfx") or "Hair" in p.name or "SkullCap" in p.name:
