@@ -45,3 +45,10 @@ stories/*/qa_stills/
 stories/*/scene.blend*
 stories/*/*.log
 blender_v7/tests/_smoke_v73/
+optix_cache/
+*_audit_pack.zip
+v73_engine_audit.zip
+_smoke_*.zip
+**/__pycache__/
+qa_stills/
+blender_v7/tests/_smoke_v74/

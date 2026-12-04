@@ -147,7 +147,7 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
 - **Voice and captions:**
   - `run_voice(ep, voice="fish_manual")` writes `audio/fish_inbox/chunk1.txt` and `chunk2.txt`. Drop `chunk1.mp3` and `chunk2.mp3` there, run it again, and it stitches them and aligns with Whisper.
   - `caption_mode="punchy_2word"` gives 2-word, 0.30 s cards (MarginV stays 560: 450 was tested and covered close-up mouths).
-- **Story rules** for the fast town-story format: `prompts/v72_story_rules.md`. The skill files are read-only, so it wasn't merged into them.
+- **Story rules:** superseded by `prompts/v74_story_rules.md`.
 
 ## V7.3 additions (2026-12-03)
 - **Render defaults:** `lighting_helpers.setup_scene()` defaults to Cycles OptiX (OptiX denoiser, static seed) with AgX - Punchy. It falls back to Eevee Next when no OptiX device exists (`engine="EEVEE"` opts in). `render_helpers` sets `OPTIX_CACHE_PATH=assets_cache/optix_cache`. The render worker keeps whatever engine the scene was saved with.
@@ -176,4 +176,45 @@ Whoever picks up an episode reads `PROJECT_RULES.md`, `RIG_FACTS.md` and that ep
   - `spawn_background_crowd`: distinct outfit styles, no `+` tee. Extras' faces may be blocked; the leads' faces stay gated.
   - `hair_chest_clear` nudges long front hair off the chest.
 - **Post-grade:** `render_helpers.vibrant_grade(mp4)` is for non-Punchy renders only.
-- **Story rules** for both formats (`short_dense` / `epic_story`): `prompts/v73_story_rules.md`.
+- **Story rules:** superseded by `prompts/v74_story_rules.md`.
+
+## V7.4 additions (2026-12-04)
+- **Story rules:** `prompts/v74_story_rules.md` is the ONLY story-rules file (`short_dense` default 28-38 s, `epic_cinema`, the 4 Laws).
+- **Episode runner (`engine/episode_cli.py`):** agents write only `story.yaml` + `01_world.py`, `02_cast.py`, `03_animate.py`.
+  - `python -m blender_v7.engine.episode_cli scaffold <id> <slug>`
+  - `... <ep> preview [--engine EEVEE]`: gate, preview, contact sheet, luma; keeps `preview_prev.mp4`.
+  - `... <ep> final [--resume]`: gate, 1080p, `check_cut_ghosts`, mix, verify.
+  - `... <ep> package`: `ep<ID>_audit_pack.zip` under 35 MB, never `.blend` or frames. Stills are dropped first, then the preview copy is re-encoded at crf 28.
+  - `... <ep> publish [--now]`: ledger row, `upload_queue --approve`, `thumbnail_ok`. Owner command only.
+- **Render speed:**
+  - `use_optix()` = persistent data, adaptive sampling 0.05, bounces 2/1/1/0/0 (transparent 4), no caustics, indirect clamp 3.
+  - Motion blur is off.
+  - `_bl_render` takes `skip_existing` (resume) and an `engine` override, wired to `render_final_and_composite(resume=, engine=)`.
+  - `check_cut_ghosts(frames, plan)` rejects black, corrupt or collapsed cut-start frames.
+- **Look:**
+  - `setup_scene(..., bloom=True, sat=1.18)` wires the compositor Glare (FOG_GLOW) -> Hue/Sat.
+  - New moods: `sunny_vibrant` and `magical_night`. `CAMERA_SKY` shows camera rays a deeper blue than the fill.
+  - The fill light sits 45 deg off-axis (`side_deg`).
+  - Toy-plastic shader: roughness 0.34, coat 0.2.
+  - `color_tint` recolours every hair slot uniformly. Open-back hairs (`OPEN_BACK`, e.g. `girl_long`) get `add_skull_cap`.
+- **Faces:**
+  - Eyes: `anime_normal`, `anime_happy`, `anime_closed`, `anime_terror`. Decal: `dread_shadow`.
+  - Expressions: `anime_neutral`, `anime_happy`, `anime_scared`, `anime_dread`, `anime_peaceful`. All old names are unchanged.
+- **Timing:**
+  - `pose(..., easing="BACK", anticipation=True)`. BACK goes on the key BEFORE the pose (a key's interpolation shapes the segment after it).
+  - Anticipation is a 3-frame, pitch-only counter-dip.
+  - Never BACK-ease into a contact pose.
+- **World:**
+  - `drift_particles_fast` builds ONE Geometry Nodes object plus a hidden prototype, keeps clear of every camera, and supports `freeze_at_frame`. Build it AFTER the cameras.
+  - `hide_inactive_zones` keys object `hide_render`; collection visibility can't be animated.
+  - `add_stylized_clouds`, `add_striped_awning`.
+- **VFX (`engine/vfx_helpers.py`):**
+  - Helpers: `floating_hearts`, `music_notes`, `shock_marks`, `sparkle_burst`, `god_ray_beam`, `status_window` (native FONT text that auto-fits and faces the shot camera), `shockwave_ring`, `aura_glow`, `rain_streaks_fast`, `wet_ground_material`.
+  - Everything is tagged `is_vfx`. `qa_gate` sees through it and never counts it as a body part, so check by eye that no VFX covers a face.
+- **Cameras:**
+  - Every move clamps to Z >= 0.4 (`CAM_MIN_Z`).
+  - New moves: `add_orbit`, `add_topdown`, `add_low_angle(side_deg=)`, `follow_actor_face`. All key only inside the shot.
+- **Audio:**
+  - `trim_dead_pauses` cuts gaps over 0.25 s and keeps sample rate and channels. It runs before alignment; `run_voice(trim_pauses=True)` does that for you.
+  - `voice="kokoro_rant"` = `asetrate*1.36, aresample, atempo 0.919`.
+  - `auto_layer_micro_sfx` + `mix_micro_sfx`: whoosh.wav at -18 dB on fast cuts, ding/chime on reveals.

@@ -5,6 +5,8 @@
   * rig-to-rig       any body part of one character inside another's (shrunk by 0.03; pairs > 14 studs apart skipped)
   * floor            lowest leg point below Z=-0.06 (sunk) or above Z=+0.35 while not allowed (floating)
   * face occlusion   for each shot, a visible head whose camera->head ray hits another character or a prop first
+                     (objects tagged ob["is_vfx"] = True, i.e. everything vfx_helpers makes, are seen through and
+                     never count as body parts)
 
 Boxes are oriented bounding boxes around each body part's evaluated (posed) vertices, aligned to the part's
 driving bone, tested with the separating-axis theorem. Exceptions (hugs, jumps, deliberate blocking) are stored on the scene by the episode:
@@ -59,7 +61,7 @@ def rigs(scene=None):
 def _parts(arm):
     found = {}
     for c in arm.children_recursive:
-        if c.type != "MESH" or c.hide_render:
+        if c.type != "MESH" or c.hide_render or c.get("is_vfx"):     # VFX (auras, beams, UI) are never body parts
             continue
         for p in PARTS:
             if p in c.name and p not in found and "Hair" not in c.name:
@@ -168,7 +170,17 @@ def _occlusion(sc, dg, frame, cam, bodies, owner_of):
             continue
         d = target - origin
         dist = d.length
-        hit, _, _, _, ob, _ = sc.ray_cast(dg, origin, d.normalized(), distance=dist - 0.65 * head.dimensions.z)
+        start, left = origin, dist - 0.65 * head.dimensions.z
+        hit, ob = False, None
+        for _ in range(8):                                     # see THROUGH vfx (is_vfx): glow/beams/UI never occlude
+            hit, loc, _, _, ob, _ = sc.ray_cast(dg, start, d.normalized(), distance=left)
+            if not (hit and ob is not None and ob.get("is_vfx")):
+                break
+            left -= (loc - start).length + 0.01
+            start = loc + d.normalized() * 0.01
+            hit, ob = False, None
+            if left <= 0:
+                break
         if hit and ob is not None:
             who = owner_of.get(ob.name)
             if who is arm:

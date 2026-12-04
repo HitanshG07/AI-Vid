@@ -40,6 +40,10 @@ def spawn_rig(name, kind="Blocky", location=(0, 0, 0), facing_deg=0.0):
         for s in o.material_slots:
             if s.material:
                 s.material = mats.setdefault(s.material.name, s.material.copy())
+    for m in mats.values():                  # V7.4 toy-plastic sheen on skin/body
+        b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+        if b:
+            toy_plastic(b)
     plant_on_ground(arm)
     return arm
 
@@ -427,12 +431,21 @@ def _template_uv(ob, region):
             uvl.data[li].uv = ((x + u * w) / TW, 1 - (y + v * h) / TH)
 
 
+TOY_ROUGHNESS, TOY_COAT = 0.34, 0.20      # V7.4: semi-gloss vinyl toy sheen (catches rim light; never chalky matte)
+
+
+def toy_plastic(bsdf):
+    bsdf.inputs["Roughness"].default_value = TOY_ROUGHNESS
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = TOY_COAT
+
+
 def _outfit_material(name, png, color):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.6
+    toy_plastic(bsdf)
     if not png:
         bsdf.inputs["Base Color"].default_value = (*color[:3], 1)
         return m
@@ -499,11 +512,34 @@ POSES = {
 }
 
 
-def pose(arm, frame, bones=None, preset=None, xy=None, interpolation="BEZIER"):
+def _bone_rot_at(arm, bone, frame):
+    act = arm.animation_data.action if arm.animation_data else None
+    path = f'pose.bones["{bone}"].rotation_euler'
+    out = []
+    for i in range(3):
+        fc = act.fcurves.find(path, index=i) if act else None
+        out.append(math.degrees(fc.evaluate(frame)) if fc else math.degrees(arm.pose.bones[bone].rotation_euler[i]))
+    return out
+
+
+def pose(arm, frame, bones=None, preset=None, xy=None, interpolation="BEZIER", easing=None, anticipation=False):
     """Key a pose at frame. bones={bone: (x,y,z) deg}; preset=POSES key; xy=(x,y) moves the rig
-    on the ground plane only — Z is never keyed, so feet stay planted at Z=0."""
+    on the ground plane only — Z is never keyed, so feet stay planted at Z=0.
+    V7.4: easing="BACK" = cartoon overshoot + settle on these keys; anticipation=True first keys a small counter-dip
+    (15 % the other way, X/pitch only) 3 frames earlier for any bone pitching > 20 deg. Don't BACK-ease INTO a
+    contact pose (arms resting at the sides): the overshoot pushes past it into the torso."""
     want = dict(POSES.get(preset, {}) if preset else {})
     want.update(bones or {})
+    if anticipation and frame >= 3:
+        dip = {}
+        for b, tgt in want.items():
+            if b in arm.pose.bones:
+                cur = _bone_rot_at(arm, b, frame - 3)
+                delta = [t - c for t, c in zip(tgt, cur)]
+                if abs(delta[0]) > 20:             # pitch-only dip: a sideways (Z) dip would swing arms into the torso
+                    dip[b] = (cur[0] - 0.15 * delta[0], cur[1], cur[2])
+        if dip:
+            pose(arm, frame - 3, bones=dip)
     for pb in arm.pose.bones:
         if pb.name in want or (preset and pb.name in {b for p in POSES.values() for b in p}):
             pb.rotation_mode = "XYZ"
@@ -513,10 +549,17 @@ def pose(arm, frame, bones=None, preset=None, xy=None, interpolation="BEZIER"):
         arm.location.x, arm.location.y = xy
         arm.keyframe_insert("location", index=0, frame=frame)
         arm.keyframe_insert("location", index=1, frame=frame)
+    keyed = {f'pose.bones["{n}"].rotation_euler' for n in want}
     for fc in (arm.animation_data.action.fcurves if arm.animation_data and arm.animation_data.action else []):
-        for k in fc.keyframe_points:
+        pts = sorted(fc.keyframe_points, key=lambda k: k.co.x)
+        for i, k in enumerate(pts):
             if int(round(k.co.x)) == frame:
                 k.interpolation = interpolation
+                # a key's interpolation shapes the segment AFTER it: BACK goes on the previous key so the move
+                # INTO this pose overshoots and settles (not the move out of it)
+                if easing == "BACK" and i > 0 and fc.data_path in keyed:
+                    prev = pts[i - 1]
+                    prev.interpolation, prev.easing, prev.back = "BACK", "EASE_OUT", 1.2
 
 
 # ---------------------------------------------------------------- 3D hair
@@ -575,7 +618,8 @@ def hair_file(name):
 
 
 def _tint_material(mat, tint):
-    """Local copy of a (linked) hair material with its base colour multiplied by tint."""
+    """Local copy of a (linked) hair material recoloured UNIFORMLY to tint: the texture only keeps a gentle
+    0.78-1.05 brightness variation (strand shading), so light/blonde inner streaks never survive a dark tint."""
     m = mat.copy() if mat else bpy.data.materials.new("HairTint")
     m.use_nodes = True
     nt = m.node_tree
@@ -583,14 +627,21 @@ def _tint_material(mat, tint):
     base = bsdf.inputs["Base Color"]
     rgba = (*tint[:3], 1.0)
     if base.is_linked:
+        src = base.links[0].from_socket
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        rng = nt.nodes.new("ShaderNodeMapRange")
+        rng.inputs["To Min"].default_value, rng.inputs["To Max"].default_value = 0.78, 1.05
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
         mix.inputs[0].default_value = 1.0
-        nt.links.new(base.links[0].from_socket, mix.inputs[6])
+        nt.links.new(src, bw.inputs[0])
+        nt.links.new(bw.outputs[0], rng.inputs["Value"])
+        nt.links.new(rng.outputs[0], mix.inputs[6])               # grey shading x tint = uniform colour
         mix.inputs[7].default_value = rgba
         nt.links.new(mix.outputs[2], base)
     else:
         base.default_value = rgba
+    m["hair_tint"] = list(tint[:3])
     return m
 
 
@@ -638,8 +689,55 @@ def attach_hair_mesh(arm, hair_name, color_tint=None, inner_fill=False):
     bpy.context.view_layer.update()
     ob.matrix_world = mw
     if inner_fill:
-        add_inner_fill(ob)
+        add_inner_fill(ob, color=color_tint)
+    if hair_name in OPEN_BACK:
+        add_skull_cap(arm, ob, color_tint or _avg_hair_color(ob))
     return ob
+
+
+OPEN_BACK = {"girl_long", "long_black", "ponytail_black_long", "pigtails_black", "y2k_ponytail_black"}
+
+
+def add_skull_cap(arm, hair_ob, color):
+    """Snug rounded hair-coloured dome over the top + back of the Head (open-back hairs show a bald gap otherwise).
+    UV sphere fitted to the head bounds x1.03, the face-front and below-ear verts removed, parented to the Head
+    bone. Never a floating box."""
+    import bmesh
+    hlo, hhi = _head_bounds(arm)
+    c, size = (hlo + hhi) / 2, hhi - hlo
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=0.5)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * size.x * 1.03, v.co.y * size.y * 1.03, v.co.z * size.z * 1.03))
+    kill = [v for v in bm.verts
+            if (v.co.y > 0.10 * size.y and v.co.z < 0.30 * size.z)    # face front below the hairline
+            or v.co.z < -0.30 * size.z]                               # below the ears / jaw
+    bmesh.ops.delete(bm, geom=kill, context="VERTS")
+    me = bpy.data.meshes.new(f"{arm.name}_SkullCap")
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    mat = bpy.data.materials.new(f"{arm.name}_SkullCapMat")
+    mat.use_nodes = True
+    b = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*color[:3], 1.0)
+    b.inputs["Roughness"].default_value = 0.6
+    me.materials.append(mat)
+    cap = bpy.data.objects.new(f"{arm.name}_SkullCap", me)
+    for col in arm.users_collection:
+        col.objects.link(cap)
+    cap.matrix_world = arm.matrix_world @ Matrix.Translation(c + Vector((0, -0.02 * size.y, 0.04 * size.z)))
+    bpy.context.view_layer.update()
+    mw = cap.matrix_world.copy()
+    if arm.data.bones.get("Head"):
+        cap.parent, cap.parent_type, cap.parent_bone = arm, "BONE", "Head"
+    else:
+        cap.parent = arm
+    bpy.context.view_layer.update()
+    cap.matrix_world = mw
+    cap.visible_shadow = False
+    return cap
 
 
 def _avg_hair_color(ob):
@@ -657,7 +755,7 @@ def _avg_hair_color(ob):
     return (0.29, 0.19, 0.13)                                        # warm brown fallback
 
 
-def add_inner_fill(hair_ob, shrink=0.965):
+def add_inner_fill(hair_ob, shrink=0.965, color=None):
     """Solid shell just inside the hair (same mesh, x0.965 about its centre, flat average hair colour) so
     gaps between strands show hair colour instead of bald scalp. Shares the (linked) mesh: no extra data."""
     me = hair_ob.data
@@ -672,7 +770,7 @@ def add_inner_fill(hair_ob, shrink=0.965):
     mat = bpy.data.materials.new(hair_ob.name + "_FillMat")
     mat.use_nodes = True
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Base Color"].default_value = (*_avg_hair_color(hair_ob), 1.0)
+    bsdf.inputs["Base Color"].default_value = (*(color[:3] if color else _avg_hair_color(hair_ob)), 1.0)
     bsdf.inputs["Roughness"].default_value = 0.8
     for slot in fill.material_slots:
         slot.link = "OBJECT"

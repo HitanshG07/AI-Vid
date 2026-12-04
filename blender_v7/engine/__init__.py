@@ -25,3 +25,11 @@ def assert_story_dir(episode_dir):
     if "episodes" in p.parts and p.name != "_template":
         raise RuntimeError(f"{p} is under blender_v7/episodes - move it to {ROOT / 'stories' / p.name} (owner rule)")
     return p
+
+
+# V7.4: engine.vfx_helpers (lazy: it needs bpy, and this package is also imported outside Blender)
+def __getattr__(name):
+    if name == "vfx_helpers":
+        from importlib import import_module
+        return import_module(".vfx_helpers", __name__)
+    raise AttributeError(name)

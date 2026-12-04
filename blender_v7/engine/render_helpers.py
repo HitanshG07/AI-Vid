@@ -74,10 +74,10 @@ def shot_plan(blend, out_dir):
     return json.loads((Path(out_dir) / "shot_plan.json").read_text())
 
 
-def render_preview(blend, out_mp4):
+def render_preview(blend, out_mp4, engine=None):
     t = time.time()
     with tempfile.TemporaryDirectory() as td:
-        _blender(blend, mode="anim", out=td, pct=PREVIEW_PCT, samples=PREVIEW_SAMPLES)
+        _blender(blend, mode="anim", out=td, pct=PREVIEW_PCT, samples=PREVIEW_SAMPLES, **({"engine": engine} if engine else {}))
         _encode(td, out_mp4, crf=26, preset="veryfast")
     return time.time() - t
 
@@ -161,8 +161,37 @@ def run_gate(blend, out_dir, step=1, occlusion=True):
     return lines
 
 
-def render_final_and_composite(blend, episode_dir, bgm_mood="mystery", thumb_at=None, keep_frames=False, gate=True):
-    """[QA gate: collisions/floor/face occlusion, refuses on any issue] -> 100% 1080x1920 24fps 16-sample PNG
+def check_cut_ghosts(frames_dir, plan):
+    """Flag cut-start frames that are missing, unreadable, black (mean luma < 3) or collapsed (< 25% of the previous
+    frame's luma) before the FFmpeg encode. plan = shot_plan() rows. Returns [(frame, problem)] ([] = clean)."""
+    from PIL import Image, ImageStat
+    d, bad = Path(frames_dir), []
+
+    def luma(fr):
+        return ImageStat.Stat(Image.open(d / f"f{fr:05d}.png").convert("L").resize((108, 192))).mean[0]
+    for s in plan:
+        fr = s["start"]
+        if not (d / f"f{fr:05d}.png").exists():
+            bad.append((fr, "missing"))
+            continue
+        try:
+            cur = luma(fr)
+        except OSError as e:
+            bad.append((fr, f"unreadable: {e}"))
+            continue
+        if cur < 3:
+            bad.append((fr, f"black (luma {cur:.1f})"))
+        elif fr > 0 and (d / f"f{fr - 1:05d}.png").exists():
+            prev = luma(fr - 1)
+            if prev > 20 and cur < 0.25 * prev:
+                bad.append((fr, f"luma collapse {prev:.0f} -> {cur:.0f}"))
+    return bad
+
+
+def render_final_and_composite(blend, episode_dir, bgm_mood="mystery", thumb_at=None, keep_frames=False, gate=True,
+                               resume=False, engine=None):
+    """resume=True keeps frames already on disk (crash-resume); engine="CYCLES"|"EEVEE" overrides the scene's.
+    [QA gate: collisions/floor/face occlusion, refuses on any issue] -> 100% 1080x1920 24fps 16-sample PNG
     frames -> raw mp4 -> finish_video (voice, ASS captions, BGM, SFX, overlays, progress bar) -> verify ->
     thumbnail -> purge frames."""
     ep = assert_story_dir(episode_dir)
@@ -172,8 +201,14 @@ def render_final_and_composite(blend, episode_dir, bgm_mood="mystery", thumb_at=
     frames = out / "frames"
     frames.mkdir(parents=True, exist_ok=True)
     t = time.time()
-    _blender(blend, mode="anim", out=str(frames), pct=100, samples=FINAL_SAMPLES)
+    extra = {"skip_existing": True} if resume else {}
+    if engine:
+        extra["engine"] = engine
+    _blender(blend, mode="anim", out=str(frames), pct=100, samples=FINAL_SAMPLES, **extra)
     render_s = time.time() - t
+    ghosts = check_cut_ghosts(frames, shot_plan(blend, ep / "qa_stills"))
+    if ghosts:
+        raise RuntimeError(f"bad cut-start frames (re-render with resume=True after deleting them): {ghosts}")
     raw = out / "raw.mp4"
     _encode(frames, raw, crf=14)
     final = out / f"final_{ep.name}.mp4"

@@ -23,6 +23,15 @@ FRAMING = {
 }
 
 
+CAM_MIN_Z = 0.4     # V7.4 global floor clamp: no camera ever dips under (or into) the floor
+
+
+def _clamp_floor(cam):
+    if cam.location.z < CAM_MIN_Z:
+        cam.location.z = CAM_MIN_Z
+    return cam
+
+
 def make_camera(name, lens=35):
     cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
     bpy.context.scene.collection.objects.link(cam)
@@ -65,6 +74,8 @@ def frame_shot(cam, rig, kind="medium", side_deg=None, dist_scale=None):
     look_at(cam, aim)
     if kind == "closeup":
         set_dof(cam, rig, 2.8)
+    _clamp_floor(cam)
+    look_at(cam, aim)
     return cam
 
 
@@ -85,6 +96,7 @@ def frame_group(cam, rigs, lens=28, margin=1.3, height=2.6, side_deg=0.0):
     aim = Vector((centre.x, centre.y, height))
     cam.location = aim + d * dist + Vector((0, 0, 0.6))
     look_at(cam, aim)
+    _clamp_floor(cam)
     return cam
 
 
@@ -188,6 +200,7 @@ def _span(f0, f1):
 
 def _key_loc(cam, frame, loc, interp="BEZIER"):
     cam.location = loc
+    _clamp_floor(cam)
     cam.keyframe_insert("location", frame=frame)
     for fc in cam.animation_data.action.fcurves:
         if fc.data_path == "location":
@@ -298,3 +311,85 @@ def shake_mad(cam, f0, f1):
     p = [_loc_at(cam, f) for f in range(f0, f1 + 1)]
     j = sorted(((p[i + 1] - p[i]) - (p[i] - p[i - 1])).length * 100 for i in range(1, len(p) - 1))
     return j[len(j) // 2] if j else 0.0
+
+
+# ---------------------------------------------------------------- V7.4 cinema moves (keys only inside the shot)
+def add_orbit(cam, target_loc, f0, f1, radius, height, start_deg=0.0, end_deg=180.0, step=4):
+    """Orbit around target_loc (radius, height above it) from start_deg to end_deg, keyed every `step` frames
+    strictly inside [f0 + 1, f1 - 1] so no key lands on a cut. Aim stays on the target."""
+    a, b = _span(f0, f1)
+    t = Vector(target_loc)
+    frames = list(range(a, b, step)) + [b]
+    for fr in frames:
+        u = (fr - a) / max(1, b - a)
+        ang = math.radians(start_deg + (end_deg - start_deg) * u)
+        _key_loc(cam, fr, t + Vector((math.sin(ang) * radius, -math.cos(ang) * radius, height)))
+        look_at(cam, t)
+        cam.keyframe_insert("rotation_euler", frame=fr)
+    _unwrap_rot(cam)
+    return cam
+
+
+def _unwrap_rot(cam):
+    """Keep keyed euler Z continuous (no 360 deg spin between keys)."""
+    fc = cam.animation_data.action.fcurves.find("rotation_euler", index=2)
+    if not fc:
+        return
+    prev = None
+    for k in sorted(fc.keyframe_points, key=lambda k: k.co.x):
+        if prev is not None:
+            while k.co.y - prev > math.pi:
+                k.co.y -= 2 * math.pi
+            while k.co.y - prev < -math.pi:
+                k.co.y += 2 * math.pi
+        prev = k.co.y
+    fc.update()
+
+
+def add_topdown(cam, target_loc, f0, f1, height=14.0, spin_deg=20.0):
+    """Straight-down overhead shot with a slow spin (map / trapped / time-stop beats)."""
+    a, b = _span(f0, f1)
+    t = Vector(target_loc)
+    for fr, deg in ((a, 0.0), (b, spin_deg)):
+        _key_loc(cam, fr, t + Vector((0, 0, height)))
+        cam.rotation_euler = (0.0, 0.0, math.radians(deg))
+        cam.keyframe_insert("rotation_euler", frame=fr)
+    return cam
+
+
+def add_low_angle(cam, rig, f0, f1, dist=6.0, rise=0.6, side_deg=0.0):
+    """Heroic/menacing low angle: camera near the floor (clamped >= 0.4) looking up at the head, slight rise.
+    side_deg swings it around the actor (use ~45-60 when another actor stands in front of them)."""
+    a, b = _span(f0, f1)
+    head = head_world(rig)
+    f, ang = forward(rig), math.radians(side_deg)
+    fwd = Vector((f.x * math.cos(ang) - f.y * math.sin(ang), f.x * math.sin(ang) + f.y * math.cos(ang), 0))
+    for fr, z in ((a, CAM_MIN_Z), (b, CAM_MIN_Z + rise)):
+        _key_loc(cam, fr, head + fwd * dist + Vector((0, 0, z - head.z)))
+        look_at(cam, head)
+        cam.keyframe_insert("rotation_euler", frame=fr)
+    cam.data.lens = 24
+    return cam
+
+
+def follow_actor_face(cam, arm, f0, f1, dist=7.5, side_deg=15.0, step=3, height=-0.5):
+    """Track the FRONT / 3-4 side of a moving or turning actor: every `step` frames the camera is re-placed off the
+    actor's current facing (+side_deg) and aimed at the head, so a turning face never leaves frame."""
+    sc = bpy.context.scene
+    a, b = _span(f0, f1)
+    frames = list(range(a, b, step)) + [b]
+    for fr in frames:
+        sc.frame_set(fr)
+        fwd, ang = forward(arm), math.radians(side_deg)
+        d = Vector((fwd.x * math.cos(ang) - fwd.y * math.sin(ang), fwd.x * math.sin(ang) + fwd.y * math.cos(ang), 0))
+        head = head_world(arm)
+        _key_loc(cam, fr, head + d * dist + Vector((0, 0, height)))
+        look_at(cam, head - Vector((0, 0, 0.6)))
+        cam.keyframe_insert("rotation_euler", frame=fr)
+    _unwrap_rot(cam)
+    return cam
+
+
+def min_cam_z(cam, f0, f1):
+    """Test helper: lowest keyed/evaluated camera Z over [f0, f1]."""
+    return min(_loc_at(cam, f).z for f in range(f0, f1 + 1))

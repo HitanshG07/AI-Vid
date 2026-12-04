@@ -506,3 +506,212 @@ def spawn_background_crowd(positions, hair_pool=(), out_dir=None, start=0, end=N
     from . import qa_gate
     qa_gate.allow("*: Extra*_rig face blocked by *")     # extras may pass behind the leads; leads' faces stay gated
     return rigs
+
+
+# ---------------------------------------------------------------- V7.4 instanced particles (ONE object, Geometry Nodes)
+PARTICLE_LOOK = {   # mode: (prototype kind, colour, emission, fall studs/s, sway)
+    "snow": ("ico", (0.96, 0.98, 1.0), 0.6, 0.9, 0.3),
+    "leaves": ("leaf", (0.95, 0.55, 0.15), 0.0, 0.7, 0.8),
+    "embers": ("ico", (1.0, 0.45, 0.10), 6.0, -0.6, 0.3),     # embers rise
+    "petals": ("leaf", (1.0, 0.62, 0.78), 0.0, 0.5, 0.9),
+    "rain": ("streak", (0.75, 0.85, 1.0), 0.3, 9.0, 0.0),
+}
+
+
+def _prototype(name, kind, mat):
+    me = bpy.data.meshes.new(name)
+    if kind == "ico":
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+        bm.to_mesh(me)
+        bm.free()
+    elif kind == "leaf":                                     # flat diamond leaf/petal, 2x1
+        me.from_pydata([(0, -1, 0), (0.5, 0, 0.05), (0, 1, 0), (-0.5, 0, 0.05)], [], [(0, 1, 2, 3)])
+    else:                                                    # thin vertical rain streak, 1 x 18 long
+        me.from_pydata([(-0.5, 0, -9), (0.5, 0, -9), (0.5, 0, 9), (-0.5, 0, 9)], [], [(0, 1, 2, 3)])
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.hide_render = ob.hide_viewport = True                 # only its instances render
+    ob.location = (0, 0, -500)
+    return ob
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+    return (a + ab * t - p).length
+
+
+def drift_particles_fast(name, bounds, count=200, material=None, radius_range=(0.025, 0.048), cam_clearance=3.5,
+                         mode="snow", freeze_at_frame=None, cams=None, seed=3):
+    """ONE emitter object + ONE hidden prototype (Geometry Nodes Instance on Points), never `count` objects.
+    bounds = ((xmin, ymin, zmin), (xmax, ymax, zmax)). The whole cloud drifts (keyed emitter offset, LINEAR) for the
+    scene length; any particle whose path passes within cam_clearance of a camera, or within 1.2 studs of a camera's
+    first 12 studs of view line, is dropped so nothing blocks a face. freeze_at_frame = anime time-stop.
+    mode: snow | leaves | embers | petals (| rain, used by vfx_helpers.rain_streaks_fast). Returns the emitter."""
+    import random
+    sc = bpy.context.scene
+    kind, col, emit, fall, sway = PARTICLE_LOOK[mode]
+    rnd = random.Random(seed)
+    dur = (sc.frame_end - sc.frame_start + 1) / sc.render.fps
+    drift = Vector((sway * dur * 0.5, sway * dur * 0.3, -fall * dur))
+    (x0, y0, z0), (x1, y1, z1) = bounds
+    lo_z, hi_z = (z0, z1 - drift.z) if drift.z < 0 else (z0 - drift.z, z1)   # pre-fill so the volume stays full
+    cams = cams if cams is not None else [o for o in sc.objects if o.type == "CAMERA"]
+    bpy.context.view_layer.update()
+    guards = []
+    for c in cams:
+        o = c.matrix_world.translation.copy()
+        fwd = (c.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+        guards.append((o, o + fwd * 12.0))
+    pts, tries = [], 0
+    while len(pts) < count and tries < count * 40:
+        tries += 1
+        p = Vector((rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(lo_z, hi_z)))
+        q = p + drift
+        if any(_seg_dist(o, p, q) < cam_clearance for o, _ in guards):
+            continue
+        if any(min(_seg_dist(p + drift * t, o, e) for t in (0, 0.25, 0.5, 0.75, 1)) < 1.2 for o, e in guards):
+            continue
+        pts.append(p)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(p) for p in pts], [], [])
+    emitter = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(emitter)
+    emitter["particle_points"] = len(pts)
+    mat = material or _mat(f"{name}_mat", col, emit=emit, rough=0.5)
+    proto = _prototype(f"{name}_proto", kind, mat)
+    # geometry nodes: points -> instance prototype, random rotation + radius
+    mod = emitter.modifiers.new("Instances", "NODES")
+    ng = bpy.data.node_groups.new(f"{name}_gn", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    n = ng.nodes
+    gi, go = n.new("NodeGroupInput"), n.new("NodeGroupOutput")
+    iop, info = n.new("GeometryNodeInstanceOnPoints"), n.new("GeometryNodeObjectInfo")
+    info.inputs["Object"].default_value = proto
+    rot = n.new("FunctionNodeRandomValue")
+    rot.data_type = "FLOAT_VECTOR"
+    rot.inputs["Max"].default_value = (6.283, 6.283, 6.283) if kind != "streak" else (0, 0, 0)
+    rot.inputs["Seed"].default_value = seed
+    scl = n.new("FunctionNodeRandomValue")
+    scl.data_type = "FLOAT"
+    scl.inputs[2].default_value, scl.inputs[3].default_value = radius_range      # Min, Max (float sockets)
+    scl.inputs["Seed"].default_value = seed + 1
+    ng.links.new(gi.outputs[0], iop.inputs["Points"])
+    ng.links.new(info.outputs["Geometry"], iop.inputs["Instance"])
+    ng.links.new(rot.outputs[0], iop.inputs["Rotation"])
+    ng.links.new(scl.outputs[1], iop.inputs["Scale"])
+    ng.links.new(iop.outputs[0], go.inputs[0])
+    mod.node_group = ng
+    # drift: two LINEAR keys on the emitter; freeze holds it mid-air
+    f0, f1 = sc.frame_start, sc.frame_end
+    emitter.location = (0, 0, 0)
+    emitter.keyframe_insert("location", frame=f0)
+    emitter.location = drift
+    emitter.keyframe_insert("location", frame=f1)
+    for fc in emitter.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
+    if freeze_at_frame is not None:
+        emitter.location = drift * ((freeze_at_frame - f0) / max(1, f1 - f0))
+        emitter.keyframe_insert("location", frame=freeze_at_frame)
+        emitter.keyframe_insert("location", frame=f1)
+        for fc in emitter.animation_data.action.fcurves:
+            for k in fc.keyframe_points:
+                k.interpolation = "LINEAR" if k.co.x < freeze_at_frame else "CONSTANT"
+    return emitter
+
+
+def particles_clear_of_cams(emitter, clearance=3.5, cams=None):
+    """Test helper: True when no particle comes within clearance of any camera over the drift."""
+    sc = bpy.context.scene
+    cams = cams if cams is not None else [o for o in sc.objects if o.type == "CAMERA"]
+    fc = {i: emitter.animation_data.action.fcurves.find("location", index=i) for i in range(3)}
+    for fr in range(sc.frame_start, sc.frame_end + 1, 4):
+        off = Vector(tuple(fc[i].evaluate(fr) for i in range(3)))
+        for v in emitter.data.vertices:
+            p = v.co + off
+            if any((c.matrix_world.translation - p).length < clearance for c in cams):
+                return False
+    return True
+
+
+def hide_inactive_zones(zone_collections, shot_zones):
+    """Per-shot zone culling. zone_collections = {"street": coll, ...}; shot_zones = [(f0, f1, "street" or
+    "street+shop"), ...]. Collection visibility can't be keyframed in Blender, so every object in each zone gets a
+    CONSTANT hide_render key at each shot start: off-screen rooms cost zero GPU rays."""
+    for f0, _f1, active in shot_zones:
+        on = set(active.split("+"))
+        for name, coll in zone_collections.items():
+            for ob in coll.all_objects:
+                ob.hide_render = name not in on
+                ob.keyframe_insert("hide_render", frame=f0)
+    for coll in zone_collections.values():
+        for ob in coll.all_objects:
+            for fc in ob.animation_data.action.fcurves:
+                if fc.data_path == "hide_render":
+                    for k in fc.keyframe_points:
+                        k.interpolation = "CONSTANT"
+
+
+# ---------------------------------------------------------------- V7.4 bright outdoor set helpers
+def _hex(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def add_stylized_clouds(bounds, count=8, seed=5, name="Clouds"):
+    """Fluffy bright-white stylised clouds: each = 4-6 joined icosphere puffs, flat-ish bottom, soft self-glow so they
+    stay white against a blue sky. bounds = ((xmin, ymin, z), (xmax, ymax, z2)). One object per cloud."""
+    import random
+
+    import bmesh
+    rnd = random.Random(seed)
+    (x0, y0, z0), (x1, y1, z1) = bounds
+    mat = _mat("CloudWhite", (1.0, 1.0, 1.0), emit=0.6, rough=0.9)
+    g = _group(name)
+    out = []
+    for i in range(count):
+        bm = bmesh.new()
+        for k in range(rnd.randint(4, 6)):
+            r = rnd.uniform(1.4, 2.6)
+            m = Matrix.Translation((k * 1.7 - 4 + rnd.uniform(-0.4, 0.4), rnd.uniform(-0.8, 0.8), rnd.uniform(0, 0.9)))
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r, matrix=m)
+        for v in bm.verts:                                   # flatten the underside like a cartoon cloud
+            v.co.z = max(v.co.z, -0.6)
+        me = bpy.data.meshes.new(f"{name}_{i}")
+        bm.to_mesh(me)
+        bm.free()
+        for poly in me.polygons:
+            poly.use_smooth = True
+        me.materials.append(mat)
+        ob = bpy.data.objects.new(f"{name}_{i}", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = (rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(z0, z1))
+        ob.scale = (rnd.uniform(0.9, 1.5),) * 3
+        ob.visible_shadow = False
+        ob.parent = g
+        out.append(ob)
+    return out
+
+
+def add_striped_awning(loc, width=5.0, color_a="#2EC4B6", color_b="#FFFFFF", depth=2.2, rot_z=0.0, stripes=None,
+                       name="Awning"):
+    """Crisp two-tone striped shop awning (sloped canopy + scalloped front valance). loc = wall-top centre;
+    the canopy sticks out along the local +Y (rot_z turns it)."""
+    import math
+    g = _group(name)
+    g.location, g.rotation_euler.z = loc, math.radians(rot_z)
+    n = stripes or max(4, round(width / 0.55))
+    ma, mb = _mat(f"Awn_{color_a}", _hex(color_a), rough=0.45), _mat(f"Awn_{color_b}", _hex(color_b), rough=0.45)
+    w = width / n
+    for i in range(n):
+        x = -width / 2 + (i + 0.5) * w
+        m = ma if i % 2 == 0 else mb
+        c = _box(f"{name}_s{i}", (x, depth / 2, -depth * 0.25), (w, depth * 1.03, 0.06), m, parent=g)
+        c.rotation_euler.x = math.radians(-26)
+        _box(f"{name}_v{i}", (x, depth * 0.95, -depth * 0.52), (w, 0.05, 0.42), m, parent=g)
+    return g

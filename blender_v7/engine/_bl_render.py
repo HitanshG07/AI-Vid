@@ -38,7 +38,10 @@ if args["mode"] == "gate":
 sc.render.resolution_percentage = args.get("pct", 100)
 sc.eevee.taa_render_samples = args.get("samples", 16)
 sc.cycles.samples = args.get("samples", 16)
-if sc.render.engine == "CYCLES":            # V7.3 scenes: keep Cycles, re-enable the OptiX GPU on this machine
+sc.render.use_motion_blur = False                  # never ghost-smear across hard cuts
+if args.get("engine") == "EEVEE":
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
+elif args.get("engine") == "CYCLES" or sc.render.engine == "CYCLES":            # V7.3 scenes: keep Cycles, re-enable the OptiX GPU on this machine
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from engine.lighting_helpers import use_optix
     if not use_optix(sc):
@@ -54,6 +57,14 @@ if args["mode"] == "frames":
     for fr in args["frames"]:
         sc.frame_set(fr)
         sc.render.filepath = os.path.join(args["out"], f"f{fr:05d}.png")
+        bpy.ops.render.render(write_still=True)
+elif args.get("skip_existing"):                    # crash-resume: render only frames missing on disk
+    for fr in range(args.get("start", sc.frame_start), args.get("end", sc.frame_end) + 1):
+        path = os.path.join(args["out"], f"f{fr:05d}.png")
+        if os.path.exists(path) and os.path.getsize(path) > 1024:
+            continue
+        sc.frame_set(fr)
+        sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
 else:
     sc.frame_start = args.get("start", sc.frame_start)

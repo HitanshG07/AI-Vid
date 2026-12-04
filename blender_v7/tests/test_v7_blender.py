@@ -11,6 +11,9 @@ V7.3: 14 engine (12 acting presets pass the gate, living camera never keys a cut
 lip-sync, 2D decals, ceiling/floor cover every frustum, hair chest nudge, crowd outfits unique)
 15 3 s smoke: Cycles OptiX + Punchy, 3 x 1.0 s living-camera cuts, crouch/cross-arms/look-at, 2-speaker lip-sync,
 crowd, gate 0, final render kept in tests/_smoke_v73/output/
+V7.4: 16 engine (Cycles RTX profile, compositor, 2-object particles, vfx, orbit + floor clamp, girl_long cap, BACK)
+17 tools (episode_cli package < 35 MB without .blend, trim_dead_pauses, rant filter)
+18 3 s sunny street smoke: load < 15 s, gate 0, final render + benchmark.json in tests/_smoke_v74/
 """
 import json
 import shutil
@@ -272,6 +275,87 @@ def t_v73_smoke(keep_dir):
     return run
 
 
+def t_v74_engine():
+    return _blender_check("v74_check.py", "V74_OK")
+
+
+def t_v74_tools():
+    """Plain-Python V7.4 checks: episode_cli package (no .blend, < 35 MB) + trim_dead_pauses keeps sr/channels."""
+    from engine import audio_bridge as ab, episode_cli as cli
+    with tempfile.TemporaryDirectory() as td:
+        ep = Path(td) / "998_pack_test"
+        for d in ("output", "qa_stills", "audio", "scripts", "output/frames"):
+            (ep / d).mkdir(parents=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=270x480:d=1", "-pix_fmt",
+                        "yuv420p", str(ep / "output" / "preview.mp4")], check=True)
+        for p in ("output/thumbnail.jpg", "qa_stills/contact_sheet.png", "qa_stills/shot01_mid.png"):
+            (ep / p).write_bytes(b"x" * 1000)
+        (ep / "qa_stills" / "qa_gate.json").write_text("{}")
+        (ep / "scripts" / "01_world.py").write_text("# stub")
+        (ep / "scene.blend").write_bytes(b"B" * 5000)
+        (ep / "scene.blend1").write_bytes(b"B" * 5000)
+        (ep / "output" / "frames" / "f00000.png").write_bytes(b"P" * 5000)
+        z, mb = cli.package(ep)
+        import zipfile
+        names = zipfile.ZipFile(z).namelist()
+        assert mb < 35 and "output/preview.mp4" in names and not any(n.endswith((".blend", ".blend1")) or "frames" in n
+                                                                      for n in names), names
+        # tiny limit -> stills dropped, then preview re-encoded (never dropped)
+        z2, mb2 = cli.package(ep, limit_mb=0.05)
+        assert "output/preview.mp4" in zipfile.ZipFile(z2).namelist()
+        # pause trimmer: tone / 1.2 s gap / tone -> gap trimmed, sample rate + channels unchanged
+        mp3 = Path(td) / "t.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=0.5",
+                        "-f", "lavfi", "-i", "sine=f=300:r=44100:d=1", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=1.2",
+                        "-f", "lavfi", "-i", "sine=f=500:r=44100:d=1", "-filter_complex", "[0][1][2][3]concat=n=4:v=0:a=1",
+                        "-ac", "1", "-c:a", "libmp3lame", str(mp3)], check=True)
+        sr0, ch0, d0 = ab._probe_audio(mp3)
+        _, removed = ab.trim_dead_pauses(mp3)
+        sr1, ch1, d1 = ab._probe_audio(mp3)
+        assert (sr1, ch1) == (sr0, ch0) and removed > 0.9 and 2.0 < d1 < 2.9, (removed, d1)
+        assert ab.rant_filter(44100) == "asetrate=59976,aresample=44100,atempo=0.919"
+        return f"package {mb:.2f} MB / tiny-limit {mb2:.3f} MB | trim removed {removed}s ({d0:.2f}->{d1:.2f}s)"
+
+
+def t_v74_smoke(keep_dir):
+    """3 s V7.4 street: load time + render time benchmark, gate 0, final render."""
+    def run():
+        ep = keep_dir
+        audio = ep / "audio"
+        audio.mkdir(parents=True, exist_ok=True)
+        src = V7.parent / "stories" / "011_never_answer_a_knock" / "audio"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src / "voice.mp3"), "-t", "3", "-ac", "2",
+                        str(audio / "voice.mp3")], check=True)
+        words = [w for w in json.loads((src / "words.json").read_text(encoding="utf-8")) if w["end"] <= 3.0]
+        (audio / "words.json").write_text(json.dumps(words))
+        sys.path.insert(0, str(V7.parent / "pipeline"))
+        import voice_subs
+        mw, mc, mcs, mv = voice_subs.CAPTION_MODES["punchy_2word"]
+        (audio / "subs.ass").write_text(voice_subs.build_ass(words, "SafeCenterPop", mw, mc, margin_v=mv or 560, min_card_sec=mcs),
+                                        encoding="utf-8")
+        from engine.lipsync_dsp import write_mouth_json
+        mj = write_mouth_json(ep, FPS)
+        blend = ep / "scene.blend"
+        r = subprocess.run([BLENDER_EXE, "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                            str(V7 / "tests" / "smoke_v74.py"), "--", str(blend), str(mj), str(ep / "work")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        assert r.returncode == 0 and "SMOKE74_OK" in r.stdout, (r.stdout + r.stderr)[-3000:]
+        gate_line = next(l for l in r.stdout.splitlines() if l.startswith("SMOKE74_GATE"))
+        assert gate_line.split()[1] == "0", gate_line
+        t = time.time()                                        # scene load benchmark: open scene.blend + eval frame 0
+        subprocess.run([BLENDER_EXE, "-b", str(blend), "--python-expr",
+                        "import bpy; bpy.context.scene.frame_set(0); bpy.context.evaluated_depsgraph_get()"],
+                       capture_output=True, check=True)
+        load_s = time.time() - t
+        assert load_s < 15, f"scene load {load_s:.1f}s"
+        rh.render_qa_stills(blend, None, ep / "qa_stills")
+        final, info = rh.render_final_and_composite(blend, ep)
+        assert (info["w"], info["h"]) == RES and abs(info["dur"] - 3.0) < 0.1, info
+        (ep / "benchmark.json").write_text(json.dumps({"scene_load_s": round(load_s, 1), **info}, indent=1))
+        return f"{gate_line} | load {load_s:.1f}s | render {info['render_seconds']}s | {final.name}"
+    return run
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="v7smoke_"))
     blend, qa, ep = tmp / "smoke.blend", tmp / "qa_stills", tmp / "ep_smoke"
@@ -292,6 +376,9 @@ def main():
     check("13 V7.2 smoke render", t_v72_smoke(smoke72))
     check("14 V7.3 engine (acting / living camera / lip-sync / sets)", t_v73_engine)
     check("15 V7.3 3s dynamic smoke render", t_v73_smoke(V7 / "tests" / "_smoke_v73"))
+    check("16 V7.4 engine (render profile / compositor / particles / vfx / cameras / hair / easing)", t_v74_engine)
+    check("17 V7.4 tools (episode_cli package, pause trimmer, rant filter)", t_v74_tools)
+    check("18 V7.4 3s street smoke render + load/render benchmark", t_v74_smoke(V7 / "tests" / "_smoke_v74"))
     ok = all(r[1] for r in results)
     print(f"\n{sum(r[1] for r in results)}/{len(results)} passed")
     if KEEP:
