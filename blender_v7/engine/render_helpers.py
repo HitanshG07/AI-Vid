@@ -25,9 +25,11 @@ VIBRANT_EQ = "eq=contrast=1.08:saturation=1.12"   # post-grade for Eevee/non-Pun
 
 def _blender(blend, **args):
     cmd = [BLENDER_EXE, "-b", str(blend), "--python-exit-code", "1", "--python", str(WORKER), "--", json.dumps(args)]
-    OPTIX_CACHE.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                       env={**os.environ, "OPTIX_CACHE_PATH": str(OPTIX_CACHE)})
+    env = dict(os.environ)
+    if args.get("engine") == "CYCLES":                          # V7.4.4: OptiX kernel cache only for opt-in Cycles
+        OPTIX_CACHE.mkdir(parents=True, exist_ok=True)
+        env["OPTIX_CACHE_PATH"] = str(OPTIX_CACHE)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if r.returncode != 0:
         raise RuntimeError(f"blender failed ({r.returncode}):\n{(r.stdout + r.stderr)[-3000:]}")
     return r
@@ -214,12 +216,26 @@ def render_final_and_composite(blend, episode_dir, bgm_mood="mystery", thumb_at=
     final = out / f"final_{ep.name}.mp4"
     audio = ep / "audio"
     dur = probe(raw)["dur"]
-    if (audio / "voice.mp3").exists():
+    thumb = out / "thumbnail.jpg"
+    keep_thumb = thumb.exists() and thumb.stat().st_size > 0      # V7.4.4: never clobber a story's 05_thumbnail render
+    if (audio / "review_mix.wav").exists():                       # V7.4.4: the story's own mix (voice+BGM+SFX) + its subs
+        vf = f"scale={RES[0]}:{RES[1]}" + (",subtitles=audio/subs.ass" if (audio / "subs.ass").exists() else "")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-i", str(audio / "review_mix.wav"),
+                        "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-crf", "16", "-preset", "slow",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)],
+                       check=True, cwd=ep)
+        if not keep_thumb:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.4:.2f}", "-i", str(raw),
+                            "-frames:v", "1", str(thumb)], check=True)
+    elif (audio / "voice.mp3").exists():
         beats = ep / "beats.json"
         _finish_video(raw, audio, final, beats if beats.exists() else None, bgm_mood,
                       thumb_at if thumb_at is not None else dur * 0.4, end=dur)
         if (audio / "thumbnail.jpg").exists():
-            shutil.move(str(audio / "thumbnail.jpg"), out / "thumbnail.jpg")
+            if keep_thumb:
+                (audio / "thumbnail.jpg").unlink()
+            else:
+                shutil.move(str(audio / "thumbnail.jpg"), thumb)
     else:
         shutil.copyfile(raw, final)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.4:.2f}", "-i", str(raw),

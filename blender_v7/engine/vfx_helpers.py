@@ -345,6 +345,9 @@ def aura_glow(arm, f0, f1, color="#FFD700", thickness=0.09, strength=5.0):
         _tag(ob)
         for slot in ob.material_slots:
             slot.link, slot.material = "OBJECT", mat
+        if ob.animation_data:                              # copied rig parts carry visibility drivers that beat keys
+            for dp in ("hide_render", "hide_viewport"):
+                ob.driver_remove(dp)
         d = ob.modifiers.new("AuraPush", "DISPLACE")
         d.strength, d.mid_level = thickness, 0.0
         for fr, hide in ((0, True), (f0, False), (f1, True)):

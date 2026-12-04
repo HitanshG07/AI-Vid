@@ -13,7 +13,7 @@ Every story and ALL its files live in `stories/<ID>_<slug>/`. Never create anyth
 After upload, run `cleanup_episode()`.
 
 ## Codex Pass-1 gates (blind spots seen in Episodes 012-017)
-Keep: upfront planning, Cycles OptiX, flicker checks, isolated `pack_dir` decals. Check these 5 on Pass 1:
+Keep: upfront planning, EEVEE Next default (AgX - Punchy + compositor bloom; `--engine CYCLES` opt-in), flicker checks, isolated `pack_dir` decals. Check these 5 on Pass 1:
 1. **No slow-mo voice:** never stretch Fish Audio with `atempo`; natural 1.00x beats a duration target (trim the script).
 2. **No flat textures:** no flat single-colour plastic outfits (585x559 templates via `make_outfit_textures`) and no
    untextured mud-brown ground; use the V7.4 toy-plastic shader + `sunny_vibrant`.

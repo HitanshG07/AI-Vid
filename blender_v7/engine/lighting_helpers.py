@@ -81,9 +81,9 @@ def setup_compositor(sc=None, bloom=True, sat=1.18):
     return nt
 
 
-def setup_scene(duration_sec, samples=16, name=None, engine="CYCLES", bloom=True, sat=1.18):
-    """1080x1920 @ 24 fps, frame 0 = 0.0 s. Default: Cycles OptiX (V7.4 fast stylised profile) + AgX - Punchy +
-    compositor bloom/saturation. engine="EEVEE" = Blender 4.2 EEVEE Next rush mode (same look + compositor)."""
+def setup_scene(duration_sec, samples=16, name=None, engine="EEVEE", bloom=True, sat=1.18):
+    """1080x1920 @ 24 fps, frame 0 = 0.0 s. V7.4.4 default: EEVEE Next + AgX - Punchy + compositor bloom/saturation.
+    engine="CYCLES" = opt-in Cycles OptiX (same look + compositor)."""
     sc = bpy.context.scene
     if name:
         sc.name = name

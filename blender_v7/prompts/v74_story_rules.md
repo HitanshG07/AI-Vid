@@ -27,7 +27,7 @@ Set `format:` in story.yaml. The channel's measured winners are Ep 015 (32 s, 76
 - **No synthetic noise:** never `rng.normal` noise or `hiss_crack`.
 
 ## Look, acting and camera (engine does most of it)
-- **Render:** `setup_scene()` gives Cycles OptiX with the fast stylised profile, AgX - Punchy, and compositor bloom + saturation 1.18. Use `engine="EEVEE"` for rush previews.
+- **Render:** `setup_scene()` and `episode_cli preview|final` default to EEVEE Next with AgX - Punchy and compositor bloom + saturation 1.18. Cycles OptiX is opt-in: `--engine CYCLES` (or `engine="CYCLES"`).
 - **Moods:** `sunny_vibrant` (clean white sun, deep camera sky) or `magical_night`. Never muddy brown.
 - **Particles:** use `drift_particles_fast` (ONE object), never per-flake objects.
 - **Acting:** use the V7.3 presets plus `pose(..., easing="BACK", anticipation=True)` on big beats. Never BACK-ease *into* a contact pose.

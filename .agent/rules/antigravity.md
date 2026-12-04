@@ -13,8 +13,8 @@ Check each one with numbers before showing any render:
    or a 6-frame `add_impact_bump`.
 4. **Poses and props:** no inverted-V A-pose (`REST_ARMS`); no character frozen for 2+ s; props are parented with
    `attach_prop`, never vanishing or teleporting.
-5. **Lighting:** no giant `size=10-14` washed-out bounce lights; use the `setup_scene()` defaults (Cycles OptiX, AgX - Punchy,
-   bloom) and `sunny_vibrant` / `magical_night`; indoors use `add_ceiling_lights`.
+5. **Lighting:** no giant `size=10-14` washed-out bounce lights; use the `setup_scene()` defaults (EEVEE Next, AgX - Punchy,
+   compositor bloom; `--engine CYCLES` is opt-in) and `sunny_vibrant` / `magical_night`; indoors use `add_ceiling_lights`.
 6. **Outfits:** no recycled hoodie or `+` cross shirt across the cast or crowd (`spawn_background_crowd` enforces this).
 7. **Tears and VFX:** no 3D tear blobs (`Prop_Tear`); use 2D `decal_schedule` + `apply_dialogue_lipsync(..., mood="sad")`.
    VFX are exempt from `qa_gate`, so check that no status window or beam covers a face.

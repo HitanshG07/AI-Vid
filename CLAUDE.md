@@ -1,6 +1,7 @@
 Read `CORE.md` and `config.yaml` before doing any work. Never read `docs/_archive/` or old story folders.
 
 ## Workflow: V7.4 Blender (Claude Code)
+Default engine: EEVEE Next (AgX - Punchy + compositor bloom); `--engine CYCLES` is opt-in.
 Engine rules: `blender_v7/PROJECT_RULES.md`. Story rules (the only file): `blender_v7/prompts/v74_story_rules.md`.
 1. Write `story.yaml` + `scripts/01_world.py`, `02_cast.py`, `03_animate.py`; voice via `engine.audio_bridge.run_voice` (Fish 1.00x).
 2. `python -m blender_v7.engine.episode_cli stories/<ID>_<slug> preview` -> inspect `qa_stills/contact_sheet.png` yourself,

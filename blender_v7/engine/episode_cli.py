@@ -197,7 +197,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="episode_cli")
     p.add_argument("episode_dir")
     p.add_argument("cmd", choices=("preview", "final", "package", "publish"))
-    p.add_argument("--engine", choices=("CYCLES", "EEVEE"))
+    p.add_argument("--engine", choices=("CYCLES", "EEVEE"), default="EEVEE")   # V7.4.4: EEVEE Next default, CYCLES opt-in
     p.add_argument("--resume", action="store_true")
     p.add_argument("--now", action="store_true")
     a = p.parse_args(argv)
