@@ -139,7 +139,7 @@ def _card(name, kind, color, size, loc, f0, f1, rise=0.6, delay=0, parent=None):
     return ob
 
 
-def _beside_head(arm, side=0.9, up=0.9):
+def _beside_head(arm, side=0.45, up=0.9):
     h, f = head_world(arm), forward(arm)
     right = Vector((f.y, -f.x, 0))
     return h + right * side + Vector((0, 0, up)) + f * 0.3
@@ -147,21 +147,21 @@ def _beside_head(arm, side=0.9, up=0.9):
 
 def floating_hearts(arm, f0, f1, color="#FF4F8B", count=3):
     """Little hearts pop beside the head and float up (crush / love beats)."""
-    return [_card(f"{arm.name}_heart{i}", "heart", color, 0.55 - 0.08 * i,
-                  _beside_head(arm, 0.7 + 0.35 * i, 0.6 + 0.3 * (i % 2)), f0, f1, rise=0.8, delay=i * 4, parent=arm)
+    return [_card(f"{arm.name}_heart{i}", "heart", color, 0.45 - 0.06 * i,       # hug the crown: stays in 9:16 close-ups
+                  _beside_head(arm, 0.30 + 0.22 * i, 0.85 + 0.25 * (i % 2)), f0, f1, rise=0.5, delay=i * 4, parent=arm)
             for i in range(count)]
 
 
 def music_notes(arm, f0, f1, color="#3A86FF", count=2):
     """Music notes bob up beside the head (humming / happy / dancing)."""
-    return [_card(f"{arm.name}_note{i}", "note", color, 0.5, _beside_head(arm, -0.8 - 0.4 * i, 0.5 + 0.35 * i),
+    return [_card(f"{arm.name}_note{i}", "note", color, 0.42, _beside_head(arm, -0.32 - 0.22 * i, 0.85 + 0.25 * i),
                   f0, f1, rise=0.7, delay=i * 5, parent=arm) for i in range(count)]
 
 
 def shock_marks(arm, f0, f1, kind="!", color=None):
     """Big '!' (shock) or '?' (confusion) pops above the head with a BACK overshoot."""
     color = color or ("#FF3B30" if kind == "!" else "#FFD60A")
-    return _card(f"{arm.name}_mark", kind, color, 0.8, _beside_head(arm, 0.55, 1.25), f0, f1, rise=0.15, parent=arm)
+    return _card(f"{arm.name}_mark", kind, color, 0.62, _beside_head(arm, 0.25, 1.15), f0, f1, rise=0.12, parent=arm)
 
 
 def sparkle_burst(loc, f0, f1, color="#FFD700", count=6, radius=1.4):

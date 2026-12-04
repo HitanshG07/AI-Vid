@@ -701,7 +701,7 @@ OPEN_BACK = {"girl_long", "long_black", "ponytail_black_long", "pigtails_black",
 
 def add_skull_cap(arm, hair_ob, color):
     """Snug rounded hair-coloured dome over the top + back of the Head (open-back hairs show a bald gap otherwise).
-    UV sphere fitted to the head bounds x1.03, the face-front and below-ear verts removed, parented to the Head
+    UV sphere fitted to the head bounds x1.05, the face-front and below-ear verts removed, parented to the Head
     bone. Never a floating box."""
     import bmesh
     hlo, hhi = _head_bounds(arm)
@@ -709,7 +709,7 @@ def add_skull_cap(arm, hair_ob, color):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=0.5)
     for v in bm.verts:
-        v.co = Vector((v.co.x * size.x * 1.03, v.co.y * size.y * 1.03, v.co.z * size.z * 1.03))
+        v.co = Vector((v.co.x * size.x * 1.05, v.co.y * size.y * 1.05, v.co.z * size.z * 1.05))
     kill = [v for v in bm.verts
             if (v.co.y > 0.10 * size.y and v.co.z < 0.30 * size.z)    # face front below the hairline
             or v.co.z < -0.30 * size.z]                               # below the ears / jaw
@@ -1485,28 +1485,42 @@ def apply_dialogue_lipsync(cast, mouth_json, speaker_ranges, mood=None, fps=24):
     return out
 
 
-def hair_chest_clear(arm, hair_ob, margin=0.05, step=0.04, max_push=0.6):
-    """Long front hair (girl_long...) must not pass through the chest: nudge it forward off the torso until no hair
-    vertex sits inside the chest slab. Returns the push in studs (0 = already clear)."""
+def hair_chest_clear(arm, hair_ob, margin=0.06, max_push=0.6, falloff=0.9):
+    """Long front hair (girl_long...) must not pass through the chest. VERTEX-level: the crown/top/back stay anchored
+    on the head; only the hanging FRONT strands below the jaw are pushed forward along the rig's forward axis, eased
+    in over `falloff` studs below the jawline. The mesh is made local first (catalog hair is linked).
+    Returns the push in studs (0 = already clear)."""
     bpy.context.view_layer.update()
     torso = part(arm, "Torso")
     inv = arm.matrix_world.inverted()
-    pts = [inv @ torso.matrix_world @ Vector(c) for c in torso.bound_box]
-    front, back = max(p.y for p in pts), min(p.y for p in pts)
-    top, half_w = max(p.z for p in pts), max(abs(p.x) for p in pts)
-
-    def clipping():
-        e = hair_ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
-        me = e.to_mesh()
-        n = 0
-        for v in me.vertices:
-            p = inv @ e.matrix_world @ v.co
-            n += p.z < top - 0.1 and back < p.y < front + margin and abs(p.x) < half_w
-        e.to_mesh_clear()
-        return n
-    pushed = 0.0
-    while pushed < max_push and clipping():
-        hair_ob.matrix_world.translation += arm.matrix_world.to_3x3() @ Vector((0, step, 0))
-        pushed += step
-        bpy.context.view_layer.update()
-    return round(pushed, 3)
+    tp = [inv @ torso.matrix_world @ Vector(c) for c in torso.bound_box]
+    front, back = max(p.y for p in tp), min(p.y for p in tp)
+    half_w = max(abs(p.x) for p in tp)
+    hlo, _ = _head_bounds(arm)
+    jaw = hlo.z                                                      # head bottom: everything above stays put
+    to_rig = inv @ hair_ob.matrix_world
+    me = hair_ob.data
+    pts = [to_rig @ v.co for v in me.vertices]
+    need = 0.0
+    for p in pts:
+        if p.z < jaw and abs(p.x) < half_w and back < p.y < front + margin:
+            need = max(need, front + margin - p.y)
+    if need <= 0:
+        return 0.0
+    need = min(need, max_push)
+    if me.library:                                                   # linked catalog mesh -> local copy we may edit
+        me = me.copy()
+        hair_ob.data = me
+        for c in hair_ob.children:
+            if c.name.endswith("_Fill"):
+                c.data = me
+    back_to_mesh = to_rig.inverted().to_3x3()
+    mid_y = (front + back) / 2
+    for v, p in zip(me.vertices, pts):
+        if p.z >= jaw or p.y < mid_y:                                # crown/back/top untouched
+            continue
+        w = min(1.0, (jaw - p.z) / falloff)
+        w = w * w * (3 - 2 * w)                                      # smoothstep from the jawline down
+        v.co += back_to_mesh @ Vector((0.0, need * w, 0.0))
+    me.update()
+    return round(need, 3)

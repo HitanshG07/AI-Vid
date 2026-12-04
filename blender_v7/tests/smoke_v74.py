@@ -42,7 +42,7 @@ for a, style, col, hair, tint in ((mia, "band_tee", (0.95, 0.35, 0.55), "girl_lo
     rig.apply_outfit_template(a, sh, pa)
     h = rig.attach_hair(a, hair, color_tint=tint, inner_fill=True)
     if hair == "girl_long":
-        rig.hair_chest_clear(a, h)
+        print("SMOKE74_HAIR_PUSH", rig.hair_chest_clear(a, h))
     rig.layered_face(a, "anime_neutral" if a is mia else "neutral")
     lit.attach_character_fill_light(a)
     lit.attach_rim_light(a, color=(1.0, 0.85, 0.65))
@@ -75,7 +75,7 @@ cam.cut_to(c3, 48)
 cam.assert_no_key_on_cuts()
 
 # --- VFX + leaves (built after cameras so particles keep clear of every lens)
-vfx.god_ray_beam((-6, -4, 24), (-2.5, 0.4, 0.2), radius_top=0.8, radius_bot=2.6, strength=0.35)
+vfx.god_ray_beam((-6, -4, 24), (-2.5, 0.4, 6.2), radius_top=0.8, radius_bot=2.2, strength=0.35)   # ends above her head
 vfx.floating_hearts(mia, 30, 70)
 vfx.status_window(leo, "Quest Unlocked", ["Find the lost kitten", "Reward: 50 Robux"], f0=50, f1=71, side=-1.0, width=2.2, height=1.4)
 world.drift_particles_fast("Leaves", ((-14, -9, 0.4), (14, 14, 13)), count=320, mode="leaves")

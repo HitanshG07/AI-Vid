@@ -67,6 +67,16 @@ assert gap < 0.15 * max(size), gap
 assert max(p.y for p in pts if p.z < c0.z + 0.25 * size.z) < c0.y + 0.15 * size.y     # never over the face
 assert rig.hair_blocks_face(a, hair) == 0 and cap.parent_bone == "Head"
 report["cap_gap"] = round(gap, 3)
+# V7.4.2: chest clearance moves ONLY hanging front strands; crown/back/top vertices stay anchored on the head
+to_rig = inv @ hair.matrix_world
+jaw = hlo.z
+before = [(to_rig @ v.co).copy() for v in hair.data.vertices]
+push = rig.hair_chest_clear(a, hair)
+after = [to_rig @ v.co for v in hair.data.vertices]
+assert all((b_ - a_).length < 1e-6 for b_, a_ in zip(before, after) if b_.z >= jaw), "crown moved"
+moved = sum(1 for b_, a_ in zip(before, after) if (b_ - a_).length > 1e-6)
+assert (push == 0 and moved == 0) or (push > 0 and moved > 0), (push, moved)
+report["hair_push"], report["hair_moved_verts"] = push, moved
 
 # 5. BACK easing + anticipation
 rig.pose(a, 10, bones=rig.REST_ARMS)

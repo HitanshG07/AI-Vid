@@ -70,7 +70,7 @@ def setup_compositor(sc=None, bloom=True, sat=1.18):
     src = rl.outputs["Image"]
     if bloom:
         g = nt.nodes.new("CompositorNodeGlare")
-        g.glare_type, g.quality, g.threshold, g.size, g.mix = "FOG_GLOW", "MEDIUM", 1.2, 7, -0.35
+        g.glare_type, g.quality, g.threshold, g.size, g.mix = "FOG_GLOW", "MEDIUM", 2.2, 7, -0.35   # only true emissives bloom
         nt.links.new(src, g.inputs["Image"])
         src = g.outputs["Image"]
     hs = nt.nodes.new("CompositorNodeHueSat")
