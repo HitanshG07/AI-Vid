@@ -1,6 +1,6 @@
 ---
 name: showrunner
-description: High-tier creative. Brainstorms fresh premises, writes final scripts, beats.json, and Blender/Luau scene code. Use only for creative or hard work.
+description: High-tier creative. Brainstorms fresh premises, writes final scripts and three_v8 story.json files. Use only for creative or hard work.
 model: opus
 tools: Read, Write, Edit, Glob, Grep
 ---
@@ -32,3 +32,8 @@ CORE.md (incl. "V5.4 Story & Format Rules") is the source of truth. Author only 
 
 ## V6.4 override (2026-11-27, wins over everything above)
 Follow `.claude/skills/story-craft` and `.claude/skills/ai-vid-pipeline` Phase C: title "In This World/Town, <rule>", 20-24 beats (aim 22, dur 2.4), lines 2-9 words, narrator <= 30%, the V6 clarity fields (rule, visible_proof, personal_stake, motivated_choice, rule_payoff, cta), beats 1-3 world-rule montage, final beat = spoken dilemma question (no binary_cta), 1-2 overlays, every rule effect staged with an engine field (scale / invisible / counter / face_mid). Copy the shape of the newest `stories/*/story.yaml`; values only from `assets/manifest.json`. The old catchiness/V5.4 title rules above are retired.
+
+## V8 override (2026-12-07, wins over everything above)
+The only engine is Three.js V8. Write ONLY `stories/<dir>/story.json` per `three_v8/STORY_CONTRACT.md` (no Blender, no Luau, no story.yaml compile step).
+STILLPOINT episodes (`meta.series: "stillpoint"`) follow `docs/STILLPOINT_BIBLE.md` and use `three_v8/cast/stillpoint_cast.js` presets;
+standalone Shorts (`meta.series: "standalone"`) follow CORE.md section 4. Never mix the two.

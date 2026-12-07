@@ -21,3 +21,12 @@ A story is ONE JSON file validated by `story.schema.json`. No coordinates, no co
 - Poses: idle talk shock_recoil stunned rescue_lunge pull_back warm_embrace hero_powerup cheer point sad film_phone stumble.
 - Faces: neutral happy laugh sad angry smug sneer shock terror determined awe cheer closed_smile worried.
 - Gates that must be 0 before a full render: OBB collisions, framing errors (edges, sliced extras, own-arm lower third, face occlusion, walking away from camera, OTS shoulder > 25 %, HUD overlaps). Pacing warnings (> 2.5 s static hold) should be fixed.
+
+## STILLPOINT + dual-aspect additions (all optional; standalone stories are unchanged)
+- **meta**: `series` (standalone | stillpoint), `aspect` (9:16 default | 16:9 -> 2560x1440), `highlight_words` (gold caption words), `publish` {description, tags, playlist_name}.
+- **cast**: `preset` (kova_age11, rory_age11, maren_age16, pier9_monument, dockworker_a, dockworker_b) fills missing fields; extras `slateSegments`
+  (left_hand, left_forearm, left_arm, right_hand, knuckles), `hairStreak` {color}, `hat: crimson_beanie` (replaces hair), `bangs`, `accessories`
+  (red_cord_pin, brass_clamp_brace, white_gloves, guild_badge), `monument` (cracked basalt statue + master pin), `skin`.
+- **shots**: set `oakhaven_market_pier` (moods `harbor_overcast` default, `harbor_golden`); `held_props`: `[{id, prop cargo_crate_400lb|brass_tug_toy|still_pin,
+  mark, start_y, drop_at, drop_dur?, hold_at?, hold_y?, wireframe_color?}]` (cubicIn fall to the deck, locks with an amber rim at `hold_at`);
+  `vfx_3d` `chime_ring` (`target` = held_prop id or actor) and `monument_eyes_glow` (`target` monument rig, `intensity` 0-1, `on: false` to dim).

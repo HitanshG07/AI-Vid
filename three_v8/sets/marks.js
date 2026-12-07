@@ -38,4 +38,16 @@ export const PINECREST_PARK_MARKS = {
   treeline_left: { x: -9.0, z: -4.0, facing: 0.5 }, treeline_right: { x: 9.2, z: -4.2, facing: -0.5 },
 };
 
-export const MARKS = { town_street: TOWN_STREET_MARKS, school_campus: SCHOOL_CAMPUS_MARKS, pinecrest_park: PINECREST_PARK_MARKS };
+// Oakhaven Zone 1: Market Pier (z > -12) + Pier 9 Monument Plaza (far end, z < -14). Deck is flat at y = 0.
+export const OAKHAVEN_MARKET_PIER_MARKS = {
+  pier_front: { x: 0, z: 7.0, facing: 0 }, pier_left: { x: -5.2, z: 3.4, facing: 0.5 }, pier_right: { x: 5.6, z: 4.2, facing: -0.5 },
+  stall_1: { x: -8.4, z: 4.0, facing: 0.8 }, stall_2: { x: -8.4, z: -2.0, facing: 0.8 }, stall_3: { x: -8.4, z: -8.0, facing: 0.8 },
+  drop_zone: { x: 4.0, z: -2.0, facing: 0 }, drop_zone_edge: { x: 4.0, z: 2.2, facing: Math.PI }, toy_spot: { x: 4.6, z: -1.0, facing: 0 },
+  kova_slide: { x: 0.6, z: 0.4, facing: 0.9 }, crane_base: { x: 10.0, z: -5.0, facing: -0.6 }, run_in: { x: -3.0, z: 10.0, facing: Math.PI },
+  maren_stop: { x: -0.8, z: 2.4, facing: 0.6 }, pier_look: { x: -1.0, z: -8.0, facing: Math.PI },
+  plaza_front: { x: 0, z: -16.0, facing: Math.PI }, plaza_left: { x: -3.6, z: -18.0, facing: 2.6 }, plaza_right: { x: 3.6, z: -18.0, facing: -2.6 },
+  pier9_monument: { x: 0, z: -23.0, facing: 0 },
+};
+
+export const MARKS = { town_street: TOWN_STREET_MARKS, school_campus: SCHOOL_CAMPUS_MARKS, pinecrest_park: PINECREST_PARK_MARKS,
+  oakhaven_market_pier: OAKHAVEN_MARKET_PIER_MARKS };

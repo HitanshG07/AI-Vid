@@ -3,11 +3,13 @@
 import { EXPRESSIONS, SHOT_TYPES_WITH_RIM, WALK_SPEED, RUN_SPEED, SET_DEFAULT_MOOD } from './vocab.js';
 import { MARKS, SCHOOL_ZONES } from '../sets/marks.js';
 import { contactAllowed } from './qa_bench.js';
+import { resolveCast } from '../cast/stillpoint_cast.js';
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
 const lerpAng = (a, b, k) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * k; };
 const scaleP = (p, w) => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, typeof v === 'number' ? v * w : v]));
+const cubicIn = (x) => { x = clamp01(x); return x * x * x; };
 const DEFAULT_DUR = { rule_card: 2.2, impact_lines: 0.5, comic_accent: 1.3, vignette_pulse: 1.6, gold_flash: 0.7 };
 const HUD_DEFAULT = { wide: 'all', two_shot: 'all', low_angle: 'all', tracking: 'featured', medium: 'featured', closeup: 'featured', ots_left: 'speaker', ots_right: 'speaker' };
 
@@ -24,7 +26,8 @@ export function compileStory(story, api, audio = {}) {
     f0 += n; return out;
   });
   const frames = f0;
-  const rigs = api.makeCast(story.cast), cast = Object.values(rigs);
+  const castDefs = Object.fromEntries(Object.entries(story.cast).map(([n, d]) => [n, resolveCast(d)]));
+  const rigs = api.makeCast(castDefs), cast = Object.values(rigs);
   const ls = audio.lipsync;
   // ---------------------------------------------------------------- persistent state: counters + aura (absolute time)
   const cEvents = {}, auraEv = [];
@@ -33,7 +36,7 @@ export function compileStory(story, api, audio = {}) {
     (s.vfx_3d || []).forEach((v) => auraEv.push({ ...v, T: s.t0 + v.at }));
   });
   const unit = story.meta.counter_unit || 'none';
-  const counters = Object.fromEntries(Object.entries(story.cast).filter(([n, d]) => d.counter !== undefined || cEvents[n])
+  const counters = Object.fromEntries(Object.entries(castDefs).filter(([n, d]) => d.counter !== undefined || cEvents[n])
     .map(([n, d]) => [n, { c: api.counter(rigs[n], unit), init: d.counter ?? 0, ev: (cEvents[n] || []).sort((a, b) => a.T - b.T) }]));
   const auras = {}, orbEv = [];
   for (const v of auraEv) {
@@ -41,6 +44,16 @@ export function compileStory(story, api, audio = {}) {
     else if (v.type === 'heart_transfer') orbEv.push(v);
   }
   const heartOrb = orbEv.length ? api.heartOrb() : null;
+  // STILLPOINT: held props (one instance per id, shared across shots), chime rings, monument eye ramps
+  const held = {};
+  shots.forEach((s) => (s.held_props || []).forEach((h) => { held[h.id] ||= api.heldProp(h.prop, h.wireframe_color); }));
+  const chimeEv = auraEv.filter((v) => v.type === 'chime_ring'), eyeEv = auraEv.filter((v) => v.type === 'monument_eyes_glow');
+  const chime = chimeEv.length ? api.chimeRing() : null;
+  function heldY(h, lt) {
+    const fall = (t) => h.start_y * (1 - cubicIn((t - h.drop_at) / (h.drop_dur || 0.6)));   // lands on the deck (y 0)
+    if (h.hold_at !== undefined && lt >= h.hold_at) return { y: h.hold_y ?? fall(h.hold_at), held: true };
+    return { y: lt < h.drop_at ? h.start_y : fall(lt), held: false };
+  }
   const phones = {};
   const sfx = shots.flatMap((s) => (s.sfx || []).map((x) => ({ file: x.file, frame: s.f0 + Math.round(x.at * fps), gain: x.gain ?? 1 })));
 
@@ -115,7 +128,7 @@ export function compileStory(story, api, audio = {}) {
   }
 
   // ---------------------------------------------------------------- camera solver
-  const HF = (fov) => Math.tan((fov * Math.PI) / 360) * (9 / 16);       // tan(horizontal half-FOV) for 9:16
+  const HF = (fov) => Math.tan((fov * Math.PI) / 360) * (api.aspect || 9 / 16);   // tan(horizontal half-FOV) for the render aspect
   function solveCamera(s, lt, u) {
     const o = s.camera || {}, act = s.actors.map((a) => rigs[a.id]);
     const subj = rigs[s.speaker] || rigs[s.featured[0]] || act[0];
@@ -226,6 +239,22 @@ export function compileStory(story, api, audio = {}) {
       const k = on && on.on !== false ? api.easeOutBack(clamp01((tA - on.T) / 0.4)) : 0;
       a.set(rigs[n].visible ? k : 0, tA);
     }
+    // held props: visible only in shots that declare them
+    Object.values(held).forEach((h) => { h.group.visible = false; });
+    for (const h of s.held_props || []) {
+      const st = heldY(h, ltA), o = held[h.id], m = markOf(s, h.mark);
+      o.group.visible = true; o.group.position.set(m.x, api.groundY(s.set, m.x, m.z) + st.y, m.z); o.setRim(st.held ? 1 : 0);
+    }
+    if (chime) {
+      const ev = chimeEv.find((e) => tA >= e.T && tA <= e.T + (e.dur || 1.2));
+      const src = ev && (s.held_props || []).some((h) => h.id === ev.target) ? held[ev.target].group.position.clone().add(V(0, 1.2, 0))
+        : ev && rigs[ev.target]?.visible ? headWorld(rigs[ev.target]) : null;
+      chime.set(!!src, src, ev ? clamp01((tA - ev.T) / (ev.dur || 1.2)) : 0);
+    }
+    for (const r of cast) if (r.userData.parts.monumentEyes) {
+      let on = null; for (const e of eyeEv) if (e.target === r.name && e.T <= tA) on = e;
+      api.monumentEyes(r, on ? (on.on === false ? 0 : (on.intensity ?? 1) * smooth((tA - on.T) / (on.dur || 0.8))) : 0);
+    }
     if (heartOrb) {
       const ov = orbEv.find((e) => tA >= e.T && tA <= e.T + (e.dur || 0.7));
       if (ov && rigs[ov.from]?.visible && rigs[ov.target]?.visible) {
@@ -257,6 +286,6 @@ export function compileStory(story, api, audio = {}) {
     title: story.meta.title, fps, frames, shots, cast, act, allow, sfx, rigs,
     contact: shots.map((s) => Math.round((s.f0 + s.f1) / 2)),
     thumbnail: story.meta.thumbnail_frame ?? Math.round(frames * 0.75),
-    dispose: () => Object.values(phones).forEach((p) => p.removeFromParent()),
+    dispose: () => { Object.values(phones).forEach((p) => p.removeFromParent()); Object.values(held).forEach((h) => h.group.removeFromParent()); chime?.group.removeFromParent(); },
   };
 }

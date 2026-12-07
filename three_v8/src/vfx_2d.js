@@ -99,7 +99,7 @@ export function createOverlay() {
   }
   function ruleCard(text, k, kOut) {
     const a = Math.min(k, kOut); if (a <= 0) return;
-    const y = H * 0.17, s = back(k), w = W * 0.86, h = 250;
+    const y = H * 0.17, s = back(k), w = Math.min(W * 0.86, 1238), h = 250;   // min(W,H) = 1440 in both aspects
     g.save(); g.globalAlpha = a; g.translate(W / 2, y); g.scale(s, s); g.rotate(-0.025);
     g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 34); g.fillStyle = 'rgba(14,16,30,0.9)'; g.fill();
     g.lineWidth = 10; g.strokeStyle = '#FFD447'; g.stroke();

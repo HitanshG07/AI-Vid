@@ -103,6 +103,18 @@ export function buildMoods(renderer, scene) {
       hemi.color.set(0xffb899); hemi.groundColor.set(0x6b4b5c); hemi.intensity = 0.65;
       fill.color.set(0xffd2a6); fill.intensity = 0.72;
       scene.background = null;
+    } else if (name === 'harbor_overcast') {                        // STILLPOINT: soft sea-grey daylight, cool sky
+      sun.visible = true; sun.castShadow = true; sun.intensity = 1.9; sun.color.set(0xe8eef5);
+      fit(sun, set.shadowBox, SUN_DIR);
+      hemi.color.set(0xb4c3d2); hemi.groundColor.set(0x6a5c4c); hemi.intensity = 0.85;
+      fill.color.set(0xf0f2f6); fill.intensity = 0.5;
+      scene.background = new THREE.Color(0x9aa9b8);
+    } else if (name === 'harbor_golden') {                          // STILLPOINT: warm low harbor sun
+      sun.visible = true; sun.castShadow = true; sun.intensity = 3.0; sun.color.set(0xffbf72);
+      fit(sun, set.shadowBox, SUNSET_DIR);
+      hemi.color.set(0xffc4a0); hemi.groundColor.set(0x5a4a52); hemi.intensity = 0.62;
+      fill.color.set(0xffd8b0); fill.intensity = 0.7;
+      scene.background = null;
     } else if (name === 'magical_night') {
       sun.castShadow = false;
       moon.visible = true; moon.intensity = 1.8;
@@ -113,8 +125,8 @@ export function buildMoods(renderer, scene) {
       else { fill.intensity = 0.55; fill.color.set(0xffd9b0); }    // street at night: streetlamp-warm fill instead
       scene.background = new THREE.Color(0x070a1c);
     }
-    scene.environment = envs[name === 'rainy_grey' ? 'sunny_vibrant' : name];
-    scene.environmentIntensity = name === 'sunny_vibrant' ? 0.5 : name === 'golden_sunset' ? 0.55 : name === 'indoor_school' ? 0.5 : name === 'rainy_grey' ? 0.3 : 0.35;
+    scene.environment = envs[{ rainy_grey: 'sunny_vibrant', harbor_overcast: 'sunny_vibrant', harbor_golden: 'golden_sunset' }[name] || name];
+    scene.environmentIntensity = name === 'harbor_overcast' ? 0.38 : name === 'harbor_golden' ? 0.55 : name === 'sunny_vibrant' ? 0.5 : name === 'golden_sunset' ? 0.55 : name === 'indoor_school' ? 0.5 : name === 'rainy_grey' ? 0.3 : 0.35;
   }
 
   function update(t) {

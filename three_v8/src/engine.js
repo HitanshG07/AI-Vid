@@ -6,8 +6,8 @@
 import * as THREE from 'three';
 import { makeRenderer, W, H } from './renderer.js';
 import { makeComposer } from './postfx.js';
-import { loadFaces, loadHairAssets, makeRig, setFace, setDecal, setOutfit, headWorld, disposeRig, easeOutBack, clamp01, smooth } from './rig.js';
-import { createAuraGlow, createHeartOrb } from './vfx.js';
+import { loadFaces, loadHairAssets, makeRig, setFace, setDecal, setOutfit, headWorld, disposeRig, easeOutBack, clamp01, smooth, setMonumentEyes } from './rig.js';
+import { createAuraGlow, createHeartOrb, createHeldProp, createChimeRing } from './vfx.js';
 import { buildMoods } from './moods.js';
 import { buildWeather } from './weather.js';
 import { makeCounter } from './hud.js';
@@ -23,9 +23,10 @@ import { buildPhone } from '../props/phone.js';
 import townStreet from '../sets/town_street.js';
 import schoolCampus from '../sets/school_campus.js';
 import pinecrestPark from '../sets/pinecrest_park.js';
+import oakhavenMarketPier from '../sets/oakhaven_market_pier.js';
 import { MARKS, SCHOOL_ZONES } from '../sets/marks.js';
 
-const PLUGINS = [townStreet, schoolCampus, pinecrestPark];
+const PLUGINS = [townStreet, schoolCampus, pinecrestPark, oakhavenMarketPier];
 const T0 = performance.now();
 const canvas = document.getElementById('c');
 const renderer = makeRenderer(canvas);
@@ -46,7 +47,8 @@ async function init() {
   const moods = buildMoods(renderer, scene), weather = buildWeather(scene), post = makeComposer(renderer, scene, camera);
   E = { faces, hairs, sets, moods, weather, post, daySky, sunsetSky, nightSky };
   for (const [s, m, z] of [['town_street', 'sunny_vibrant'], ['school_campus', 'indoor_school', 'hallway'], ['school_campus', 'indoor_school', 'classroom'],
-    ['school_campus', 'sunny_vibrant', 'rooftop'], ['school_campus', 'golden_sunset', 'rooftop'], ['pinecrest_park', 'magical_night'], ['town_street', 'rainy_grey'], ['town_street', 'magical_night']]) {
+    ['school_campus', 'sunny_vibrant', 'rooftop'], ['school_campus', 'golden_sunset', 'rooftop'], ['pinecrest_park', 'magical_night'], ['town_street', 'rainy_grey'], ['town_street', 'magical_night'],
+    ['oakhaven_market_pier', 'harbor_overcast'], ['oakhaven_market_pier', 'harbor_golden']]) {
     useSet(s, m, z, 'none'); shoot(camera, V(0, 4, 16).add(V(...(z ? SCHOOL_ZONES[z].center : [0, 0, 0]))), V(0, 3, 0), 40, 0, {});
     renderer.compile(scene, camera); post.composer.render();
   }
@@ -68,8 +70,9 @@ function useSet(name, mood, zone, weather = 'none') {
   const zs = zone ? SCHOOL_ZONES[zone] : null;
   E.moods.apply(mood, zs ? { ...set, shadowBox: zs.shadowBox } : set);
   const night = mood === 'magical_night';
-  E.daySky.visible = mood === 'sunny_vibrant'; E.sunsetSky.visible = mood === 'golden_sunset'; E.nightSky.visible = night;
+  E.daySky.visible = mood === 'sunny_vibrant'; E.sunsetSky.visible = mood === 'golden_sunset' || mood === 'harbor_golden'; E.nightSky.visible = night;
   if (name === 'town_street') { set.setNight(night); set.setWet(weather === 'rain'); set.world.leaves.visible = mood === 'sunny_vibrant'; }
+  if (name === 'oakhaven_market_pier') set.setMood?.(mood);
   if (name === 'school_campus') { set.setZone?.(zone); set.rooftopSky?.userData.setNight(mood === 'golden_sunset' || night); }
   E.weather.set(weather, V(...(zs ? zs.center : [0, 0, 0])));
   if (activeKey && activeKey.split('|')[0] + activeKey.split('|')[2] !== name + zone) switches++;
@@ -85,7 +88,7 @@ function gpuInfo() { const gl = renderer.getContext(), ext = gl.getExtension('WE
 function makeApi() {
   owned = []; huds = [];
   return {
-    V, THREE, camera, PRESETS, pose, gait, blend, antic, back, headWorld, easeOutBack,
+    V, THREE, camera, aspect: W / H, PRESETS, pose, gait, blend, antic, back, headWorld, easeOutBack,
     groundY: (set, x, z) => E.sets[set].groundY(x, z),
     useSet, car: E.sets.town_street.car,
     makeCast(defs) {
@@ -102,6 +105,9 @@ function makeApi() {
     counter(owner, unit = 'none') { const c = makeCounter(0, { unit }); c.owner = owner; scene.add(c.sprite, c.burst); huds.push(c); owned.push({ dispose: c.dispose }); return c; },
     aura(rig) { const a = createAuraGlow(rig); return { set: (k, t) => a.set(k, t, camera) }; },
     heartOrb() { const o = createHeartOrb(); scene.add(o.group); owned.push({ dispose: o.dispose }); return o; },
+    heldProp(kind, rim) { const h = createHeldProp(kind, rim); scene.add(h.group); owned.push({ obj: h.group }); return h; },
+    chimeRing() { const c = createChimeRing(); scene.add(c.group); owned.push({ obj: c.group }); return c; },
+    monumentEyes: (r, k) => setMonumentEyes(r, k),
     phone() { const p = buildPhone(); owned.push({ obj: p }); return p; },
     hold(rig, hand, obj, pos, rot) { const s = hand === 'R' ? rig.rightHandSocket : rig.leftHandSocket; if (obj.parent !== s) s.add(obj);
       obj.position.set(...pos); obj.rotation.set(...rot); },
@@ -219,7 +225,7 @@ function captionBoxes(step = 6) {
 async function renderMarks(setId, zone) {
   const z = zone ? SCHOOL_ZONES[zone].center : [0, 0, 0], marks = Object.entries(MARKS[setId]).filter(([, m]) => !zone || m.zone === zone);
   useSet(setId, zone ? SCHOOL_ZONES[zone].mood : PLUGINS.find((p) => p.id === setId).defaultMood, zone, 'none');
-  const span = 30, cam = new THREE.OrthographicCamera(-span * 0.5625, span * 0.5625, span, -span, 1, 200);
+  const span = 30, cam = new THREE.OrthographicCamera(-span * W / H, span * W / H, span, -span, 1, 200);
   cam.near = 0.05; cam.position.set(z[0], 9.2, z[2] + 4); cam.up.set(0, 0, -1); cam.lookAt(z[0], 0, z[2] + 4); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const vis = [E.daySky.visible, E.sunsetSky.visible, E.nightSky.visible]; E.daySky.visible = E.sunsetSky.visible = E.nightSky.visible = false;
   renderer.toneMapping = THREE.AgXToneMapping; renderer.render(scene, cam); renderer.toneMapping = THREE.NoToneMapping;

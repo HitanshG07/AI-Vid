@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { MARKS, SCHOOL_ZONES } from '../sets/marks.js';
 import { EXPRESSIONS, POSES, OUTFIT_NAMES, HAIRS, MOOD_WEATHER, SET_DEFAULT_MOOD } from './vocab.js';
+import { STILLPOINT_CAST, resolveCast } from '../cast/stillpoint_cast.js';
 
 const typeOf = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : Number.isInteger(v) ? 'integer' : typeof v);
 const okType = (v, t) => [].concat(t).some((x) => x === typeOf(v) || (x === 'number' && typeof v === 'number'));
@@ -40,7 +41,11 @@ function near(word, list) {           // closest name by edit distance, for "did
 
 export function lint(story, { sfxDir, root } = {}) {
   const E = [], W = [], cast = Object.keys(story.cast || {});
-  for (const [n, c] of Object.entries(story.cast || {})) {
+  for (const [n, c0] of Object.entries(story.cast || {})) {
+    if (c0.preset && !STILLPOINT_CAST[c0.preset]) { E.push(`cast.${n}.preset "${c0.preset}" unknown -> use one of ${Object.keys(STILLPOINT_CAST).join(', ')}`); continue; }
+    const c = resolveCast(c0);
+    const miss = ['style', 'outfit', 'hair'].filter((k) => !c[k]);
+    if (miss.length) { E.push(`cast.${n}: missing ${miss.join(', ')} -> set them or use a "preset"`); continue; }
     if (!HAIRS.includes(c.hair)) E.push(`cast.${n}.hair "${c.hair}" is not in the verified catalog -> use "${near(c.hair, HAIRS)}" (allowed: ${HAIRS.join(', ')})`);
     if (!OUTFIT_NAMES.includes(c.outfit)) E.push(`cast.${n}.outfit "${c.outfit}" unknown -> use "${near(c.outfit, OUTFIT_NAMES)}"`);
   }
@@ -90,9 +95,20 @@ export function lint(story, { sfxDir, root } = {}) {
         E.push(`${at}: sfx "${x.file}" not found in assets/sfx`);
       if (x.at > dur) E.push(`${at}: sfx at ${x.at}s after shot end (${dur}s)`);
     }
+    const heldIds = (s.held_props || []).map((h) => h.id);
+    for (const h of s.held_props || []) {
+      const ha = `${at} held_prop "${h.id}"`;
+      if (!marks[h.mark]) E.push(`${ha}: mark "${h.mark}" not in ${s.set} -> did you mean "${near(h.mark, Object.keys(marks))}"?`);
+      if (h.drop_at > dur) E.push(`${ha}: drop_at ${h.drop_at}s is after the shot ends (${dur}s)`);
+      if (h.hold_at !== undefined && (h.hold_at < h.drop_at || h.hold_at > dur)) E.push(`${ha}: hold_at must be between drop_at (${h.drop_at}s) and the shot end (${dur}s)`);
+      if (h.hold_y !== undefined && h.hold_at === undefined) E.push(`${ha}: hold_y needs hold_at`);
+    }
     for (const x of [...(s.vfx_2d || []), ...(s.camera_fx || []), ...(s.counters || []), ...(s.vfx_3d || [])]) {
       if (x.at > dur) E.push(`${at}: ${x.type || 'counter'} at ${x.at}s is after the shot ends (${dur}s)`);
-      if (x.target && !ids.includes(x.target)) E.push(`${at}: ${x.type} target "${x.target}" is not an actor in this shot`);
+      if (x.type === 'chime_ring' && !x.target) E.push(`${at}: chime_ring needs "target" (a held_prop id or an actor)`);
+      if (x.type === 'monument_eyes_glow' && x.target && !story.cast?.[x.target]?.monument && STILLPOINT_CAST[story.cast?.[x.target]?.preset]?.monument !== true)
+        E.push(`${at}: monument_eyes_glow target "${x.target}" is not a monument rig -> set cast.${x.target}.monument true or preset pier9_monument`);
+      if (x.target && !ids.includes(x.target) && !(x.type === 'chime_ring' && heldIds.includes(x.target))) E.push(`${at}: ${x.type} target "${x.target}" is not an actor in this shot`);
       if (x.from && !ids.includes(x.from)) E.push(`${at}: ${x.type} from "${x.from}" is not an actor in this shot`);
       if (x.owner && !cast.includes(x.owner)) E.push(`${at}: counter owner "${x.owner}" is not in cast`);
       if (x.owner && typeof x.to === 'string' && x.to !== 'infinity') E.push(`${at}: counter "to" string "${x.to}" invalid -> use an integer or "infinity"`);

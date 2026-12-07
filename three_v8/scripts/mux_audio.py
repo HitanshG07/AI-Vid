@@ -2,11 +2,15 @@
 usage: python mux_audio.py <story.json> <video.mp4> <cues.json> <out.mp4> <sfx_dir>
 cues.json (written by render_episode.mjs): {fps, frames, sfx:[{file, frame, gain}], shots:[{id, f0, f1, boxes:[[y0,y1,x0,x1] px from bottom]}]}
 Captions: words.json grouped into <= 3-word chunks (break on punctuation / pauses). MarginV is chosen ONCE PER SHOT
-(default 585 px @ 1440x2560 = V7.4.4's 440 @ 1080p): it only moves if a face / counter box would overlap the caption band."""
+(9:16 default 585 px @ 1440x2560; 16:9 default 120 px @ 2560x1440; size read from cues.json): it only moves if a face / counter box would overlap the caption band."""
 import json, os, subprocess, sys
 
-W, H, BAND = 1440, 2560, 240
-CANDIDATES = [585, 430, 300, 760, 980]
+FALLBACK_HIGHLIGHT = {'ZERO', 'ONE', 'NO', 'HELP', 'NEVER', 'FOREVER', 'STONE', 'HOLD', 'STILL-PIN', 'SLATE', 'MONUMENT', 'KOVA'}
+
+def layout(W, H):
+    if W > H:   # 16:9 landscape
+        return dict(W=W, H=H, BAND=160, CANDIDATES=[120, 200, 80], FONT=72, ML=140, MR=140)
+    return dict(W=W, H=H, BAND=240, CANDIDATES=[585, 430, 300, 760, 980], FONT=96, ML=90, MR=90)
 
 def ass_time(t):
     t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
@@ -23,38 +27,40 @@ def chunks(words):
     if cur: out.append(cur)
     return out
 
-def margin_for(boxes):
+def margin_for(boxes, L):
+    W, BAND, CANDIDATES = L['W'], L['BAND'], L['CANDIDATES']
     for mv in CANDIDATES:
         lo, hi = mv, mv + BAND
         if not any(b[0] < hi and b[1] > lo and b[2] < W * 0.92 and b[3] > W * 0.08 for b in boxes):
             return mv, True
     return CANDIDATES[0], False
 
-GOLD_WORDS = {
-    '100', 'ONE', 'ZERO', 'CURSE', 'LAST', 'INFINITY', 'LOVE', 'NO', 'HELP',
-    'HUNDRED', 'NINETY-NINE', 'FOREVER', 'ENDLESS',
-}
+def highlight_words(story):
+    hw = story.get('meta', {}).get('highlight_words')
+    return {w.upper() for w in hw} if hw is not None else FALLBACK_HIGHLIGHT
 
-def colorize_chunk(c):
+def colorize_chunk(c, gold):
     out = []
     for w in c:
         up = w['word'].upper().replace('—', '-')
         clean = ''.join(ch for ch in up if ch.isalnum() or ch == '-')
-        if clean in GOLD_WORDS or any(p in clean.split('-') for p in ('100', 'ONE', 'ZERO', 'NO')):
+        if clean in gold or any(p in gold for p in clean.split('-')):
             out.append(f'{{\\c&H003BD4FF&}}{up}{{\\c&H00FFFFFF&}}')
         else:
             out.append(up)
     return ' '.join(out)
 
-def build_ass(words, cues, path):
+def build_ass(words, cues, path, story):
+    L = layout(cues.get('width', 1440), cues.get('height', 2560)); W, H = L['W'], L['H']
+    gold = highlight_words(story)
     fps = cues['fps']; shots = cues['shots']
-    mv = {s['id']: margin_for(s['boxes']) for s in shots}
+    mv = {s['id']: margin_for(s['boxes'], L) for s in shots}
     styles = sorted({m for m, _ in mv.values()})
     head = ['[Script Info]', 'ScriptType: v4.00+', f'PlayResX: {W}', f'PlayResY: {H}', 'WrapStyle: 2', 'ScaledBorderAndShadow: yes', '',
             '[V4+ Styles]', 'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, '
             'ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding']
     for m in styles:
-        head.append(f'Style: Cap{m},Arial Black,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,2,2,90,90,{m},1')
+        head.append(f'Style: Cap{m},Arial Black,{L["FONT"]},&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,2,2,{L["ML"]},{L["MR"]},{m},1')
     head += ['', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
     ev = []
     cs = chunks(words)
@@ -62,7 +68,7 @@ def build_ass(words, cues, path):
         t0, t1 = c[0]['start'], c[-1]['end'] + 0.12
         if i + 1 < len(cs): t1 = min(t1, cs[i + 1][0]['start'] - 0.01)       # never two chunks on screen
         f = int(t0 * fps); shot = next((s for s in shots if s['f0'] <= f <= s['f1']), shots[-1])
-        text = colorize_chunk(c)
+        text = colorize_chunk(c, gold)
         ev.append(f'Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Cap{mv[shot["id"]][0]},,0,0,0,,{{\\t(0,70,\\fscx108\\fscy108)\\t(70,140,\\fscx100\\fscy100)}}{text}')
     open(path, 'w', encoding='utf-8').write('\n'.join(head + ev) + '\n')
     return {k: {'margin_v': m, 'clear': ok} for k, (m, ok) in mv.items()}
@@ -74,7 +80,7 @@ def main(story_path, video, cues_path, out, sfx_dir):
     rp = lambda p: os.path.abspath(os.path.join(root, p))
     report = {}
     if A.get('words') and A.get('captions', True):
-        report = build_ass(json.load(open(rp(A['words']), encoding='utf-8')), cues, os.path.join(outdir, 'captions.ass'))
+        report = build_ass(json.load(open(rp(A['words']), encoding='utf-8')), cues, os.path.join(outdir, 'captions.ass'), story)
     inputs, filt, mix = ['-i', os.path.abspath(video)], [], []
     n = 1
     if A.get('voice'):

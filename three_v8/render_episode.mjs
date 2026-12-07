@@ -39,6 +39,10 @@ if (storyPath) {
   OUT = IN_STORIES ? path.join(path.dirname(storyPath), 'output') : path.join(HERE, 'output', story.meta.id); fs.mkdirSync(OUT, { recursive: true });
 }
 fs.mkdirSync(OUT, { recursive: true });
+const ASPECT = opt('--aspect', story?.meta?.aspect || '9:16');
+if (!['9:16', '16:9'].includes(ASPECT)) { console.error('bad --aspect', ASPECT); process.exit(1); }
+const [VW, VH] = ASPECT === '16:9' ? [2560, 1440] : [1440, 2560];
+const SHEET = ASPECT === '16:9' ? 'scale=640:360' : 'scale=360:640';
 const sroot = storyPath ? path.dirname(path.resolve(storyPath)) : HERE;
 const rp = (p) => path.resolve(sroot, p);
 
@@ -57,7 +61,7 @@ if (story?.audio?.voice) {
 }
 
 // ---------------------------------------------------------------- 3. server (static + read-only V7 mounts + capture sinks)
-const CACHE = path.resolve(HERE, '..', 'blender_v7', 'assets_cache');
+const CACHE = path.resolve(HERE, '..', 'assets', 'v8_cache');
 const MOUNTS = [['/assets_cache/', CACHE], ['/kits/', path.join(CACHE, 'v38_pack', 'kits')], ['/assets_glb/', path.join(HERE, 'assets_glb')], ['/', path.join(HERE, 'dist')]];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.gltf': 'model/gltf+json',
   '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' };
@@ -87,20 +91,20 @@ try {
   await build({ configFile: path.join(HERE, 'vite.config.js'), logLevel: 'warn', build: { outDir: path.join(HERE, 'dist'), emptyOutDir: true, chunkSizeWarningLimit: 4000 } });
   await new Promise((r) => server.listen(5196, r));
   browser = await chromium.launchPersistentContext(path.join(HERE, '.chrome_profile'), {
-    channel: 'chrome', headless: true, viewport: { width: 1440, height: 2560 }, deviceScaleFactor: 1,
+    channel: 'chrome', headless: true, viewport: { width: VW, height: VH }, deviceScaleFactor: 1,
     args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--disable-software-rasterizer', '--force-high-performance-gpu'] });
   const page = browser.pages()[0] || await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => { console.log('[pageerror]', e.message); errors.push(e.message); });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { console.log('[page]', m.text()); if (m.type() === 'error') errors.push(m.text()); } });
-  await page.goto('http://localhost:5196/episode.html', { waitUntil: 'load' });
+  await page.goto(`http://localhost:5196/episode.html?aspect=${encodeURIComponent(ASPECT)}`, { waitUntil: 'load' });
   const eng = await page.evaluate(() => window.engineReady);
   console.log('ENGINE', JSON.stringify(eng));
   if (!/nvidia/i.test(eng.gpu.renderer) || /swiftshader|basic render/i.test(eng.gpu.renderer)) throw new Error('REFUSED non-NVIDIA renderer: ' + eng.gpu.renderer);
   if (misses.length) throw new Error('404s: ' + misses.join(', '));
 
   if (flag('--render-marks')) {
-    for (const [s, z] of [['town_street'], ['school_campus', 'hallway'], ['school_campus', 'classroom'], ['school_campus', 'rooftop'], ['pinecrest_park']])
+    for (const [s, z] of [['town_street'], ['school_campus', 'hallway'], ['school_campus', 'classroom'], ['school_campus', 'rooftop'], ['pinecrest_park'], ['oakhaven_market_pier']])
       console.log('MARKS', s, z || '', await page.evaluate(([a, b]) => window.renderMarks(a, b), [s, z]));
     if (MARKS_ONLY) done(0);
   }
@@ -121,7 +125,7 @@ try {
     for (const [i, f] of frames.entries()) await page.evaluate(([n, fr]) => window.snap(n, fr), [`q_${String(i).padStart(2, '0')}_f${f}.jpg`, f]);
     const list = fs.readdirSync(OUT).filter((f) => /^q_\d+_f\d+\.jpg$/.test(f)).sort();
     const tmp = path.join(OUT, '_q'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp);
-    list.forEach((f, i) => ff(['-i', path.join(OUT, f), '-vf', `scale=360:640,drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='${f.replace('.jpg', '')}':x=10:y=10:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.6`,
+    list.forEach((f, i) => ff(['-i', path.join(OUT, f), '-vf', `${SHEET},drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='${f.replace('.jpg', '')}':x=10:y=10:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.6`,
       path.join(tmp, `t${i}.png`)]));
     ff(['-i', path.join(tmp, 't%d.png'), '-vf', `tile=${Math.min(6, list.length)}x${Math.ceil(list.length / 6)}:padding=6:color=0x181818`, '-frames:v', '1', path.join(OUT, 'quick_sheet.png')]);
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -143,18 +147,18 @@ try {
   const memAfter = await page.evaluate(() => window.mem());
   // captions safe-zone data + sfx cues -> mux
   const boxes = await page.evaluate(() => window.captionBoxes());
-  fs.writeFileSync(path.join(OUT, 'cues.json'), JSON.stringify({ fps, frames: info.frames, sfx: info.sfx, shots: boxes }));
+  fs.writeFileSync(path.join(OUT, 'cues.json'), JSON.stringify({ fps, width: VW, height: VH, aspect: ASPECT, frames: info.frames, sfx: info.sfx, shots: boxes }));
   const final = path.join(OUT, `final_${fps}fps.mp4`), tm = Date.now();
   const mx = spawnSync('python', [path.join(HERE, 'scripts', 'mux_audio.py'), path.resolve(storyPath), video, path.join(OUT, 'cues.json'), final, SFX_DIR], { stdio: 'inherit' });
   if (mx.status) throw new Error('mux failed');
   const muxS = (Date.now() - tm) / 1000;
-  // thumbnail: tagged frame, full 1440x2560, boosted rim light, zero captions
+  // thumbnail: tagged frame, full frame, boosted rim light, zero captions
   await page.evaluate((f) => window.snap('thumbnail.png', f, { rimBoost: 1.8 }), info.thumbnail);
   ff(['-i', path.join(OUT, 'thumbnail.png'), '-q:v', '2', path.join(OUT, 'thumbnail.jpg')]); fs.rmSync(path.join(OUT, 'thumbnail.png'));
   // contact sheet from the FINAL video (one frame per shot)
   const tmp = path.join(OUT, '_cs'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp);
   info.shots.forEach(([id, a, b], i) => ff(['-ss', String(((a + b) / 2) / fps), '-i', final, '-frames:v', '1', '-vf',
-    `scale=360:640,drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='${id}':x=10:y=10:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.6`, path.join(tmp, `t${i}.png`)]));
+    `${SHEET},drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='${id}':x=10:y=10:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.6`, path.join(tmp, `t${i}.png`)]));
   const n = info.shots.length;
   ff(['-i', path.join(tmp, 't%d.png'), '-vf', `tile=${Math.min(6, n)}x${Math.ceil(n / 6)}:padding=6:color=0x181818`, '-frames:v', '1', path.join(OUT, 'contact_sheet.png')]);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -168,7 +172,7 @@ try {
   }
   const size = fs.statSync(final).size;
   const bench = {
-    gpu_renderer: eng.gpu.renderer, engine_load_ms: Math.round(eng.loadMs), resolution: '1440x2560', fps, frames: cap.frames,
+    gpu_renderer: eng.gpu.renderer, engine_load_ms: Math.round(eng.loadMs), resolution: `${VW}x${VH}`, aspect: ASPECT, fps, frames: cap.frames,
     duration_s: +(cap.frames / fps).toFixed(2), capture: { mode: cap.mode, codec: cap.codec, hw: cap.hw, bitrate_bps: 4_500_000, gop: 60 },
     render_seconds: +(cap.ms / 1000).toFixed(2), ms_per_frame: +msf.toFixed(1), gate_ms_per_frame: 60, gate_pass: msf <= 60,
     projected_40s_60fps_minutes: +((msf * 2400) / 60000).toFixed(2), mux_seconds: +muxS.toFixed(1), packets_in_mp4: nb,

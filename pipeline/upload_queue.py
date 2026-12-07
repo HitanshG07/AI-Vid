@@ -40,9 +40,8 @@ def next_publish_slot(db: PipelineDB, hour_ist: int = 19) -> str:
 
 
 def purge_raw_captures(story_dir: Path) -> int:
-    """Post-upload: raw + trimmed captures (audit zip kept; shared helper in run_take.py)."""
-    from run_take import purge_intermediates
-    return purge_intermediates(story_dir)
+    """Post-upload raw-capture purge. The V6 helper (run_take.py) is retired; V8 renders keep no raw captures."""
+    return 0
 
 
 def prune_quarantine_videos(root: Path, retention_days: int = 14) -> int:

@@ -270,3 +270,56 @@ export function createHeartOrb() {
   };
   return { group, set, dispose };
 }
+
+// ---------------------------------------------------------------- STILLPOINT: held props + chime ring
+// Held prop: a solid assembly that drops (cubicIn gravity) and locks dead-still at hold_at with a crisp amber
+// EdgesGeometry wireframe rim. Everything it allocates hangs under `group`, so the engine's owned-resource disposal
+// (traverse -> geometry/material dispose) frees it all on unmount.
+function crate400(mat) {
+  const g = new THREE.Group();
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#B9312A'; x.fillRect(0, 0, 256, 256);
+  for (let i = -256; i < 512; i += 64) { x.fillStyle = '#F2EDE4'; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 28, 0); x.lineTo(i + 28 + 256, 256); x.lineTo(i + 256, 256); x.fill(); }
+  x.strokeStyle = '#5B1A16'; x.lineWidth = 14; x.strokeRect(7, 7, 242, 242);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(3, 2.4, 3), mat({ map: t, roughness: 0.7 })); m.position.y = 1.2; g.add(m);
+  return g;
+}
+function tugToy(mat) {
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.3, 0.45), mat({ color: '#C9A24A', roughness: 0.3, metalness: 0.85 })); hull.position.y = 0.15;
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.28, 0.32), mat({ color: '#B3141E', roughness: 0.5 })); cab.position.set(-0.1, 0.44, 0);
+  const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.25, 12), mat({ color: '#2A2F36', roughness: 0.5 })); stack.position.set(0.12, 0.5, 0);
+  g.add(hull, cab, stack); return g;
+}
+function pinProp(mat) {
+  const g = new THREE.Group(), brass = mat({ color: '#C9A24A', roughness: 0.32, metalness: 0.85 });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.03, 1.1, 12), brass); shaft.position.y = 0.55;
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 16), brass); head.position.y = 1.15;
+  g.add(shaft, head); return g;
+}
+const HELD_PROPS = { cargo_crate_400lb: crate400, brass_tug_toy: tugToy, still_pin: pinProp };
+
+export function createHeldProp(kind, rimColor = '#FF9F1C') {
+  const mat = (p) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...p });
+  const group = HELD_PROPS[kind](mat);
+  const rimMat = new THREE.LineBasicMaterial({ color: new THREE.Color(rimColor).multiplyScalar(2.2), toneMapped: false, transparent: true });
+  const rims = [];
+  group.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  group.children.filter((o) => o.isMesh).forEach((o) => {
+    const r = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 20), rimMat); r.scale.setScalar(1.02); r.renderOrder = 16; o.add(r); rims.push(r);
+  });
+  group.name = 'held_' + kind;
+  return { group, setRim(k) { rims.forEach((r) => { r.visible = k > 0; }); rimMat.opacity = k; } };
+}
+
+export function createChimeRing(color = '#FF9F1C') {
+  const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(2.4), transparent: true, opacity: 0, depthWrite: false,
+    blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 96), mat);
+  ring.rotation.x = Math.PI / 2; ring.renderOrder = 17; ring.visible = false;
+  const group = new THREE.Group(); group.add(ring);
+  // k in [0,1]: brass-bell shockwave grows 0.4 -> 9 studs and fades out
+  return { group, set(on, pos, k = 0) { ring.visible = on; if (!on) return; group.position.copy(pos);
+    const s = 0.4 + 8.6 * (1 - Math.pow(1 - k, 3)); ring.scale.set(s, s, 1); mat.opacity = (1 - k) * 0.9; } };
+}

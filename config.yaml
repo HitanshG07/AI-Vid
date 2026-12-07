@@ -1,13 +1,14 @@
-# AI-Vid V5 Single Source of Truth Configuration
+# AI-Vid V8 Single Source of Truth Configuration
 channel:
   handle: "@studversetales"
   name: "StudVerse Tales"
   default_hashtags: ["#roblox", "#rblx", "#stories", "#shorts"]
 
 video:
-  width: 1080
-  height: 1920
-  fps: 30
+  width: 1440
+  height: 2560
+  fps: 60
+  stillpoint_16x9: { width: 2560, height: 1440, fps: 60 }
   transpose: "2"
   lead_in_seconds: 0.3
   progress_bar: true
@@ -63,6 +64,7 @@ audio:
 
 playlists:
   story: "In This World Stories"
+  stillpoint: "STILLPOINT"
   anime_fight: "Roblox Anime Fights"
   spot_the_lie: "Spot The Lie Mysteries"
   beat_drop: "Beat-Drop Edits"
@@ -79,8 +81,6 @@ automation:
     judge_models: ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]   # independent judge; never the same model as the writer
   max_produce_attempts: 3                # produce: a quarantined episode moves on to the next pending one (per run)
   require_human_approval: true           # true during initial calibration / YPP review; false for full hands-free loop
-  studio_capture_mode: "gdigrab"         # uses existing pipeline/record_take.py (ClipCursor 900,12)
-  studio_mcp_cmd: "%LOCALAPPDATA%/Roblox/mcp.bat"   # stdio MCP proxy; daemon spawns it as a JSON-RPC client
   inbox_dir: "stories/_inbox"
 
   qa:

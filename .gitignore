@@ -10,7 +10,6 @@ archive/kit/
 audits/*.zip
 update/kit_v3/
 *.zip
-engines/roblox/_faces/
 .claude/settings.local.json
 rec/
 **/rec/
@@ -25,15 +24,13 @@ stories/*/audit_take*/
 secrets/
 ledger/pipeline.db
 
-# V7 Blender (heavy files)
-blender_v7/assets_cache/
-blender_v7/episodes/*/output/frames/
-blender_v7/addons/*.zip
+# V8 shared asset cache (faces + kits, local only)
+assets/v8_cache/
+three_v8/dist/
+three_v8/.chrome_profile/
+three_v8/node_modules/
 *.blend1
 _ref/
-blender_v7/tests/_smoke_v72/
-blender_v7/episodes/*/qa_stills/
-blender_v7/episodes/*/output/
 .agent-inbox/
 .bridge-backups/
 quarantine/
@@ -44,11 +41,9 @@ stories/*/output/frames/
 stories/*/qa_stills/
 stories/*/scene.blend*
 stories/*/*.log
-blender_v7/tests/_smoke_v73/
 optix_cache/
 *_audit_pack.zip
 v73_engine_audit.zip
 _smoke_*.zip
 **/__pycache__/
 qa_stills/
-blender_v7/tests/_smoke_v74/

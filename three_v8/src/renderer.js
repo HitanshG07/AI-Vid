@@ -1,8 +1,9 @@
 // Renderer, sun + soft 4K shadows, PMREM sky/ground studio environment.
 import * as THREE from 'three';
 
-export const W = 1440;
-export const H = 2560;
+export const ASPECT = new URLSearchParams(globalThis.location?.search || '').get('aspect') === '16:9' ? '16:9' : '9:16';
+export const W = ASPECT === '16:9' ? 2560 : 1440;
+export const H = ASPECT === '16:9' ? 1440 : 2560;
 
 export function makeRenderer(canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance',

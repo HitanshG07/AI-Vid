@@ -1,10 +1,10 @@
 {
-  "name": "three_v8_proto",
+  "name": "studverse-three-v8",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "render": "node render.mjs"
+    "render": "node render_episode.mjs"
   },
   "dependencies": {
     "n8ao": "^1.9.4",

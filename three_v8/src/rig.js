@@ -232,6 +232,9 @@ export const OUTFITS = {   // name: [shirt base, stripe/band colour or null, lon
   girl: ['#E8337A', '#FFF1D6', false], boy: ['#1F5FD6', null, false], pink_white: ['#FF5C93', '#FFFFFF', false], burgundy_knit: ['#7E1F35', '#5E1424', true],
   white_long: ['#F2F0EA', null, true], cream_puffer: ['#F3E6CF', '#D9C3A0', true], pastel_cardigan: ['#9CC8F0', '#FFFFFF', true],
   grey_knit: ['#8A8E96', '#6E727A', true], gold_knit: ['#F4B531', '#FFE7A0', true], red_hoodie: ['#D63A3A', '#FFFFFF', true],
+  // STILLPOINT
+  kova_age11_rain: ['#D98A16', '#2B2F36', true], rory_age11_hoodie: ['#2F3E3A', '#C1121F', true], maren_age16_guild: ['#2C6E7F', '#E9C435', true],
+  haldane_suit: ['#14161A', '#C8CCD2', true], arthur_flannel: ['#B85334', '#E9C435', true],
   green_tee: ['#3FB36B', null, false], yellow_tee: ['#F6C945', null, false], purple_tee: ['#7B4FD6', '#FFFFFF', false],
   orange_tee: ['#F0802E', null, false], teal_tee: ['#22A7A0', '#FFFFFF', false],
 };
@@ -376,9 +379,11 @@ export function makeRig(name, style, faces, hairAsset = null, opts = {}) {
   parts.shirtMat = shirt; parts.armMat = arm;
 
   // real Roblox catalog hair (.glb exported from the V7 .blend files), exact V7 head fit + chest clearance
-  if (hairAsset) parts.hair = mountHair(head, hairAsset, style, opts.hairTint);
+  if (hairAsset && !opts.hat) parts.hair = mountHair(head, hairAsset, style, opts.hairTint);   // hats replace hair
   if (parts.hair && opts.hairLift) parts.hair.position.y += opts.hairLift;   // long-bang assets: keep the eyes readable
   if (parts.hair) parts.hair.userData.baseY = parts.hair.position.y;
+  root.userData.bodyMeshes = [torso, headMesh, parts.ArmMeshR, parts.ArmMeshL, parts.LegMeshR, parts.LegMeshL];
+  stillpointExtras(root, parts, opts);
   if (opts.scale) root.scale.setScalar(opts.scale);
 
   root.userData.parts = parts;
@@ -442,4 +447,104 @@ export function headWorld(rig) {
   const v = new THREE.Vector3();
   rig.userData.parts.Head.getWorldPosition(v);
   return v;
+}
+
+// ---------------------------------------------------------------- STILLPOINT optional extras (no opts -> nothing added)
+// Every extra is a CHILD mesh: ArmMeshL/ArmMeshR stay plain THREE.Mesh (qa_framing + OBB QA read their geometry).
+const SLATE = { color: '#565B63', roughness: 0.92, metalness: 0.05, clearcoat: 0.0 };
+const BRASS = { color: '#C9A24A', roughness: 0.32, metalness: 0.85 };
+// arm mesh local space: centre y 0, spans -1 (hand end) .. +1 (shoulder)
+const SLATE_SEG = { left_hand: ['L', -0.75, 0.5], left_forearm: ['L', -0.5, 1.0], left_arm: ['L', 0, 2.0], right_hand: ['R', -0.75, 0.5], knuckles: ['L', -0.9, 0.2] };
+
+function cap(armMesh, y, h, mat, pad = 0.03) {
+  const m = box(1 + pad, h, 1 + pad, mat, 0.1); m.position.y = y; armMesh.add(m); return m;
+}
+
+function slateTex(color) {
+  return canvasTex(128, 256, (g, w, h) => {                       // matte basalt with dark hairline cracks
+    g.fillStyle = color; g.fillRect(0, 0, w, h);
+    let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '0,0,0'},0.05)`; g.fillRect(r() * w, r() * h, 2, 2); }
+    g.strokeStyle = 'rgba(20,22,26,0.75)'; g.lineWidth = 1.6;
+    for (let i = 0; i < 7; i++) { g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y);
+      for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 30; y += r() * 26; g.lineTo(x, y); } g.stroke(); }
+  });
+}
+
+function crimsonBeanie(head, bangs = true) {
+  const knit = new THREE.MeshPhysicalMaterial({ color: '#C1121F', roughness: 0.85, clearcoat: 0 });
+  const g = new THREE.Group(); g.name = 'crimson_beanie';
+  const dome = new THREE.SphereGeometry(HEAD_R + 0.06, 64, 16, 0, Math.PI * 2, 0, Math.PI / 2), p = dome.attributes.position;
+  for (let i = 0; i < p.count; i++) {                             // vertical knit ribs: radial ripple, 32 ribs
+    const a = Math.atan2(p.getZ(i), p.getX(i)), k = 1 + 0.025 * Math.sign(Math.cos(a * 32));
+    p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k);
+  }
+  dome.computeVertexNormals();
+  const top = new THREE.Mesh(dome, knit); top.scale.y = 0.8; top.position.y = 1.0;
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(HEAD_R + 0.08, HEAD_R + 0.08, 0.26, 64), knit); cuff.position.y = 1.0;
+  g.add(top, cuff);
+  if (bangs) {
+    const b = box(0.9, 0.16, 0.12, toy({ color: '#121212', roughness: 0.5 }), 0.05);
+    b.position.set(0.06, 0.9, HEAD_R + 0.02); b.rotation.z = -0.12; g.add(b);
+  }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  head.add(g); return g;
+}
+
+export function stillPin(scale = 1) {
+  const g = new THREE.Group(); g.name = 'still_pin';
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03 * scale, 0.012 * scale, 0.36 * scale, 12), toy(BRASS)); shaft.position.y = -0.1 * scale;
+  const headC = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.07 * scale, 0.05 * scale, 16), toy(BRASS)); headC.position.y = 0.1 * scale;
+  const quartz = new THREE.Mesh(new THREE.OctahedronGeometry(0.06 * scale), new THREE.MeshPhysicalMaterial({ color: '#FFE6B8', roughness: 0.05,
+    emissive: '#FF9F1C', emissiveIntensity: 0.25 }));
+  quartz.position.y = 0.17 * scale; g.add(shaft, headC, quartz); return g;
+}
+
+function stillpointExtras(root, parts, o) {
+  if (o.slateSegments?.length) {
+    const slate = toy(SLATE);
+    for (const seg of o.slateSegments) {
+      const [side, y, h] = SLATE_SEG[seg] || []; if (!side) continue;
+      parts[`slate_${seg}`] = cap(parts[`ArmMesh${side}`], y, h, slate, seg === 'left_arm' ? 0.02 : 0.03);
+    }
+  }
+  if (o.hairStreak) {
+    const lock = box(0.2, 0.5, 0.12, toy({ color: o.hairStreak.color || '#F4A21A', roughness: 0.45 }), 0.05);
+    lock.position.set(0.24, 1.12, HEAD_R + 0.16); lock.rotation.z = 0.35; lock.name = 'hair_streak';
+    parts.HeadPivot.add(lock); parts.hairStreak = lock;
+  }
+  if (o.hat === 'crimson_beanie') parts.hat = crimsonBeanie(parts.HeadPivot, o.bangs !== false);
+  const acc = new Set(o.accessories || []);
+  if (acc.has('red_cord_pin')) {
+    const cord = toy({ color: '#B3141E', roughness: 0.6 });
+    for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.75, 8), cord);
+      c.position.set(sx * 0.2, 3.62, 0.52); c.rotation.z = sx * 0.5; root.add(c); }
+    const pin = stillPin(); pin.position.set(0, 3.2, 0.56); root.add(pin); parts.chestPin = pin;
+  }
+  if (acc.has('brass_clamp_brace')) parts.brace = cap(parts.ArmMeshL, -0.25, 0.2, toy(BRASS), 0.1);
+  if (acc.has('white_gloves')) { const wg = toy({ color: '#F7F7F5', roughness: 0.5 }); parts.gloves = ['L', 'R'].map((sd) => cap(parts[`ArmMesh${sd}`], -0.78, 0.44, wg, 0.04)); }
+  if (acc.has('guild_badge')) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 20), toy({ ...BRASS, color: '#E9C435' }));
+    b.rotation.x = Math.PI / 2; b.position.set(-0.5, 3.55, 0.52); root.add(b);
+  }
+  if (o.monument) {
+    const stone = toy({ color: '#ffffff', roughness: 0.95, metalness: 0, clearcoat: 0, map: slateTex('#4C5158') });
+    for (const m of root.userData.bodyMeshes) m.material = stone;
+    parts.shirtMat = parts.armMat = crossfade(toy({ color: '#4C5158' }));   // setOutfit() targets: off-body, so outfits never repaint the statue
+    (parts.hair?.userData.materials || []).forEach((m) => { m.map = null; m.color.set('#4C5158'); m.roughness = 0.95; m.clearcoat = 0; m.needsUpdate = true; });
+    parts.eyes.visible = parts.mouth.visible = false;
+    const glow = new THREE.MeshBasicMaterial({ color: '#FF9F1C', transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+    parts.monumentEyes = [-0.2, 0.2].map((x) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), glow);
+      e.position.set(x, 0.72, HEAD_R + 0.012); e.renderOrder = 13; parts.HeadPivot.add(e); return e; });
+    const big = new THREE.Group(); big.name = 'master_pin';                 // giant brass pin gripped in both blocky hands
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.05, 3.3, 16), toy(BRASS)); shaft.position.y = 1.65;   // top stays below the chin: face clear
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 24), toy(BRASS)); top.position.y = 3.35;
+    big.add(shaft, top); big.position.set(0, 0, 1.2); root.add(big); parts.masterPin = big;
+  }
+}
+
+export function setMonumentEyes(rig, intensity) {
+  const e = rig.userData.parts.monumentEyes; if (!e) return;
+  const k = Math.max(0, Math.min(1, intensity));
+  e[0].material.opacity = k; e[0].material.color.set('#FF9F1C').multiplyScalar(1 + 2.5 * k);
 }
