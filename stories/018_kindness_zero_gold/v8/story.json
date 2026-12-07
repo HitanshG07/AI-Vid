@@ -1,0 +1,1040 @@
+{
+ "meta": {
+  "id": "ep018_v8_proof",
+  "title": "Ep 018 - My Kindness Score Was Zero (V8 proof)",
+  "fps": 60,
+  "rule_card": "RULE: YOUR KINDNESS SCORE IS PUBLIC",
+  "thumbnail_frame": 1872,
+  "cameo_slot": null
+ },
+ "cast": {
+  "Eli": {
+   "style": "boy",
+   "outfit": "teal_tee",
+   "hair": "messy_brown",
+   "counter": 0
+  },
+  "Vance": {
+   "style": "boy",
+   "outfit": "red_hoodie",
+   "hair": "vintage_50s_brown",
+   "counter": 999
+  },
+  "Kid": {
+   "style": "boy",
+   "outfit": "yellow_tee",
+   "hair": "spiky_blonde",
+   "scale": 0.78,
+   "counter": 512
+  },
+  "Ava": {
+   "style": "girl",
+   "outfit": "purple_tee",
+   "hair": "brown_bun",
+   "counter": 388
+  },
+  "Max": {
+   "style": "boy",
+   "outfit": "green_tee",
+   "hair": "spiky_blonde",
+   "hairTint": "#2a1c14",
+   "counter": 615
+  },
+  "Zoe": {
+   "style": "girl",
+   "outfit": "orange_tee",
+   "hair": "ponytail_black",
+   "counter": 457
+  }
+ },
+ "audio": {
+  "voice": "../audio/voice.mp3",
+  "words": "../audio/words.json",
+  "speakers": "../audio/speakers.json",
+  "bgm": "../../../assets/sfx/roblox-story-bg.mp3",
+  "bgm_gain": 0.2,
+  "captions": true
+ },
+ "shots": [
+  {
+   "id": "s01_rule",
+   "dur": 4.4,
+   "set": "town_street",
+   "shot_type": "wide",
+   "featured": [
+    "Eli",
+    "Vance"
+   ],
+   "camera": {
+    "height": -0.2
+   },
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "cafe_left",
+     "facing": "Vance",
+     "pose": "sad",
+     "face": [
+      {
+       "at": 0,
+       "face": "worried"
+      },
+      {
+       "at": 2.4,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "id": "Vance",
+     "mark": "cafe_right",
+     "facing": "camera",
+     "pose": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": 1.2,
+       "pose": "film_phone"
+      }
+     ],
+     "prop": "phone",
+     "face": "smug"
+    },
+    {
+     "id": "Max",
+     "mark": "plaza_far_left",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 0.6,
+       "pose": "point"
+      }
+     ],
+     "face": "laugh"
+    },
+    {
+     "id": "Ava",
+     "mark": "plaza_far_right",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 1.0,
+       "pose": "point"
+      }
+     ],
+     "face": "sneer"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "rule_card",
+     "at": 0.1,
+     "dur": 2.8,
+     "text": "RULE: YOUR KINDNESS SCORE IS PUBLIC"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh",
+     "at": 0.1,
+     "gain": 0.8
+    },
+    {
+     "file": "ding",
+     "at": 3.2,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s02_gold_vance",
+   "dur": 3.6,
+   "set": "town_street",
+   "shot_type": "medium",
+   "speaker": "Vance",
+   "featured": [
+    "Vance"
+   ],
+   "actors": [
+    {
+     "id": "Vance",
+     "mark": "terrace",
+     "facing": "camera",
+     "pose": [
+      {
+       "at": 0,
+       "pose": "film_phone"
+      },
+      {
+       "at": 2.2,
+       "pose": "point"
+      }
+     ],
+     "prop": "phone",
+     "face": [
+      {
+       "at": 0,
+       "face": "smug"
+      },
+      {
+       "at": 2.2,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.7,
+     "dur": 1.6,
+     "target": "Vance",
+     "symbol": "sparkles"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 0.9,
+     "gain": 0.8
+    },
+    {
+     "file": "shutter",
+     "at": 1.5,
+     "gain": 0.6
+    }
+   ],
+   "camera": {
+    "height": -1.2
+   }
+  },
+  {
+   "id": "s03_grey_zero",
+   "dur": 3.7,
+   "set": "school_campus",
+   "zone": "hallway",
+   "shot_type": "closeup",
+   "featured": [
+    "Eli"
+   ],
+   "camera": {
+    "move": "push_in"
+   },
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "hall_center",
+     "facing": "camera",
+     "pose": "sad",
+     "face": [
+      {
+       "at": 0,
+       "face": "sad"
+      },
+      {
+       "at": 2.0,
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "vignette_pulse",
+     "at": 0.3,
+     "dur": 3.2
+    },
+    {
+     "type": "comic_accent",
+     "at": 1.9,
+     "dur": 1.5,
+     "target": "Eli",
+     "symbol": "sweat"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "heartbeat",
+     "at": 0.4,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s04_move_it",
+   "dur": 2.9,
+   "set": "school_campus",
+   "zone": "hallway",
+   "shot_type": "ots_right",
+   "speaker": "Vance",
+   "featured": [
+    "Vance",
+    "Eli"
+   ],
+   "actors": [
+    {
+     "id": "Vance",
+     "mark": "hall_right",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 0,
+       "pose": "point"
+      },
+      {
+       "at": 1.3,
+       "pose": "film_phone"
+      }
+     ],
+     "prop": "phone",
+     "face": "sneer"
+    },
+    {
+     "id": "Eli",
+     "mark": "hall_left",
+     "facing": "Vance",
+     "pose": "sad",
+     "face": "worried"
+    },
+    {
+     "id": "Zoe",
+     "mark": "locker_B",
+     "facing": "Eli",
+     "face": "laugh"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.25,
+     "dur": 1.3,
+     "target": "Vance",
+     "symbol": "anger"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_hit",
+     "at": 0.2,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s05_kid_trips",
+   "dur": 2.6,
+   "set": "town_street",
+   "shot_type": "wide",
+   "featured": [
+    "Kid"
+   ],
+   "camera": {
+    "yaw": 0.35,
+    "height": 0.6,
+    "hud": "none"
+   },
+   "actors": [
+    {
+     "id": "Kid",
+     "mark": "crosswalk_entry",
+     "moves": [
+      {
+       "to": "crosswalk_mid",
+       "at": 0.1,
+       "dur": 1.1
+      }
+     ],
+     "facing": "camera",
+     "pose": [
+      {
+       "at": 1.25,
+       "pose": "stumble"
+      }
+     ],
+     "face": [
+      {
+       "at": 0,
+       "face": "neutral"
+      },
+      {
+       "at": 1.3,
+       "face": "terror"
+      }
+     ]
+    }
+   ],
+   "vehicles": [
+    {
+     "prop": "car",
+     "keys": [
+      [
+       "car_start",
+       0
+      ],
+      [
+       "car_approach",
+       2.6,
+       "linear"
+      ]
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 1.6,
+     "dur": 1.0,
+     "target": "Kid",
+     "symbol": "!"
+    },
+    {
+     "type": "impact_lines",
+     "at": 1.7,
+     "dur": 0.6
+    }
+   ],
+   "camera_fx": [
+    {
+     "type": "camera_shake",
+     "at": 1.7,
+     "strength": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "file": "thud",
+     "at": 1.3,
+     "gain": 0.7
+    },
+    {
+     "file": "impact_whoosh",
+     "at": 1.7,
+     "gain": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s06_he_films",
+   "dur": 2.4,
+   "set": "town_street",
+   "shot_type": "medium",
+   "featured": [
+    "Vance"
+   ],
+   "camera": {
+    "yaw": -0.3
+   },
+   "actors": [
+    {
+     "id": "Vance",
+     "mark": "plaza_right",
+     "facing": "crosswalk_mid",
+     "pose": "film_phone",
+     "prop": "phone",
+     "face": [
+      {
+       "at": 0,
+       "face": "smug"
+      },
+      {
+       "at": 1.2,
+       "face": "sneer"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 1.0,
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s07_crack",
+   "dur": 3.4,
+   "set": "town_street",
+   "shot_type": "medium",
+   "featured": [
+    "Vance"
+   ],
+   "actors": [
+    {
+     "id": "Vance",
+     "mark": "plaza_right",
+     "facing": "camera",
+     "pose": [
+      {
+       "at": 0,
+       "pose": "film_phone"
+      },
+      {
+       "at": 0.7,
+       "pose": "shock_recoil"
+      }
+     ],
+     "prop": "phone",
+     "face": [
+      {
+       "at": 0,
+       "face": "smug"
+      },
+      {
+       "at": 0.6,
+       "face": "shock"
+      },
+      {
+       "at": 2.2,
+       "face": "terror"
+      }
+     ]
+    }
+   ],
+   "counters": [
+    {
+     "owner": "Vance",
+     "at": 0.5,
+     "crack": true
+    },
+    {
+     "owner": "Vance",
+     "at": 0.8,
+     "to": 0,
+     "dur": 1.3,
+     "style": "grey"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "impact_lines",
+     "at": 0.5,
+     "dur": 0.5
+    },
+    {
+     "type": "comic_accent",
+     "at": 2.0,
+     "dur": 1.3,
+     "target": "Vance",
+     "symbol": "heartbreak"
+    }
+   ],
+   "camera_fx": [
+    {
+     "type": "punch_zoom",
+     "at": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "file": "glass_clink",
+     "at": 0.5,
+     "gain": 1.0
+    },
+    {
+     "file": "bass_hit",
+     "at": 2.1,
+     "gain": 0.8
+    }
+   ],
+   "camera": {
+    "dist": 0.8
+   }
+  },
+  {
+   "id": "s08_rescue",
+   "dur": 3.6,
+   "set": "town_street",
+   "shot_type": "tracking",
+   "featured": [
+    "Eli",
+    "Kid"
+   ],
+   "camera": {
+    "yaw": 0.4,
+    "hud": "speaker",
+    "height": -2,
+    "dist": 1.75
+   },
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "curb_back",
+     "facing": "Kid",
+     "moves": [
+      {
+       "to": "rescue_reach",
+       "at": 0.0,
+       "dur": 0.75,
+       "run": true
+      },
+      {
+       "to": "curb_back",
+       "at": 1.0,
+       "dur": 1.0,
+       "backwards": true
+      }
+     ],
+     "pose": [
+      {
+       "at": 0.75,
+       "pose": "rescue_lunge"
+      },
+      {
+       "at": 1.0,
+       "pose": "pull_back"
+      },
+      {
+       "at": 2.1,
+       "pose": "idle"
+      }
+     ],
+     "face": [
+      {
+       "at": 0,
+       "face": "determined"
+      },
+      {
+       "at": 2.2,
+       "face": "worried"
+      }
+     ]
+    },
+    {
+     "id": "Kid",
+     "mark": "crosswalk_mid",
+     "facing": "camera",
+     "moves": [
+      {
+       "to": "curb_safe",
+       "at": 1.15,
+       "dur": 1.0,
+       "backwards": true
+      }
+     ],
+     "pose": [
+      {
+       "at": 0,
+       "pose": "stumble"
+      },
+      {
+       "at": 1.0,
+       "pose": "idle"
+      }
+     ],
+     "face": [
+      {
+       "at": 0,
+       "face": "terror"
+      },
+      {
+       "at": 2.0,
+       "face": "awe"
+      }
+     ]
+    }
+   ],
+   "vehicles": [
+    {
+     "prop": "car",
+     "keys": [
+      [
+       "car_approach",
+       0
+      ],
+      [
+       "car_brake",
+       1.4,
+       "brake"
+      ],
+      [
+       "car_brake",
+       3.6,
+       "linear"
+      ]
+     ]
+    }
+   ],
+   "counters": [
+    {
+     "owner": "Eli",
+     "at": 2.2,
+     "shake": 1.4
+    }
+   ],
+   "contact": [
+    [
+     "Eli",
+     "Kid"
+    ]
+   ],
+   "camera_fx": [
+    {
+     "type": "punch_zoom",
+     "at": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "file": "impact_whoosh",
+     "at": 0.2,
+     "gain": 0.9
+    },
+    {
+     "file": "scraping_drag",
+     "at": 1.0,
+     "gain": 0.6
+    },
+    {
+     "file": "heartbeat_fast",
+     "at": 2.2,
+     "gain": 0.7
+    }
+   ],
+   "speaker": "Eli"
+  },
+  {
+   "id": "s09_wait",
+   "dur": 1.5,
+   "set": "town_street",
+   "shot_type": "two_shot",
+   "speaker": "Vance",
+   "featured": [
+    "Eli",
+    "Vance"
+   ],
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "plaza_front",
+     "facing": "camera",
+     "face": "worried"
+    },
+    {
+     "id": "Vance",
+     "mark": "plaza_right",
+     "facing": "Eli",
+     "pose": "stunned",
+     "face": "shock"
+    }
+   ],
+   "counters": [
+    {
+     "owner": "Eli",
+     "at": 0.0,
+     "shake": 1.5
+    },
+    {
+     "owner": "Eli",
+     "at": 0.6,
+     "style": "gold"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.5,
+     "dur": 1.0,
+     "target": "Vance",
+     "symbol": "?"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "chime_soft",
+     "at": 0.6,
+     "gain": 0.8
+    }
+   ],
+   "camera": {
+    "height": -1.7
+   }
+  },
+  {
+   "id": "s10_thousand",
+   "dur": 4.3,
+   "set": "town_street",
+   "shot_type": "low_angle",
+   "featured": [
+    "Eli"
+   ],
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "plaza_front",
+     "facing": "camera",
+     "pose": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": 1.95,
+       "pose": "hero_powerup"
+      }
+     ],
+     "face": [
+      {
+       "at": 0,
+       "face": "shock"
+      },
+      {
+       "at": 2.0,
+       "face": "awe"
+      },
+      {
+       "at": 2.7,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "counters": [
+    {
+     "owner": "Eli",
+     "at": 1.85,
+     "to": 1000,
+     "dur": 0.15,
+     "burst": true
+    }
+   ],
+   "vfx_3d": [
+    {
+     "type": "aura",
+     "target": "Eli",
+     "at": 2.3
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "gold_flash",
+     "at": 1.9,
+     "dur": 0.8
+    },
+    {
+     "type": "comic_accent",
+     "at": 3.0,
+     "dur": 1.2,
+     "target": "Eli",
+     "symbol": "sparkles"
+    }
+   ],
+   "camera_fx": [
+    {
+     "type": "freeze_frame_zoom",
+     "at": 1.9
+    },
+    {
+     "type": "camera_shake",
+     "at": 2.3,
+     "strength": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "file": "ignite_shimmer_big",
+     "at": 1.8,
+     "gain": 0.9
+    },
+    {
+     "file": "bass_hit_warm",
+     "at": 1.9,
+     "gain": 1.0
+    },
+    {
+     "file": "gold_dissolve",
+     "at": 2.4,
+     "gain": 0.7
+    }
+   ],
+   "camera": {
+    "height": -1
+   }
+  },
+  {
+   "id": "s11_never_zero",
+   "dur": 2.9,
+   "set": "town_street",
+   "shot_type": "closeup",
+   "featured": [
+    "Eli"
+   ],
+   "camera": {
+    "move": "push_in",
+    "height": -1.5
+   },
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "plaza_front",
+     "facing": "camera",
+     "pose": "hero_powerup",
+     "face": [
+      {
+       "at": 0,
+       "face": "happy"
+      },
+      {
+       "at": 1.5,
+       "face": "awe"
+      }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.4,
+     "dur": 1.4,
+     "target": "Eli",
+     "symbol": "sparkles"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "chime_soft",
+     "at": 0.3,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s12_rolled_past",
+   "dur": 2.2,
+   "set": "town_street",
+   "shot_type": "two_shot",
+   "featured": [
+    "Eli",
+    "Kid"
+   ],
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "plaza_front",
+     "facing": "Kid",
+     "pose": "hero_powerup",
+     "face": "happy"
+    },
+    {
+     "id": "Kid",
+     "mark": "plaza_right",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 0.4,
+       "pose": "cheer"
+      }
+     ],
+     "face": "cheer"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.5,
+     "dur": 1.5,
+     "target": "Kid",
+     "symbol": "hearts"
+    }
+   ],
+   "camera": {
+    "height": -1.5
+   }
+  },
+  {
+   "id": "s13_real_zero",
+   "dur": 3.3,
+   "set": "town_street",
+   "shot_type": "wide",
+   "featured": [
+    "Eli",
+    "Vance"
+   ],
+   "camera": {
+    "height": -2,
+    "dist": 1.12,
+    "yaw": -0.35
+   },
+   "actors": [
+    {
+     "id": "Eli",
+     "mark": "plaza_front",
+     "facing": "camera",
+     "pose": "hero_powerup",
+     "face": "happy"
+    },
+    {
+     "id": "Kid",
+     "mark": "plaza_left",
+     "facing": "Eli",
+     "pose": "cheer",
+     "face": "cheer"
+    },
+    {
+     "id": "Ava",
+     "mark": "plaza_far_left",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 0.2,
+       "pose": "cheer"
+      }
+     ],
+     "face": "cheer"
+    },
+    {
+     "id": "Max",
+     "mark": "plaza_right",
+     "facing": "Eli",
+     "pose": [
+      {
+       "at": 0.4,
+       "pose": "cheer"
+      }
+     ],
+     "face": "laugh"
+    },
+    {
+     "id": "Vance",
+     "mark": "plaza_far_right",
+     "facing": "Eli",
+     "pose": "stunned",
+     "prop": "phone",
+     "face": [
+      {
+       "at": 0,
+       "face": "shock"
+      },
+      {
+       "at": 1.6,
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 1.6,
+     "dur": 1.6,
+     "target": "Vance",
+     "symbol": "sweat"
+    }
+   ],
+   "sfx": [
+    {
+     "file": "crowd_cheer",
+     "at": 0.0,
+     "gain": 0.8
+    },
+    {
+     "file": "resolution_chord",
+     "at": 1.6,
+     "gain": 0.7
+    }
+   ]
+  }
+ ]
+}

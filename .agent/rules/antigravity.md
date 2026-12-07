@@ -18,3 +18,7 @@ Check each one with numbers before showing any render:
 6. **Outfits:** no recycled hoodie or `+` cross shirt across the cast or crowd (`spawn_background_crowd` enforces this).
 7. **Tears and VFX:** no 3D tear blobs (`Prop_Tear`); use 2D `decal_schedule` + `apply_dialogue_lipsync(..., mood="sad")`.
    VFX are exempt from `qa_gate`, so check that no status window or beam covers a face.
+
+## Story location (owner rule, enforced)
+**ALL stories ever made (both Blender V7 and Three.js V8) MUST live in the repo-root `stories/` folder (e.g. `stories/019_100_hearts_infinite/`). Never create stories inside `three_v8/stories/`. Everything related to a story (zips, renders, outputs, thumbnails, audio, scratch files) must be stored in that story's own folder `stories/<ID>_<slug>/`, never in `three_v8/`, `three_v8/output/` or the repo root.**
+**Zips (owner rule):** every package/zip of a story (any version: `_ep019_..._v2.zip`, `_v3.zip`, ...) MUST be written directly to `stories/<ID>_<slug>/`, never to `three_v8/`, `three_v8/output/` or the repo root. If one lands elsewhere, move it into the story folder immediately.

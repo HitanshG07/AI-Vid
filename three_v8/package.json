@@ -1,0 +1,16 @@
+{
+  "name": "three_v8_proto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "n8ao": "^1.9.4",
+    "playwright": "^1.49.1",
+    "postprocessing": "^6.36.4",
+    "three": "^0.169.0",
+    "vite": "^5.4.11"
+  }
+}

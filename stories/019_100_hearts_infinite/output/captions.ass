@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap430,Arial Black,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,2,2,90,90,430,1
+Style: Cap585,Arial Black,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,2,2,90,90,585,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.28,0:00:00.51,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}IN THIS
+Dialogue: 0,0:00:00.52,0:00:00.90,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}WORLD,
+Dialogue: 0,0:00:01.08,0:00:01.45,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}EVERYONE IS
+Dialogue: 0,0:00:01.46,0:00:01.81,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}BORN WITH
+Dialogue: 0,0:00:01.82,0:00:02.21,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H003BD4FF&}ONE{\c&H00FFFFFF&} {\c&H003BD4FF&}HUNDRED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.22,0:00:02.63,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HEARTS OVER
+Dialogue: 0,0:00:02.64,0:00:03.10,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THEIR HEAD.
+Dialogue: 0,0:00:03.17,0:00:03.55,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}GIVE {\c&H003BD4FF&}ONE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.56,0:00:03.79,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}AWAY,
+Dialogue: 0,0:00:03.80,0:00:04.13,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}AND YOU
+Dialogue: 0,0:00:04.14,0:00:04.49,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}NEVER GET
+Dialogue: 0,0:00:04.50,0:00:04.94,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}IT BACK.
+Dialogue: 0,0:00:05.10,0:00:05.58,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}BY SIXTEEN,
+Dialogue: 0,0:00:05.80,0:00:06.07,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}I ONLY
+Dialogue: 0,0:00:06.08,0:00:06.53,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HAD {\c&H003BD4FF&}ONE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.54,0:00:07.12,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HEART LEFT.
+Dialogue: 0,0:00:07.45,0:00:07.73,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}MEANWHILE,
+Dialogue: 0,0:00:07.94,0:00:08.29,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SIENNA STILL
+Dialogue: 0,0:00:08.30,0:00:08.69,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HAD ALL
+Dialogue: 0,0:00:08.70,0:00:09.20,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H003BD4FF&}ONE{\c&H00FFFFFF&} {\c&H003BD4FF&}HUNDRED.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.50,0:00:10.15,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}IMAGINE BEING
+Dialogue: 0,0:00:10.16,0:00:10.73,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SO WEAK
+Dialogue: 0,0:00:10.74,0:00:11.09,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}YOU'RE DOWN
+Dialogue: 0,0:00:11.10,0:00:11.49,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}TO {\c&H003BD4FF&}ONE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.50,0:00:11.88,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HEART.
+Dialogue: 0,0:00:12.26,0:00:12.59,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}I'M KEEPING
+Dialogue: 0,0:00:12.60,0:00:13.15,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}ALL MINE
+Dialogue: 0,0:00:13.16,0:00:13.66,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H003BD4FF&}FOREVER!{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.22,0:00:14.49,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SHE DIDN'T
+Dialogue: 0,0:00:14.50,0:00:14.77,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}KNOW I
+Dialogue: 0,0:00:14.78,0:00:15.33,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}GAVE {\c&H003BD4FF&}NINETY-NINE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.34,0:00:15.63,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}OF MINE
+Dialogue: 0,0:00:15.64,0:00:15.95,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}AWAY TO
+Dialogue: 0,0:00:15.96,0:00:16.27,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}PEOPLE WHO
+Dialogue: 0,0:00:16.28,0:00:16.61,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}NEEDED THEM
+Dialogue: 0,0:00:16.62,0:00:16.98,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}MORE.
+Dialogue: 0,0:00:17.28,0:00:17.69,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THEN AFTER
+Dialogue: 0,0:00:17.70,0:00:18.07,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SCHOOL ON
+Dialogue: 0,0:00:18.08,0:00:18.58,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THE ROOFTOP,
+Dialogue: 0,0:00:18.70,0:00:18.99,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HER COUNTER
+Dialogue: 0,0:00:19.00,0:00:19.65,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}CRACKED STRAIGHT
+Dialogue: 0,0:00:19.66,0:00:20.22,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}TO {\c&H003BD4FF&}ZERO.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.52,0:00:20.85,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HOARDING ALL
+Dialogue: 0,0:00:20.86,0:00:21.25,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H003BD4FF&}ONE{\c&H00FFFFFF&} {\c&H003BD4FF&}HUNDRED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.26,0:00:21.83,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}WAS ACTUALLY
+Dialogue: 0,0:00:21.84,0:00:22.34,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}A {\c&H003BD4FF&}CURSE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.84,0:00:23.91,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}WAIT-MY {\c&H003BD4FF&}HEARTS-NO!{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.92,0:00:24.54,Cap430,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SOMEBODY {\c&H003BD4FF&}HELP!{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.00,0:00:25.62,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}WITHOUT THINKING,
+Dialogue: 0,0:00:25.74,0:00:26.01,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}I GAVE
+Dialogue: 0,0:00:26.02,0:00:26.25,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HER MY
+Dialogue: 0,0:00:26.26,0:00:26.79,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}VERY {\c&H003BD4FF&}LAST{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.80,0:00:27.05,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HEART.
+Dialogue: 0,0:00:27.06,0:00:27.73,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}MY COUNTER
+Dialogue: 0,0:00:27.74,0:00:28.23,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HIT {\c&H003BD4FF&}ZERO...{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.24,0:00:29.15,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}AND EXPLODED
+Dialogue: 0,0:00:29.16,0:00:29.91,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}INTO {\c&H003BD4FF&}INFINITY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.92,0:00:30.71,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}BECAUSE ONLY
+Dialogue: 0,0:00:30.72,0:00:31.23,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}SOMEONE WILLING
+Dialogue: 0,0:00:31.24,0:00:31.57,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}TO GIVE
+Dialogue: 0,0:00:31.58,0:00:32.01,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THEIR {\c&H003BD4FF&}LAST{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.02,0:00:32.79,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}HEART UNLOCKS
+Dialogue: 0,0:00:32.80,0:00:33.72,Cap585,,0,0,0,,{\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H003BD4FF&}ENDLESS{\c&H00FFFFFF&} {\c&H003BD4FF&}LOVE.{\c&H00FFFFFF&}

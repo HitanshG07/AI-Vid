@@ -1,0 +1,54 @@
+{
+ "s01_rule": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s02_gold_vance": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s03_grey_zero": {
+  "margin_v": 430,
+  "clear": true
+ },
+ "s04_move_it": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s05_kid_trips": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s06_he_films": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s07_crack": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s08_rescue": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s09_wait": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s10_thousand": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s11_never_zero": {
+  "margin_v": 430,
+  "clear": true
+ },
+ "s12_rolled_past": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s13_real_zero": {
+  "margin_v": 585,
+  "clear": true
+ }
+}

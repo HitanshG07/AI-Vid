@@ -1,0 +1,772 @@
+{
+ "meta": {
+  "id": "019_100_hearts_infinite",
+  "title": "In This World, Everyone Starts With 100 Hearts… I Only Had 1 Left",
+  "fps": 60,
+  "rule_card": "RULE: EVERYONE STARTS WITH 100 ♥",
+  "counter_unit": "hearts",
+  "thumbnail_frame": 1980,
+  "cameo_slot": null
+ },
+ "cast": {
+  "Noah": {
+   "style": "boy",
+   "outfit": "teal_tee",
+   "hair": "messy_brown",
+   "hairTint": "#3B2417",
+   "counter": 1
+  },
+  "Sienna": {
+   "style": "girl",
+   "outfit": "pink_white",
+   "hair": "girl_long",
+   "hairTint": "#E8BE68",
+   "counter": 100
+  },
+  "Maya": {
+   "style": "girl",
+   "outfit": "purple_tee",
+   "hair": "ponytail_black",
+   "counter": 84
+  },
+  "Leo": {
+   "style": "boy",
+   "outfit": "green_tee",
+   "hair": "vintage_50s_brown",
+   "counter": 91
+  },
+  "Chloe": {
+   "style": "girl",
+   "outfit": "pastel_cardigan",
+   "hair": "brown_bun",
+   "counter": 76
+  },
+  "Sam": {
+   "style": "boy",
+   "outfit": "yellow_tee",
+   "hair": "spiky_blonde",
+   "scale": 0.78,
+   "counter": 0
+  }
+ },
+ "audio": {
+  "voice": "audio/voice.mp3",
+  "words": "audio/words.json",
+  "speakers": "audio/speakers.json",
+  "bgm": "../../assets/sfx/roblox-story-bg.mp3",
+  "bgm_gain": 0.2,
+  "captions": true
+ },
+ "shots": [
+  {
+   "id": "s01_world_rule",
+   "dur": 3.05,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "wide",
+   "featured": ["Noah", "Sienna"],
+   "camera": {
+    "move": "push_in",
+    "dist": 1.06,
+    "height": -2.0,
+    "yaw": -0.04,
+    "fov": 46,
+    "hud": "featured"
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "cafe_left",
+     "facing": "Sienna",
+     "pose": "sad",
+     "face": [
+      { "at": 0, "face": "worried" },
+      { "at": 1.8, "face": "sad" }
+     ]
+    },
+    {
+     "id": "Sienna",
+     "mark": "cafe_right",
+     "facing": "camera",
+     "pose": [
+      { "at": 0, "pose": "idle" },
+      { "at": 1.2, "pose": "talk" }
+     ],
+     "face": "happy"
+    },
+    {
+     "id": "Maya",
+     "mark": "walk_left",
+     "mark_offset": [-0.5, 0],
+     "facing": "Sienna",
+     "pose": "idle",
+     "face": "happy"
+    },
+    {
+     "id": "Leo",
+     "mark": "street_corner",
+     "mark_offset": [-0.4, 0],
+     "facing": "Sienna",
+     "pose": [
+      { "at": 0.9, "pose": "cheer" }
+     ],
+     "face": "happy"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "rule_card",
+     "at": 0.1,
+     "dur": 2.7,
+     "text": "RULE: EVERYONE STARTS WITH 100\u00A0♥"
+    }
+   ],
+   "sfx": [
+    { "file": "whoosh", "at": 0.1, "gain": 0.75 },
+    { "file": "ding", "at": 1.8, "gain": 0.55 }
+   ]
+  },
+  {
+   "id": "s02_rule_give",
+   "dur": 1.9,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "wide",
+   "featured": ["Noah", "Maya"],
+   "camera": {
+    "move": "push_in",
+    "height": -2.0,
+    "dist": 1.0,
+    "fov": 46
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "cafe_left",
+     "facing": 25,
+     "pose": "sad",
+     "face": "sad"
+    },
+    {
+     "id": "Maya",
+     "mark": "cafe_right",
+     "facing": -35,
+     "pose": [
+      { "at": 0.4, "pose": "point" }
+     ],
+     "face": "smug"
+    },
+    {
+     "id": "Chloe",
+     "mark": "plaza_front",
+     "facing": -22,
+     "pose": "idle",
+     "face": "worried"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.6,
+     "dur": 1.1,
+     "target": "Noah",
+     "symbol": "sweat"
+    }
+   ],
+   "sfx": [
+    { "file": "whoosh", "at": 0.05, "gain": 0.6 }
+   ]
+  },
+  {
+   "id": "s03_noah_one",
+   "dur": 2.25,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "closeup",
+   "featured": ["Noah"],
+   "camera": {
+    "move": "push_in",
+    "height": 0.15
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "plaza_front",
+     "facing": "camera",
+     "pose": "sad",
+     "face": [
+      { "at": 0, "face": "sad" },
+      { "at": 1.1, "face": "worried" }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    { "type": "vignette_pulse", "at": 0.15, "dur": 1.9 }
+   ],
+   "sfx": [
+    { "file": "heartbeat", "at": 0.3, "gain": 0.65 }
+   ]
+  },
+  {
+   "id": "s04_sienna_100",
+   "dur": 2.15,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "medium",
+   "featured": ["Sienna"],
+   "camera": {
+    "move": "push_in",
+    "height": -1.0
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "terrace",
+     "facing": "camera",
+     "pose": [
+      { "at": 0, "pose": "idle" },
+      { "at": 0.7, "pose": "point" }
+     ],
+     "face": [
+      { "at": 0, "face": "sneer" },
+      { "at": 1.0, "face": "smug" }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.5,
+     "dur": 1.4,
+     "target": "Sienna",
+     "symbol": "sparkles"
+    }
+   ],
+   "sfx": [
+    { "file": "chime_soft", "at": 0.55, "gain": 0.7 }
+   ]
+  },
+  {
+   "id": "s05_hall_taunt",
+   "dur": 2.6,
+   "set": "school_campus",
+   "zone": "hallway",
+   "mood": "indoor_school",
+   "shot_type": "ots_right",
+   "speaker": "Sienna",
+   "featured": ["Sienna", "Noah"],
+   "camera": {
+    "move": "static"
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "hall_right",
+     "facing": "Noah",
+     "pose": [
+      { "at": 0.1, "pose": "point" }
+     ],
+     "face": "sneer"
+    },
+    {
+     "id": "Noah",
+     "mark": "hall_left",
+     "facing": "Sienna",
+     "pose": "sad",
+     "face": "worried"
+    },
+    {
+     "id": "Maya",
+     "mark": "hall_door",
+     "facing": "Noah",
+     "face": "laugh"
+    },
+    {
+     "id": "Leo",
+     "mark": "locker_A",
+     "facing": "Noah",
+     "face": "smug"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.3,
+     "dur": 1.3,
+     "target": "Sienna",
+     "symbol": "sparkles"
+    }
+   ],
+   "sfx": [
+    { "file": "whoosh_hit", "at": 0.05, "gain": 0.65 }
+   ]
+  },
+  {
+   "id": "s06_hall_laugh",
+   "dur": 2.2,
+   "set": "school_campus",
+   "zone": "hallway",
+   "mood": "indoor_school",
+   "shot_type": "two_shot",
+   "speaker": "Sienna",
+   "featured": ["Sienna", "Noah"],
+   "camera": {
+    "move": "push_in",
+    "hud": "all"
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "hall_right",
+     "facing": -22,
+     "pose": [
+      { "at": 0.15, "pose": "point" }
+     ],
+     "face": "sneer"
+    },
+    {
+     "id": "Noah",
+     "mark": "hall_left",
+     "facing": 25,
+     "pose": "sad",
+     "face": "sad"
+    },
+    {
+     "id": "Maya",
+     "mark": "locker_B",
+     "facing": -18,
+     "pose": "point",
+     "face": "laugh"
+    },
+    {
+     "id": "Leo",
+     "mark": "locker_A",
+     "facing": 22,
+     "face": "shock"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.4,
+     "dur": 1.5,
+     "target": "Noah",
+     "symbol": "sweat"
+    }
+   ],
+   "sfx": [
+    { "file": "ding", "at": 0.5, "gain": 0.55 }
+   ]
+  },
+  {
+   "id": "s07_flash_help",
+   "dur": 1.9,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "two_shot",
+   "featured": ["Noah", "Sam"],
+   "camera": {
+    "move": "push_in",
+    "height": -2.0,
+    "yaw": 0.48,
+    "dist": 0.88,
+    "fov": 40
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "cafe_left",
+     "mark_offset": [-0.2, 0],
+     "facing": "Sam",
+     "pose": [
+      { "at": 0, "pose": "offer_heart" },
+      { "at": 1.2, "pose": "idle" }
+     ],
+     "face": "happy"
+    },
+    {
+     "id": "Sam",
+     "mark": "curb_back",
+     "mark_offset": [0.2, 0],
+     "facing": "Noah",
+     "pose": [
+      { "at": 0, "pose": "sad" },
+      { "at": 1.1, "pose": "idle" }
+     ],
+     "face": [
+      { "at": 0, "face": "sad" },
+      { "at": 1.0, "face": "happy" }
+     ]
+    }
+   ],
+   "vfx_3d": [
+    { "type": "heart_transfer", "from": "Noah", "target": "Sam", "at": 0.25, "dur": 0.75 }
+   ],
+   "counters": [
+    { "owner": "Noah", "at": 0, "to": 2 }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 1.0,
+     "dur": 0.85,
+     "target": "Sam",
+     "symbol": "hearts"
+    }
+   ],
+   "sfx": [
+    { "file": "chime_soft", "at": 0.9, "gain": 0.75 }
+   ]
+  },
+  {
+   "id": "s08_flash_tick",
+   "dur": 1.15,
+   "set": "town_street",
+   "mood": "sunny_vibrant",
+   "weather": "sakura_petals",
+   "shot_type": "closeup",
+   "featured": ["Noah"],
+   "camera": {
+    "move": "push_in",
+    "height": 0.1
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "cafe_left",
+     "facing": "camera",
+     "pose": "idle",
+     "face": "happy"
+    },
+    {
+     "id": "Sam",
+     "mark": "cafe_right",
+     "facing": "Noah",
+     "pose": "cheer",
+     "face": "happy"
+    }
+   ],
+   "counters": [
+    { "owner": "Noah", "at": 0.15, "to": 1, "dur": 0.45 }
+   ],
+   "sfx": [
+    { "file": "ding", "at": 0.45, "gain": 0.65 }
+   ]
+  },
+  {
+   "id": "s09_roof_alone",
+   "dur": 1.65,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "medium",
+   "featured": ["Sienna"],
+   "camera": {
+    "move": "push_in",
+    "yaw": -0.25
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "rooftop_edge",
+     "facing": "camera",
+     "pose": "idle",
+     "face": [
+      { "at": 0, "face": "smug" },
+      { "at": 1.1, "face": "worried" }
+     ]
+    }
+   ],
+   "counters": [
+    { "owner": "Sienna", "at": 1.0, "shake": 0.6 }
+   ],
+   "sfx": [
+    { "file": "whoosh", "at": 0.05, "gain": 0.7 },
+    { "file": "heartbeat_fast", "at": 1.0, "gain": 0.65 }
+   ]
+  },
+  {
+   "id": "s10_roof_shatter",
+   "dur": 3.8,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "low_angle",
+   "featured": ["Sienna"],
+   "camera": {
+    "move": "pull_out",
+    "dist": 0.9
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "rooftop_edge",
+     "facing": "camera",
+     "pose": [
+      { "at": 0, "pose": "idle" },
+      { "at": 0.4, "pose": "panic_chest" },
+      { "at": 2.2, "pose": "sad" }
+     ],
+     "face": [
+      { "at": 0, "face": "shock" },
+      { "at": 1.5, "face": "terror" }
+     ]
+    }
+   ],
+   "counters": [
+    { "owner": "Sienna", "at": 0.15, "shake": 0.6 },
+    { "owner": "Sienna", "at": 0.35, "crack": true },
+    { "owner": "Sienna", "at": 0.55, "to": 0, "dur": 0.5, "style": "grey" }
+   ],
+   "vfx_2d": [
+    { "type": "impact_lines", "at": 0.35, "dur": 0.55 },
+    { "type": "vignette_pulse", "at": 0.4, "dur": 3.1 },
+    { "type": "comic_accent", "at": 1.4, "dur": 1.8, "target": "Sienna", "symbol": "heartbreak" }
+   ],
+   "camera_fx": [
+    { "type": "camera_shake", "at": 0.4, "strength": 1.1 }
+   ],
+   "sfx": [
+    { "file": "railing_snap", "at": 0.35, "gain": 0.85 },
+    { "file": "glass_clink", "at": 0.5, "gain": 0.95 },
+    { "file": "bass_hit", "at": 1.45, "gain": 0.85 }
+   ]
+  },
+  {
+   "id": "s11_sienna_panic",
+   "dur": 2.35,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "closeup",
+   "speaker": "Sienna",
+   "featured": ["Sienna"],
+   "camera": {
+    "move": "push_in",
+    "height": 0.1
+   },
+   "actors": [
+    {
+     "id": "Sienna",
+     "mark": "rooftop_edge",
+     "facing": "camera",
+     "pose": [
+      { "at": 0, "pose": "panic_chest" },
+      { "at": 1.0, "pose": "talk" }
+     ],
+     "face": [
+      { "at": 0, "face": "shock" },
+      { "at": 0.7, "face": "terror" }
+     ]
+    }
+   ],
+   "vfx_2d": [
+    { "type": "impact_lines", "at": 0.6, "dur": 0.5 },
+    { "type": "comic_accent", "at": 0.25, "dur": 1.8, "target": "Sienna", "symbol": "sweat" }
+   ],
+   "camera_fx": [
+    { "type": "handheld", "at": 0, "strength": 1.4 }
+   ],
+   "sfx": [
+    { "file": "whoosh_hit", "at": 0.1, "gain": 0.75 }
+   ]
+  },
+  {
+   "id": "s12_noah_rush",
+   "dur": 1.85,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "wide",
+   "featured": ["Noah", "Sienna"],
+   "camera": {
+    "move": "push_in",
+    "hud": "all",
+    "dist": 1.04,
+    "height": 0.35
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "rooftop_edge",
+     "mark_offset": [0.4, -0.5],
+     "facing": "travel",
+     "moves": [
+      { "to": "rooftop_pair_r", "at": 0, "dur": 1.2, "run": true }
+     ],
+     "pose": [
+      { "at": 1.2, "pose": "offer_heart" }
+     ],
+     "face": "determined"
+    },
+    {
+     "id": "Sienna",
+     "mark": "rooftop_pair_l",
+     "facing": "Noah",
+     "pose": "panic_chest",
+     "face": "terror"
+    }
+   ],
+   "sfx": [
+    { "file": "impact_whoosh", "at": 0.15, "gain": 0.85 }
+   ]
+  },
+  {
+   "id": "s13_last_heart",
+   "dur": 2.2,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "two_shot",
+   "featured": ["Noah", "Sienna"],
+   "camera": {
+    "move": "push_in",
+    "hud": "all",
+    "dist": 0.82,
+    "height": 0.25,
+    "fov": 38
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "rooftop_pair_r",
+     "facing": "Sienna",
+     "pose": [
+      { "at": 0, "pose": "offer_heart" },
+      { "at": 1.1, "pose": "idle" }
+     ],
+     "face": [
+      { "at": 0, "face": "determined" },
+      { "at": 1.0, "face": "shock" }
+     ]
+    },
+    {
+     "id": "Sienna",
+     "mark": "rooftop_pair_l",
+     "facing": "Noah",
+     "pose": "idle",
+     "face": [
+      { "at": 0, "face": "terror" },
+      { "at": 0.65, "face": "awe" }
+     ]
+    }
+   ],
+   "vfx_3d": [
+    { "type": "heart_transfer", "from": "Noah", "target": "Sienna", "at": 0.2, "dur": 0.75 }
+   ],
+   "counters": [
+    { "owner": "Sienna", "at": 0.65, "to": 1, "dur": 0.35, "style": "auto", "crack": false },
+    { "owner": "Noah", "at": 0.95, "to": 0, "dur": 0.45, "style": "grey", "crack": true }
+   ],
+   "camera_fx": [
+    { "type": "punch_zoom", "at": 0.55 },
+    { "type": "freeze_frame_zoom", "at": 0.7 }
+   ],
+   "sfx": [
+    { "file": "chime_soft", "at": 0.65, "gain": 0.85 },
+    { "file": "bass_hit_warm", "at": 1.0, "gain": 0.8 }
+   ]
+  },
+  {
+   "id": "s14_erupt_inf",
+   "dur": 2.6,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "low_angle",
+   "featured": ["Noah"],
+   "camera": {
+    "move": "push_in",
+    "dist": 0.85
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "rooftop_edge",
+     "facing": "camera",
+     "pose": [
+      { "at": 0, "pose": "idle" },
+      { "at": 0.35, "pose": "hero_powerup" }
+     ],
+     "face": [
+      { "at": 0, "face": "awe" },
+      { "at": 0.8, "face": "happy" }
+     ]
+    }
+   ],
+   "counters": [
+    { "owner": "Noah", "at": 0.15, "shake": 0.4 },
+    { "owner": "Noah", "at": 0.45, "to": "infinity", "dur": 0.35, "style": "gold", "crack": false, "burst": true }
+   ],
+   "vfx_3d": [
+    { "type": "aura", "target": "Noah", "at": 0.35, "on": true }
+   ],
+   "vfx_2d": [
+    { "type": "gold_flash", "at": 0.45, "dur": 0.9 },
+    { "type": "impact_lines", "at": 0.45, "dur": 0.55 }
+   ],
+   "sfx": [
+    { "file": "ignite_shimmer_big", "at": 0.4, "gain": 0.95 },
+    { "file": "resolution_chord", "at": 0.8, "gain": 0.85 }
+   ]
+  },
+  {
+   "id": "s15_climax_end",
+   "dur": 2.95,
+   "set": "school_campus",
+   "zone": "rooftop",
+   "mood": "golden_sunset",
+   "weather": "golden_dust_motes",
+   "shot_type": "two_shot",
+   "featured": ["Noah", "Sienna"],
+   "camera": {
+    "move": "push_in",
+    "hud": "all",
+    "dist": 0.72,
+    "height": 0.55,
+    "fov": 36
+   },
+   "actors": [
+    {
+     "id": "Noah",
+     "mark": "rooftop_pair_r",
+     "mark_offset": [-0.15, 0],
+     "facing": "camera",
+     "pose": "hero_confident",
+     "face": "happy"
+    },
+    {
+     "id": "Sienna",
+     "mark": "rooftop_pair_l",
+     "mark_offset": [0.15, 0],
+     "facing": "Noah",
+     "pose": "idle",
+     "face": "awe"
+    }
+   ],
+   "vfx_2d": [
+    {
+     "type": "comic_accent",
+     "at": 0.4,
+     "dur": 2.3,
+     "target": "Sienna",
+     "symbol": "hearts"
+    }
+   ],
+   "sfx": [
+    { "file": "music_end_chime", "at": 0.5, "gain": 0.75 }
+   ]
+  }
+ ]
+}

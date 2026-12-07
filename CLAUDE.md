@@ -11,6 +11,8 @@ Engine rules: `blender_v7/PROJECT_RULES.md`. Story rules (the only file): `blend
 Never run `daemon.py --mode produce|full` or `vision_qa.py` unless the owner asks.
 
 ## Story location (owner rule, enforced)
+**ALL stories ever made (both Blender V7 and Three.js V8) MUST live in the repo-root `stories/` folder (e.g. `stories/019_100_hearts_infinite/`). Never create stories inside `three_v8/stories/`. Everything related to a story (zips, renders, outputs, thumbnails, audio, scratch files) must be stored in that story's own folder `stories/<ID>_<slug>/`, never in `three_v8/`, `three_v8/output/` or the repo root.**
+**Zips (owner rule):** every package/zip of a story (any version: `_ep019_..._v2.zip`, `_v3.zip`, ...) MUST be written directly to `stories/<ID>_<slug>/`, never to `three_v8/`, `three_v8/output/` or the repo root. If one lands elsewhere, move it into the story folder immediately.
 Every story and ALL its files live in `stories/<ID>_<slug>/`. Never create anything in `blender_v7/episodes/` (only `_template/`).
 `engine.assert_story_dir` makes voice and final render refuse episodes outside `stories/`.
 

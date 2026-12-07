@@ -1,0 +1,69 @@
+{
+ "gpu_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "engine_load_ms": 3719,
+ "resolution": "1440x2560",
+ "fps": 60,
+ "frames": 2448,
+ "duration_s": 40.8,
+ "capture": {
+  "mode": "webcodecs",
+  "codec": "avc1.640034",
+  "hw": "no-preference",
+  "bitrate_bps": 4500000,
+  "gop": 60
+ },
+ "render_seconds": 98.07,
+ "ms_per_frame": 40.1,
+ "gate_ms_per_frame": 60,
+ "gate_pass": true,
+ "projected_40s_60fps_minutes": 1.6,
+ "mux_seconds": 15.8,
+ "packets_in_mp4": 2448,
+ "dry_run_gate_ms": 1060,
+ "qa_frames_checked": 1224,
+ "qa_step": 2,
+ "qa_live_collisions": 0,
+ "qa_framing_errors": 0,
+ "black_frames": 0,
+ "scene_switches": 4,
+ "memory_before": {
+  "geometries": 541,
+  "textures": 138,
+  "programs": 202
+ },
+ "memory_after": {
+  "geometries": 667,
+  "textures": 165,
+  "programs": 230
+ },
+ "memory_after_unmount": {
+  "geometries": 594,
+  "textures": 145,
+  "programs": 205
+ },
+ "memory_steady_state": {
+  "cycles": [
+   {
+    "geometries": 594,
+    "textures": 145,
+    "programs": 205
+   },
+   {
+    "geometries": 594,
+    "textures": 145,
+    "programs": 205
+   },
+   {
+    "geometries": 594,
+    "textures": 145,
+    "programs": 205
+   }
+  ],
+  "geometries_flat": true,
+  "textures_flat": true
+ },
+ "gpu_memory_leak": false,
+ "final_mp4_mb": 25.41,
+ "wall_clock_total_s": 156.6,
+ "page_errors": []
+}

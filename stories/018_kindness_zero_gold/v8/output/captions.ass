@@ -1,0 +1,76 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap430,Arial Black,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,8,3,2,90,90,430,1
+Style: Cap585,Arial Black,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,8,3,2,90,90,585,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.62,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}IN THIS TOWN,
+Dialogue: 0,0:00:00.72,0:00:01.33,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}A GLOWING NUMBER
+Dialogue: 0,0:00:01.34,0:00:01.95,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}FLOATS ABOVE YOUR
+Dialogue: 0,0:00:01.96,0:00:02.55,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}HEAD SHOWING YOUR
+Dialogue: 0,0:00:02.56,0:00:03.17,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}KINDNESS -
+Dialogue: 0,0:00:03.18,0:00:03.73,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}FROM ZERO TO
+Dialogue: 0,0:00:03.74,0:00:04.54,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}NINE NINETY-NINE.
+Dialogue: 0,0:00:04.96,0:00:05.33,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}VANCE HAD A
+Dialogue: 0,0:00:05.34,0:00:06.15,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}GOLD NINE NINETY-NINE
+Dialogue: 0,0:00:06.16,0:00:06.89,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}BECAUSE HE FILMED
+Dialogue: 0,0:00:06.90,0:00:07.82,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}EVERY GOOD DEED.
+Dialogue: 0,0:00:08.12,0:00:08.61,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}MINE WAS STUCK
+Dialogue: 0,0:00:08.62,0:00:09.01,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AT A DULL
+Dialogue: 0,0:00:09.02,0:00:09.74,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}GREY ZERO...
+Dialogue: 0,0:00:09.80,0:00:10.29,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}SO THE WHOLE
+Dialogue: 0,0:00:10.30,0:00:10.95,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}SCHOOL TREATED ME
+Dialogue: 0,0:00:10.96,0:00:11.60,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}LIKE TRASH.
+Dialogue: 0,0:00:11.92,0:00:12.36,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}MOVE IT,
+Dialogue: 0,0:00:12.37,0:00:12.80,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ZERO.
+Dialogue: 0,0:00:12.94,0:00:13.83,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}YOU'RE BLOCKING MY
+Dialogue: 0,0:00:13.84,0:00:14.28,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}VIDEO.
+Dialogue: 0,0:00:14.62,0:00:14.99,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}THEN A LITTLE
+Dialogue: 0,0:00:15.00,0:00:15.55,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}KID TRIPPED IN
+Dialogue: 0,0:00:15.56,0:00:16.25,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}THE CROSSWALK RIGHT
+Dialogue: 0,0:00:16.26,0:00:16.67,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AS A TRUCK
+Dialogue: 0,0:00:16.68,0:00:17.02,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}HONKED.
+Dialogue: 0,0:00:17.28,0:00:17.93,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}VANCE DIDN'T HELP
+Dialogue: 0,0:00:17.94,0:00:18.19,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}-
+Dialogue: 0,0:00:18.20,0:00:18.69,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}HE POINTED HIS
+Dialogue: 0,0:00:18.70,0:00:19.15,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}PHONE TO FILM
+Dialogue: 0,0:00:19.16,0:00:19.48,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}IT.
+Dialogue: 0,0:00:19.60,0:00:20.07,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}INSTANTLY,
+Dialogue: 0,0:00:20.08,0:00:20.91,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}HIS FAKE NINE
+Dialogue: 0,0:00:20.92,0:00:21.87,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}NINETY-NINE CRACKED AND
+Dialogue: 0,0:00:21.88,0:00:22.51,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}DROPPED STRAIGHT TO
+Dialogue: 0,0:00:22.52,0:00:22.92,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ZERO.
+Dialogue: 0,0:00:23.02,0:00:23.89,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}I SPRINTED IN,
+Dialogue: 0,0:00:23.90,0:00:24.39,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}PULLED THE KID
+Dialogue: 0,0:00:24.40,0:00:24.76,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}BACK,
+Dialogue: 0,0:00:24.82,0:00:25.36,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AND MY GREY
+Dialogue: 0,0:00:25.37,0:00:26.48,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ZERO STARTED SHAKING.
+Dialogue: 0,0:00:26.72,0:00:27.02,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}WAIT...
+Dialogue: 0,0:00:27.10,0:00:27.51,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}WHY IS IT
+Dialogue: 0,0:00:27.52,0:00:28.09,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}TURNING GOLD?!
+Dialogue: 0,0:00:28.10,0:00:29.11,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}A FOURTH DIGIT
+Dialogue: 0,0:00:29.12,0:00:29.97,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}SNAPPED OPEN -
+Dialogue: 0,0:00:29.98,0:00:30.71,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ONE THOUSAND -
+Dialogue: 0,0:00:30.72,0:00:31.11,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AND MY WHOLE
+Dialogue: 0,0:00:31.12,0:00:31.65,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}BODY LIT UP
+Dialogue: 0,0:00:31.66,0:00:32.14,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}IN GOLD.
+Dialogue: 0,0:00:32.40,0:00:32.84,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}TURNS OUT,
+Dialogue: 0,0:00:32.86,0:00:33.39,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}I NEVER HAD
+Dialogue: 0,0:00:33.40,0:00:33.72,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ZERO.
+Dialogue: 0,0:00:33.92,0:00:34.49,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}THE COUNTER ONLY
+Dialogue: 0,0:00:34.50,0:00:35.42,Cap430,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}HELD THREE DIGITS,
+Dialogue: 0,0:00:35.54,0:00:35.99,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AND I'D ALREADY
+Dialogue: 0,0:00:36.00,0:00:36.71,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}ROLLED PAST NINE
+Dialogue: 0,0:00:36.72,0:00:37.06,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}NINETY-NINE.
+Dialogue: 0,0:00:37.58,0:00:38.41,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}NOW EVERYONE'S CHEERING
+Dialogue: 0,0:00:38.42,0:00:38.92,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}FOR ME...
+Dialogue: 0,0:00:38.98,0:00:39.51,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}AND VANCE IS
+Dialogue: 0,0:00:39.52,0:00:40.24,Cap585,,0,0,0,,{\fad(60,60)\t(0,90,\fscx108\fscy108)\t(90,180,\fscx100\fscy100)}THE REAL ZERO.

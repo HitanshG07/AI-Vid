@@ -1,0 +1,62 @@
+{
+ "s01_world_rule": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s02_rule_give": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s03_noah_one": {
+  "margin_v": 430,
+  "clear": true
+ },
+ "s04_sienna_100": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s05_hall_taunt": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s06_hall_laugh": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s07_flash_help": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s08_flash_tick": {
+  "margin_v": 430,
+  "clear": true
+ },
+ "s09_roof_alone": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s10_roof_shatter": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s11_sienna_panic": {
+  "margin_v": 430,
+  "clear": true
+ },
+ "s12_noah_rush": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s13_last_heart": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s14_erupt_inf": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s15_climax_end": {
+  "margin_v": 585,
+  "clear": true
+ }
+}
