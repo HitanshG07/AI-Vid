@@ -1,14 +1,13 @@
 ---
 name: produce-video
-description: Produce an AI-Vid video for a specified story ID using the V6.4 AI-Crafted workflow (the AI crafts and visually verifies; only publishing is automated).
-argument-hint: "<ID>"
+description: Produce an AI-Vid V8 video (Three.js) for a story folder, either a STILLPOINT episode or a standalone "In This World" Short. The AI renders and visually verifies; only publishing is automated and needs owner approval.
+argument-hint: "<story dir, e.g. stories/020_slug or stories/stillpoint_ep01_slug>"
 ---
-Follow `.claude/skills/ai-vid-pipeline/SKILL.md` section 0 and phases D-E for the given ID:
+Follow `.claude/skills/ai-vid-pipeline/SKILL.md` section 0 and phases C-E for the given story folder:
 
-1. **Craft:** Gate 1 `python pipeline/qa_gate.py --story-dir <dir> --stage pre` -> `python pipeline/voice_subs.py --story-dir <dir>` + `python pipeline/compile_story.py --story <dir>/story.yaml --sync-words` -> Gate 2 `--stage audio`.
-2. **Record** in Studio only after the owner says "record"; then `python pipeline/run_take.py --story-dir <dir> --final` (deletes raw/trimmed/ov_*.png; `--keep-raw` keeps the capture, `--zip` writes an audit zip). Gate 3 `--stage render`.
-3. **Verify yourself:** look at every tile of `rec/qa_beats.png` and at `thumbnail.jpg`. Any flaw (bad framing, actor blocking the lens, sunk/floating actors, awkward pacing, clipped text, flat beat) -> fix, re-record or re-render, re-verify. 0 Gemini Vision API calls while iterating.
-4. **Present** `<ID>_FINAL.mp4` to the owner. Do NOT queue it.
-5. **Approve:** only when the owner says "approve", run `python pipeline/upload_queue.py --approve <ID>`: marks APPROVED and uploads right away (thumbnail, tags, playlist, next 19:00 IST slot, post-upload MP4 cleanup).
-
-Never run `daemon.py --mode produce|full` or `vision_qa.py` unless the owner explicitly asks.
+1. **Check:** `story.json` exists in `stories/<dir>/` with `meta.series` set; `audio/voice.mp3`, `words.json`, `speakers.json` present (phase C if not).
+2. **Gate:** `cd three_v8; node render_episode.mjs ../stories/<dir>/story.json --dry-run` -> fix every hint until 0 schema / lint / collision / framing errors.
+3. **Preview:** `--quick` -> inspect `stories/<dir>/output/quick_sheet.png` yourself; fix and repeat.
+4. **Final:** run without flags -> inspect `contact_sheet.png` + `thumbnail.jpg`; confirm `v8_benchmark.json` has no page errors and `gpu_memory_leak: false`.
+5. **STOP:** present `output/final_60fps.mp4` + `output/thumbnail.jpg`. Publish only after the owner says "approve":
+   `python three_v8/scripts/publish_episode.py stories/<dir>` (scheduled 7:00 PM IST; `--now` only if asked).

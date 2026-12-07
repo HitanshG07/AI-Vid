@@ -1,18 +1,22 @@
-# AI-Vid V5.4 — 60-Second Quickstart
+# AI-Vid V8 — 60-Second Quickstart
 
-## One-Time Setup (Windows 11)
+## One-Time Setup (Windows 11, NVIDIA GPU + Chrome)
 1. `powershell -ExecutionPolicy Bypass -File setup.ps1`
-2. Optional: drop 3 free CC0 / YouTube Audio Library mood BGM tracks into `assets/sfx/` (`bgm_action.mp3`, `bgm_wholesome.mp3`, `bgm_dark.mp3` — falls back to `roblox-story-bg.mp3`).
+2. `cd three_v8; npm install`
+3. Put the asset cache at `assets/v8_cache/` (must contain `faces_layered/eyes-anime_normal.png` and `v38_pack/kits/`).
 
-## Fast 4-Step Auto-Synced Loop
+## The Loop
 ```powershell
-python pipeline/compile_story.py --story stories/<ID>_slug/story.yaml
-python pipeline/voice_subs.py --story-dir stories/<ID>_slug
-python pipeline/compile_story.py --story stories/<ID>_slug/story.yaml --sync-words
-python pipeline/preflight_lint.py --story stories/<ID>_slug/story.yaml
+cd three_v8
+node render_episode.mjs ../stories/<dir>/story.json --dry-run   # 0 schema / lint / collision / framing errors
+node render_episode.mjs ../stories/<dir>/story.json --quick     # stills -> stories/<dir>/output/quick_sheet.png
+node render_episode.mjs ../stories/<dir>/story.json             # final_60fps.mp4 + thumbnail.jpg + contact_sheet.png
 ```
-Then preview in Roblox Studio (`core_engine.luau` + `sets/set_<name>.luau` + `scenes_<ID>.luau`), and after you say `"record"`:
+- `--aspect 16:9` (or `meta.aspect`) renders a 2560x1440 movie cut; default is 1440x2560 Shorts.
+- `node render_episode.mjs --render-marks` writes the labelled stage-mark maps for every set.
+
+## Publish (owner says "approve" first)
 ```powershell
-python pipeline/run_take.py --story-dir stories/<ID>_slug --draft
-python pipeline/run_take.py --story-dir stories/<ID>_slug --final
+python three_v8/scripts/publish_episode.py stories/<dir> [--date YYYY-MM-DD] [--now]
 ```
+Default: private upload, scheduled 7:00 PM IST, Made for Kids = No. `--now` goes public immediately.
