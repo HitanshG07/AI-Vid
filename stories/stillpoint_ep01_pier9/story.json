@@ -1,0 +1,1040 @@
+{
+  "meta": {
+    "id": "stillpoint_ep01_pier9",
+    "title": "Every Time You Freeze Something, You Turn to Stone (STILLPOINT Ep. 1)",
+    "fps": 60,
+    "series": "stillpoint",
+    "aspect": "9:16",
+    "thumbnail_frame": 228,
+    "cameo_slot": null,
+    "highlight_words": [
+      "STILL-PIN",
+      "FREEZE",
+      "GRAVITY",
+      "SLATE",
+      "STONE",
+      "DAD",
+      "NINE",
+      "MONUMENTS",
+      "CHIMED",
+      "KOVA"
+    ],
+    "publish": {
+      "description": "In Oakhaven, a brass Still-Pin can freeze anything dead in mid-air \u2014 but every Hold turns your body to stone.\n\nSTILLPOINT \u2014 Episode 1: The Crate on Pier 9.\nSubscribe to StudVerse Tales for Episode 2!\n\n#roblox #stillpoint #studversetales #robloxanimation #shorts",
+      "tags": [
+        "stillpoint",
+        "roblox",
+        "roblox story",
+        "roblox animation",
+        "studverse tales",
+        "roblox series",
+        "shorts"
+      ],
+      "playlist_name": "STILLPOINT"
+    }
+  },
+  "cast": {
+    "Kova": {
+      "preset": "kova_age11"
+    },
+    "Rory": {
+      "preset": "rory_age11"
+    },
+    "Maren": {
+      "preset": "maren_age16",
+      "slateSegments": [
+        "right_knuckles"
+      ]
+    },
+    "Monument": {
+      "preset": "pier9_monument"
+    }
+  },
+  "audio": {
+    "voice": "audio/voice.mp3",
+    "words": "audio/words.json",
+    "speakers": "audio/speakers.json",
+    "bgm": "audio/bgm_stillpoint.mp3",
+    "bgm_gain": 0.18,
+    "captions": true
+  },
+  "shots": [
+    {
+      "id": "s01_tug_chase",
+      "dur": 1.2,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "wide",
+      "speaker": "Rory",
+      "featured": [
+        "Rory"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 35,
+        "height": 0.2,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Rory",
+          "mark": "pier_look",
+          "facing": "travel",
+          "moves": [
+            {
+              "to": "drop_zone",
+              "at": 0,
+              "dur": 1.0,
+              "run": true
+            }
+          ],
+          "pose": [
+            {
+              "at": 1.0,
+              "pose": "point"
+            }
+          ],
+          "face": "happy"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "toy",
+          "prop": "brass_tug_toy",
+          "mark": "toy_spot",
+          "start_y": 0,
+          "drop_at": 1.2
+        },
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 9,
+          "drop_at": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "file": "seagulls",
+          "at": 0,
+          "gain": 0.5
+        },
+        {
+          "file": "rope_creak",
+          "at": 0.5,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s02_kova_warns",
+      "dur": 2.04,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "medium",
+      "speaker": "Kova",
+      "featured": [
+        "Kova"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "yaw": -0.14,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "Rory",
+          "pose": [
+            {
+              "at": 0,
+              "pose": "point"
+            },
+            {
+              "at": 1.0,
+              "pose": "rescue_lunge"
+            }
+          ],
+          "face": [
+            {
+              "at": 0,
+              "face": "shock"
+            },
+            {
+              "at": 0.9,
+              "face": "determined"
+            }
+          ]
+        },
+        {
+          "id": "Rory",
+          "mark": "drop_zone",
+          "facing": "camera",
+          "pose": "idle",
+          "face": "worried"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 9,
+          "drop_at": 1.78
+        }
+      ],
+      "sfx": [
+        {
+          "file": "railing_snap",
+          "at": 0.1,
+          "gain": 0.85
+        },
+        {
+          "file": "whoosh",
+          "at": 1.0,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s03_freeze",
+      "dur": 1.01,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "low_angle",
+      "featured": [
+        "Kova",
+        "Rory"
+      ],
+      "camera": {
+        "move": "static",
+        "lens": 35,
+        "dist": 1.06,
+        "dutch": -0.04,
+        "hud": "none",
+        "height": 0.55,
+        "yaw": 0.06
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": 38,
+          "pose": "point",
+          "face": "shock",
+          "mark_offset": [
+            -0.5,
+            0.4
+          ]
+        },
+        {
+          "id": "Rory",
+          "mark": "drop_zone",
+          "facing": "camera",
+          "pose": "shock_recoil",
+          "face": "terror"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 9,
+          "drop_at": 0,
+          "drop_dur": 0.6,
+          "hold_at": 0.46,
+          "hold_y": 4.88
+        }
+      ],
+      "vfx_3d": [
+        {
+          "type": "chime_ring",
+          "target": "crate",
+          "at": 0.46
+        }
+      ],
+      "camera_fx": [
+        {
+          "type": "camera_shake",
+          "at": 0.46,
+          "strength": 1.05
+        },
+        {
+          "type": "punch_zoom",
+          "at": 0.46,
+          "strength": 0.45
+        }
+      ],
+      "sfx": [
+        {
+          "file": "bell_clang_loud",
+          "at": 0.46,
+          "gain": 0.9
+        },
+        {
+          "file": "bass_hit",
+          "at": 0.46,
+          "gain": 0.85
+        }
+      ]
+    },
+    {
+      "id": "s04_rule_wide",
+      "dur": 4.59,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "wide",
+      "featured": [
+        "Kova",
+        "Rory"
+      ],
+      "camera": {
+        "move": "pull_out",
+        "lens": 35,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "Rory",
+          "pose": [
+            {
+              "at": 0,
+              "pose": "rescue_lunge"
+            },
+            {
+              "at": 0.7,
+              "pose": "hero_confident"
+            }
+          ],
+          "face": [
+            {
+              "at": 0,
+              "face": "awe"
+            },
+            {
+              "at": 0.7,
+              "face": "determined"
+            }
+          ]
+        },
+        {
+          "id": "Rory",
+          "mark": "drop_zone",
+          "facing": "Kova",
+          "pose": "stunned",
+          "face": "shock"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ],
+      "sfx": [
+        {
+          "file": "waves",
+          "at": 0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "s05_cost",
+      "dur": 3.41,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "closeup",
+      "featured": [
+        "Kova"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 85,
+        "dof": 3.6,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "camera",
+          "pose": "idle",
+          "face": [
+            {
+              "at": 0,
+              "face": "neutral"
+            },
+            {
+              "at": 1.2,
+              "face": "worried"
+            }
+          ]
+        }
+      ],
+      "vfx_2d": [
+        {
+          "type": "vignette_pulse",
+          "at": 2.0,
+          "dur": 1.4
+        }
+      ],
+      "sfx": [
+        {
+          "file": "heartbeat",
+          "at": 2.2,
+          "gain": 0.5
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s06_maren_runs_in",
+      "dur": 4.05,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "wide",
+      "speaker": "Maren",
+      "featured": [
+        "Maren",
+        "Kova"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 35,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Maren",
+          "mark": "pier_left",
+          "facing": "travel",
+          "moves": [
+            {
+              "to": "maren_stop",
+              "at": 0,
+              "dur": 1.2,
+              "run": true
+            }
+          ],
+          "pose": [
+            {
+              "at": 1.2,
+              "pose": "talk"
+            }
+          ],
+          "face": "angry"
+        },
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "Maren",
+          "pose": "idle",
+          "face": "worried",
+          "mark_offset": [
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "id": "Rory",
+          "mark": "drop_zone_edge",
+          "facing": "Maren",
+          "pose": "idle",
+          "face": "worried"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ],
+      "sfx": [
+        {
+          "file": "footsteps_wood",
+          "at": 0,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s07_kova_defends",
+      "dur": 3.7,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "ots_right",
+      "speaker": "Kova",
+      "featured": [
+        "Kova",
+        "Maren"
+      ],
+      "camera": {
+        "move": "static",
+        "lens": 50,
+        "dist": 1.1,
+        "yaw": 0.3,
+        "dof": 2.8,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "Maren",
+          "pose": [
+            {
+              "at": 0,
+              "pose": "talk"
+            },
+            {
+              "at": 1.9,
+              "pose": "point"
+            }
+          ],
+          "face": "angry",
+          "mark_offset": [
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "id": "Maren",
+          "mark": "maren_stop",
+          "facing": "Kova",
+          "pose": "idle",
+          "face": "angry",
+          "mark_offset": [
+            -0.5,
+            0.5
+          ]
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s08_slate_hand",
+      "dur": 3.98,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "medium",
+      "speaker": "Maren",
+      "featured": [
+        "Maren"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "yaw": -0.22,
+        "dof": 3.0,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Maren",
+          "mark": "maren_stop",
+          "facing": -25,
+          "pose": [
+            {
+              "at": 0,
+              "pose": "talk"
+            },
+            {
+              "at": 0.3,
+              "pose": "offer_heart"
+            }
+          ],
+          "face": [
+            {
+              "at": 0,
+              "face": "sad"
+            },
+            {
+              "at": 2.0,
+              "face": "worried"
+            }
+          ],
+          "mark_offset": [
+            -0.5,
+            0.5
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "file": "stone_thud",
+          "at": 0.4,
+          "gain": 0.6
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s09_piece_by_piece",
+      "dur": 2.82,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "medium",
+      "speaker": "Maren",
+      "featured": [
+        "Maren"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "yaw": 0.22,
+        "dof": 3.0,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Maren",
+          "mark": "maren_stop",
+          "facing": -30,
+          "pose": "talk",
+          "face": "sad",
+          "mark_offset": [
+            -0.5,
+            0.5
+          ]
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s10_dad",
+      "dur": 3.3,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "two_shot",
+      "speaker": "Maren",
+      "featured": [
+        "Maren",
+        "Kova"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Maren",
+          "mark": "maren_stop",
+          "facing": "Kova",
+          "pose": "idle",
+          "face": "angry",
+          "mark_offset": [
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "id": "Kova",
+          "mark": "kova_slide",
+          "facing": "Maren",
+          "pose": "sad",
+          "face": "sad",
+          "mark_offset": [
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "piano_note",
+          "at": 1.4,
+          "gain": 0.5
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s11_rory_statue",
+      "dur": 3.36,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "medium",
+      "speaker": "Rory",
+      "featured": [
+        "Rory"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "dof": 2.6,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Rory",
+          "mark": "drop_zone_edge",
+          "facing": "camera",
+          "pose": [
+            {
+              "at": 0,
+              "pose": "idle"
+            },
+            {
+              "at": 0.8,
+              "pose": "point"
+            }
+          ],
+          "face": "worried"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s12_dead_stone",
+      "dur": 3.62,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "two_shot",
+      "speaker": "Maren",
+      "featured": [
+        "Maren",
+        "Rory"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 50,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Maren",
+          "mark": "maren_stop",
+          "facing": "Rory",
+          "pose": "talk",
+          "face": "angry",
+          "mark_offset": [
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "id": "Rory",
+          "mark": "drop_zone_edge",
+          "facing": "Maren",
+          "pose": "idle",
+          "face": "worried"
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "held_props": [
+        {
+          "id": "crate",
+          "prop": "cargo_crate_400lb",
+          "mark": "drop_zone",
+          "start_y": 4.88,
+          "drop_at": 0,
+          "hold_at": 0,
+          "hold_y": 4.88
+        }
+      ]
+    },
+    {
+      "id": "s13_monument_wide",
+      "dur": 2.7,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "wide",
+      "featured": [
+        "Kova",
+        "Monument"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 35,
+        "rack_to": "Monument",
+        "rack_at": 0.35,
+        "dof": 3.2,
+        "hud": "none",
+        "height": -1.6,
+        "dist": 1.06
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "pier_look",
+          "facing": "Monument",
+          "pose": "idle",
+          "face": "worried",
+          "mark_offset": [
+            -0.5,
+            -0.35
+          ]
+        },
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "sfx": [
+        {
+          "file": "waves",
+          "at": 0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s14_eyes_wake",
+      "dur": 1.12,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "closeup",
+      "featured": [
+        "Monument"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 85,
+        "dutch": 0.05,
+        "dof": 4.0,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "vfx_3d": [
+        {
+          "type": "monument_eyes_glow",
+          "target": "Monument",
+          "at": 0.35,
+          "intensity": 0.8
+        },
+        {
+          "type": "chime_ring",
+          "target": "Monument",
+          "at": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "file": "chime_soft",
+          "at": 0.4,
+          "gain": 0.8
+        },
+        {
+          "file": "bell_ring_fading",
+          "at": 0.5,
+          "gain": 0.85
+        }
+      ]
+    },
+    {
+      "id": "s15_chimed_back",
+      "dur": 1.45,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "closeup",
+      "speaker": "Kova",
+      "featured": [
+        "Kova"
+      ],
+      "camera": {
+        "move": "push_in",
+        "lens": 85,
+        "dutch": -0.04,
+        "dof": 4.2,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Kova",
+          "mark": "pier_look",
+          "facing": "camera",
+          "pose": "stunned",
+          "face": "shock"
+        }
+      ],
+      "vfx_2d": [
+        {
+          "type": "vignette_pulse",
+          "at": 0.3,
+          "dur": 1.1
+        }
+      ]
+    },
+    {
+      "id": "s16_title_card",
+      "dur": 1.85,
+      "set": "oakhaven_market_pier",
+      "mood": "harbor_golden",
+      "shot_type": "wide",
+      "featured": [
+        "Monument"
+      ],
+      "camera": {
+        "move": "pull_out",
+        "lens": 35,
+        "hud": "none"
+      },
+      "actors": [
+        {
+          "id": "Monument",
+          "mark": "pier9_monument",
+          "facing": 0,
+          "pose": "idle",
+          "face": "neutral"
+        }
+      ],
+      "vfx_2d": [
+        {
+          "type": "rule_card",
+          "at": 0.1,
+          "dur": 1.45,
+          "text": "STILLPOINT \u2014 EPISODE 1",
+          "label": ""
+        },
+        {
+          "type": "vignette_pulse",
+          "at": 0,
+          "dur": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "file": "music_end_chime",
+          "at": 0.1,
+          "gain": 0.8
+        }
+      ]
+    }
+  ]
+}

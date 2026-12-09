@@ -47,3 +47,9 @@ v73_engine_audit.zip
 _smoke_*.zip
 **/__pycache__/
 qa_stills/
+
+.voice_venv/
+assets/voices/
+audio-sample/
+.f5_venv/
+packages/

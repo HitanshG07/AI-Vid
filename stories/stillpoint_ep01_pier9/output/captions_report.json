@@ -1,0 +1,66 @@
+{
+ "s01_tug_chase": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s02_kova_warns": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s03_freeze": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s04_rule_wide": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s05_cost": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s06_maren_runs_in": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s07_kova_defends": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s08_slate_hand": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s09_piece_by_piece": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s10_dad": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s11_rory_statue": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s12_dead_stone": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s13_monument_wide": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s14_eyes_wake": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s15_chimed_back": {
+  "margin_v": 585,
+  "clear": true
+ },
+ "s16_title_card": {
+  "margin_v": 585,
+  "clear": true
+ }
+}

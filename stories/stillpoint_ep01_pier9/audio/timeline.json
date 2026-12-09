@@ -1,0 +1,56 @@
+[
+ {
+  "clip": "rory_01",
+  "start": 0.3,
+  "end": 1.257,
+  "words": 2
+ },
+ {
+  "clip": "kova_line_1",
+  "start": 1.507,
+  "end": 3.167,
+  "words": 8
+ },
+ {
+  "clip": "kova_vo_1",
+  "start": 4.267,
+  "end": 12.155,
+  "words": 31
+ },
+ {
+  "clip": "maren_01",
+  "start": 12.405,
+  "end": 16.222,
+  "words": 14
+ },
+ {
+  "clip": "kova_line_2",
+  "start": 16.472,
+  "end": 19.87,
+  "words": 16
+ },
+ {
+  "clip": "maren_02",
+  "start": 20.12,
+  "end": 30.054,
+  "words": 28
+ },
+ {
+  "clip": "rory_02",
+  "start": 30.304,
+  "end": 33.356,
+  "words": 12
+ },
+ {
+  "clip": "maren_03",
+  "start": 33.606,
+  "end": 39.921,
+  "words": 16
+ },
+ {
+  "clip": "kova_line_3",
+  "start": 40.921,
+  "end": 41.906,
+  "words": 4
+ }
+]

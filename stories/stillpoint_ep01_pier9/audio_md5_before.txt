@@ -1,0 +1,4 @@
+6ad5083af12e89e3a3c88252ec498cd8 *stories/stillpoint_ep01_pier9/audio/voice.mp3
+a900c96d1ca1e8229f4dbb88d503dfdd *stories/stillpoint_ep01_pier9/audio/words.json
+98513a1d00aa8cf8baf345e03c379d27 *stories/stillpoint_ep01_pier9/audio/speakers.json
+09661058fb3ff812632077de94844f45 *stories/stillpoint_ep01_pier9/audio/bgm_stillpoint.mp3

@@ -1,0 +1,42 @@
+[
+  {
+    "speaker": "Rory",
+    "start": 0.3,
+    "end": 1.257
+  },
+  {
+    "speaker": "Kova",
+    "start": 1.507,
+    "end": 3.167
+  },
+  {
+    "speaker": "Maren",
+    "start": 12.405,
+    "end": 16.222
+  },
+  {
+    "speaker": "Kova",
+    "start": 16.472,
+    "end": 19.87
+  },
+  {
+    "speaker": "Maren",
+    "start": 20.12,
+    "end": 30.054
+  },
+  {
+    "speaker": "Rory",
+    "start": 30.304,
+    "end": 33.356
+  },
+  {
+    "speaker": "Maren",
+    "start": 33.606,
+    "end": 39.921
+  },
+  {
+    "speaker": "Kova",
+    "start": 40.921,
+    "end": 41.906
+  }
+]

@@ -1,0 +1,1648 @@
+diff --git a/three_v8/STORY_CONTRACT.md b/three_v8/STORY_CONTRACT.md
+index 8e6212c..93c30e8 100644
+--- a/three_v8/STORY_CONTRACT.md
++++ b/three_v8/STORY_CONTRACT.md
+@@ -9,7 +9,7 @@ A story is ONE JSON file validated by `story.schema.json`. No coordinates, no co
+ - **audio**: `voice`, `words` (words.json), `speakers` (dialogue spans -> lip-sync; narration never moves a mouth), `bgm`, `bgm_gain`. Paths relative to the story file.
+ - **shots[]**: `id`, `dur` (s), `set` (town_street | school_campus + `zone` | pinecrest_park), `mood`, `weather` (mood-gated),
+   `shot_type` (wide, medium, two_shot, closeup, ots_left, ots_right, low_angle, tracking), `speaker`, `featured[]`.
+-  - `camera`: small multipliers only: `move`, `dist` 0.6-1.8, `height` -2..3, `yaw` +-0.9, `fov`, `hud` (all|featured|speaker|none).
++  - `camera`: small multipliers only: `move`, `dist` 0.6-1.8, `height` -2..3, `yaw` +-0.9, `fov`, `hud` (all|featured|speaker|none), `dof` (opt-in depth of field focus range; closeups have it built in).
+   - `actors[]`: `{id, mark, mark_offset? (+-0.5), facing (mark|actor|camera|travel|deg), pose | [{at,pose}], face | [{at,face}], look_at, prop: phone, moves:[{to, at, dur?, run?, backwards?}]}`.
+     Actors not listed are hidden in that shot. Marks: see `output/*_marks.png` / `sets/marks.js`.
+   - `vehicles`: `[{prop: car, keys: [[mark, at, brake|accel|linear]]}]` (town_street).
+@@ -25,7 +25,7 @@ A story is ONE JSON file validated by `story.schema.json`. No coordinates, no co
+ ## STILLPOINT + dual-aspect additions (all optional; standalone stories are unchanged)
+ - **meta**: `series` (standalone | stillpoint), `aspect` (9:16 default | 16:9 -> 2560x1440), `highlight_words` (gold caption words), `publish` {description, tags, playlist_name}.
+ - **cast**: `preset` (kova_age11, rory_age11, maren_age16, pier9_monument, dockworker_a, dockworker_b) fills missing fields; extras `slateSegments`
+-  (left_hand, left_forearm, left_arm, right_hand, knuckles), `hairStreak` {color}, `hat: crimson_beanie` (replaces hair), `bangs`, `accessories`
++  (left_hand, left_forearm, left_arm, right_hand, right_forearm, knuckles), `hairStreak` {color}, `hat: crimson_beanie` (replaces hair), `bangs`, `accessories`
+   (red_cord_pin, brass_clamp_brace, white_gloves, guild_badge), `monument` (cracked basalt statue + master pin), `skin`.
+ - **shots**: set `oakhaven_market_pier` (moods `harbor_overcast` default, `harbor_golden`); `held_props`: `[{id, prop cargo_crate_400lb|brass_tug_toy|still_pin,
+   mark, start_y, drop_at, drop_dur?, hold_at?, hold_y?, wireframe_color?}]` (cubicIn fall to the deck, locks with an amber rim at `hold_at`);
+diff --git a/three_v8/cast/stillpoint_cast.js b/three_v8/cast/stillpoint_cast.js
+index a7a1cd8..19abd28 100644
+--- a/three_v8/cast/stillpoint_cast.js
++++ b/three_v8/cast/stillpoint_cast.js
+@@ -1,12 +1,12 @@
+ // STILLPOINT preset cast (docs/STILLPOINT_BIBLE.md). A story.json cast entry may say {"preset": "kova_age11"}; the preset
+-// fills every field the entry leaves out. Pure data: imported by the Node linter AND the browser compiler.
++// fills every field the entry leaves out. `glb` names custom assets_glb/stillpoint parts (procedural fallback if missing). Pure data: imported by the Node linter AND the browser compiler.
+ export const STILLPOINT_CAST = {
+   kova_age11: { style: 'boy', outfit: 'kova_age11_rain', hair: 'messy_brown', hairTint: '#3B2416', scale: 0.82, hairLift: 0.14,
+-    hairStreak: { color: '#F4A21A' }, accessories: ['red_cord_pin'] },
+-  rory_age11: { style: 'boy', outfit: 'rory_age11_hoodie', hair: 'messy_brown', scale: 0.8, hat: 'crimson_beanie' },
++    hairStreak: { color: '#F4A21A' }, accessories: ['red_cord_pin'], glb: { hair: 'kova_hair', torso: 'kova_jacket' } },
++  rory_age11: { style: 'boy', outfit: 'rory_age11_hoodie', hair: 'messy_brown', scale: 0.8, hat: 'crimson_beanie', glb: { head: 'rory_beanie', torso: 'rory_hoodie' } },
+   maren_age16: { style: 'girl', outfit: 'maren_age16_guild', hair: 'ponytail_black', hairTint: '#3B2416', scale: 0.94,
+-    slateSegments: ['knuckles'], accessories: ['guild_badge'] },
+-  pier9_monument: { style: 'boy', outfit: 'arthur_flannel', hair: 'messy_brown', scale: 1.1, monument: true },
++    slateSegments: ['knuckles'], accessories: ['guild_badge'], glb: { hair: 'maren_hair', torso: 'maren_jacket' } },
++  pier9_monument: { style: 'boy', outfit: 'arthur_flannel', hair: 'messy_brown', scale: 1.1, hairLift: 0.16, monument: true },
+   dockworker_a: { style: 'boy', outfit: 'arthur_flannel', hair: 'messy_brown', hairTint: '#2A2A2A' },
+   dockworker_b: { style: 'girl', outfit: 'maren_age16_guild', hair: 'brown_bun' },
+ };
+diff --git a/three_v8/render_episode.mjs b/three_v8/render_episode.mjs
+index 09b86ab..e0b1fa8 100644
+--- a/three_v8/render_episode.mjs
++++ b/three_v8/render_episode.mjs
+@@ -1,4 +1,4 @@
+-// V8 end-to-end CLI:  node render_episode.mjs <story.json> [--fps 60|30] [--dry-run] [--quick] [--render-marks] [--no-cycles]
++// V8 end-to-end CLI:  node render_episode.mjs <story.json> [--fps 60|30] [--dry-run] [--quick] [--render-marks] [--no-cycles] [--watch]
+ //  schema + lint (Node) -> audio RMS (python) -> vite build -> static server (+ binary capture POST) -> warm persistent Chrome
+ //  (ANGLE D3D11, NVIDIA asserted) -> mount story.json -> smart OBB + framing QA -> in-page WebCodecs capture -> ffmpeg -c copy
+ //  -> mux_audio.py (voice, frame-exact SFX, ducked BGM, safe-zone captions) -> thumbnail + contact sheet + v8_benchmark.json
+@@ -62,7 +62,7 @@ if (story?.audio?.voice) {
+ 
+ // ---------------------------------------------------------------- 3. server (static + read-only V7 mounts + capture sinks)
+ const CACHE = path.resolve(HERE, '..', 'assets', 'v8_cache');
+-const MOUNTS = [['/assets_cache/', CACHE], ['/kits/', path.join(CACHE, 'v38_pack', 'kits')], ['/assets_glb/', path.join(HERE, 'assets_glb')], ['/', path.join(HERE, 'dist')]];
++const MOUNTS = [['/assets_cache/', CACHE], ['/kits/', path.join(CACHE, 'v38_pack', 'kits')], ['/oakhaven_kits/', path.join(CACHE, 'oakhaven_kits')], ['/assets_glb/', path.join(HERE, 'assets_glb')], ['/', path.join(HERE, 'dist')]];
+ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.gltf': 'model/gltf+json',
+   '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' };
+ const misses = [];
+@@ -91,8 +91,8 @@ try {
+   await build({ configFile: path.join(HERE, 'vite.config.js'), logLevel: 'warn', build: { outDir: path.join(HERE, 'dist'), emptyOutDir: true, chunkSizeWarningLimit: 4000 } });
+   await new Promise((r) => server.listen(5196, r));
+   browser = await chromium.launchPersistentContext(path.join(HERE, '.chrome_profile'), {
+-    channel: 'chrome', headless: true, viewport: { width: VW, height: VH }, deviceScaleFactor: 1,
+-    args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--disable-software-rasterizer', '--force-high-performance-gpu'] });
++    channel: 'chrome', headless: !flag('--watch'), viewport: { width: VW, height: VH }, deviceScaleFactor: 1,   // --watch: visible window, watch it render live
++    args: [...(flag('--watch') ? ['--window-position=40,20'] : []), '--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--disable-software-rasterizer', '--force-high-performance-gpu'] });
+   const page = browser.pages()[0] || await browser.newPage();
+   const errors = [];
+   page.on('pageerror', (e) => { console.log('[pageerror]', e.message); errors.push(e.message); });
+diff --git a/three_v8/sets/oakhaven_market_pier.js b/three_v8/sets/oakhaven_market_pier.js
+index 37b8f36..93f6ce8 100644
+--- a/three_v8/sets/oakhaven_market_pier.js
++++ b/three_v8/sets/oakhaven_market_pier.js
+@@ -1,13 +1,41 @@
+ // Oakhaven - Zone 1: Market Pier & Pier 9 Monument Plaza (STILLPOINT Hub 1). Flat y = 0 weathered plank deck on timber
+-// pilings over a calm harbor, striped canvas market stalls (left edge), red harbor crane + red-striped Drop Zone,
+-// Pier 9 Monument plaza (stone plinth + flower garlands) at the far end, breakwaters + harbor skyline: no void horizon.
++// pilings over deep harbor teal water; striped market stalls (left edge) with cargo dressing; lattice red harbor crane whose
++// cable hangs over the red-striped Drop Zone; Pier 9 Monument plaza (stone plinth + garlands); warm amber string lights.
++// Background: Kenney harbor-town rows on the far quays, lighthouse, water tower + chimney, kit boats, rocky headlands.
++// V3: CC0 Kenney .glb kits (/oakhaven_kits/* -> assets/v8_cache/oakhaven_kits) for the town, boats + cargo; bump-mapped
++// animated water; stepped plinth; sun shafts. Missing kits fall back to nothing (the set still builds).
+ import * as THREE from 'three';
++import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+ import { OAKHAVEN_MARKET_PIER_MARKS as marks } from './marks.js';
+ import { std, rbox, bx, cv, tex, rng } from '../src/sets.js';
+-import { buildSkyline } from '../props/skyline.js';
++import { createGodRay } from '../src/vfx.js';
++import { loadStillpointGlbs, spGround } from '../src/stillpoint_glb.js';
++
++// ---------------------------------------------------------------- kit loader (cached per file, shared geometry/textures)
++const KIT = new GLTFLoader(), kitCache = new Map(), TOWN_TINT = new THREE.Color('#D98F6A');
++async function kit(rel) {
++  if (!kitCache.has(rel)) kitCache.set(rel, KIT.loadAsync(`/oakhaven_kits/${rel}`).then((g) => {
++    g.scene.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.geometry.userData.shared = true;
++      for (const m of [o.material].flat()) { m.userData.shared = true; if (m.map) { m.map.colorSpace = THREE.SRGBColorSpace; m.map.userData.shared = true; }
++        if (rel.startsWith('city_')) m.color.multiply(TOWN_TINT); } });            // white concrete -> warm terracotta brick
++    return g.scene;
++  }).catch((e) => { console.warn('oakhaven kit missing:', rel, e.message); return null; }));
++  const src = await kitCache.get(rel); return src ? src.clone(true) : null;
++}
++// place a kit model with its footprint centred on (x, z), base at y, scaled so its largest of (height | width) hits `size`
++async function placeKit(parent, rel, x, y, z, size, ry = 0, by = 'h') {
++  const m = await kit(rel); if (!m) return null;
++  const b = new THREE.Box3().setFromObject(m), s = b.getSize(new THREE.Vector3());
++  m.scale.setScalar(size / (by === 'h' ? s.y : Math.max(s.x, s.z)));
++  const b2 = new THREE.Box3().setFromObject(m), c = b2.getCenter(new THREE.Vector3());
++  const g = new THREE.Group(); m.position.set(-c.x, -b2.min.y, -c.z); g.add(m);
++  g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); g.userData.size = b2.getSize(new THREE.Vector3()); return g;
++}
+ 
+ const DECK = { x0: -14, x1: 14, z0: -28, z1: 14 };
+ const PLINTH = { x: 0, z: -23, w: 3.2, d: 3.2, h: 1.2 };
++const WATER_Y = -1.4;
++const shade = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+ 
+ function planks() {
+   return tex(cv(512, 512, (g, w, h) => {
+@@ -42,78 +70,239 @@ function stall(z, seed) {
+   const canopy = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.12, 2.4), std({ map: awn, roughness: 0.9 })); canopy.position.set(0, 4.7, 0.2); canopy.rotation.x = 0.12; g.add(canopy);
+   const r = rng(seed), goods = ['#E85D2A', '#F6C945', '#3FB36B', '#5C7CFA'];
+   for (let i = 0; i < 6; i++) { const b = rbox(0.5, 0.35, 0.5, std({ color: goods[(i + seed) % 4] }), 0.08); b.position.set(-1.6 + i * 0.64, 2.48, -0.2 + r() * 0.3); g.add(b); }
+-  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+-  g.position.set(-11.6, 0, z); g.rotation.y = Math.PI / 2;
++  shade(g); g.position.set(-11.6, 0, z); g.rotation.y = Math.PI / 2;
+   return g;
+ }
+ 
+-function crane() {
+-  const g = new THREE.Group(), red = std({ color: '#C8221B', roughness: 0.55, metalness: 0.3 }), dark = std({ color: '#2A2F36', roughness: 0.5, metalness: 0.5 });
++// beam between two points (lattice members, boom chords)
++function beam(a, b, t, mat) {
++  const d = new THREE.Vector3().subVectors(b, a), m = bx(t, t, d.length(), mat);
++  m.position.copy(a).addScaledVector(d, 0.5); m.lookAt(b); return m;
++}
++
++function crane() {                                       // lattice mast + angled boom; cable ends over the Drop Zone
++  const g = new THREE.Group(), red = std({ color: '#C8221B', roughness: 0.5, metalness: 0.35 }), dark = std({ color: '#2A2F36', roughness: 0.5, metalness: 0.6 });
++  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+   const base = rbox(2.4, 1.2, 2.4, dark, 0.08); base.position.y = 0.6; g.add(base);
+-  const mast = bx(0.9, 12, 0.9, red); mast.position.y = 7.2; g.add(mast);
+-  const cab = rbox(1.8, 1.4, 1.8, std({ color: '#F2C230', roughness: 0.5 }), 0.1); cab.position.set(0, 12.6, 0); g.add(cab);
+-  const jib = bx(9.5, 0.6, 0.6, red); jib.position.set(-3.6, 13.4, 1.4); g.add(jib);
+-  const counterW = bx(1.4, 1.2, 1.2, dark); counterW.position.set(2.2, 13.1, 1.4); g.add(counterW);
+-  const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 5.2, 6), dark); cable.position.set(-6, 10.5, 1.4); g.add(cable);
+-  const hook = rbox(0.5, 0.5, 0.5, dark, 0.08); hook.position.set(-6, 7.9, 1.4); g.add(hook);
+-  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+-  g.position.set(10, 0, -3.4);
++  const c = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
++  for (const [x, z] of c) g.add(beam(V(x, 1.2, z), V(x, 12, z), 0.16, red));
++  for (let y = 1.2; y < 12; y += 1.35) for (let i = 0; i < 4; i++) {              // X braces on all four faces
++    const [x0, z0] = c[i], [x1, z1] = c[(i + 1) % 4];
++    g.add(beam(V(x0, y, z0), V(x1, y + 1.35, z1), 0.07, red), beam(V(x1, y, z1), V(x0, y + 1.35, z0), 0.07, red));
++  }
++  const cab = rbox(1.8, 1.4, 1.8, std({ color: '#F2C230', roughness: 0.5 }), 0.1); cab.position.set(0, 12.7, 0); g.add(cab);
++  const root = V(0, 13.5, 0.3), tip = V(-6, 15.4, 1.4);                         // tip sits over the Drop Zone (world 4, -2)
++  for (const off of [-0.3, 0.3]) g.add(beam(root.clone().add(V(0, 0, off)), tip.clone().add(V(0, 0, off * 0.4)), 0.14, red));
++  for (let k = 0; k < 6; k++) { const a = root.clone().lerp(tip, k / 6), b = root.clone().lerp(tip, (k + 1) / 6); g.add(beam(a.add(V(0, 0, -0.3)), b.add(V(0, 0, 0.3)), 0.06, red)); }
++  g.add(beam(V(0, 13.5, 0), V(2.8, 13.2, -0.4), 0.18, red));
++  const cw = bx(1.4, 1.2, 1.2, dark); cw.position.set(2.8, 12.7, -0.4); g.add(cw);
++  g.add(beam(V(0, 14.6, 0), tip, 0.04, dark), beam(V(0, 14.6, 0), V(2.8, 13.3, -0.4), 0.04, dark));   // pendant stays
++  const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 3.6, 6), dark); cable.position.set(-6, 15.4 - 1.8, 1.4); g.add(cable);
++  const hook = rbox(0.55, 0.45, 0.55, std({ color: '#F2C230', roughness: 0.5 }), 0.08); hook.position.set(-6, 11.6, 1.4); g.add(hook);
++  shade(g); g.position.set(10, 0, -3.4);
+   return { g, base };
+ }
+ 
+-function monumentPlaza() {
+-  const g = new THREE.Group(), stone = std({ color: '#9A958C', roughness: 0.9 });
+-  const pad = bx(12, 0.06, 10, std({ color: '#B8B0A2', roughness: 0.9 })); pad.position.set(0, 0.03, -21.5); pad.castShadow = false; g.add(pad);
+-  const plinth = rbox(PLINTH.w, PLINTH.h, PLINTH.d, stone, 0.08); plinth.position.set(PLINTH.x, PLINTH.h / 2, PLINTH.z); g.add(plinth);
+-  const plaque = bx(1.8, 0.5, 0.04, std({ color: '#C9A24A', roughness: 0.35, metalness: 0.8 })); plaque.position.set(0, 0.6, PLINTH.z + PLINTH.d / 2 + 0.02); g.add(plaque);
+-  const flowers = ['#FF5C8A', '#FFD447', '#FFFFFF', '#FF8A3D'], r = rng(17);
+-  for (let i = 0; i < 26; i++) {                                     // garland ring around the plinth base
+-    const a = (i / 26) * Math.PI * 2, f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), std({ color: flowers[i % 4], roughness: 0.6 }));
+-    f.position.set(PLINTH.x + Math.sin(a) * 2.1, 0.22 + r() * 0.1, PLINTH.z + Math.cos(a) * 2.1); g.add(f);
++function monumentPlaza() {                                 // stepped, beveled weathered plinth + layered flower clusters
++  const g = new THREE.Group(), stone = std({ color: '#8A847C', roughness: 0.92 }), darkStone = std({ color: '#6E6962', roughness: 0.95 });
++  const pad = bx(12, 0.06, 10, std({ color: '#ACA498', roughness: 0.92 })); pad.position.set(0, 0.03, -21.5); g.add(pad);
++  const step = rbox(PLINTH.w + 1.1, 0.36, PLINTH.d + 1.1, darkStone, 0.06); step.position.set(PLINTH.x, 0.18, PLINTH.z); g.add(step);
++  const plinth = rbox(PLINTH.w, PLINTH.h - 0.18, PLINTH.d, stone, 0.07); plinth.position.set(PLINTH.x, 0.36 + (PLINTH.h - 0.18) / 2 - 0.09, PLINTH.z); g.add(plinth);
++  const capSlab = rbox(PLINTH.w + 0.25, 0.14, PLINTH.d + 0.25, darkStone, 0.04); capSlab.position.set(PLINTH.x, PLINTH.h - 0.07, PLINTH.z); g.add(capSlab);
++  const plaque = bx(1.8, 0.5, 0.05, std({ color: '#C9A24A', roughness: 0.32, metalness: 0.82 })); plaque.position.set(0, 0.7, PLINTH.z + PLINTH.d / 2 + 0.03); g.add(plaque);
++  const leafMat = std({ color: '#3B6E42', roughness: 0.8 }), flowers = ['#FF5C8A', '#FFD447', '#FFF5E1', '#FF8A3D', '#E84A5F'], r = rng(17);
++  for (let i = 0; i < 30; i++) {
++    const a = (i / 30) * Math.PI * 2, rad = 2.75 + (r() - 0.5) * 0.25, fx = PLINTH.x + Math.sin(a) * rad, fz = PLINTH.z + Math.cos(a) * rad;
++    const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), leafMat); leaf.scale.y = 0.5; leaf.position.set(fx, 0.14, fz); g.add(leaf);
++    for (let k = 0; k < 3; k++) { const f = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), std({ color: flowers[(i + k) % flowers.length], roughness: 0.55 }));
++      f.position.set(fx + (r() - 0.5) * 0.3, 0.26 + r() * 0.16, fz + (r() - 0.5) * 0.3); g.add(f); }
+   }
+-  for (const x of [-4.5, 4.5]) {                                     // lamp posts flanking the plaza
++  const wreath = spGround('memorial_wreath', 1.65);                 // leaning against the front face of the plinth, below the plaque
++  if (wreath) { wreath.position.set(0.95, 0.36, PLINTH.z + PLINTH.d / 2 + 0.3); wreath.rotation.x = -0.22; wreath.scale.setScalar(0.62); g.add(wreath); }
++  for (const x of [-4.5, 4.5]) {
++    const lampGlb = spGround('harbor_streetlamp', 4.7);             // brass harbour lamp, LanternGlass glows #FFB54D @ 2.2
++    if (lampGlb) { lampGlb.position.set(x, 0, -19); g.add(lampGlb); continue; }
+     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 4.4, 10), std({ color: '#2A2F36', metalness: 0.6, roughness: 0.4 }));
+     post.position.set(x, 2.2, -19); g.add(post);
+-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFE3A3', emissive: '#FFB54D', emissiveIntensity: 1.2 }));
++    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFE3A3', emissive: '#FFB54D', emissiveIntensity: 1.6 }));
+     lamp.position.set(x, 4.5, -19); g.add(lamp);
+   }
+-  g.traverse((o) => { if (o.isMesh && o !== pad) { o.castShadow = true; o.receiveShadow = true; } });
+-  return { g, plinth };
++  shade(g); pad.castShadow = false;
++  return { g, plinth: step };
++}
++
++// ---------------------------------------------------------------- dock dressing (all collide; kept off the walking lanes)
++const wood = std({ color: '#6B4A2E', roughness: 0.9 }), ropeMat = std({ color: '#C9A877', roughness: 0.95 });
++function bollard(x, z) { const gl = spGround('mooring_bollard', 1.1); if (gl) { gl.position.set(x, 0, z); return gl; }
++  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 1.0, 14), wood); b.position.set(x, 0.5, z);
++  const capT = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.32, 0.16, 14), wood); capT.position.y = 0.55; b.add(capT); return shade(b); }
++function rope(pts, r = 0.05) { return shade(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 6), ropeMat)); }
++function sag(a, b, s, n = 8) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n; out.push(a.clone().lerp(b, t).add(new THREE.Vector3(0, -s * Math.sin(Math.PI * t), 0))); } return out; }
++async function crateStack(x, z, seed) {                 // Kenney pirate crates (+ a procedural rope coil)
++  const g = new THREE.Group(), r = rng(seed);
++  await Promise.all([[0, 0, 0, 'crate.glb'], [1.2, 0, 0.1, 'crate-bottles.glb'], [0.55, 1.1, 0.05, 'crate.glb']].map(([dx, y, dz, f]) =>
++    placeKit(g, `pirate_kit/${f}`, dx, y, dz, 1.1, (r() - 0.5) * 0.4)));
++  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.13, 8, 20), ropeMat); coil.rotation.x = Math.PI / 2; coil.position.set(-0.9, 0.13, 0.3); g.add(coil);
++  g.position.set(x, 0, z); return shade(g);
++}
++async function barrels(x, z) {
++  const g = new THREE.Group();
++  await Promise.all([[0, 0, 0.2], [0.9, 0.2, 1.1], [0.4, -0.8, 2.3]].map(([dx, dz, ry]) => placeKit(g, 'pirate_kit/barrel.glb', dx, 0, dz, 1.15, ry)));
++  g.position.set(x, 0, z); return shade(g);
++}
++
++function stringLights(root) {                            // warm amber lantern strands high above the walking lanes
++  const pole = std({ color: '#3B2A1A', roughness: 0.8 }), wire = std({ color: '#1E1E1E', roughness: 0.6 });
++  const V = (x, y, z) => new THREE.Vector3(x, y, z), bulbs = [];
++  const poles = [[-10.3, 8], [-10.3, 2], [-10.3, -10], [13.2, 8], [13.2, 2], [13.2, -10]];
++  for (const [x, z] of poles) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 9.1, 8), pole); p.position.set(x, 4.55, z); root.add(shade(p)); }
++  const strands = [[V(-10.3, 9.0, 8), V(13.2, 9.0, 8), 0.6], [V(-10.3, 9.0, 2), V(13.2, 9.0, 2), 0.6], [V(-10.3, 9.0, -10), V(13.2, 9.0, -10), 0.6],
++    [V(-10.3, 9.0, -10), V(-4.5, 4.7, -19), 0.4], [V(13.2, 9.0, -10), V(4.5, 4.7, -19), 0.4], [V(-10.3, 9.0, 8), V(-10.3, 9.0, -10), 0.5]];
++  for (const [a, b, s] of strands) {
++    const pts = sag(a, b, s, 16); root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.025, 4), wire));
++    const n = Math.round(a.distanceTo(b) / 1.3); for (let i = 1; i < n; i++) bulbs.push(new THREE.CatmullRomCurve3(pts).getPoint(i / n).add(V(0, -0.14, 0)));
++  }
++  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshStandardMaterial({ color: '#FFD08A', emissive: '#FFAA33', emissiveIntensity: 3.2 }), bulbs.length);
++  const o = new THREE.Object3D(); bulbs.forEach((p, i) => { o.position.copy(p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); root.add(im);
++}
++
++// ---------------------------------------------------------------- coastal background (Kenney town rows, lighthouse, rocky headlands)
++function lighthouse() {
++  const g = new THREE.Group(), stripes = tex(cv(64, 256, (c, w, h) => { for (let y = 0; y < h; y += 64) { c.fillStyle = '#F2EDE4'; c.fillRect(0, y, w, 32); c.fillStyle = '#B9312A'; c.fillRect(0, y + 32, w, 32); } }));
++  const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.4, 30, 20), std({ map: stripes, roughness: 0.7 })); tower.position.y = 15; g.add(tower);
++  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 2.6, 16), new THREE.MeshStandardMaterial({ color: '#FFE3A3', emissive: '#FFB54D', emissiveIntensity: 2.4 })); lamp.position.y = 31.3; g.add(lamp);
++  const capL = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2.6, 16), std({ color: '#2E3440' })); capL.position.y = 33.9; g.add(capL);
++  return g;
++}
++function rockyHeadland(seed, sx, sy, sz) {                 // faceted rock mass: displaced icosphere, flat shaded
++  const geo = new THREE.IcosahedronGeometry(1, 3), p = geo.attributes.position, r = rng(seed);
++  const n = new Map();
++  for (let i = 0; i < p.count; i++) {
++    const k = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`; if (!n.has(k)) n.set(k, 0.82 + r() * 0.36);
++    const f = n.get(k); p.setXYZ(i, p.getX(i) * f, Math.max(p.getY(i) * f, -0.05), p.getZ(i) * f);
++  }
++  geo.computeVertexNormals();
++  const m = new THREE.Mesh(geo, std({ color: '#6E6A66', roughness: 1, flatShading: true })); m.scale.set(sx, sy, sz); return m;
++}
++// brick industrial harbor sheds only (the white commercial blocks wash out to grey in the golden haze)
++const TOWN = 'abcdefghijklmnopqrst'.split('').map((c) => `city_industrial/building-${c}.glb`);
++
++async function background(root) {
++  const r = rng(29), jobs = [];
++  const QUAY_TOP = WATER_Y + 2.1;
++  for (const row of [{ z: -120, face: 0 }, { z: 70, face: Math.PI }]) {
++    const quay = bx(340, 3, 14, std({ color: '#8F918E', roughness: 0.95 })); quay.position.set(0, WATER_Y + 0.6, row.z); root.add(quay);
++    for (let x = -150; x < 150; x += 14 + r() * 6) jobs.push(placeKit(root, TOWN[Math.floor(r() * TOWN.length)], x, QUAY_TOP, row.z + (row.face ? 2 : -2), 9 + r() * 10, row.face + (r() - 0.5) * 0.2));
++  }
++  for (const sx of [-1, 1]) {
++    const quay = bx(14, 3, 200, std({ color: '#8F918E', roughness: 0.95 })); quay.position.set(sx * 112, WATER_Y + 0.6, -20); root.add(quay);
++    for (let z = -100; z < 60; z += 15 + r() * 6) jobs.push(placeKit(root, TOWN[Math.floor(r() * TOWN.length)], sx * 113, QUAY_TOP, z, 9 + r() * 9, -sx * Math.PI / 2));
++  }
++  jobs.push(placeKit(root, 'city_industrial/water-tower.glb', -30, QUAY_TOP, -128, 24), placeKit(root, 'city_industrial/chimney-large.glb', 34, QUAY_TOP, -130, 30));
++  const placed = (await Promise.all(jobs)).filter(Boolean);
++  // Warm glowing amber windows attached flush to each harbor building facade (0 floating windows)
++  const winMat = new THREE.MeshStandardMaterial({ color: '#FFE099', emissive: '#FF9E2C', emissiveIntensity: 2.1, roughness: 0.4 });
++  const winGeo = new THREE.PlaneGeometry(1.25, 1.6);
++  for (const b of placed) {
++    const sz = b.userData.size; if (!sz || sz.y > 21 || sz.x < 3) continue; // skip water-tower & chimney
++    const rows = sz.y > 12 ? 2 : 1, cols = sz.x > 8 ? 2 : 1;
++    for (let ri = 0; ri < rows; ri++) for (let ci = 0; ci < cols; ci++) {
++      if (r() < 0.25) continue;
++      const w = new THREE.Mesh(winGeo, winMat);
++      const wx = cols === 2 ? (ci === 0 ? -sz.x * 0.2 : sz.x * 0.2) : 0;
++      const wy = sz.y * (rows === 2 ? (ri === 0 ? 0.34 : 0.64) : 0.45);
++      w.position.set(wx, wy, sz.z * 0.5 + 0.08);
++      b.add(w);
++    }
++  }
++  const lh = lighthouse(); lh.position.set(-62, WATER_Y, -138); root.add(lh);
++  for (const [x, z, sx, sy, sz, sd] of [[-170, -235, 110, 40, 60, 3], [40, -265, 150, 52, 70, 5], [215, -205, 90, 32, 60, 7], [-235, 125, 110, 34, 70, 9], [150, 205, 140, 40, 70, 11]]) {
++    const h = rockyHeadland(sd, sx, sy, sz); h.position.set(x, WATER_Y, z); root.add(h);
++  }
++}
++
++function waterBump() {                                   // soft elongated ripple blobs (grey = flat), tiled + scrolled in update()
++  return tex(cv(256, 256, (g, w, h) => {
++    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const r = rng(91);
++    for (let i = 0; i < 180; i++) {
++      const x = r() * w, y = r() * h, rx = 14 + r() * 34, ry = 3 + r() * 6, gr = g.createRadialGradient(0, 0, 1, 0, 0, rx);
++      gr.addColorStop(0, r() > 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.22)'); gr.addColorStop(1, 'rgba(128,128,128,0)');
++      g.save(); g.translate(x, y); g.scale(1, ry / rx); g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fillStyle = gr; g.fill(); g.restore();
++    }
++  }), [28, 28], false);
+ }
+ 
+ export async function build() {
+   const root = new THREE.Group(); root.name = 'set_oakhaven_market_pier';
+   const W = DECK.x1 - DECK.x0, D = DECK.z1 - DECK.z0;
+-  const deck = new THREE.Mesh(new THREE.BoxGeometry(W, 0.4, D), std({ map: planks(), roughness: 0.85 }));
++  await loadStillpointGlbs();                                       // cached: custom Pier 9 kit (null entries -> procedural)
++  const pMap = planks();
++  const pRough = tex(cv(512, 512, (g, w, h) => {
++    const r = rng(19); g.fillStyle = '#E6E6E6'; g.fillRect(0, 0, w, h);
++    for (let y = 0; y < h; y += 32) { g.fillStyle = '#FFFFFF'; g.fillRect(0, y + 30, w, 2); }
++    for (let i = 0; i < 18; i++) {
++      const px = r() * w, py = r() * h, rx = 35 + r() * 75, ry = 18 + r() * 38;
++      const gr = g.createRadialGradient(0, 0, 2, 0, 0, rx);
++      gr.addColorStop(0, 'rgba(72,72,72,0.85)'); gr.addColorStop(1, 'rgba(230,230,230,0)');
++      g.save(); g.translate(px, py); g.scale(1, ry / rx); g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fillStyle = gr; g.fill(); g.restore();
++    }
++  }), [7, 10], false);
++  const deck = new THREE.Mesh(new THREE.BoxGeometry(W, 0.4, D), std({ map: pMap, bumpMap: pMap, bumpScale: 0.08, roughnessMap: pRough, roughness: 0.92 }));
+   deck.position.set((DECK.x0 + DECK.x1) / 2, -0.2, (DECK.z0 + DECK.z1) / 2); deck.receiveShadow = true; root.add(deck);
+-  // timber pilings + edge beams
++  // timber pilings + edge beams + foam collars at the waterline
+   const timber = std({ color: '#5E4630', roughness: 0.9 });
+-  const pil = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.36, 4, 10), timber, 64); let n = 0; const o = new THREE.Object3D();
+-  for (let z = DECK.z0 + 1; z <= DECK.z1 - 1 && n < 64; z += 3.5) for (const x of [DECK.x0 + 0.4, DECK.x1 - 0.4]) { o.position.set(x, -1.6, z); o.updateMatrix(); pil.setMatrixAt(n++, o.matrix); }
+-  pil.count = n; pil.castShadow = true; root.add(pil);
++  const pil = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.36, 4, 10), timber, 64), foam = new THREE.InstancedMesh(new THREE.RingGeometry(0.38, 0.7, 20),
++    new THREE.MeshBasicMaterial({ color: '#E8F2F2', transparent: true, opacity: 0.55, depthWrite: false }), 64);
++  let n = 0; const o = new THREE.Object3D();
++  for (let z = DECK.z0 + 1; z <= DECK.z1 - 1 && n < 64; z += 3.5) for (const x of [DECK.x0 + 0.4, DECK.x1 - 0.4]) {
++    o.position.set(x, -1.6, z); o.rotation.set(0, 0, 0); o.updateMatrix(); pil.setMatrixAt(n, o.matrix);
++    o.position.set(x, WATER_Y + 0.03, z); o.rotation.set(-Math.PI / 2, 0, 0); o.updateMatrix(); foam.setMatrixAt(n++, o.matrix);
++  }
++  pil.count = foam.count = n; pil.castShadow = true; root.add(pil, foam);
+   for (const x of [DECK.x0 + 0.15, DECK.x1 - 0.15]) { const b = bx(0.3, 0.5, D, timber); b.position.set(x, 0.05, (DECK.z0 + DECK.z1) / 2); root.add(b); }
+-  const bollards = [];
+-  for (const z of [6, -6, -14]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.9, 14), std({ color: '#2A2F36', metalness: 0.5, roughness: 0.5 }));
+-    b.position.set(DECK.x1 - 1.0, 0.45, z); b.castShadow = true; root.add(b); bollards.push(b); }
+-  // calm harbor water + shoreline + breakwaters + far harbor skyline
+-  const water = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: '#3E6E86', roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 }));
+-  water.rotation.x = -Math.PI / 2; water.position.y = -1.4; water.receiveShadow = true; root.add(water);
+-  const shore = bx(220, 2.2, 40, std({ color: '#B9A98E', roughness: 0.95 })); shore.position.set(0, -0.9, 52); root.add(shore);
+-  for (const [x, z, w] of [[-60, -95, 90], [55, -110, 80]]) { const bw = bx(w, 2.4, 5, std({ color: '#8F918E', roughness: 0.95 })); bw.position.set(x, -0.4, z); root.add(bw); }
+-  const skyline = buildSkyline({ rMin: 140, rMax: 190, n: 110, seed: 19, hMin: 10, hMax: 34, y0: -1.4 }); root.add(skyline);
+-  // market stalls (left edge), crane + Drop Zone, monument plaza
++  // deep harbor teal water: clearcoat sheen + two scrolling ripple bump layers (sun glints, Fresnel-ish env reflection)
++  const wBump = waterBump();
++  const water = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), new THREE.MeshPhysicalMaterial({ color: '#143B52', roughness: 0.10, metalness: 0.28,
++    clearcoat: 0.95, clearcoatRoughness: 0.08, bumpMap: wBump, bumpScale: 0.34, envMapIntensity: 1.85 }));
++  water.rotation.x = -Math.PI / 2; water.position.y = WATER_Y; water.receiveShadow = true; root.add(water);
++  await background(root);
++  // moored kit boats along both pier edges (bob gently)
++  const boats = (await Promise.all([[18.4, 6, 'boat-row-large.glb', 6.2, 0.1], [19.5, -11, 'ship-small.glb', 11, Math.PI], [18.2, -23, 'boat-row-small.glb', 5, -0.15],
++    [-18.6, -16, 'boat-row-large.glb', 6.2, Math.PI + 0.12], [-18.4, 10, 'boat-row-small.glb', 5, Math.PI - 0.1]]
++    .map(([x, z, f, len, ry]) => placeKit(root, `pirate_kit/${f}`, x, WATER_Y - 0.25, z, len, ry, 'w')))).filter(Boolean);
++  boats.forEach((b, i) => { b.userData.ph = i * 1.7; b.userData.y0 = b.position.y; });
++  // bollards with draped mooring ropes (right edge + plaza corners), ropes run out to the boats
++  const bz = [8, 0, -8, -16, -24], bol = bz.map((z) => bollard(DECK.x1 - 0.9, z)); bol.forEach((b) => root.add(b));
++  for (let i = 0; i < bz.length - 1; i++) root.add(rope(sag(new THREE.Vector3(DECK.x1 - 0.9, 0.85, bz[i]), new THREE.Vector3(DECK.x1 - 0.9, 0.85, bz[i + 1]), 0.35)));
++  root.add(rope([new THREE.Vector3(DECK.x1 - 0.9, 0.9, 8), new THREE.Vector3(16, -0.2, 7.2), new THREE.Vector3(17.6, -0.3, 6.4)]));
++  root.add(rope([new THREE.Vector3(DECK.x1 - 0.9, 0.9, -8), new THREE.Vector3(16, -0.2, -8.6), new THREE.Vector3(18, -0.3, -9)]));
++  const extraBol = [bollard(-6.5, -26.8), bollard(6.5, -26.8)]; extraBol.forEach((b) => root.add(b));
++  // cargo dressing: between/behind stalls (x < -9.5) and by the crane (x > 8.5)
++  const cargo = await Promise.all([crateStack(-12.9, 1.6, 41), crateStack(-12.9, -4.4, 43), barrels(-12.8, -11), barrels(-12.6, 9.2), crateStack(11.6, 3.2, 47), barrels(12.0, -9.4)]);
++  cargo.forEach((c) => root.add(c));
++  // market stalls (left edge), crane + Drop Zone, monument plaza, lantern strands
+   const stalls = [5, -1, -7].map((z, i) => stall(z, i + 3)); stalls.forEach((s) => root.add(s));
+   const c = crane(); root.add(c.g, dropZone());
+   const plaza = monumentPlaza(); root.add(plaza.g);
++  for (const [x, z] of [[DECK.x0 + 0.5, DECK.z1 - 0.5], [DECK.x1 - 0.5, DECK.z1 - 0.5], [DECK.x0 + 0.5, DECK.z0 + 0.5], [DECK.x1 - 0.5, DECK.z0 + 0.5]]) {
++    const p = spGround('dock_pilings', 2.8); if (p) { p.position.set(x, -0.3, z); root.add(p); }   // lashed piling clusters at the pier corners
++  }
++  stringLights(root);
++  // golden sun shafts slanting across the market pier and the monument plaza (golden mood only)
++  const rays = [createGodRay([-26, 30, -40], [-6, 0, -6], 1.4, 4.6, '#FFD9A0', 0.26), createGodRay([-22, 30, -52], [-2, 0, -22], 1.4, 5.0, '#FFCF8A', 0.24), createGodRay([-30, 26, -24], [2, 0, 2], 1.1, 3.8, '#FFE2B3', 0.16)];
++  rays.forEach((r) => root.add(r));
+   const inPlinth = (x, z) => Math.abs(x - PLINTH.x) < PLINTH.w / 2 && Math.abs(z - PLINTH.z) < PLINTH.d / 2;
+-  let mood = 'harbor_overcast';
+   return {
+-    name: 'oakhaven_market_pier', root, marks, skyline,
++    name: 'oakhaven_market_pier', root, marks,
+     shadowBox: { l: -16, r: 16, t: 16, b: -16, center: [0, 0, -6] },
+-    colliders: [...stalls, c.base, plaza.plinth, ...bollards],
++    colliders: [...stalls, c.base, plaza.plinth, ...bol, ...extraBol, ...cargo],
+     groundY: (x, z) => (inPlinth(x, z) ? PLINTH.h + 0.02 : 0),
+-    update: (t) => { water.position.y = -1.4 + 0.04 * Math.sin(t * 0.9); },
+-    setMood(m) { mood = m; water.material.color.set(m === 'harbor_golden' ? '#3E5F7A' : '#3E6E86'); skyline.userData.setNight?.(false); },
++    update: (t) => {
++      water.position.y = WATER_Y + 0.04 * Math.sin(t * 0.9);
++      wBump.offset.set(t * 0.035, t * 0.022);
++      for (const b of boats) { b.position.y = b.userData.y0 + 0.12 * Math.sin(t * 1.1 + b.userData.ph); b.rotation.z = 0.025 * Math.sin(t * 0.8 + b.userData.ph * 2); }
++    },
++    setMood(m) { water.material.color.set(m === 'harbor_golden' ? '#143B52' : '#25607A'); rays.forEach((r) => { r.visible = m === 'harbor_golden'; }); },
+   };
+ }
+-export default { id: 'oakhaven_market_pier', build, marks, defaultMood: 'harbor_overcast', weatherAllowed: ['none', 'rain', 'golden_dust_motes'] };
++export default { id: 'oakhaven_market_pier', build, marks, defaultMood: 'harbor_golden', weatherAllowed: ['none', 'rain', 'golden_dust_motes'] };
+diff --git a/three_v8/src/anim.js b/three_v8/src/anim.js
+index 46aefbd..5ab2ea1 100644
+--- a/three_v8/src/anim.js
++++ b/three_v8/src/anim.js
+@@ -1,89 +1,254 @@
+-// Living animation layer for R6 rigs. Every visible rig runs an always-on idle (breathing, weight shift, micro head
+-// motion, staggered blinks); gaits add hip bob / lean / twist with stride matched to ground speed (no foot sliding);
+-// acting presets use anticipation + BACK overshoot and blend in with a 0..1 weight.
++// Living cinema animation layer for blocky Roblox R6 rigs (100% closed-form deterministic per frame).
++// Uses analytical second-order damped springs (anticipation + overshoot + settle), hierarchical overlapping phase lag
++// (Head leads -> Torso twists -> Lead Arm arcs -> Follow Arm counterbalances), asymmetric breathing, skewed-wave gait
++// with pelvic roll & volume-preserving squash/stretch, micro head-saccades, and RMS-driven dialogue gestures.
+ import { clamp01, smooth } from './rig.js';
+ 
+ export const back = (x, s = 1.9) => { x = clamp01(x); return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+-// small wind-up dip (first 20 %), then BACK overshoot into the pose
+ export const antic = (x) => { x = clamp01(x); return x < 0.2 ? -0.12 * Math.sin((x / 0.2) * Math.PI) : back((x - 0.2) / 0.8); };
+ 
++// Pure O(1) closed-form second-order damped harmonic spring: random-access safe for renderFrame(f) & storyQa(step)
++export function springStep(dt, x0, x1, { freq = 3.2, zeta = 0.54, antic: ant = 0.0 } = {}) {
++  if (dt <= 0) return x0;
++  const wn = 2 * Math.PI * freq;
++  const y0 = x0 - x1;
++  const v0 = -ant * wn * (x1 - x0);
++  const decay = Math.exp(-zeta * wn * dt);
++  if (zeta < 1) {
++    const wd = wn * Math.sqrt(1 - zeta * zeta);
++    return x1 + decay * (y0 * Math.cos(wd * dt) + ((v0 + zeta * wn * y0) / wd) * Math.sin(wd * dt));
++  }
++  if (Math.abs(zeta - 1) < 1e-4) {
++    return x1 + decay * (y0 + (v0 + wn * y0) * dt);
++  }
++  const s = wn * Math.sqrt(zeta * zeta - 1);
++  const c1 = (v0 + (zeta * wn + s) * y0) / (2 * s);
++  const c2 = y0 - c1;
++  return x1 + Math.exp((-zeta * wn + s) * dt) * c1 + Math.exp((-zeta * wn - s) * dt) * c2;
++}
++
+ const seedOf = (rig) => rig.userData.seed ?? (rig.userData.seed = [...rig.name].reduce((a, c) => a + c.charCodeAt(0) * 7.31, 0) % 10);
++const hash1 = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
++const breathCurve = (t, ph) => Math.pow((1 - Math.cos(t * 2.0 + ph)) * 0.5, 1.8);
++
++function weightShift(t, ph) {
++  const raw = Math.sin(t * 0.43 + ph * 1.7) * 0.65 + Math.sin(t * 0.21 + ph * 0.9) * 0.35;
++  const sign = Math.sign(raw), a = Math.abs(raw);
++  return sign * smooth((a - 0.15) / 0.85) * 0.055;
++}
++
++function microSaccade(t, sd) {
++  const step = 1.9 + (sd % 0.7);
++  const idx = Math.floor(t / step), dt = t - idx * step;
++  const prev = (hash1(idx - 1 + sd * 13) - 0.5) * 0.12;
++  const next = (hash1(idx + sd * 13) - 0.5) * 0.12;
++  return springStep(dt, prev, next, { freq: 5.0, zeta: 0.72 });
++}
+ 
+-// stride-matched gait: v = ground speed (studs/s). R6 leg 2 studs; one step per half cycle.
+ export function gait(t, v, sprint = false) {
+-  const amp = sprint ? 0.8 : 0.48, step = 2 * 2 * Math.sin(amp) * 0.62;   // 0.62: planted-foot fraction of the arc
+-  const ph = (Math.PI * v / step) * t, s = Math.sin(ph);
+-  return { legR: s * amp, legL: -s * amp, armRx: -s * amp * (sprint ? 1.1 : 0.8), armLx: s * amp * (sprint ? 1.1 : 0.8),
+-    bob: Math.abs(Math.sin(ph)) * 0.08, lean: sprint ? 0.22 : 0.10, twist: s * 0.08, moving: true };
++  const amp = sprint ? 0.82 : 0.48, step = 2 * 2 * Math.sin(amp) * 0.62;
++  const ph = (Math.PI * v / step) * t;
++  const sw = Math.sin(ph + 0.22 * Math.sin(2 * ph));
++  const bob = -0.055 * (sprint ? 1.5 : 1.0) * Math.cos(2 * ph - 0.35) + 0.055 * (sprint ? 1.5 : 1.0);
++  const squash = -0.045 * (sprint ? 1.3 : 0.8) * Math.cos(2 * ph - 0.15);
++  return {
++    legR: sw * amp, legL: -sw * amp,
++    armRx: -sw * amp * (sprint ? 1.15 : 0.82), armLx: sw * amp * (sprint ? 1.15 : 0.82),
++    armRz: -0.08 * Math.abs(sw), armLz: 0.08 * Math.abs(sw),
++    bob, squash, lean: sprint ? 0.24 : 0.11,
++    twist: sw * (sprint ? 0.16 : 0.11),
++    roll: -0.042 * sw,
++    moving: true,
++  };
++}
++
++function phaseSprings(dt, cfg = {}) {
++  const f = cfg.freq ?? 3.1, z = cfg.zeta ?? 0.52, a = cfg.antic ?? 0.35;
++  return {
++    h: springStep(dt, 0, 1, { freq: f * 1.2, zeta: Math.min(0.85, z + 0.08), antic: a * 0.4 }),
++    t: springStep(dt - 0.05, 0, 1, { freq: f * 0.85, zeta: Math.min(0.9, z + 0.12), antic: a * 0.7 }),
++    r: springStep(dt - 0.08, 0, 1, { freq: f * 1.08, zeta: z, antic: a }),
++    l: springStep(dt - 0.13, 0, 1, { freq: f * 0.94, zeta: Math.max(0.38, z - 0.05), antic: a * 0.85 }),
++    arc: 4 * clamp01(dt / 0.38) * (1 - clamp01(dt / 0.38)),
++  };
+ }
+ 
+-// ---------------------------------------------------------------- acting presets (k = 0..1 blend weight)
+ export const PRESETS = {
+-  talk_expressive: (k, t, ph = 0) => ({ armRx: k * (-0.55 - 0.35 * Math.sin(t * 3.1 + ph)), armRz: k * (-0.14 - 0.08 * Math.sin(t * 2.2 + ph)),
+-    armLx: k * (-0.25 - 0.18 * Math.sin(t * 2.3 + ph + 1.7)), shrug: k * 0.06 * Math.max(0, Math.sin(t * 1.7 + ph)),
+-    nod: k * 0.07 * Math.sin(t * 6.2 + ph), tilt: k * 0.05 * Math.sin(t * 1.1 + ph) }),
+-  shock_recoil: (k) => { const b = back(k); return { lean: -0.16 * b, armRx: -0.95 * b, armRy: 0.3 * b, armLx: -0.95 * b, armLy: -0.3 * b,
+-    nod: -0.16 * b, shrug: 0.08 * b }; },
+-  rescue_lunge: (k) => { const b = smooth(k); return { lean: 0.38 * b, armRx: -1.55 * b, armRy: 0.12 * b, armLx: -1.25 * b, armLy: -0.1 * b,
+-    crouch: -0.28 * b, legR: -0.55 * b, legL: 0.45 * b, nod: 0.12 * b }; },
+-  offer_heart: (k) => { const b = smooth(k); return { lean: 0.14 * b, armRx: -1.15 * b, armRy: 0.22 * b, armLx: -0.22 * b, nod: 0.06 * b }; },
+-  panic_chest: (k) => { const b = back(k); return { lean: -0.10 * b, armRx: -1.05 * b, armRy: 0.52 * b, armLx: -1.05 * b, armLy: -0.52 * b, shrug: 0.06 * b, nod: -0.06 * b }; },
+-  hero_confident: (k) => { const b = smooth(k); return { lean: -0.03 * b, armRx: -0.18 * b, armRy: 0.08 * b, armRz: -0.10 * b, armLx: -0.18 * b, armLy: -0.08 * b, armLz: 0.10 * b, nod: -0.04 * b }; },
+-  // embrace toward a partner: inward lean ~13 deg, arms wrap around the partner's shoulders/back, gentle head tilt
+-  warm_embrace: (k, t, side = 1) => { const b = smooth(k); return { lean: 0.23 * b, armRx: -1.25 * b, armRy: 0.62 * b, armLx: -1.15 * b,
+-    armLy: -0.62 * b, tilt: side * 0.2 * b, nod: 0.1 * b }; },
+-  // grounded hero stance: planted feet, fists clenched near the chest, chest puffed, chin up (never T-pose arms)
+-  hero_powerup: (k) => { const b = back(k); return { armRx: -0.5 * b, armRy: 0.36 * b, armLx: -0.5 * b, armLy: -0.36 * b,
+-    nod: -0.2 * b, lean: -0.06 * b, legRz: -0.12 * b, legLz: 0.12 * b, crouch: -0.08 * b }; },
+-  // crowd cheer: arms forward-up (no sideways clash, no T-pose), bounce
+-  cheer: (k, t, ph = 0) => { const b = back(k); return { armRx: -2.55 * b + 0.15 * Math.sin(t * 9 + ph), armRz: 0.12 * b, armLx: -2.55 * b + 0.15 * Math.sin(t * 9 + ph + 1),
+-    armLz: -0.12 * b, crouch: 0.07 * b * Math.abs(Math.sin(t * 4.5 + ph)), nod: -0.12 * b }; },
+-  point: (k, t, ph = 0) => ({ armRx: -1.45 * back(k), armRz: 0.12 * back(k), nod: 0.05 * Math.sin(t * 8 + ph) * k }),
+-  sad: (k) => ({ nod: 0.2 * smooth(k), lean: 0.05 * smooth(k), armRz: 0.06 * k, armLz: -0.06 * k }),
++  idle: (k, t, ph = 0) => ({
++    twist: 0.05 * Math.sin(t * 0.48 + ph),
++    armRx: -0.06 - 0.04 * Math.sin(t * 0.9 + ph),
++    armLx: -0.04 + 0.03 * Math.sin(t * 0.8 + ph + 1.1),
++  }),
++  talk_expressive: (k, t, ph = 0, dt = 1, rms = 0) => {
++    const s = phaseSprings(dt, { freq: 3.0, zeta: 0.58, antic: 0.2 });
++    const e = clamp01(rms * 1.35);
++    const pulse = 0.22 + 0.55 * e;
++    const wave = Math.sin(t * 2.4 + ph);
++    return {
++      twist: s.t * (0.11 * wave + 0.08 * e) * k,
++      lean: s.t * (0.04 + 0.05 * e) * k,
++      armRx: s.r * (-0.38 - 0.48 * pulse * (0.6 + 0.4 * Math.sin(t * 3.1 + ph))) * k,
++      armRy: s.r * (0.12 + 0.12 * e) * k,
++      armRz: s.r * (-0.12 - 0.10 * pulse) * k,
++      armLx: s.l * (-0.18 - 0.24 * pulse * (0.5 + 0.5 * Math.sin(t * 2.1 + ph + 1.6))) * k,
++      armLz: s.l * (0.09 + 0.06 * e) * k,
++      shrug: s.t * (0.045 * e) * k,
++      nod: s.h * (0.04 * Math.sin(t * 4.5 + ph) + 0.07 * e) * k,
++      tilt: s.h * (0.06 * Math.sin(t * 1.15 + ph)) * k,
++    };
++  },
++  shock_recoil: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.8, zeta: 0.46, antic: 0.5 });
++    const trem = Math.sin(t * 16 + ph) * 0.015 * Math.exp(-Math.max(0, dt - 0.35) * 1.2);
++    return {
++      lean: -0.17 * s.t, twist: -0.14 * s.t, crouch: -0.08 * s.t, squash: -0.05 * s.t * Math.exp(-dt * 2.5),
++      armRx: -0.92 * s.r + trem, armRy: 0.28 * s.r, armRz: -0.14 * s.r - 0.24 * s.arc,
++      armLx: -0.78 * s.l - trem, armLy: -0.22 * s.l, armLz: 0.14 * s.l + 0.20 * s.arc,
++      nod: -0.18 * s.h, tilt: 0.07 * s.h, shrug: 0.09 * s.t,
++    };
++  },
++  rescue_lunge: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.6, zeta: 0.48, antic: 0.55 });
++    const settle = Math.sin(t * 2.8 + ph) * 0.025;
++    return {
++      lean: 0.36 * s.t + settle * 0.5, twist: 0.24 * s.t, crouch: -0.26 * s.t, squash: -0.07 * s.t * Math.exp(-dt * 2.2),
++      armRx: -1.48 * s.r + settle, armRy: 0.18 * s.r, armRz: -0.18 * s.r - 0.30 * s.arc,
++      armLx: -0.68 * s.l, armLy: -0.14 * s.l, armLz: 0.22 * s.l,
++      legR: -0.58 * s.t, legL: 0.48 * s.t, nod: 0.10 * s.h, tilt: -0.06 * s.h,
++    };
++  },
++  offer_heart: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 2.8, zeta: 0.78, antic: 0.25 });   // 0.78: no reach overshoot into a partner
++    const breathe = Math.sin(t * 1.9 + ph) * 0.025;
++    return {
++      lean: 0.10 * s.t, twist: 0.18 * s.t,
++      armRx: -1.06 * s.r + breathe, armRy: 0.20 * s.r, armRz: -0.02 * s.r,       // no outward arc swing (019 s12/s13 OBB)
++      armLx: -0.18 * s.l, armLz: 0.08 * s.l,
++      nod: 0.06 * s.h, tilt: 0.07 * s.h,
++    };
++  },
++  panic_chest: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.6, zeta: 0.45, antic: 0.4 });
++    return {
++      lean: -0.11 * s.t, twist: -0.10 * s.t,
++      armRx: -1.02 * s.r, armRy: 0.48 * s.r, armRz: -0.10 * s.r - 0.25 * s.arc,
++      armLx: -0.88 * s.l, armLy: -0.42 * s.l, armLz: 0.10 * s.l + 0.22 * s.arc,
++      shrug: 0.07 * s.t, nod: -0.07 * s.h,
++    };
++  },
++  hero_confident: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 2.6, zeta: 0.65, antic: 0.15 });
++    return {
++      lean: -0.04 * s.t, twist: 0.10 * s.t,
++      armRx: -0.22 * s.r, armRy: 0.08 * s.r, armRz: -0.12 * s.r,
++      armLx: -0.14 * s.l, armLy: -0.06 * s.l, armLz: 0.12 * s.l,
++      nod: -0.05 * s.h,
++    };
++  },
++  warm_embrace: (k, t, side = 1, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 2.5, zeta: 0.66, antic: 0.15 });
++    return {
++      lean: 0.22 * s.t, twist: side * 0.08 * s.t,
++      armRx: -1.22 * s.r, armRy: 0.58 * s.r, armLx: -1.12 * s.l, armLy: -0.58 * s.l,
++      tilt: side * 0.18 * s.h, nod: 0.10 * s.h,
++    };
++  },
++  hero_powerup: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.4, zeta: 0.46, antic: 0.45 });
++    return {
++      armRx: -0.54 * s.r, armRy: 0.34 * s.r, armLx: -0.46 * s.l, armLy: -0.30 * s.l,
++      nod: -0.18 * s.h, lean: -0.06 * s.t, twist: 0.10 * s.t,
++      legRz: -0.12 * s.t, legLz: 0.12 * s.t, crouch: -0.08 * s.t,
++    };
++  },
++  cheer: (k, t, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.5, zeta: 0.44, antic: 0.35 });
++    return {
++      armRx: -2.45 * s.r + 0.16 * Math.sin(t * 8.5 + ph), armRz: 0.12 * s.r,
++      armLx: -2.25 * s.l + 0.16 * Math.sin(t * 8.5 + ph + 1.1), armLz: -0.12 * s.l,
++      crouch: 0.07 * s.t * Math.abs(Math.sin(t * 4.5 + ph)), nod: -0.12 * s.h, twist: 0.08 * Math.sin(t * 3 + ph),
++    };
++  },
++  point: (k, t, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 3.4, zeta: 0.50, antic: 0.4 });
++    return {
++      twist: 0.22 * s.t, lean: 0,                       // no forward lean: keeps the head (and its HUD counter) on its mark
++      armRx: -1.42 * s.r + 0.03 * Math.sin(t * 4 + ph), armRz: -0.14 * s.r - 0.24 * s.arc,
++      armLx: -0.16 * s.l, armLz: 0.10 * s.l,
++      nod: 0.05 * Math.sin(t * 6 + ph) * s.h,
++    };
++  },
++  sad: (k, t = 0, ph = 0, dt = 1) => {
++    const s = phaseSprings(dt, { freq: 2.2, zeta: 0.72, antic: 0.1 });
++    return {
++      nod: (0.22 + 0.03 * Math.sin(t * 1.4 + ph)) * s.h, tilt: -0.08 * s.h,
++      lean: 0.08 * s.t, twist: -0.07 * s.t, shrug: -0.04 * s.t,
++      armRx: 0.08 * s.r, armRz: 0.05 * s.r, armLx: 0.08 * s.l, armLz: -0.05 * s.l,
++    };
++  },
+ };
+ 
+-// sum several partial poses
+ export function blend(...ps) {
+   const o = {};
+   ps.forEach((p) => p && Object.entries(p).forEach(([k, v]) => { o[k] = typeof v === 'number' ? (o[k] || 0) + v : v; }));
+   return o;
+ }
+ 
+-// ---------------------------------------------------------------- main pose: call AFTER the story places the root
+ export function pose(rig, t, o = {}) {
+   const p = rig.userData.parts, sd = seedOf(rig), ph = (o.ph ?? 0) + sd;
+-  // always-on idle: breathing (+-0.025), weight shift, micro head motion
+-  const breath = Math.sin(t * 2.1 + ph) * 0.025, still = o.moving ? 0.3 : 1;
+-  const shift = Math.sin(t * 0.55 + ph * 1.7) * 0.06 * still;
++  const isMonument = !!p.monumentEyes;
++  if (isMonument) {
++    p.Torso.scale.set(1, 1, 1); p.Torso.rotation.set(0, 0, 0);
++    p.HeadPivot.position.y = 4.02; p.HeadPivot.rotation.set(0, 0, 0);
++    p.ArmR.position.set(-1.5, 3.9, 0); p.ArmL.position.set(1.5, 3.9, 0);
++    p.ArmR.rotation.set(-0.55, 0.35, -0.06); p.ArmL.rotation.set(-0.55, -0.35, 0.06);
++    p.LegR.rotation.set(0, 0, 0); p.LegL.rotation.set(0, 0, 0);
++    return;
++  }
++  const breath = breathCurve(t, ph) * 0.028, still = o.moving ? 0.25 : 1;
++  const shift = weightShift(t, ph) * still;
+   rig.position.y += (o.bob || 0) + (o.crouch || 0);
+   rig.position.x += shift * Math.cos(rig.rotation.y);
+   rig.position.z -= shift * Math.sin(rig.rotation.y);
+-  rig.rotation.x = (o.lean || 0) + Math.sin(t * 1.1 + ph) * 0.012;
+-  rig.rotation.z = Math.sin(t * 0.55 + ph * 1.7) * 0.022 * still;
+-  p.Torso.scale.y = 1 + breath * 0.4;
+-  p.Torso.rotation.y = o.twist || 0;
+-  const sh = (o.shrug || 0) + breath;
+-  p.HeadPivot.position.y = 4.02 + breath;
++  rig.rotation.x = (o.lean || 0) + breath * 0.35;
++  rig.rotation.z = (o.roll || 0) + shift * 0.38;
++
++  const sy = 1 + (o.squash || 0) + breath * 0.55;
++  const sxz = 1 / Math.sqrt(Math.max(0.82, sy));
++  p.Torso.scale.set(sxz, sy, sxz);
++  const twist = o.twist || 0;
++  p.Torso.rotation.y = twist;
++
++  const sqY = (sy - 1) * 1.0; // Torso top moves with squash so zero neck gap!
++  const sh = (o.shrug || 0) + sqY;
++  p.HeadPivot.position.y = 4.02 + sqY;
+   p.ArmR.position.y = p.ArmL.position.y = 3.9 + sh;
++
+   let yaw = o.headYaw || 0;
+-  if (o.lookAt) {                                              // micro head turn toward the active speaker
++  if (o.lookAt) {
+     const dx = o.lookAt.x - rig.position.x, dz = o.lookAt.z - rig.position.z;
+     let a = Math.atan2(dx, dz) - rig.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a));
+-    yaw += Math.max(-0.3, Math.min(0.3, a));                    // micro turn only: faces stay readable (R6 faces are front decals)
++    yaw += Math.max(-0.34, Math.min(0.34, a));
+   }
+-  p.HeadPivot.rotation.set((o.nod || 0) + Math.sin(t * 0.9 + ph) * 0.025, yaw + Math.sin(t * 0.7 + ph * 2.3) * 0.05 - (o.twist || 0),
+-    (o.tilt || 0) + Math.sin(t * 1.3 + ph) * 0.03);
+-  const sway = Math.sin(t * 2.1 + ph) * 0.03 * still;
++  const sacc = microSaccade(t, sd) * still;
++  p.HeadPivot.rotation.set(
++    (o.nod || 0) + breath * 0.65,
++    yaw + sacc - twist * 0.85,
++    (o.tilt || 0) + shift * 0.45
++  );
++
++  const sway = (breath - 0.014) * 1.1 * still;
+   p.ArmR.rotation.order = p.ArmL.rotation.order = 'YXZ';
+-  p.ArmR.position.x = -1.5 - 0.3 * Math.abs(o.armRy || 0);        // shoulder protracts as the arm swings across the chest
+-  p.ArmL.position.x = 1.5 + 0.3 * Math.abs(o.armLy || 0);          // lift forward first, THEN swing in front of the chest
+-  p.ArmR.rotation.set((o.armRx || 0) + sway, o.armRy || 0, (o.armRz ?? 0) - 0.06);
+-  p.ArmL.rotation.set((o.armLx || 0) - sway, o.armLy || 0, (o.armLz ?? 0) + 0.06);
+-  p.LegR.rotation.set(o.legR || 0, 0, o.legRz || 0); p.LegL.rotation.set(o.legL || 0, 0, o.legLz || 0);
++  p.ArmR.position.x = -1.5 - 0.30 * Math.abs(o.armRy || 0);
++  p.ArmL.position.x = 1.5 + 0.30 * Math.abs(o.armLy || 0);
++  p.ArmR.rotation.set((o.armRx || 0) + sway, o.armRy || 0, (o.armRz ?? 0) - 0.06 - breath * 0.7);
++  p.ArmL.rotation.set((o.armLx || 0) - sway, o.armLy || 0, (o.armLz ?? 0) + 0.06 + breath * 0.7);
++  p.LegR.rotation.set(o.legR || 0, 0, o.legRz || 0);
++  p.LegL.rotation.set(o.legL || 0, 0, o.legLz || 0);
+ }
+ 
+-// staggered natural blinks: ~3.0-3.8 s cadence per rig, 4 frames closed
+ export function blinking(rig, t) {
++  if (rig.userData.parts.monumentEyes) return false;
+   const sd = seedOf(rig), period = 3.0 + (sd % 1) * 0.8, ph = (t + sd * 0.37) % period;
+   return ph < 0.12;
+ }
+diff --git a/three_v8/src/camera.js b/three_v8/src/camera.js
+index bd20152..483a5e0 100644
+--- a/three_v8/src/camera.js
++++ b/three_v8/src/camera.js
+@@ -1,16 +1,22 @@
+-// Cinematic camera: every story camera goes through shoot(); adds organic handheld breathing sway (layered sines,
+-// deterministic), optional punch-in (FOV snap with BACK overshoot) and a shake impulse for shock beats.
++// Cinematic camera: every story camera goes through shoot(); supports physical 35mm focal lengths,
++// subtle organic handheld sway, motivated Dutch roll, punch-in zoom, and critically damped shock impulses.
+ import * as THREE from 'three';
+ import { back } from './anim.js';
+ 
++export function focalToVerticalFov(mm, aspect = 9 / 16) {
++  const sensorH = aspect < 1 ? 36.0 : 20.25;
++  return (2 * Math.atan(sensorH / (2 * mm)) * 180) / Math.PI;
++}
++
+ const tmp = new THREE.Vector3();
+ export function shoot(camera, pos, look, fov, t, o = {}) {
+-  const hh = o.handheld ?? 1;                           // 0 = locked-off
+-  const sx = (Math.sin(t * 0.83) * 0.6 + Math.sin(t * 1.91 + 1.3) * 0.4) * 0.045 * hh;
+-  const sy = (Math.sin(t * 0.67 + 0.7) * 0.6 + Math.sin(t * 2.3) * 0.4) * 0.035 * hh;
+-  const shake = (o.shake || 0) * Math.exp(-(o.shakeT || 0) * 6);
+-  camera.fov = fov * (o.punch ? 1 - 0.2 * back(o.punch) : 1);
++  const hh = o.handheld ?? 0.75;
++  const sx = (Math.sin(t * 0.71) * 0.6 + Math.sin(t * 1.63 + 1.3) * 0.4) * 0.036 * hh;
++  const sy = (Math.sin(t * 0.59 + 0.7) * 0.6 + Math.sin(t * 1.97) * 0.4) * 0.028 * hh;
++  const shake = (o.shake || 0) * Math.exp(-(o.shakeT || 0) * 6.5);
++  camera.fov = fov * (o.punch ? 1 - 0.18 * back(o.punch) : 1);
+   camera.position.copy(pos).add(tmp.set(sx + shake * Math.sin(t * 61), sy + shake * Math.cos(t * 53), 0));
+   camera.lookAt(look);
+-  camera.rotateZ((Math.sin(t * 0.51 + 2.1) * 0.004 + shake * 0.02 * Math.sin(t * 47)) * hh);
++  const dutch = o.dutch || 0;
++  camera.rotateZ(dutch + (Math.sin(t * 0.47 + 2.1) * 0.0035 + shake * 0.018 * Math.sin(t * 47)) * hh);
+ }
+diff --git a/three_v8/src/engine.js b/three_v8/src/engine.js
+index d8fe474..ff36c69 100644
+--- a/three_v8/src/engine.js
++++ b/three_v8/src/engine.js
+@@ -7,13 +7,14 @@ import * as THREE from 'three';
+ import { makeRenderer, W, H } from './renderer.js';
+ import { makeComposer } from './postfx.js';
+ import { loadFaces, loadHairAssets, makeRig, setFace, setDecal, setOutfit, headWorld, disposeRig, easeOutBack, clamp01, smooth, setMonumentEyes } from './rig.js';
++import { loadStillpointGlbs } from './stillpoint_glb.js';
+ import { createAuraGlow, createHeartOrb, createHeldProp, createChimeRing } from './vfx.js';
+ import { buildMoods } from './moods.js';
+ import { buildWeather } from './weather.js';
+ import { makeCounter } from './hud.js';
+ import { penetration, obbFromMesh, obbFromBox3 } from './qa_bench.js';
+-import { pose, gait, PRESETS, blend, blinking, antic, back } from './anim.js';
+-import { shoot } from './camera.js';
++import { pose, gait, PRESETS, blend, blinking, antic, back, springStep } from './anim.js';
++import { shoot, focalToVerticalFov } from './camera.js';
+ import { framingErrors, rigRect } from './qa_framing.js';
+ import { checkHair, HAIR_OK } from './hair_catalog.js';
+ import { compileStory } from './story_compiler.js';
+@@ -39,7 +40,7 @@ const rim = new THREE.SpotLight(0xfff0dc, 0, 16, 0.55, 0.85, 1.4);      // auto
+ rim.castShadow = false; scene.add(rim, rim.target);
+ 
+ async function init() {
+-  const [faces, hairs, built] = await Promise.all([loadFaces(), loadHairAssets(HAIR_OK), Promise.all(PLUGINS.map((p) => p.build()))]);
++  const [faces, hairs, , built] = await Promise.all([loadFaces(), loadHairAssets(HAIR_OK), loadStillpointGlbs(), Promise.all(PLUGINS.map((p) => p.build()))]);
+   const sets = Object.fromEntries(built.map((s) => [s.name, s]));
+   Object.values(sets).forEach((s) => { s.root.visible = false; scene.add(s.root); });
+   const daySky = sets.town_street.world.daySky, sunsetSky = sets.town_street.world.sunsetSky, nightSky = sets.pinecrest_park.nightSky;
+@@ -88,7 +89,7 @@ function gpuInfo() { const gl = renderer.getContext(), ext = gl.getExtension('WE
+ function makeApi() {
+   owned = []; huds = [];
+   return {
+-    V, THREE, camera, aspect: W / H, PRESETS, pose, gait, blend, antic, back, headWorld, easeOutBack,
++    V, THREE, camera, aspect: W / H, PRESETS, pose, gait, blend, antic, back, springStep, focalToVerticalFov, headWorld, easeOutBack,
+     groundY: (set, x, z) => E.sets[set].groundY(x, z),
+     useSet, car: E.sets.town_street.car,
+     makeCast(defs) {
+@@ -114,14 +115,15 @@ function makeApi() {
+     setFace: (r, eyes, mouth) => setFace(r, E.faces, eyes, mouth),
+     setDecal: (r, decal) => setDecal(r, E.faces, decal),
+     shoot: (pos, look, fov, o, t) => shoot(camera, pos, look, fov, t, o),
+-    dof: (target, bokeh) => { E.post.dof.bokehScale = target ? bokeh : 0; if (target) E.post.dof.target.copy(target); },
++    dof: (target, bokeh, range = 2.2) => { E.post.dof.bokehScale = target ? bokeh : 0; E.post.dof.worldFocusRange = range; if (target) E.post.dof.target.copy(target); },
++    grade: (sh, hi, vig) => E.post.grade?.setGrade(sh, hi, vig),
+   };
+ }
+ function disposeOwned() {
+   owned.forEach((o) => {
+     if (o.rig) disposeRig(o.rig);
+     if (o.dispose) o.dispose();
+-    if (o.obj) { o.obj.traverse((x) => { x.geometry?.dispose(); [].concat(x.material || []).forEach((m) => { m.map?.dispose(); m.dispose(); }); }); o.obj.removeFromParent(); }
++    if (o.obj) { o.obj.traverse((x) => { if (!x.geometry?.userData.shared) x.geometry?.dispose(); [].concat(x.material || []).forEach((m) => { if (m.userData.shared) return; if (!m.map?.userData.shared) m.map?.dispose(); m.dispose(); }); }); o.obj.removeFromParent(); }
+   });
+   owned = []; huds = [];
+ }
+@@ -149,10 +151,11 @@ function stepFrame(f, draw, o = {}) {
+   if (!draw) return a;
+   // auto rim backlight on close-ups / OTS: behind the speaker's head + shoulders, opposite the camera
+   if (a.rim) { const h = headWorld(a.rim), away = h.clone().sub(camera.position).setY(0).normalize();
+-    rim.position.copy(h).addScaledVector(away, 2.6).add(tmpV.set(0, 1.4, 0)); rim.target.position.copy(h).add(tmpV.set(0, -0.8, 0));
+-    const sunset = E.moods.current === 'golden_sunset';
+-    rim.intensity = (E.moods.current === 'magical_night' ? 55 : sunset ? 95 : 85) * (o.rimBoost || 1);
+-    rim.color.set(E.moods.current === 'magical_night' ? 0x9fc4ff : sunset ? 0xffcc7a : 0xfff0dc); }
++    away.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.56);
++    rim.position.copy(h).addScaledVector(away, 2.8).add(tmpV.set(0, 1.5, 0)); rim.target.position.copy(h).add(tmpV.set(0, -0.7, 0));
++    const harborG = E.moods.current === 'harbor_golden', sunset = E.moods.current === 'golden_sunset';
++    rim.intensity = (E.moods.current === 'magical_night' ? 45 : harborG ? 16 : sunset ? 80 : 75) * (o.rimBoost || 1);
++    rim.color.set(E.moods.current === 'magical_night' ? 0x9fc4ff : (sunset || harborG) ? 0xffc670 : 0xfff0dc); }
+   else rim.intensity = 0;
+   E.moods.update(t);
+   curSet.update(t, camera);
+@@ -250,7 +253,7 @@ window.engineReady = init();
+ window.mountJson = (json, audio = {}) => {
+   const api = makeApi();
+   const ls = audio.rms ? makeLipsync({ rms: audio.rms.rms, words: audio.words || [], speakers: audio.speakers || [], fps: json.meta.fps }) : null;
+-  story = compileStory(json, api, { lipsync: ls });
++  story = compileStory(json, api, { lipsync: ls, rms: audio.rms?.rms || [] });
+   activeKey = null; switches = 0;
+   stepFrame(0, true);
+   return { id: json.meta.id, frames: story.frames, fps: story.fps, shots: story.shots.map((s) => [s.id, s.f0, s.f1]), cast: story.cast.length,
+@@ -272,7 +275,7 @@ window.snap = async (name, f, o = {}) => {                              // still
+ };
+ window.renderMarks = (s, z) => renderMarks(s, z);
+ window.unmountStory = () => { story.dispose(); disposeOwned(); story = null; E.sets.town_street.car.visible = false; E.post.dof.bokehScale = 0; rim.intensity = 0;
+-  E.post.overlay.draw([], {}, 0, 0); activeKey = null; useSet('town_street', 'sunny_vibrant'); shoot(camera, V(0, 4, 16), V(0, 3, 0), 40, 0, {});
++  E.post.grade?.setGrade([1, 1, 1], [1, 1, 1], 0); E.post.overlay.draw([], {}, 0, 0); activeKey = null; useSet('town_street', 'sunny_vibrant'); shoot(camera, V(0, 4, 16), V(0, 3, 0), 40, 0, {});
+   E.post.composer.render(); return mem(); };
+ window.mem = mem;
+ window.__dbg = () => ({ cam: camera.position.toArray().map((v) => +v.toFixed(2)), act: lastAct && lastAct.shot.id,
+diff --git a/three_v8/src/moods.js b/three_v8/src/moods.js
+index b25012a..79db313 100644
+--- a/three_v8/src/moods.js
++++ b/three_v8/src/moods.js
+@@ -74,6 +74,7 @@ export function buildMoods(renderer, scene) {
+   let current = null, fireBase = new THREE.Vector3();
+ 
+   function apply(name, set) {
++    scene.fog = null;
+     current = name;
+     all.forEach((l) => { l.visible = false; });
+     hemi.visible = fill.visible = true;
+@@ -103,18 +104,20 @@ export function buildMoods(renderer, scene) {
+       hemi.color.set(0xffb899); hemi.groundColor.set(0x6b4b5c); hemi.intensity = 0.65;
+       fill.color.set(0xffd2a6); fill.intensity = 0.72;
+       scene.background = null;
+-    } else if (name === 'harbor_overcast') {                        // STILLPOINT: soft sea-grey daylight, cool sky
+-      sun.visible = true; sun.castShadow = true; sun.intensity = 1.9; sun.color.set(0xe8eef5);
++    } else if (name === 'harbor_overcast') {                        // STILLPOINT: moody 4:1 coastal daylight
++      sun.visible = true; sun.castShadow = true; sun.intensity = 2.6; sun.color.set(0xdce8f8);
+       fit(sun, set.shadowBox, SUN_DIR);
+-      hemi.color.set(0xb4c3d2); hemi.groundColor.set(0x6a5c4c); hemi.intensity = 0.85;
+-      fill.color.set(0xf0f2f6); fill.intensity = 0.5;
+-      scene.background = new THREE.Color(0x9aa9b8);
+-    } else if (name === 'harbor_golden') {                          // STILLPOINT: warm low harbor sun
+-      sun.visible = true; sun.castShadow = true; sun.intensity = 3.0; sun.color.set(0xffbf72);
++      hemi.color.set(0x7c96b8); hemi.groundColor.set(0x3a3230); hemi.intensity = 0.52;
++      fill.color.set(0xc4d4e8); fill.intensity = 0.36;
++      scene.background = new THREE.Color(0x8899ab);
++      scene.fog = new THREE.FogExp2(0x8899ab, 0.0042);
++    } else if (name === 'harbor_golden') {                          // STILLPOINT: crisp 5:1 warm key vs cool shadow + readable backlit faces
++      sun.visible = true; sun.castShadow = true; sun.intensity = 3.6; sun.color.set(0xffb866);
+       fit(sun, set.shadowBox, SUNSET_DIR);
+-      hemi.color.set(0xffc4a0); hemi.groundColor.set(0x5a4a52); hemi.intensity = 0.62;
+-      fill.color.set(0xffd8b0); fill.intensity = 0.7;
++      hemi.color.set(0x7d92be); hemi.groundColor.set(0x302436); hemi.intensity = 0.52;
++      fill.color.set(0xe8c9b0); fill.intensity = 0.48;
+       scene.background = null;
++      scene.fog = new THREE.FogExp2(0xd89672, 0.0036);
+     } else if (name === 'magical_night') {
+       sun.castShadow = false;
+       moon.visible = true; moon.intensity = 1.8;
+@@ -126,7 +129,7 @@ export function buildMoods(renderer, scene) {
+       scene.background = new THREE.Color(0x070a1c);
+     }
+     scene.environment = envs[{ rainy_grey: 'sunny_vibrant', harbor_overcast: 'sunny_vibrant', harbor_golden: 'golden_sunset' }[name] || name];
+-    scene.environmentIntensity = name === 'harbor_overcast' ? 0.38 : name === 'harbor_golden' ? 0.55 : name === 'sunny_vibrant' ? 0.5 : name === 'golden_sunset' ? 0.55 : name === 'indoor_school' ? 0.5 : name === 'rainy_grey' ? 0.3 : 0.35;
++    scene.environmentIntensity = name === 'harbor_overcast' ? 0.28 : name === 'harbor_golden' ? 0.38 : name === 'sunny_vibrant' ? 0.5 : name === 'golden_sunset' ? 0.55 : name === 'indoor_school' ? 0.5 : name === 'rainy_grey' ? 0.3 : 0.35;
+   }
+ 
+   function update(t) {
+diff --git a/three_v8/src/postfx.js b/three_v8/src/postfx.js
+index e3bad24..c47892b 100644
+--- a/three_v8/src/postfx.js
++++ b/three_v8/src/postfx.js
+@@ -18,6 +18,28 @@ class HdrSanitizeEffect extends Effect {
+       }`, { uniforms: new Map([['uMax', new THREE.Uniform(maxValue)]]) });
+   }
+ }
++class ColorGradeEffect extends Effect {
++  constructor() {
++    super('ColorGrade', `uniform vec3 uShadowTint; uniform vec3 uHighlightTint; uniform float uVignette;
++      void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
++        vec3 c = inputColor.rgb;
++        float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
++        c *= mix(uShadowTint, uHighlightTint, smoothstep(0.06, 0.48, luma));
++        float d = length((uv - vec2(0.5)) * vec2(1.15, 1.0));
++        c *= 1.0 - smoothstep(0.36, 0.86, d) * uVignette;
++        outputColor = vec4(c, inputColor.a);
++      }`, { uniforms: new Map([
++        ['uShadowTint', new THREE.Uniform(new THREE.Vector3(1, 1, 1))],
++        ['uHighlightTint', new THREE.Uniform(new THREE.Vector3(1, 1, 1))],
++        ['uVignette', new THREE.Uniform(0.0)],
++      ]) });
++  }
++  setGrade(sh, hi, vig) {
++    this.uniforms.get('uShadowTint').value.set(...sh);
++    this.uniforms.get('uHighlightTint').value.set(...hi);
++    this.uniforms.get('uVignette').value = vig;
++  }
++}
+ import { W, H } from './renderer.js';
+ import { createOverlay } from './vfx_2d.js';
+ 
+@@ -29,7 +51,7 @@ export function makeComposer(renderer, scene, camera) {
+   let aoMode = 'n8ao';
+   try {
+     const ao = new N8AOPostPass(scene, camera, W, H);
+-    Object.assign(ao.configuration, { aoRadius: 0.45, distanceFalloff: 1.0, intensity: 2.2, halfRes: true,
++    Object.assign(ao.configuration, { aoRadius: 0.52, distanceFalloff: 0.95, intensity: 2.2, halfRes: true,
+       depthAwareUpsampling: true, gammaCorrection: false, aoSamples: 16, denoiseSamples: 8, color: new THREE.Color(0x1a1420) });
+     composer.addPass(ao);
+   } catch (e) {
+@@ -46,12 +68,13 @@ export function makeComposer(renderer, scene, camera) {
+ 
+   composer.addPass(new EffectPass(camera, new HdrSanitizeEffect(64.0)));
+   // (black blocks were NaN from pow(negative) in Fresnel shaders, now clamped; mipmap bloom is safe again)
+-  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 1.4, luminanceSmoothing: 0.25, intensity: 0.75 });
++  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 1.65, luminanceSmoothing: 0.22, intensity: 0.68 });
+   composer.addPass(new EffectPass(camera, bloom));
++  const grade = new ColorGradeEffect();
+   composer.addPass(new EffectPass(camera, new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
+-    new BrightnessContrastEffect({ contrast: 0.10 }), new HueSaturationEffect({ saturation: 0.18 })));
++    new BrightnessContrastEffect({ contrast: 0.11 }), new HueSaturationEffect({ saturation: 0.16 }), grade));
+   composer.addPass(new EffectPass(camera, new SMAAEffect()));
+   const overlay = createOverlay();                     // 2D comic layer: last GPU pass -> captured by WebCodecs
+   composer.addPass(new EffectPass(camera, overlay.effect));
+-  return { composer, dof, aoMode, overlay };
++  return { composer, dof, aoMode, overlay, grade };
+ }
+diff --git a/three_v8/src/rig.js b/three_v8/src/rig.js
+index e3f306b..e95a0e9 100644
+--- a/three_v8/src/rig.js
++++ b/three_v8/src/rig.js
+@@ -3,6 +3,7 @@
+ import * as THREE from 'three';
+ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
++import { spGlb } from './stillpoint_glb.js';
+ 
+ const SKIN = '#F3C6A5';
+ const FACE_DIR = '/assets_cache/faces_layered/';
+@@ -94,8 +95,8 @@ function hairMaterial(src, style, tintOverride) {
+   const map = src.map || null;
+   if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; }
+   const tint = tintOverride ?? HAIR_TINT[style];
+-  return rimify(new THREE.MeshPhysicalMaterial({ map, color: tint ?? (map ? 0xffffff : src.color), metalness: 0.0, roughness: 0.48,
+-    clearcoat: 0.10, clearcoatRoughness: 0.35, side: THREE.DoubleSide, alphaTest: map ? 0.5 : 0, transparent: false }), 0.16);
++  return rimify(new THREE.MeshPhysicalMaterial({ map, color: tint ?? (map ? 0xffffff : src.color), metalness: 0.0, roughness: 0.88,
++    clearcoat: 0.0, clearcoatRoughness: 0.85, side: THREE.DoubleSide, alphaTest: map ? 0.5 : 0, transparent: false }), 0.04);
+ }
+ 
+ function chestClear(rigSpace, geo) {
+@@ -233,11 +234,41 @@ export const OUTFITS = {   // name: [shirt base, stripe/band colour or null, lon
+   white_long: ['#F2F0EA', null, true], cream_puffer: ['#F3E6CF', '#D9C3A0', true], pastel_cardigan: ['#9CC8F0', '#FFFFFF', true],
+   grey_knit: ['#8A8E96', '#6E727A', true], gold_knit: ['#F4B531', '#FFE7A0', true], red_hoodie: ['#D63A3A', '#FFFFFF', true],
+   // STILLPOINT
+-  kova_age11_rain: ['#D98A16', '#2B2F36', true], rory_age11_hoodie: ['#2F3E3A', '#C1121F', true], maren_age16_guild: ['#2C6E7F', '#E9C435', true],
++  kova_age11_rain: ['#D98A16', '#2B2F36', true], rory_age11_hoodie: ['#2B3A36', '#C1121F', true], maren_age16_guild: ['#2B6777', '#E9C435', true],
+   haldane_suit: ['#14161A', '#C8CCD2', true], arthur_flannel: ['#B85334', '#E9C435', true],
+   green_tee: ['#3FB36B', null, false], yellow_tee: ['#F6C945', null, false], purple_tee: ['#7B4FD6', '#FFFFFF', false],
+   orange_tee: ['#F0802E', null, false], teal_tee: ['#22A7A0', '#FFFFFF', false],
+ };
++// STILLPOINT torso designs (front-readable; the same canvas wraps every torso face)
++function weave(g, w, h, a = 0.06) { for (let y = 0; y < h; y += 4) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(0, y, w, 1); } for (let x = 0; x < w; x += 6) { g.fillStyle = `rgba(255,255,255,${a * 0.6})`; g.fillRect(x, 0, 1, h); } }
++function stitch(g, x, y, w, h) { g.save(); g.setLineDash([5, 4]); g.strokeStyle = 'rgba(30,20,10,0.55)'; g.lineWidth = 2; g.strokeRect(x, y, w, h); g.restore(); }
++const STILLPOINT_SHIRTS = {
++  kova_age11_rain(g, w, h) {                         // mustard rain jacket: charcoal zipper, hood collar, pocket flaps
++    g.fillStyle = '#D98A16'; g.fillRect(0, 0, w, h); weave(g, w, h);                     // V3: 3D open jacket panels sit over this
++    g.fillStyle = '#2B2F36'; g.fillRect(w * 0.3, 0, w * 0.4, h); weave(g, w, h, 0.04);         // charcoal inner tee between the panels
++    g.fillStyle = '#23272D'; g.fillRect(w * 0.38, 0, w * 0.24, h * 0.06);                      // tee neckline
++    g.fillStyle = '#2B2F36'; g.fillRect(0, h * 0.93, w, h * 0.07);
++  },
++  maren_age16_guild(g, w, h) {                       // steel-teal jacket under hi-vis yellow/navy Guild vest
++    g.fillStyle = '#2B6777'; g.fillRect(0, 0, w, h); weave(g, w, h);
++    for (const x of [0.04, 0.58]) {
++      g.fillStyle = '#E9C435'; g.fillRect(w * x, h * 0.04, w * 0.38, h * 0.86);                 // vest panel
++      g.fillStyle = '#D7DCE0'; g.fillRect(w * (x + 0.13), h * 0.04, w * 0.08, h * 0.86);        // vertical reflective strap
++      g.fillStyle = '#C9A82C'; g.fillRect(w * (x + 0.03), h * 0.3, w * 0.12, h * 0.1); stitch(g, w * (x + 0.03), h * 0.3, w * 0.12, h * 0.14);  // chest pocket
++    }
++    g.fillStyle = '#1F2E55'; g.fillRect(0, h * 0.82, w, h * 0.08);                              // navy vest hem band
++    g.fillStyle = '#D7DCE0'; g.fillRect(0, h * 0.85, w, h * 0.02);
++    g.fillStyle = '#1D4C59'; g.fillRect(0, h * 0.93, w, h * 0.07);
++  },
++  rory_age11_hoodie(g, w, h) {                       // forest-charcoal hoodie: crimson drawstrings + kangaroo pocket
++    g.fillStyle = '#2B3A36'; g.fillRect(0, 0, w, h); weave(g, w, h, 0.05);
++    g.fillStyle = '#22302C'; g.fillRect(w * 0.3, 0, w * 0.4, h * 0.1);                          // hood neck
++    g.fillStyle = '#C1121F'; for (const x of [0.42, 0.56]) { g.fillRect(w * x, h * 0.06, w * 0.025, h * 0.3); g.fillRect(w * (x - 0.008), h * 0.35, w * 0.04, h * 0.04); }
++    g.fillStyle = '#24322E'; g.fillRect(w * 0.22, h * 0.56, w * 0.56, h * 0.3);                 // kangaroo pocket
++    g.strokeStyle = '#C1121F'; g.lineWidth = 4; g.strokeRect(w * 0.22, h * 0.56, w * 0.56, h * 0.3);
++    g.fillStyle = '#C1121F'; g.fillRect(0, h * 0.93, w, h * 0.07);
++  },
++};
+ const OUTFIT_CACHE = {};
+ function outfitTextures(name) {
+   if (OUTFIT_CACHE[name]) return OUTFIT_CACHE[name];
+@@ -252,6 +283,7 @@ function outfitTextures(name) {
+       g.fillStyle = '#FFFFFF'; g.fillRect(w * 0.36, 0, w * 0.28, h * 0.14);
+       return;
+     }
++    if (STILLPOINT_SHIRTS[name]) { STILLPOINT_SHIRTS[name](g, w, h); return; }
+     g.fillStyle = base; g.fillRect(0, 0, w, h);
+     if (band) { g.fillStyle = band; g.fillRect(0, h * 0.48, w, h * 0.1); g.fillRect(0, h * 0.66, w, h * 0.04); }
+     if (name.includes('knit')) for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(x, 0, 2, h); }
+@@ -336,12 +368,12 @@ function box(w, h, d, mat, r = 0.12) {
+ export function makeRig(name, style, faces, hairAsset = null, opts = {}) {
+   const root = new THREE.Group(); root.name = name;
+   const outfit = opts.outfit || style;
+-  const skin = toy({ color: SKIN, roughness: 0.35, clearcoat: 0.18 });
++  const skin = toy({ color: SKIN, roughness: 0.58, clearcoat: 0.03, clearcoatRoughness: 0.65 });
+   const weave = fabricBump();
+   const fabric = (map) => rimify(new THREE.MeshPhysicalMaterial({ map, roughness: 0.62, clearcoat: 0.0, bumpMap: weave,
+     bumpScale: 0.8 }), 0.14);                       // matte cloth vs shiny toy-plastic skin
+   const shirt = crossfade(fabric(shirtTex(outfit)));
+-  const arm = crossfade(toy({ map: armTex(outfit), roughness: 0.45, clearcoat: 0.08 }));
++  const arm = crossfade(toy({ map: armTex(outfit), roughness: 0.64, clearcoat: 0.02, clearcoatRoughness: 0.70 }));
+   if (opts.skin) skin.color.set(opts.skin);
+   const legs = fabric(jeansTex());
+   const parts = {};
+@@ -379,8 +411,10 @@ export function makeRig(name, style, faces, hairAsset = null, opts = {}) {
+   parts.shirtMat = shirt; parts.armMat = arm;
+ 
+   // real Roblox catalog hair (.glb exported from the V7 .blend files), exact V7 head fit + chest clearance
+-  if (hairAsset && !opts.hat) parts.hair = mountHair(head, hairAsset, style, opts.hairTint);   // hats replace hair
+-  if (parts.hair && opts.hairLift) parts.hair.position.y += opts.hairLift;   // long-bang assets: keep the eyes readable
++  const hairGlb = opts.glb?.hair && spGlb(opts.glb.hair);   // STILLPOINT custom .glb hair (authored on the head centre)
++  if (hairGlb) { hairGlb.position.y = 0.6; head.add(hairGlb); parts.hair = hairGlb; hairGlb.userData.materials = []; parts.hairGlb = true; }
++  else if (hairAsset && !opts.hat) parts.hair = mountHair(head, hairAsset, style, opts.hairTint);   // hats replace hair
++  if (parts.hair && opts.hairLift && !parts.hairGlb) parts.hair.position.y += opts.hairLift;   // long-bang assets: keep the eyes readable
+   if (parts.hair) parts.hair.userData.baseY = parts.hair.position.y;
+   root.userData.bodyMeshes = [torso, headMesh, parts.ArmMeshR, parts.ArmMeshL, parts.LegMeshR, parts.LegMeshL];
+   stillpointExtras(root, parts, opts);
+@@ -423,7 +457,7 @@ export function disposeRig(rig) {
+     if (o.geometry && !o.geometry.userData.shared && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
+     const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+     mats.forEach((m) => {
+-      if (seen.has(m)) return; seen.add(m);
++      if (seen.has(m) || m.userData.shared) return; seen.add(m);
+       for (const k of ['map', 'bumpMap', 'roughnessMap', 'normalMap', 'emissiveMap', 'alphaMap']) {
+         const t = m[k];
+         if (t && !t.userData.shared && !seen.has(t)) { seen.add(t); t.dispose(); }
+@@ -451,10 +485,10 @@ export function headWorld(rig) {
+ 
+ // ---------------------------------------------------------------- STILLPOINT optional extras (no opts -> nothing added)
+ // Every extra is a CHILD mesh: ArmMeshL/ArmMeshR stay plain THREE.Mesh (qa_framing + OBB QA read their geometry).
+-const SLATE = { color: '#565B63', roughness: 0.92, metalness: 0.05, clearcoat: 0.0 };
++const SLATE = { color: '#ffffff', roughness: 0.86, metalness: 0.08, clearcoat: 0.0, emissive: '#9BB0C8', emissiveIntensity: 0.12 };
+ const BRASS = { color: '#C9A24A', roughness: 0.32, metalness: 0.85 };
+ // arm mesh local space: centre y 0, spans -1 (hand end) .. +1 (shoulder)
+-const SLATE_SEG = { left_hand: ['L', -0.75, 0.5], left_forearm: ['L', -0.5, 1.0], left_arm: ['L', 0, 2.0], right_hand: ['R', -0.75, 0.5], knuckles: ['L', -0.9, 0.2] };
++const SLATE_SEG = { left_hand: ['L', -0.75, 0.5], left_forearm: ['L', -0.5, 1.0], left_arm: ['L', 0, 2.0], right_hand: ['R', -0.75, 0.5], right_forearm: ['R', -0.5, 1.0], knuckles: ['L', -0.9, 0.2], right_knuckles: ['R', -0.79, 0.40] };
+ 
+ function cap(armMesh, y, h, mat, pad = 0.03) {
+   const m = box(1 + pad, h, 1 + pad, mat, 0.1); m.position.y = y; armMesh.add(m); return m;
+@@ -480,12 +514,19 @@ function crimsonBeanie(head, bangs = true) {
+     p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k);
+   }
+   dome.computeVertexNormals();
+-  const top = new THREE.Mesh(dome, knit); top.scale.y = 0.8; top.position.y = 1.0;
+-  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(HEAD_R + 0.08, HEAD_R + 0.08, 0.26, 64), knit); cuff.position.y = 1.0;
+-  g.add(top, cuff);
+-  if (bangs) {
+-    const b = box(0.9, 0.16, 0.12, toy({ color: '#121212', roughness: 0.5 }), 0.05);
+-    b.position.set(0.06, 0.9, HEAD_R + 0.02); b.rotation.z = -0.12; g.add(b);
++  // whole beanie lifted +0.10 studs (V3) so Rory's eyes + brows stay fully visible in closeups and thumbnails
++  const top = new THREE.Mesh(dome, knit); top.scale.y = 0.8; top.position.y = 1.18;
++  const cuffGeo = new THREE.CylinderGeometry(HEAD_R + 0.1, HEAD_R + 0.1, 0.3, 64, 1, true), cp = cuffGeo.attributes.position;
++  for (let i = 0; i < cp.count; i++) { const a = Math.atan2(cp.getZ(i), cp.getX(i)), k = 1 + 0.03 * Math.sign(Math.cos(a * 40)); cp.setX(i, cp.getX(i) * k); cp.setZ(i, cp.getZ(i) * k); }
++  cuffGeo.computeVertexNormals();
++  const cuff = new THREE.Mesh(cuffGeo, new THREE.MeshPhysicalMaterial({ color: '#A80F1A', roughness: 0.9, side: THREE.DoubleSide })); cuff.position.y = 1.1;  // folded ribbed cuff
++  const rim = new THREE.Mesh(new THREE.TorusGeometry(HEAD_R + 0.1, 0.05, 8, 64), knit); rim.rotation.x = Math.PI / 2; rim.position.y = 1.25;
++  g.add(top, cuff, rim);
++  if (bangs) {                                        // sculpted side-swept locks tucked ABOVE the eyebrow line (y >= 1.0)
++    const hair = new THREE.MeshPhysicalMaterial({ color: '#1A1718', roughness: 0.92, metalness: 0.0, clearcoat: 0.0 });
++    for (const [x, y, w, h, rz] of [[-0.36, 1.01, 0.28, 0.16, 0.22], [-0.08, 1.03, 0.30, 0.14, 0.10], [0.22, 1.02, 0.32, 0.15, -0.18], [0.42, 1.00, 0.22, 0.17, -0.28]]) {
++      const lock = box(w, h, 0.12, hair, 0.04); lock.position.set(x, y, HEAD_R + 0.03); lock.rotation.z = rz; g.add(lock);
++    }
+   }
+   g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+   head.add(g); return g;
+@@ -494,51 +535,121 @@ function crimsonBeanie(head, bangs = true) {
+ export function stillPin(scale = 1) {
+   const g = new THREE.Group(); g.name = 'still_pin';
+   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03 * scale, 0.012 * scale, 0.36 * scale, 12), toy(BRASS)); shaft.position.y = -0.1 * scale;
+-  const headC = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.07 * scale, 0.05 * scale, 16), toy(BRASS)); headC.position.y = 0.1 * scale;
+-  const quartz = new THREE.Mesh(new THREE.OctahedronGeometry(0.06 * scale), new THREE.MeshPhysicalMaterial({ color: '#FFE6B8', roughness: 0.05,
+-    emissive: '#FF9F1C', emissiveIntensity: 0.25 }));
+-  quartz.position.y = 0.17 * scale; g.add(shaft, headC, quartz); return g;
++  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * scale, 0.035 * scale, 0.06 * scale, 12), toy(BRASS)); collar.position.y = 0.07 * scale;
++  const headC = new THREE.Mesh(new THREE.CylinderGeometry(0.08 * scale, 0.08 * scale, 0.05 * scale, 6), toy(BRASS)); headC.position.y = 0.12 * scale;  // beveled hex head
++  const quartz = new THREE.Mesh(new THREE.OctahedronGeometry(0.065 * scale), new THREE.MeshPhysicalMaterial({ color: '#FFD9A0', roughness: 0.05,
++    emissive: '#FF9F1C', emissiveIntensity: 0.9 }));
++  quartz.scale.y = 1.3; quartz.position.y = 0.21 * scale; g.add(shaft, collar, headC, quartz); return g;
++}
++
++// V4: real 3D layered outfits (children of parts.Torso so they twist & breathe; ArmMeshL/R stay plain meshes)
++function add3DOutfitLayers(root, parts, outfit) {
++  const g = new THREE.Group(); g.name = `outfit3d_${outfit}`;
++  if (outfit === 'kova_age11_rain') {                 // open mustard rain jacket over a charcoal tee
++    const coat = new THREE.MeshPhysicalMaterial({ color: '#D98A16', roughness: 0.86, clearcoat: 0.0 });
++    const trim = new THREE.MeshPhysicalMaterial({ color: '#2B303A', roughness: 0.90, clearcoat: 0.0 });
++    for (const sx of [-1, 1]) {
++      const panel = box(0.76, 1.96, 0.12, coat, 0.05); panel.position.set(sx * 0.64, 3.0, 0.51); g.add(panel);
++      const pocket = box(0.46, 0.44, 0.08, trim, 0.04); pocket.position.set(sx * 0.64, 2.38, 0.56); g.add(pocket);
++      const cuff = box(1.08, 0.24, 1.08, trim, 0.05); cuff.position.y = -0.88; parts[`ArmMesh${sx < 0 ? 'R' : 'L'}`].add(cuff);
++    }
++    const backCoat = box(2.08, 1.96, 0.12, coat, 0.05); backCoat.position.set(0, 3.0, -0.51); g.add(backCoat);
++    const hood = box(1.38, 0.42, 0.44, trim, 0.12); hood.position.set(0, 3.92, -0.44); hood.rotation.x = 0.28; g.add(hood);
++    for (const sx of [-1, 1]) { const col = box(0.28, 0.34, 0.22, coat, 0.06); col.position.set(sx * 0.46, 3.96, 0.32); g.add(col); }
++    for (const y of [2.45, 2.95, 3.45]) {
++      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 12), toy(BRASS)); btn.rotation.x = Math.PI / 2; btn.position.set(-0.34, y, 0.58); g.add(btn);
++    }
++  } else if (outfit === 'rory_age11_hoodie') {        // raised kangaroo pocket, folded hood, crimson drawstrings
++    const hoodie = new THREE.MeshPhysicalMaterial({ color: '#2B3A36', roughness: 0.90, clearcoat: 0.0 }), red = new THREE.MeshPhysicalMaterial({ color: '#C1121F', roughness: 0.84, clearcoat: 0.0 });
++    const pocket = box(1.26, 0.56, 0.14, hoodie, 0.06); pocket.position.set(0, 2.42, 0.53); g.add(pocket);
++    const trim = box(1.30, 0.07, 0.15, red, 0.02); trim.position.set(0, 2.70, 0.53); g.add(trim);
++    const hood = box(1.42, 0.44, 0.46, hoodie, 0.14); hood.position.set(0, 3.90, -0.44); hood.rotation.x = 0.25; g.add(hood);
++    for (const sx of [-1, 1]) { const str = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.55, 8), red); str.position.set(sx * 0.2, 3.55, 0.54); g.add(str); }
++    for (const sd of ['L', 'R']) { const cuff = box(1.06, 0.2, 1.06, hoodie, 0.05); cuff.position.y = -0.88; parts[`ArmMesh${sd}`].add(cuff); }
++  } else if (outfit === 'maren_age16_guild') {        // layered navy Guild vest panels with hi-vis stripes over the teal jacket
++    const vest = new THREE.MeshPhysicalMaterial({ color: '#1F3A52', roughness: 0.88, clearcoat: 0.0 });
++    const hivis = new THREE.MeshPhysicalMaterial({ color: '#D6A428', roughness: 0.80, clearcoat: 0.0 });
++    for (const sx of [-1, 1]) {
++      const p = box(0.84, 1.94, 0.13, vest, 0.05); p.position.set(sx * 0.60, 3.0, 0.51); g.add(p);
++      const stripe = box(0.22, 1.88, 0.15, hivis, 0.03); stripe.position.set(sx * 0.62, 3.0, 0.52); g.add(stripe);
++      const strap = box(0.46, 0.14, 1.12, vest, 0.04); strap.position.set(sx * 0.64, 4.02, 0); g.add(strap);
++    }
++    const backV = box(2.06, 1.94, 0.13, vest, 0.05); backV.position.set(0, 3.0, -0.51); g.add(backV);
++    const belt = box(2.12, 0.22, 1.14, hivis, 0.04); belt.position.set(0, 2.22, 0); g.add(belt);
++    const clasp = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 6), toy(BRASS)); clasp.rotation.x = Math.PI / 2; clasp.position.set(0, 2.22, 0.6); g.add(clasp);
++  }
++  if (g.children.length) { g.position.y = -3.0; g.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); parts.Torso.add(g); parts.outfit3d = g; }
+ }
+ 
+ function stillpointExtras(root, parts, o) {
++  const torsoGlb = !o.monument && o.glb?.torso && spGlb(o.glb.torso);            // custom jacket/hoodie shell over the plain Torso
++  if (torsoGlb) { parts.Torso.add(torsoGlb); parts.outfit3d = torsoGlb; }
++  else if (!o.monument && o.outfit) add3DOutfitLayers(root, parts, o.outfit);
+   if (o.slateSegments?.length) {
+-    const slate = toy(SLATE);
++    const stex = slateTex('#DCE3EC'); const slate = new THREE.MeshPhysicalMaterial({ ...SLATE, map: stex, bumpMap: stex, bumpScale: 0.065 }); // pale crystalline harbour-frost Slate
+     for (const seg of o.slateSegments) {
+       const [side, y, h] = SLATE_SEG[seg] || []; if (!side) continue;
+-      parts[`slate_${seg}`] = cap(parts[`ArmMesh${side}`], y, h, slate, seg === 'left_arm' ? 0.02 : 0.03);
++      const kn = seg === 'right_knuckles' && spGlb('maren_slate_knuckles');      // 1.12 x 0.48 x 1.12: covers 4 sides + palm face (y -1.03)
++      if (kn) { kn.position.y = -0.79; parts.ArmMeshR.add(kn); parts[`slate_${seg}`] = kn; continue; }
++      parts[`slate_${seg}`] = cap(parts[`ArmMesh${side}`], y, h, slate, seg.includes('knuckles') ? 0.055 : (seg === 'left_arm' ? 0.02 : 0.035));
+     }
+   }
+-  if (o.hairStreak) {
+-    const lock = box(0.2, 0.5, 0.12, toy({ color: o.hairStreak.color || '#F4A21A', roughness: 0.45 }), 0.05);
++  if (o.hairStreak && !parts.hairGlb) {
++    const lock = box(0.2, 0.5, 0.12, new THREE.MeshPhysicalMaterial({ color: o.hairStreak.color || '#F4A21A', roughness: 0.84, metalness: 0.0, clearcoat: 0.0 }), 0.05);
+     lock.position.set(0.24, 1.12, HEAD_R + 0.16); lock.rotation.z = 0.35; lock.name = 'hair_streak';
+     parts.HeadPivot.add(lock); parts.hairStreak = lock;
+   }
+-  if (o.hat === 'crimson_beanie') parts.hat = crimsonBeanie(parts.HeadPivot, o.bangs !== false);
++  const hatGlb = o.hat === 'crimson_beanie' && o.glb?.head && spGlb(o.glb.head);   // matte knit beanie + matte bangs
++  if (hatGlb) { hatGlb.position.y = 0.69;   // +0.09: bangs clear of the eyes
++    parts.HeadPivot.add(hatGlb); parts.hat = hatGlb; }
++  else if (o.hat === 'crimson_beanie') parts.hat = crimsonBeanie(parts.HeadPivot, o.bangs !== false);
+   const acc = new Set(o.accessories || []);
+-  if (acc.has('red_cord_pin')) {
+-    const cord = toy({ color: '#B3141E', roughness: 0.6 });
+-    for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.75, 8), cord);
+-      c.position.set(sx * 0.2, 3.62, 0.52); c.rotation.z = sx * 0.5; root.add(c); }
+-    const pin = stillPin(); pin.position.set(0, 3.2, 0.56); root.add(pin); parts.chestPin = pin;
++  if (acc.has('red_cord_pin') && !torsoGlb) {                 // kova_jacket.glb already carries the Still-Pin on its red cord
++    const V = (x, y, z) => new THREE.Vector3(x, y, z);      // curved crimson lanyard loop over the collar down to the pendant
++    const loop = new THREE.CatmullRomCurve3([V(-0.42, 4.0, -0.1), V(-0.4, 3.98, 0.38), V(-0.22, 3.62, 0.55), V(0, 3.32, 0.58),
++      V(0.22, 3.62, 0.55), V(0.4, 3.98, 0.38), V(0.42, 4.0, -0.1)]);
++    const pinGrp = new THREE.Group(); pinGrp.position.y = -3.0;
++    const cord = new THREE.Mesh(new THREE.TubeGeometry(loop, 40, 0.035, 8), toy({ color: '#B3141E', roughness: 0.55 })); cord.castShadow = true; pinGrp.add(cord);
++    const pin = stillPin(1.7); pin.position.set(0, 3.16, 0.62); pinGrp.add(pin); parts.Torso.add(pinGrp); parts.chestPin = pin;
+   }
+   if (acc.has('brass_clamp_brace')) parts.brace = cap(parts.ArmMeshL, -0.25, 0.2, toy(BRASS), 0.1);
+   if (acc.has('white_gloves')) { const wg = toy({ color: '#F7F7F5', roughness: 0.5 }); parts.gloves = ['L', 'R'].map((sd) => cap(parts[`ArmMesh${sd}`], -0.78, 0.44, wg, 0.04)); }
+   if (acc.has('guild_badge')) {
+     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 20), toy({ ...BRASS, color: '#E9C435' }));
+-    b.rotation.x = Math.PI / 2; b.position.set(-0.5, 3.55, 0.52); root.add(b);
++    b.rotation.x = Math.PI / 2; b.position.set(-0.5, 0.55, 0.62); parts.Torso.add(b);
+   }
+   if (o.monument) {
+-    const stone = toy({ color: '#ffffff', roughness: 0.95, metalness: 0, clearcoat: 0, map: slateTex('#4C5158') });
++    const stMap = slateTex('#464B52'); const stone = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.96, metalness: 0.02, clearcoat: 0.0, map: stMap, bumpMap: stMap, bumpScale: 0.09 });
+     for (const m of root.userData.bodyMeshes) m.material = stone;
+     parts.shirtMat = parts.armMat = crossfade(toy({ color: '#4C5158' }));   // setOutfit() targets: off-body, so outfits never repaint the statue
+     (parts.hair?.userData.materials || []).forEach((m) => { m.map = null; m.color.set('#4C5158'); m.roughness = 0.95; m.clearcoat = 0; m.needsUpdate = true; });
+     parts.eyes.visible = parts.mouth.visible = false;
++    const statue = spGlb('pier9_monument');                                     // sculpted basalt statue, y 0 .. 5.72 (rig space)
++    if (statue) {
++      root.add(statue); parts.statue = statue;
++      for (const m of root.userData.bodyMeshes) m.visible = false;              // kept in bodyMeshes for OBB / framing
++      if (parts.hair) parts.hair.visible = false;
++    }
+     const glow = new THREE.MeshBasicMaterial({ color: '#FF9F1C', transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+-    parts.monumentEyes = [-0.2, 0.2].map((x) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), glow);
+-      e.position.set(x, 0.72, HEAD_R + 0.012); e.renderOrder = 13; parts.HeadPivot.add(e); return e; });
++    const sockets = statue ? ['EyeSocket_R', 'EyeSocket_L'].map((n) => statue.getObjectByName(n)) : [];
++    parts.monumentEyes = [-0.21, 0.21].map((x, i) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.11), glow);   // two distinct eye slots
++      e.position.set(x, 0.66, HEAD_R + 0.014);
++      if (sockets[i]) {                                                         // sit the glow just proud of the recessed socket floor
++        statue.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(sockets[i]), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
++        e.position.set(c.x, c.y - parts.HeadPivot.position.y, b.max.z + 0.044); e.scale.set(0.20 / 0.17, 0.14 / 0.11, 1);   // bold 0.20 x 0.14 glow
++      }
++      e.renderOrder = 13; parts.HeadPivot.add(e); return e; });
++    const socket = toy({ color: '#16181C', roughness: 1, metalness: 0, clearcoat: 0 });              // dark recessed sockets behind the glow
++    if (!statue) for (const x of [-0.21, 0.21]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.23, 0.16), socket); s.position.set(x, 0.66, HEAD_R + 0.008); parts.HeadPivot.add(s); }
++    if (!statue) for (const sx of [-1, 1]) {                                                 // sculpted coat lapels + collar in the same stone
++      const lap = box(0.42, 1.0, 0.1, stone, 0.04); lap.position.set(sx * 0.34, 3.45, 0.54); lap.rotation.z = sx * 0.32; root.add(lap);
++      const col = box(0.5, 0.3, 0.3, stone, 0.06); col.position.set(sx * 0.5, 4.02, 0.2); root.add(col);
++    }
++    const moss = toy({ color: '#4E5E3A', roughness: 1, metalness: 0, clearcoat: 0 });                 // weathering moss creeping up the base
++    if (!statue) for (const sd of ['L', 'R']) { const m = box(1.04, 0.32, 1.04, moss, 0.05); m.position.y = -0.86; parts[`LegMesh${sd}`].add(m); }
+     const big = new THREE.Group(); big.name = 'master_pin';                 // giant brass pin gripped in both blocky hands
+-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.05, 3.3, 16), toy(BRASS)); shaft.position.y = 1.65;   // top stays below the chin: face clear
+-    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 24), toy(BRASS)); top.position.y = 3.35;
++    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.1, 2.9, 16), toy(BRASS)); shaft.position.y = 1.45;    // thick; top at waist/chest, face clear
++    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.26, 6), toy(BRASS)); top.position.y = 2.95;
+     big.add(shaft, top); big.position.set(0, 0, 1.2); root.add(big); parts.masterPin = big;
+   }
+ }
+@@ -546,5 +657,5 @@ function stillpointExtras(root, parts, o) {
+ export function setMonumentEyes(rig, intensity) {
+   const e = rig.userData.parts.monumentEyes; if (!e) return;
+   const k = Math.max(0, Math.min(1, intensity));
+-  e[0].material.opacity = k; e[0].material.color.set('#FF9F1C').multiplyScalar(1 + 2.5 * k);
++  e[0].material.opacity = k; e[0].material.color.set('#FF9F1C').multiplyScalar(1 + 3.5 * k);   // ~emissiveIntensity 3.5 at full glow
+ }
+diff --git a/three_v8/src/story_compiler.js b/three_v8/src/story_compiler.js
+index abdbc27..705439f 100644
+--- a/three_v8/src/story_compiler.js
++++ b/three_v8/src/story_compiler.js
+@@ -14,7 +14,19 @@ const DEFAULT_DUR = { rule_card: 2.2, impact_lines: 0.5, comic_accent: 1.3, vign
+ const HUD_DEFAULT = { wide: 'all', two_shot: 'all', low_angle: 'all', tracking: 'featured', medium: 'featured', closeup: 'featured', ots_left: 'speaker', ots_right: 'speaker' };
+ 
+ export function compileStory(story, api, audio = {}) {
+-  const { V, PRESETS: P, pose, gait, blend, antic, back, headWorld } = api;
++  const { V, PRESETS: P, pose, gait, blend, antic, back, springStep, focalToVerticalFov, headWorld } = api;
++  const isStillpoint = story.meta.series === 'stillpoint';
++  const rmsArr = audio.rms || [];
++  const rmsAt = (f) => rmsArr[Math.max(0, Math.min(rmsArr.length - 1, Math.round(f)))] || 0;
++  const lerpP = (a, b, w) => {
++    const out = {}; const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
++    for (const k of keys) {
++      const va = a?.[k], vb = b?.[k];
++      if (typeof va === 'number' || typeof vb === 'number') out[k] = (va || 0) * (1 - w) + (vb || 0) * w;
++      else out[k] = w >= 0.5 ? vb : va;
++    }
++    return out;
++  };
+   const fps = story.meta.fps;
+   // ---------------------------------------------------------------- timeline
+   let f0 = 0;
+@@ -85,12 +97,12 @@ export function compileStory(story, api, audio = {}) {
+   function place(s, a, lt) {
+     const m0 = markOf(s, a.mark), off = a.mark_offset || [0, 0];
+     let x = m0.x + off[0], z = m0.z + off[1], moving = null, travelYaw = null, endT = -1;
+-    for (const mv of a.moves || []) {
++    for (const mv of a.moves || []) {                  // moving.t = time since this move began: gait phase starts neutral
+       const m = markOf(s, mv.to), d = Math.hypot(m.x - x, m.z - z), dur = mv.dur || d / (mv.run ? RUN_SPEED : WALK_SPEED);
+       if (lt < mv.at) break;
+       const u = clamp01((lt - mv.at) / dur), k = mv.run ? u : smooth(u);
+       const yaw = Math.atan2(m.x - x, m.z - z);
+-      if (u < 1) { moving = { v: d / dur, run: !!mv.run, backwards: !!mv.backwards }; travelYaw = mv.backwards ? yaw + Math.PI : yaw; }
++      if (u < 1) { moving = { v: d / dur, run: !!mv.run, backwards: !!mv.backwards, t: lt - mv.at }; travelYaw = mv.backwards ? yaw + Math.PI : yaw; }
+       x += (m.x - x) * k; z += (m.z - z) * k; endT = mv.at + dur;
+       if (u < 1) break;
+       travelYaw = mv.backwards ? yaw + Math.PI : yaw;
+@@ -107,20 +119,21 @@ export function compileStory(story, api, audio = {}) {
+   }
+   const at = (spec, lt) => { if (spec === undefined) return [null, null, 0]; if (typeof spec === 'string') return [spec, null, 0];
+     let cur = null, prev = null, t0 = 0; for (const e of spec) { if (e.at > lt) break; prev = cur; cur = e.pose ?? e.face; t0 = e.at; } return [cur, prev, t0]; };
+-  function presetPose(name, k, t, ph) {
++  function presetPose(name, k, t, ph, dt = 1, rms = 0) {
+     switch (name) {
+-      case 'talk': return P.talk_expressive(1, t, ph);
+-      case 'shock_recoil': case 'stunned': return P.shock_recoil(antic(k));
+-      case 'rescue_lunge': return { ...P.rescue_lunge(k), armRx: -0.95 * smooth(k), armLx: -0.8 * smooth(k), nod: 0.05 * smooth(k) };   // reach DOWN to a kid
+-      case 'offer_heart': return P.offer_heart(k);
+-      case 'panic_chest': return P.panic_chest(k);
+-      case 'hero_confident': return P.hero_confident(k);
+-      case 'pull_back': { const b = smooth(k); return { lean: -0.14 * b, armRx: -0.7 * b, armLx: -0.6 * b, armRy: 0.1 * b, armLy: -0.1 * b, nod: 0.08 * b }; }
+-      case 'hero_powerup': return P.hero_powerup(k);
+-      case 'cheer': return P.cheer(k, t, ph);
+-      case 'point': return P.point(k, t, ph);
+-      case 'sad': return P.sad(k);
+-      case 'warm_embrace': return P.warm_embrace(k, t);
++      case 'talk': return P.talk_expressive(1, t, ph, dt, rms);
++      case 'idle': return P.idle ? P.idle(1, t, ph) : {};
++      case 'shock_recoil': case 'stunned': return P.shock_recoil(k, t, ph, dt);
++      case 'rescue_lunge': return P.rescue_lunge(k, t, ph, dt);
++      case 'offer_heart': return P.offer_heart(k, t, ph, dt);
++      case 'panic_chest': return P.panic_chest(k, t, ph, dt);
++      case 'hero_confident': return P.hero_confident(k, t, ph, dt);
++      case 'pull_back': { const b = springStep(dt, 0, 1, { freq: 3.0, zeta: 0.56 }); return { lean: -0.15 * b, twist: -0.10 * b, armRx: -0.72 * b, armLx: -0.58 * b, armRy: 0.12 * b, armLy: -0.12 * b, nod: 0.08 * b }; }
++      case 'hero_powerup': return P.hero_powerup(k, t, ph, dt);
++      case 'cheer': return P.cheer(k, t, ph, dt);
++      case 'point': return P.point(k, t, ph, dt);
++      case 'sad': return P.sad(k, t, ph, dt);
++      case 'warm_embrace': return P.warm_embrace(k, t, 1, dt);
+       case 'film_phone': { const b = back(k); return { armRx: -1.5 * b, armRy: 0.28 * b, nod: 0.04 * b, armLx: -0.15 * b }; }
+       case 'stumble': { const b = smooth(k); return { lean: 0.32 * b, armRx: -1.3 * b, armLx: -1.1 * b, crouch: -0.25 * b, legR: -0.4 * b, legL: 0.3 * b }; }
+       default: return {};
+@@ -136,31 +149,40 @@ export function compileStory(story, api, audio = {}) {
+     const drift = s.move === 'drift_left' ? -1.6 * smooth(u) : s.move === 'drift_right' ? 1.6 * smooth(u) : 0;
+     const dm = (o.dist || 1) * mv, dh = o.height || 0, yo = o.yaw || 0;
+     let pos, look, fov, dof = null;
++    const lensFov = o.lens ? focalToVerticalFov(o.lens, api.aspect || 9 / 16) : null;
+     const front = (r, dist, y, a = 0) => { const h = headWorld(r), ang = r.rotation.y * 0.55 + a + yo;
+       return V(h.x + Math.sin(ang) * dist + drift * Math.cos(ang), y, h.z + Math.cos(ang) * dist - drift * Math.sin(ang)); };
+     if (s.shot_type === 'wide' || s.shot_type === 'two_shot') {
+-      const grp = s.shot_type === 'two_shot' ? s.featured.map((n) => rigs[n]) : act;
++      // a Monument statue is scenery: it only steers the wide framing when the shot features it
++      const grp = s.shot_type === 'two_shot' ? s.featured.map((n) => rigs[n])
++        : (act.filter((r) => !r.userData.parts.monumentEyes || s.featured.includes(r.name)).length ? act.filter((r) => !r.userData.parts.monumentEyes || s.featured.includes(r.name)) : act);
+       const xs = grp.map((r) => r.position.x), zs = grp.map((r) => r.position.z);
+-      fov = o.fov || (s.shot_type === 'wide' ? 42 : 44);
++      fov = lensFov || o.fov || (s.shot_type === 'wide' ? 42 : 44);
+       const w = Math.max(...xs) - Math.min(...xs) + (s.shot_type === 'wide' ? 4.5 : 6);
+       const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cz = (Math.max(...zs) + Math.min(...zs)) / 2;
+       const dist = Math.max(s.shot_type === 'wide' ? 15 : 13, w / 2 / HF(fov)) * dm, wide = s.shot_type === 'wide';
+       const a = yo; pos = V(cx + Math.sin(a) * dist + drift, (wide ? 6.5 : 3.5) + dh, cz + Math.cos(a) * dist); look = V(cx + drift, (wide ? 2.6 : 4.1) + dh * 0.3, cz);
+     } else if (s.shot_type === 'medium') {
+-      fov = o.fov || 38; const h = headWorld(subj); pos = front(subj, 12.5 * dm, h.y - 0.3 + dh); look = V(h.x, h.y - 1.0, h.z);
++      fov = lensFov || o.fov || 38; const h = headWorld(subj); pos = front(subj, 12.5 * dm, h.y - 0.3 + dh); look = V(h.x, h.y - 1.0, h.z);
+     } else if (s.shot_type === 'closeup') {
+-      fov = o.fov || 30; const h = headWorld(subj), withHud = s.hud !== 'none' && counters[subj.name];
++      fov = lensFov || o.fov || 30; const h = headWorld(subj), withHud = s.hud !== 'none' && counters[subj.name];
+       pos = front(subj, 10.0 * dm, h.y + (withHud ? 0.35 : 0) + dh, 0.12); look = V(h.x, h.y + (withHud ? 0.2 : -0.45), h.z); dof = [h, 3.0];
+     } else if (s.shot_type === 'ots_left' || s.shot_type === 'ots_right') {
+       const sp = subj, li = rigs[s.featured.find((n) => n !== s.speaker)], hs = headWorld(sp), hl = headWorld(li);
+       const axis = hs.clone().sub(hl).setY(0).normalize(), side = s.shot_type === 'ots_left' ? -1 : 1, sv = V(-axis.z, 0, axis.x).multiplyScalar(side);
+-      fov = o.fov || 30;
++      fov = lensFov || o.fov || 30;
+       pos = hl.clone().addScaledVector(axis, -10.5 * dm).addScaledVector(sv, 10.5 * dm).add(V(0, 0.9 + dh, 0));       // shoulder sliver only (<= 25 %)
+       look = hs.clone().add(V(0, -0.6, 0)).addScaledVector(sv, -0.4 * dm);          // speaker centred dof = [hs, 2.2];
+     } else if (s.shot_type === 'low_angle') {
+-      fov = o.fov || 48; const h = headWorld(subj); pos = front(subj, 13.5 * dm, 1.7 + dh); look = V(h.x, h.y + 0.4, h.z);
++      fov = lensFov || o.fov || 48;
++      if (s.featured.length > 1) {
++        const grp = s.featured.map((n) => rigs[n]), xs = grp.map((r) => r.position.x), zs = grp.map((r) => r.position.z);
++        const w = Math.max(...xs) - Math.min(...xs) + 5.2, cx = (Math.max(...xs) + Math.min(...xs)) / 2, cz = (Math.max(...zs) + Math.min(...zs)) / 2;
++        const dist = Math.max(13.5, w / 2 / HF(fov)) * dm, a = yo;
++        pos = V(cx + Math.sin(a) * dist + drift, 1.8 + dh, cz + Math.cos(a) * dist); look = V(cx + drift, 3.6 + dh * 0.3, cz);
++      } else { const h = headWorld(subj); pos = front(subj, 13.5 * dm, 1.7 + dh); look = V(h.x, h.y + 0.4, h.z); }
+     } else {                                                           // tracking: follows the featured group's centroid
+-      fov = o.fov || 46; const grp = s.featured.length ? s.featured.map((n) => rigs[n]) : [subj], a = (o.yaw ?? 0.55);
++      fov = lensFov || o.fov || 46; const grp = s.featured.length ? s.featured.map((n) => rigs[n]) : [subj], a = (o.yaw ?? 0.55);
+       const p = grp.reduce((v, r) => v.add(r.position), V(0, 0, 0)).multiplyScalar(1 / grp.length);
+       pos = V(p.x + Math.sin(a) * 15 * dm, 5.0 + dh, p.z + Math.cos(a) * 15 * dm); look = V(p.x, p.y + 2.8, p.z);
+     }
+@@ -173,7 +195,14 @@ export function compileStory(story, api, audio = {}) {
+       else if (e.type === 'freeze_frame_zoom' && d < 0.3) { fovMul *= 1 - 0.22 * smooth(d / 0.08); freeze = e.at; }
+       else if (e.type === 'handheld') handheld = e.strength ?? 1;
+     }
+-    return { pos, look, fov: fov * fovMul, dof, opts: { handheld, shake, shakeT } };
++    if (o.dof) dof = [headWorld(subj), o.dof, o.lens >= 75 ? 1.8 : 2.6];
++    else if (dof) dof = [dof[0], dof[1], o.lens >= 75 ? 1.8 : 2.2];
++    if (o.rack_to && rigs[o.rack_to]) {
++      const rt = o.rack_at ?? 0.5, ru = springStep(lt - rt, 0, 1, { freq: 2.4, zeta: 1.0 });
++      const tgt = headWorld(subj).clone().lerp(headWorld(rigs[o.rack_to]), clamp01(ru));
++      dof = [tgt, o.dof || 3.4, 2.0];
++    }
++    return { pos, look, fov: fov * fovMul, dof, opts: { handheld, shake, shakeT, dutch: o.dutch || 0 } };
+   }
+ 
+   // ---------------------------------------------------------------- per frame
+@@ -198,11 +227,14 @@ export function compileStory(story, api, audio = {}) {
+       // pose (with blend-out of the previous preset)
+       const [fc] = at(a.face, ltA), ex = EXPRESSIONS[fc || 'neutral'];
+       const actorLip = ls ? ls.sample(f, fc || 'neutral') : null;
+-      const [cur, prev, pt] = at(a.pose, ltA), k = clamp01((ltA - pt) / 0.35), ph = i * 1.7;
++      const [cur, prev, pt] = at(a.pose, ltA), isSeq = Array.isArray(a.pose);
++      const dt = (isSeq && (prev || pt > 0)) ? Math.max(0.001, ltA - pt) : 1.0;
++      const k = clamp01(dt / 0.35), ph = i * 1.7;
+       const talking = actorLip && actorLip.speaker === a.id;
+-      let po = blend(presetPose(cur || (talking ? 'talk' : 'idle'), Array.isArray(a.pose) || cur ? k : 1, tA, ph),
+-        prev ? scaleP(presetPose(prev, 1, tA, ph), 1 - smooth(k)) : null);
+-      if (p.moving) { const g = gait(tA, p.moving.v, p.moving.run);
++      const curRms = talking ? rmsAt(f) : 0;
++      const curP = presetPose(cur || (talking ? 'talk' : 'idle'), isSeq || cur ? k : 1, tA, ph, dt, curRms);
++      let po = prev ? lerpP(presetPose(prev, 1, tA, ph, 1.0, 0), curP, smooth(k)) : curP;
++      if (p.moving) { const g = gait(p.moving.t, p.moving.v, p.moving.run);
+         if (p.moving.backwards) { delete g.armRx; delete g.armLx; g.lean = -0.08; }             // tugging backwards: legs only
+         po = blend(po, g); }
+       if (a.look_at) po.lookAt = rigs[a.look_at].position;
+@@ -247,9 +279,11 @@ export function compileStory(story, api, audio = {}) {
+     }
+     if (chime) {
+       const ev = chimeEv.find((e) => tA >= e.T && tA <= e.T + (e.dur || 1.2));
+-      const src = ev && (s.held_props || []).some((h) => h.id === ev.target) ? held[ev.target].group.position.clone().add(V(0, 1.2, 0))
+-        : ev && rigs[ev.target]?.visible ? headWorld(rigs[ev.target]) : null;
+-      chime.set(!!src, src, ev ? clamp01((tA - ev.T) / (ev.dur || 1.2)) : 0);
++      const onProp = ev && (s.held_props || []).some((h) => h.id === ev.target);
++      // actor target: subtle ripple at the feet / plinth top (a flat ring at eye height reads as a bar across the face)
++      const src = onProp ? held[ev.target].group.position.clone().add(V(0, 1.2, 0))
++        : ev && rigs[ev.target]?.visible ? rigs[ev.target].getWorldPosition(V(0, 0, 0)).add(V(0, 0.15, 0)) : null;
++      chime.set(!!src, src, ev ? clamp01((tA - ev.T) / (ev.dur || 1.2)) : 0, onProp ? 9 : 6, onProp ? 0.9 : 0.6);
+     }
+     for (const r of cast) if (r.userData.parts.monumentEyes) {
+       let on = null; for (const e of eyeEv) if (e.target === r.name && e.T <= tA) on = e;
+@@ -265,7 +299,11 @@ export function compileStory(story, api, audio = {}) {
+     // camera
+     const cam = solveCamera(s, ltA, u);
+     api.shoot(cam.pos, cam.look, cam.fov, cam.opts, T);
+-    api.dof(cam.dof ? cam.dof[0] : null, cam.dof ? cam.dof[1] : 0);
++    api.dof(cam.dof ? cam.dof[0] : null, cam.dof ? cam.dof[1] : 0, cam.dof ? (cam.dof[2] || 2.2) : 2.2);
++    if (api.grade) {
++      if (isStillpoint) api.grade([0.93, 0.96, 1.07], [1.05, 1.00, 0.93], 0.22);
++      else api.grade([1, 1, 1], [1, 1, 1], 0.0);
++    }
+     // 2D overlay events
+     const items = [];
+     for (const e of s.vfx_2d || []) {
+diff --git a/three_v8/src/vfx.js b/three_v8/src/vfx.js
+index 508c88d..31425b6 100644
+--- a/three_v8/src/vfx.js
++++ b/three_v8/src/vfx.js
+@@ -1,5 +1,6 @@
+ // Custom GLSL cinema VFX + crisp canvas UI. renderOrder: glass 5, faces 10/11, aura 15, god ray 18, hearts/window 20.
+ import * as THREE from 'three';
++import { spGround } from './stillpoint_glb.js';
+ 
+ const AURA_VS = `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+ void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+@@ -275,14 +276,45 @@ export function createHeartOrb() {
+ // Held prop: a solid assembly that drops (cubicIn gravity) and locks dead-still at hold_at with a crisp amber
+ // EdgesGeometry wireframe rim. Everything it allocates hangs under `group`, so the engine's owned-resource disposal
+ // (traverse -> geometry/material dispose) frees it all on unmount.
++// industrial 400-lb harbor crate: recessed timber slats in a dark steel frame, hazard corner stencils.
++// userData.holdFx = the Hold look (glowing amber cage bars + corner brackets + aura shell + driven Still-Pin), shown by setRim.
+ function crate400(mat) {
+-  const g = new THREE.Group();
++  const glb = spGround('cargo_crate_400lb', 2.6);                 // custom PBR crate, normalised by Y height (rope handles stick out in X)
++  const g = new THREE.Group(), W = glb ? 2.7 : 3, H = glb ? 2.6 : 2.4, D = glb ? 2.7 : 3;
+   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+-  x.fillStyle = '#B9312A'; x.fillRect(0, 0, 256, 256);
+-  for (let i = -256; i < 512; i += 64) { x.fillStyle = '#F2EDE4'; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 28, 0); x.lineTo(i + 28 + 256, 256); x.lineTo(i + 256, 256); x.fill(); }
+-  x.strokeStyle = '#5B1A16'; x.lineWidth = 14; x.strokeRect(7, 7, 242, 242);
++  x.fillStyle = '#8A6239'; x.fillRect(0, 0, 256, 256);
++  for (let y = 0; y < 256; y += 32) { x.fillStyle = y % 64 ? '#7A5530' : '#94693D'; x.fillRect(0, y, 256, 30); x.fillStyle = 'rgba(0,0,0,0.45)'; x.fillRect(0, y + 30, 256, 2);
++    for (let k = 0; k < 14; k++) { x.fillStyle = 'rgba(40,25,12,0.18)'; x.fillRect((k * 53 + y * 7) % 256, y + 4 + (k % 5) * 5, 40, 1); } }
++  x.fillStyle = '#E2A21E'; for (const [cx, cy, sx, sy] of [[0, 0, 1, 1], [256, 0, -1, 1], [0, 256, 1, -1], [256, 256, -1, -1]]) {   // hazard corners
++    x.save(); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + sx * 64, cy); x.lineTo(cx, cy + sy * 64); x.closePath(); x.clip();
++    for (let i = -80; i < 80; i += 16) { x.fillStyle = (i / 16) % 2 ? '#C8221B' : '#E2A21E'; x.fillRect(cx + i, cy - 80, 8, 160); } x.restore(); }
++  x.fillStyle = 'rgba(20,20,20,0.75)'; x.font = '900 30px Segoe UI'; x.textAlign = 'center'; x.fillText('400 LB', 128, 140);
+   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+-  const m = new THREE.Mesh(new THREE.BoxGeometry(3, 2.4, 3), mat({ map: t, roughness: 0.7 })); m.position.y = 1.2; g.add(m);
++  if (glb) { g.add(glb); t.dispose(); }
++  else { const core = new THREE.Mesh(new THREE.BoxGeometry(W - 0.2, H - 0.2, D - 0.2), mat({ map: t, roughness: 0.85 })); core.position.y = H / 2; g.add(core); }
++  const steel = mat({ color: '#2C3036', roughness: 0.45, metalness: 0.7 });
++  const edges = (w, h, d, t2, m, y0) => {                         // 12 edge bars of a box
++    const out = [];
++    for (const sy of [-1, 1]) for (const sz of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, t2, t2), m); b.position.set(0, y0 + sy * h / 2, sz * d / 2); out.push(b); }
++    for (const sy of [-1, 1]) for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(t2, t2, d), m); b.position.set(sx * w / 2, y0 + sy * h / 2, 0); out.push(b); }
++    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(t2, h, t2), m); b.position.set(sx * w / 2, y0, sz * d / 2); out.push(b); }
++    return out;
++  };
++  if (!glb) edges(W - 0.1, H - 0.1, D - 0.1, 0.22, steel, H / 2).forEach((b) => g.add(b)); else steel.dispose();
++  // Hold FX (hidden until held)
++  const fx = new THREE.Group(); fx.visible = false;
++  const amber = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FF9F1C').multiplyScalar(2.6), toneMapped: false, transparent: true });
++  edges(W + 0.12, H + 0.12, D + 0.12, 0.06, amber, H / 2).forEach((b) => fx.add(b));
++  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {                       // glowing corner brackets
++    for (const ax of ['x', 'y', 'z']) { const len = 0.6, b = new THREE.Mesh(new THREE.BoxGeometry(ax === 'x' ? len : 0.12, ax === 'y' ? len : 0.12, ax === 'z' ? len : 0.12), amber);
++      b.position.set(sx * (W / 2 + 0.06) - (ax === 'x' ? sx * len / 2 : 0), H / 2 + sy * (H / 2 + 0.06) - (ax === 'y' ? sy * len / 2 : 0), sz * (D / 2 + 0.06) - (ax === 'z' ? sz * len / 2 : 0)); fx.add(b); }
++  }
++  const aura = new THREE.Mesh(new THREE.BoxGeometry(W + 0.5, H + 0.5, D + 0.5), new THREE.MeshBasicMaterial({ color: '#FF9F1C', transparent: true, opacity: 0.16,
++    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); aura.position.y = H / 2; aura.renderOrder = 15; fx.add(aura);
++  const pin = pinProp(mat); pin.scale.setScalar(1.3); pin.rotation.x = Math.PI / 2; pin.position.set(0.95, 0.55, D / 2 - 0.55); fx.add(pin);   // driven into the lower front corner
++  const glowQ = new THREE.Mesh(new THREE.OctahedronGeometry(0.16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFB84D').multiplyScalar(2.2), toneMapped: false }));
++  glowQ.position.set(0.95, 0.55, D / 2 + 1.0); fx.add(glowQ);
++  g.add(fx); g.userData.holdFx = { fx, amber };
+   return g;
+ }
+ function tugToy(mat) {
+@@ -306,6 +338,12 @@ export function createHeldProp(kind, rimColor = '#FF9F1C') {
+   const rimMat = new THREE.LineBasicMaterial({ color: new THREE.Color(rimColor).multiplyScalar(2.2), toneMapped: false, transparent: true });
+   const rims = [];
+   group.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
++  const hf = group.userData.holdFx;
++  if (hf) {                                                        // props with a dedicated Hold look (crate)
++    hf.fx.traverse((o) => { if (o.isMesh) o.castShadow = false; });
++    group.name = 'held_' + kind;
++    return { group, setRim(k) { hf.fx.visible = k > 0; hf.amber.opacity = k; } };
++  }
+   group.children.filter((o) => o.isMesh).forEach((o) => {
+     const r = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 20), rimMat); r.scale.setScalar(1.02); r.renderOrder = 16; o.add(r); rims.push(r);
+   });
+@@ -319,7 +357,8 @@ export function createChimeRing(color = '#FF9F1C') {
+   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 96), mat);
+   ring.rotation.x = Math.PI / 2; ring.renderOrder = 17; ring.visible = false;
+   const group = new THREE.Group(); group.add(ring);
+-  // k in [0,1]: brass-bell shockwave grows 0.4 -> 9 studs and fades out
+-  return { group, set(on, pos, k = 0) { ring.visible = on; if (!on) return; group.position.copy(pos);
+-    const s = 0.4 + 8.6 * (1 - Math.pow(1 - k, 3)); ring.scale.set(s, s, 1); mat.opacity = (1 - k) * 0.9; } };
++  // k in [0,1]: brass-bell shockwave grows 0.4 -> maxR studs and fades out. Ring lies flat (horizontal) at `pos`; callers put
++  // it at the crate base or at an actor's FEET (never eye height, where a flat ring reads as a bar across the face).
++  return { group, set(on, pos, k = 0, maxR = 9, alpha = 0.9) { ring.visible = on; if (!on) return; group.position.copy(pos);
++    const s = 0.4 + (maxR - 0.4) * (1 - Math.pow(1 - k, 3)); ring.scale.set(s, s, 1); mat.opacity = (1 - k) * alpha; } };
+ }
+diff --git a/three_v8/src/vfx_2d.js b/three_v8/src/vfx_2d.js
+index 11b534d..69fc0c7 100644
+--- a/three_v8/src/vfx_2d.js
++++ b/three_v8/src/vfx_2d.js
+@@ -97,13 +97,13 @@ export function createOverlay() {
+     const gr = g.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.7);
+     gr.addColorStop(0, `rgba(255,236,170,${0.45 * k})`); gr.addColorStop(1, `rgba(255,170,40,${0.18 * k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+   }
+-  function ruleCard(text, k, kOut) {
++  function ruleCard(text, k, kOut, label = 'RULE') {
+     const a = Math.min(k, kOut); if (a <= 0) return;
+     const y = H * 0.17, s = back(k), w = Math.min(W * 0.86, 1238), h = 250;   // min(W,H) = 1440 in both aspects
+     g.save(); g.globalAlpha = a; g.translate(W / 2, y); g.scale(s, s); g.rotate(-0.025);
+     g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 34); g.fillStyle = 'rgba(14,16,30,0.9)'; g.fill();
+     g.lineWidth = 10; g.strokeStyle = '#FFD447'; g.stroke();
+-    outlinedText('RULE', 0, -h / 2 + 4, 64, '#FFD447', '#111');
++    if (label) outlinedText(label, 0, -h / 2 + 4, 64, '#FFD447', '#111');
+     const words = text.replace(/^RULE:\s*/i, '').split(' '), lines = [''];
+     g.font = '900 78px "Segoe UI Black", system-ui';
+     for (const wd of words) { const tl = (lines[lines.length - 1] + ' ' + wd).trim(); if (g.measureText(tl).width > w - 90) lines.push(wd); else lines[lines.length - 1] = tl; }
+@@ -127,7 +127,7 @@ export function createOverlay() {
+         // beside the head, toward screen centre, above eye line; never over the face
+         const side = h.x > W * 0.62 ? -1 : 1, x = h.x + side * (h.r * 1.85 + 95), y = h.y - h.r * 1.05;
+         accent(it.symbol, Math.min(W - 110, Math.max(110, x)), Math.max(130, y), it.k, t);
+-      } else if (it.type === 'rule_card') ruleCard(it.text, it.k, it.kOut);
++      } else if (it.type === 'rule_card') ruleCard(it.text, it.k, it.kOut, it.label ?? 'RULE');
+     }
+     tex.needsUpdate = true; dirty = true; effect.uniforms.get('uOn').value = 1;
+   }
+diff --git a/three_v8/src/vocab.js b/three_v8/src/vocab.js
+index 20d606e..68645d3 100644
+--- a/three_v8/src/vocab.js
++++ b/three_v8/src/vocab.js
+@@ -22,5 +22,5 @@ export const MOOD_WEATHER = {
+   harbor_overcast: ['none', 'rain'],
+   harbor_golden: ['none', 'golden_dust_motes'],
+ };
+-export const SET_DEFAULT_MOOD = { town_street: 'sunny_vibrant', school_campus: 'indoor_school', pinecrest_park: 'magical_night', oakhaven_market_pier: 'harbor_overcast' };
++export const SET_DEFAULT_MOOD = { town_street: 'sunny_vibrant', school_campus: 'indoor_school', pinecrest_park: 'magical_night', oakhaven_market_pier: 'harbor_golden' };
+ export const WALK_SPEED = 2.6, RUN_SPEED = 7.0;   // studs / s
+diff --git a/three_v8/story.schema.json b/three_v8/story.schema.json
+index 5f4cd42..c4edf14 100644
+--- a/three_v8/story.schema.json
++++ b/three_v8/story.schema.json
+@@ -139,7 +139,9 @@
+                 "left_forearm",
+                 "left_arm",
+                 "right_hand",
+-                "knuckles"
++                "right_forearm",
++                "knuckles",
++                "right_knuckles"
+               ]
+             }
+           },
+@@ -329,6 +331,11 @@
+                 "minimum": 24,
+                 "maximum": 60
+               },
++              "dof": {
++                "type": "number",
++                "minimum": 0.5,
++                "maximum": 8
++              },
+               "hud": {
+                 "type": "string",
+                 "enum": [
+@@ -337,6 +344,28 @@
+                   "speaker",
+                   "none"
+                 ]
++              },
++              "lens": {
++                "type": "integer",
++                "enum": [
++                  24,
++                  35,
++                  50,
++                  85,
++                  135
++                ]
++              },
++              "dutch": {
++                "type": "number",
++                "minimum": -0.2,
++                "maximum": 0.2
++              },
++              "rack_to": {
++                "type": "string"
++              },
++              "rack_at": {
++                "type": "number",
++                "minimum": 0
+               }
+             }
+           },
+@@ -577,6 +606,9 @@
+                 "text": {
+                   "type": "string"
+                 },
++                "label": {
++                  "type": "string"
++                },
+                 "target": {
+                   "type": "string"
+                 },
+diff --git a/three_v8/vite.config.js b/three_v8/vite.config.js
+index 58e850d..c8e7058 100644
+--- a/three_v8/vite.config.js
++++ b/three_v8/vite.config.js
+@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+ const CACHE = path.resolve(HERE, '..', 'assets', 'v8_cache');
+-const MOUNTS = { '/assets_cache/': CACHE, '/kits/': path.join(CACHE, 'v38_pack', 'kits'),
++const MOUNTS = { '/assets_cache/': CACHE, '/kits/': path.join(CACHE, 'v38_pack', 'kits'), '/oakhaven_kits/': path.join(CACHE, 'oakhaven_kits'),
+   '/assets_glb/': path.join(HERE, 'assets_glb') };
+ const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream',
+   '.glb': 'model/gltf-binary', '.json': 'application/json' };
