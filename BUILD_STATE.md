@@ -18,7 +18,7 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | Port V7.4 engine -> engine/, audio/lipsync_dsp.py, pipeline/finish_video.py, upload_queue.py | DONE (4f9f5e3): 30fps, BLENDER_EEVEE, --gpu-backend opengl, 300f chunks, wake-lock, mtime gate skip removed; self-check `python -m engine.test_core` |
 | PROJECT_RULES.md | DONE |
 | config.yaml, schemas, finish_video 2-pass loudnorm/LRA7/MarginV, rig_helpers rebuild, qa_gate rebuild | TODO (Phase 2-4) |
-| Old Blender/Python cleanup | TODO (after verification) |
+| Old Blender/Python cleanup | DONE 2026-12-13: Blender 4.2 LTS uninstalled (winget), AppData 4.2 config removed (backup: tools/blender_4x_config_backup/, 77 MB), Python 3.14 uninstalled + PATH cleaned. KEPT Python 3.11 (global packages: streamlit, spacy, playwright, pdfplumber, google-api, torch -> outside dependents). LEFT (needs admin): `C:\Program Files\Blender Foundation\Blender 4.2` + `Blender 4.5` leftover data folders. 4.x addons found: Roblox Starter Rigs, RobloxRigVault, MCP. RBXMonkey / RBX Toolbox are NOT installed anywhere. |
 
 ## Phase 1
 | Gate | Result |
@@ -28,5 +28,4 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | WER slang map | DONE `audio/wer.py` SLANG (roebucks->robux, ...), owner-approved |
 
 ## NEXT
-1. Old Blender 4.2/4.5 + Python 3.11/3.14 cleanup (owner-approved; backup 4.x config to tools/blender_4x_config_backup first; Python only if no outside dependents).
-2. Phase 2: engine/bl52_compat.py, rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.
+1. Phase 2: engine/bl52_compat.py, rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.
