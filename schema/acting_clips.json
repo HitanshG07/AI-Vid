@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "fps": 30,
+ "clips": {
+  "continuous_talk_gestures": {
+   "type": "loop",
+   "track": "acting",
+   "frames": 36,
+   "impact": false
+  },
+  "drink_prop": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 47,
+   "impact": false
+  },
+  "fall_flat": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 53,
+   "impact": false
+  },
+  "stumble_back": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 31,
+   "impact": false
+  },
+  "cross_arms": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 63,
+   "impact": false
+  },
+  "grab_arm": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 41,
+   "impact": false
+  },
+  "head_on_desk": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 63,
+   "impact": false
+  },
+  "peek_window": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 53,
+   "impact": false
+  },
+  "crouch_pickup": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 35,
+   "impact": false
+  },
+  "slam_table": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 29,
+   "impact": true
+  },
+  "point_accuse": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 43,
+   "impact": false
+  },
+  "double_take": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 29,
+   "impact": false
+  },
+  "shiver_cold": {
+   "type": "loop",
+   "track": "acting",
+   "frames": 6,
+   "impact": false
+  },
+  "shield_rain": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 63,
+   "impact": false
+  },
+  "facepalm": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 47,
+   "impact": false
+  },
+  "freeze_shock": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 53,
+   "impact": false
+  },
+  "whisper_lean": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 53,
+   "impact": false
+  },
+  "climb_window": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 30,
+   "impact": false
+  },
+  "laugh_bend": {
+   "type": "loop",
+   "track": "acting",
+   "frames": 10,
+   "impact": false
+  },
+  "panic_run": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 14,
+   "impact": false
+  },
+  "crawl": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 40,
+   "impact": false
+  },
+  "tiptoe_sneak": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 40,
+   "impact": false
+  },
+  "sit_chair_fidget": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 60,
+   "impact": false
+  },
+  "push_door_open": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 37,
+   "impact": false
+  },
+  "hold_phone_scroll": {
+   "type": "loop",
+   "track": "acting",
+   "frames": 48,
+   "impact": false
+  },
+  "walk_confident": {
+   "type": "loop",
+   "track": "locomotion",
+   "frames": 30,
+   "impact": false
+  },
+  "idle_living_base": {
+   "type": "loop",
+   "track": "idle",
+   "frames": 108,
+   "impact": false
+  },
+  "slapstick_recoil": {
+   "type": "snap",
+   "track": "acting",
+   "frames": 29,
+   "impact": true
+  }
+ }
+}
