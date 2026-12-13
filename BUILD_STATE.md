@@ -29,3 +29,15 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 
 ## NEXT
 1. Phase 2 (5 hubs DONE `engine/build_hubs.py` -> assets/hubs/*.blend (0.1 MB each, marks MK_*, rooms w/ ceilings, Col_IndoorExclude); campus art pass + EEVEE raytracing + AgX Punchy fix (look must be assigned directly); VFX lib DONE `engine/vfx_v10.py` -> assets/vfx/lib_vfx_v10.blend, dual-cull self-test 0 leaks; bl52_compat.set_modifier_input (5.x mod.properties.inputs); R6 crowd DONE `engine/build_rig_r6.py` (1128 tris, 4 loops); anim_library DONE 28 clips + schema/acting_clips.json, self-test `blender -b assets/rigs/StudVerse_R15_Blocky_v1.blend --python engine/anim_library.py`, poses checked tools/clips_sheet.png (cross_arms + slam_table fixed); face atlases DONE `engine/build_face_atlases.py` (self-check sizes/alpha/UV clamp/RGB std); bl52_compat DONE; R15 rig DONE `engine/build_rig_r15.py` -> assets/rigs/StudVerse_R15_Blocky_v1.blend, self-test clamps/plugs/decal UV, still tools/rig_pair.png; self-test `blender -b --factory-startup --python engine/bl52_compat.py`): rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.
+
+## Phase 3-4 (in progress)
+| Item | Status |
+|---|---|
+| schema/story_author.schema.json | DONE (bans time_range_sec, lip_sync_character_id) |
+| engine/story_compiler.py + pipeline/01_compile_story.py | DONE self-test (J-cut 3f, formats, deadzone 56.1-99.9 reject, >=30 deg yaw, lens map, real max-hold) |
+| pipeline/stage0_story_lint.py | DONE self-test (schema, deadzone, hold, multi-voice, Jaccard<=0.42 vs 30) ; ep020 STAGE0_PASS |
+| pipeline/stage3_pixel_audio_qa.py | DONE |
+| **Synthetic fixtures** | **4/4 CAUGHT + GOOD_CONTROL PASS** (2026-12-13): INVISIBLE_FACE (blackhat 0/canny 0), BLANK_WALL (entropy 0.07, 12/12 empty), FROZEN_MOUTH (mouth r=-0.05<0.25), AUDIO_CLIPPING (TP -0.4>-1.0). Report pipeline/qa_fixtures/fixtures_report.json. Fixture generator fixed for realism only (10 s for valid LRA, detailed set/face, -0.2 dBTP master) - no threshold changed. |
+| audio/00_audio.py, rhubarb_sync.py | DONE; ep020 run 1: s04 'Speedrun' failed WER 3x (Whisper writes 'speed run') -> script line changed to 'Speed run.' and rerun |
+| engine/scene_builder.py | WRITTEN, untested |
+| TODO | stage1_asset_preflight, qa_gate (stage2 + rois), finish_video V10 patches, thumbnail (Cycles), upload_queue receipt, episode_cli |

@@ -16,7 +16,7 @@
     {"shot": "wide_establishing", "speaker": null, "hold_sec": 1.0, "acting": ["idle_living_base"], "sfx": ["rain_indoor_muffled"], "location": "hub_school_campus", "mark": "class_desk_a"},
     {"shot": "medium", "speaker": "Max", "target": "Juno", "line": "Rain is just lag. I can outrun it.", "emotion": "happy_excited", "acting": ["continuous_talk_gestures"], "mark": "class_desk_a"},
     {"shot": "close_up", "speaker": "Juno", "target": "Max", "line": "That's not how rain works.", "emotion": "neutral", "acting": ["cross_arms"], "mark": "class_desk_b"},
-    {"shot": "medium_ots", "speaker": "Max", "target": "Juno", "line": "Speedrun. Door to the gate. Zero drops.", "emotion": "happy_excited", "acting": ["point_accuse"], "mark": "class_desk_a"},
+    {"shot": "medium_ots", "speaker": "Max", "target": "Juno", "line": "Speed run. Door to the gate. Zero drops.", "emotion": "happy_excited", "acting": ["point_accuse"], "mark": "class_desk_a"},
     {"shot": "close_up", "speaker": "Juno", "target": "Max", "line": "And if you get wet?", "emotion": "neutral", "acting": ["idle_living_base"], "mark": "class_desk_b"},
     {"shot": "close_up", "speaker": "Max", "target": "Juno", "line": "Then I carry your bag all week.", "emotion": "happy_excited", "acting": ["slam_table"], "sfx": ["desk_slam_heavy"], "mark": "class_desk_a"},
     {"shot": "medium", "speaker": "Juno", "target": "Max", "line": "Deal. I'm filming this.", "emotion": "happy_excited", "acting": ["hold_phone_scroll"], "prop": "phone", "mark": "class_desk_b"},

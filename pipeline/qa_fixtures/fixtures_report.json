@@ -1,0 +1,171 @@
+{
+ "GOOD_CONTROL": {
+  "verdict": "PASS",
+  "fails": [],
+  "loudness": {
+   "I": -14.0,
+   "LRA": 0.1,
+   "TP": -5.2
+  },
+  "metrics": {
+   "shot": 1,
+   "frame": 149,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.01871141975308642
+   },
+   "wall": {
+    "entropy": 5.480641650085817,
+    "canny_pct": 7.61130401234568,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.05806327160493827
+   },
+   "face": {
+    "blackhat_p98": 162.0,
+    "nonskin_pct": 22.43553547901374,
+    "canny_pct": 3.429324298889516,
+    "mean_Y": 152.21773009599096
+   },
+   "mad_median": 3.449428081512451,
+   "mouth_r": 0.760131802482271
+  }
+ },
+ "FAIL_INVISIBLE_FACE": {
+  "verdict": "CAUGHT",
+  "fails": [
+   "shot 1: invisible face (blackhat 0, nonskin 0.0%, canny 0.0%)",
+   "shot 1: mouth/audio correlation r=0.00 < 0.25 (frozen mouth?)"
+  ],
+  "loudness": {
+   "I": -14.0,
+   "LRA": 0.1,
+   "TP": -5.2
+  },
+  "metrics": {
+   "shot": 1,
+   "frame": 149,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.385374457329105,
+    "canny_pct": 7.352623456790123,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.05814043209876543
+   },
+   "face": {
+    "blackhat_p98": 0.0,
+    "nonskin_pct": 0.0,
+    "canny_pct": 0.0,
+    "mean_Y": 181.0
+   },
+   "mad_median": 3.208625555038452,
+   "mouth_r": 0.0
+  }
+ },
+ "FAIL_BLANK_WALL": {
+  "verdict": "CAUGHT",
+  "fails": [
+   "shot 1: blank wall (entropy 0.07, canny 0.00%, empty 12/12)",
+   "shot 1: invisible face (blackhat 0, nonskin 0.0%, canny 0.0%)",
+   "shot 1: close-up motion MAD 0.00 outside (0.35, 3.8)",
+   "shot 1: mouth/audio correlation r=-0.05 < 0.25 (frozen mouth?)"
+  ],
+  "loudness": {
+   "I": -14.0,
+   "LRA": 0.1,
+   "TP": -5.2
+  },
+  "metrics": {
+   "shot": 1,
+   "frame": 149,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 0.06952964699480783,
+    "canny_pct": 0.0,
+    "empty_cells": 12,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 0.0,
+    "nonskin_pct": 0.0,
+    "canny_pct": 0.0,
+    "mean_Y": 182.0
+   },
+   "mad_median": 0.0,
+   "mouth_r": -0.04525028192652358
+  }
+ },
+ "FAIL_FROZEN_MOUTH": {
+  "verdict": "CAUGHT",
+  "fails": [
+   "shot 1: invisible face (blackhat 163, nonskin 12.7%, canny 2.5%)",
+   "shot 1: mouth/audio correlation r=-0.05 < 0.25 (frozen mouth?)"
+  ],
+  "loudness": {
+   "I": -14.0,
+   "LRA": 0.1,
+   "TP": -5.2
+  },
+  "metrics": {
+   "shot": 1,
+   "frame": 149,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.01871141975308642
+   },
+   "wall": {
+    "entropy": 5.4426642262901375,
+    "canny_pct": 7.56057098765432,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.05830761316872428
+   },
+   "face": {
+    "blackhat_p98": 163.0,
+    "nonskin_pct": 12.700922266139658,
+    "canny_pct": 2.4543572369659326,
+    "mean_Y": 166.04479578392622
+   },
+   "mad_median": 3.206803321838379,
+   "mouth_r": -0.04866318228033886
+  }
+ },
+ "FAIL_AUDIO_CLIPPING": {
+  "verdict": "CAUGHT",
+  "fails": [
+   "audio: integrated -9.0 LUFS outside (-15.0, -13.0)",
+   "audio: true peak -0.4 dBTP > -1.0 (clipping)"
+  ],
+  "loudness": {
+   "I": -9.0,
+   "LRA": 0.1,
+   "TP": -0.4
+  },
+  "metrics": {
+   "shot": 1,
+   "frame": 149,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.01871141975308642
+   },
+   "wall": {
+    "entropy": 5.480641650085817,
+    "canny_pct": 7.61130401234568,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.05806327160493827
+   },
+   "face": {
+    "blackhat_p98": 162.0,
+    "nonskin_pct": 22.43553547901374,
+    "canny_pct": 3.429324298889516,
+    "mean_Y": 152.21773009599096
+   },
+   "mad_median": 3.449428081512451,
+   "mouth_r": 0.7590392593033067
+  }
+ }
+}
