@@ -97,8 +97,8 @@ def face_material(name):
         nt.links.new(tex.outputs["Alpha"], a.inputs[0]); nt.links.new(inside.outputs[0], a.inputs[1])
         return tex, a
 
-    mouth_c, mouth_a = layer("Mouth_Viseme_Atlas.png", 9, 3, 0.22, 0.78, 0.02, 0.48, "mouth")
-    eyes_c, eyes_a = layer("Eyes_Brows_Atlas.png", 4, 2, 0.08, 0.92, 0.40, 1.0, "eyes")
+    mouth_c, mouth_a = layer("Mouth_Viseme_Atlas.png", 9, 3, 0.10, 0.90, 0.0, 0.50, "mouth")
+    eyes_c, eyes_a = layer("Eyes_Brows_Atlas.png", 4, 2, 0.04, 0.96, 0.38, 1.0, "eyes")
     em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 0.0
     dif_m = nt.nodes.new("ShaderNodeBsdfDiffuse"); nt.links.new(mouth_c.outputs["Color"], dif_m.inputs["Color"])
     dif_e = nt.nodes.new("ShaderNodeBsdfDiffuse"); nt.links.new(eyes_c.outputs["Color"], dif_e.inputs["Color"])
@@ -145,7 +145,8 @@ def add_character(name, spec, rig_blend):
         next(n for n in hm.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = \
             (0.12, 0.07, 0.04, 1) if hair != "cap" else (0.8, 0.1, 0.1, 1)
         head = next(o for o in objs if o.name.endswith("_Head"))
-        hz = head.matrix_world.translation.z
+        bpy.context.view_layer.update()
+        hz = max((head.matrix_world @ Vector(c)).z for c in head.bound_box) - 0.6 * S   # head centre from mesh bounds
         pieces = [((1.30, 1.30, 0.30), (0, 0.03, 0.62))]
         if hair == "spiky":
             pieces += [((0.3, 0.3, 0.3), (x, 0, 0.82)) for x in (-0.35, 0, 0.35)]
@@ -155,6 +156,7 @@ def add_character(name, spec, rig_blend):
             bpy.ops.mesh.primitive_cube_add(size=1, location=(off[0] * S, (off[1] + 0.015 / S) * S, hz + off[2] * S))
             h = bpy.context.object; h.name = f"{name}_Hair{k}"; h.scale = [c * S for c in sz]
             h.data.materials.append(hm)
+            bpy.context.view_layer.update()                    # bake scale into matrix_world before reparenting
             mw = h.matrix_world.copy(); h.parent, h.parent_type, h.parent_bone = arm, "BONE", "head"
             bpy.context.view_layer.update(); h.matrix_world = mw
     return arm, fm
@@ -165,7 +167,7 @@ def add_prop(kind, arm):
         bpy.ops.mesh.primitive_cube_add(size=1); p = bpy.context.object; p.scale = (0.07, 0.015, 0.14)
         col = (0.05, 0.05, 0.08)
     elif kind == "umbrella":
-        bpy.ops.mesh.primitive_cone_add(radius1=0.75, depth=0.35, vertices=12); p = bpy.context.object
+        bpy.ops.mesh.primitive_cone_add(radius1=0.55, depth=0.28, vertices=12); p = bpy.context.object
         p.location.z = 1.0
         bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=1.0, location=(0, 0, 0.5)); stick = bpy.context.object
         bpy.ops.object.select_all(action="DESELECT"); p.select_set(True); stick.select_set(True)
@@ -180,7 +182,7 @@ def add_prop(kind, arm):
     c.set_inverse_pending = False
     p.location = (0, 0, 0)
     if kind == "umbrella":
-        p.location = (0, 0, -0.05)
+        p.location = (0, 0.02, 0); p.rotation_euler = (math.radians(-90), 0, 0)   # canopy along the raised hand bone
         vfx.collection(vfx.OCCLUDERS)                          # umbrella blocks rain on its owner
     p.hide_render = True; p.keyframe_insert("hide_render", frame=0)
     return p
@@ -247,7 +249,7 @@ def solve_camera(shot, arm, other_arm, bvh):
     def place(pos):
         cam.matrix_world = Matrix.Translation(pos) @ (aim - pos).to_track_quat("-Z", "Y").to_matrix().to_4x4()
         bpy.context.view_layer.update()
-        if not upright:                                   # roll so the head's up points up in frame
+        if not upright and not wide:                      # roll so the head's up points up in frame
             fwd_c = (aim - pos).normalized()
             cam_up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
             want = (aim_up - fwd_c * aim_up.dot(fwd_c)).normalized()
@@ -277,10 +279,24 @@ def solve_camera(shot, arm, other_arm, bvh):
             n = bvh.find_nearest(p)
             if n[0] is not None and n[3] < 0.3:
                 return False
-            for tgt in (eye, eye - aim_up * 0.12):
+            right = up.cross(fwd).normalized()
+            mouth = eye - up * 0.40 * S
+            face_pts = (eye + right * 0.2 * S, eye - right * 0.2 * S, mouth, mouth + right * 0.32 * S, mouth - right * 0.32 * S)
+            for tgt in face_pts:                       # identical to engine/qa_gate 5-ray face LOS
                 dv = tgt - p
                 if bvh.ray_cast(p, dv.normalized(), dv.length - 0.05)[0] is not None:
                     return False
+            root = arm.matrix_world.translation
+            side_v = Vector((-fwd.y, fwd.x, 0)) * 0.3
+            heights = (1.15, 1.35) if typ in ("close_up", "insert") else (0.85, 1.15)     # upper body only
+            body = [root + Vector((0, 0, z)) + side_v * k for z in heights for k in (-1, 0, 1)]
+            blocked = 0
+            for tgt in body:
+                dv = tgt - p
+                if bvh.ray_cast(p, dv.normalized(), dv.length - 0.05)[0] is not None:
+                    blocked += 1
+            if blocked > 1 and not wide:              # foreground pole/prop covering the subject
+                return False
         return True
 
     base_yaw = shot["camera"]["yaw_deg"]
@@ -332,6 +348,7 @@ def build(compiled_path, out_blend):
     sc = setup_scene(bpy.context.scene)
     sc.frame_start, sc.frame_end = 0, C["frames"] - 1
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5; sc.eevee.motion_blur_steps = 3
+    sc.view_settings.exposure = -0.2
     load_world(C["defaults"]["location"])
     rig_blend = os.path.join(ROOT, "assets", "rigs", "StudVerse_R15_Blocky_v1.blend")
     actors = {n: add_character(n, spec, rig_blend) for n, spec in C["cast"].items()}
@@ -386,6 +403,8 @@ def build(compiled_path, out_blend):
                 props[key] = add_prop(s["prop"], owner)
             p = props[key]
             if p:
+                if s["prop"] == "umbrella":
+                    push_trimmed(owner, "hold_umbrella", f0, f1)
                 p.hide_render = False; p.keyframe_insert("hide_render", frame=f0)
                 p.hide_render = True; p.keyframe_insert("hide_render", frame=f1 + 1)
         s["_lead"] = lead

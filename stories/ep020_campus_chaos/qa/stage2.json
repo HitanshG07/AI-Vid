@@ -7,7 +7,7 @@
    "lead": "Max",
    "v_top": 0.415,
    "v_eye": 0.435,
-   "u_eye": 0.495,
+   "u_eye": 0.488,
    "los_blocked": [],
    "indoor": true
   },
@@ -133,26 +133,24 @@
   },
   {
    "shot": 14,
-   "type": "insert",
+   "type": "wide_environmental",
    "lead": "Max",
-   "v_top": 0.255,
-   "v_eye": 0.37,
-   "u_eye": 0.5,
-   "los_blocked": [
-    "eyeL",
-    "cheekL"
-   ],
+   "v_top": 0.389,
+   "v_eye": 0.417,
+   "u_eye": 0.517,
+   "los_blocked": [],
    "indoor": false
   },
   {
    "shot": 15,
    "type": "wide_environmental",
    "lead": "Max",
-   "v_top": 0.583,
-   "v_eye": 0.594,
-   "u_eye": 0.546,
+   "v_top": 0.584,
+   "v_eye": 0.597,
+   "u_eye": 0.496,
    "los_blocked": [
     "eyeL",
+    "mouth",
     "cheekL"
    ],
    "indoor": false
@@ -161,7 +159,7 @@
    "shot": 16,
    "type": "close_up",
    "lead": "Max",
-   "v_top": 0.22,
+   "v_top": 0.219,
    "v_eye": 0.37,
    "u_eye": 0.5,
    "los_blocked": [],
@@ -181,7 +179,7 @@
    "shot": 18,
    "type": "close_up",
    "lead": "Max",
-   "v_top": 0.213,
+   "v_top": 0.214,
    "v_eye": 0.37,
    "u_eye": 0.5,
    "los_blocked": [],
@@ -223,7 +221,7 @@
    "lead": "Max",
    "v_top": 0.368,
    "v_eye": 0.4,
-   "u_eye": 0.492,
+   "u_eye": 0.519,
    "los_blocked": [],
    "indoor": false
   },
@@ -231,8 +229,8 @@
    "shot": 23,
    "type": "medium",
    "lead": "Juno",
-   "v_top": 0.26,
-   "v_eye": 0.339,
+   "v_top": 0.262,
+   "v_eye": 0.325,
    "u_eye": 0.5,
    "los_blocked": [],
    "indoor": false
@@ -241,7 +239,7 @@
    "shot": 24,
    "type": "close_up",
    "lead": "Max",
-   "v_top": 0.222,
+   "v_top": 0.221,
    "v_eye": 0.37,
    "u_eye": 0.5,
    "los_blocked": [],
@@ -261,8 +259,8 @@
    "shot": 26,
    "type": "medium_ots",
    "lead": "Max",
-   "v_top": 0.261,
-   "v_eye": 0.33,
+   "v_top": 0.262,
+   "v_eye": 0.32,
    "u_eye": 0.5,
    "los_blocked": [],
    "indoor": false
@@ -271,12 +269,10 @@
    "shot": 27,
    "type": "wide_establishing",
    "lead": "Juno",
-   "v_top": 0.382,
-   "v_eye": 0.411,
-   "u_eye": 0.496,
-   "los_blocked": [
-    "cheekL"
-   ],
+   "v_top": 0.415,
+   "v_eye": 0.435,
+   "u_eye": 0.479,
+   "los_blocked": [],
    "indoor": false
   }
  ]

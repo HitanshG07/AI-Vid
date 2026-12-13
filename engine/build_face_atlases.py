@@ -54,10 +54,10 @@ def mouth_tile(t, vis, mood):
 def eyes_tile(t, expr):
     im = Image.new("RGBA", (t, t), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    lw = max(4, int(t * 0.03))
+    lw = max(6, int(t * 0.045))
     for side in (-1, 1):
-        ex, ey = t / 2 + side * t * 0.2, t * 0.56
-        rx, ry = t * 0.075, t * 0.11
+        ex, ey = t / 2 + side * t * 0.22, t * 0.58
+        rx, ry = t * 0.12, t * 0.175
         if expr == "blink":
             d.line((ex - rx, ey, ex + rx, ey), fill=INK, width=lw)
         elif expr == "happy":
@@ -70,7 +70,7 @@ def eyes_tile(t, expr):
         inner, outer = {"neutral": (0, 0), "happy": (-0.02, -0.02), "angry": (0.05, -0.03), "sad": (-0.05, 0.03),
                         "surprised": (-0.07, -0.07), "worried": (-0.06, 0.0), "smug": (0.0, -0.04) if side > 0 else (0.02, 0.02),
                         "blink": (0, 0)}[expr]
-        by = t * 0.36
+        by = t * 0.30
         d.line((ex - side * rx * 1.5, by + inner * t, ex + side * rx * 1.5, by + outer * t), fill=INK, width=int(lw * 1.4))
     return im
 

@@ -90,7 +90,7 @@ def room(name, x0, y0, x1, y1, floor="floor_tile", walls="wall_cream", holes=Non
               coll(vfx.INDOOR))
     vol.hide_render = True; vol.display_type = "WIRE"
     bpy.ops.object.light_add(type="AREA", location=((x0 + x1) / 2, (y0 + y1) / 2, WALL_H - 0.15))
-    L = bpy.context.object; L.name = f"{name}_ceiling_light"; L.data.energy = 28 * (x1 - x0) * (y1 - y0) / 10
+    L = bpy.context.object; L.name = f"{name}_ceiling_light"; L.data.energy = 34 * (x1 - x0) * (y1 - y0) / 10
     L.data.color = (1.0, 0.9, 0.78)
     L.data.shape, L.data.size, L.data.size_y = "RECTANGLE", (x1 - x0) * 0.6, (y1 - y0) * 0.6
     return c
@@ -144,17 +144,18 @@ def street(x0, y0, x1, y1):
     return road
 
 
-def sky(strength=0.6, color=(0.45, 0.55, 0.7)):
+def sky(strength=0.3, color=(0.5, 0.62, 0.85)):
     w = bpy.data.worlds.new("SV_Sky"); bpy.context.scene.world = w
     bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
     bg.inputs["Color"].default_value = (*color, 1); bg.inputs["Strength"].default_value = strength
     bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(35)))
-    bpy.context.object.data.energy = 2.2
+    bpy.context.object.data.energy = 4.5
+    bpy.context.object.data.color = (1.0, 0.9, 0.78)
 
 
 # ---------------------------------------------------------------- hubs
 def hub_school_campus():
-    sky(0.6, (0.38, 0.55, 0.85))
+    sky(0.3, (0.5, 0.62, 0.85))
     room("classroom", -5, 0, 5, 8, "floor_tile", "wall_cream",
          {"S": [(2.5, 1.6, 0.9, 2.4, "glass"), (5.0, 1.6, 0.9, 2.4, "glass"), (7.5, 1.2, 0.0, 2.2, "door")]})
     box("whiteboard", (3.5, 0.06, 1.2), (0, 7.85, 1.6), mat("board"), coll("Props"))
@@ -192,7 +193,7 @@ def hub_school_campus():
 
 
 def hub_town_square():
-    sky(0.9, (0.5, 0.6, 0.75))
+    sky()
     street(-16, -16, 16, 16)
     box("fountain_base", (4, 4, 0.6), (0, 0, 0.3), mat("concrete"), coll("Props"))
     box("fountain_top", (1.2, 1.2, 1.6), (0, 0, 1.1), mat("concrete"), coll("Props"))
@@ -208,7 +209,7 @@ def hub_town_square():
 
 
 def hub_cozy_interiors():
-    sky(0.5, (0.6, 0.55, 0.5))
+    sky()
     room("living", -5, 0, 3, 7, "floor_wood", "wall_cream", {"S": [(2.0, 2.0, 0.8, 2.4, "glass")], "E": [(3.5, 1.0, 0.0, 2.2, "door")]})
     room("bedroom", 3.2, 0, 9, 7, "floor_wood", "wall_teal", {"S": [(3.0, 1.6, 0.9, 2.3, "glass")], "W": [(3.5, 1.0, 0.0, 2.2, "door")]})
     room("kitchen", -5, 7.2, 3, 12, "floor_tile", "wall_cream", {"S": [(4.0, 1.2, 0.0, 2.2, "door")]})
@@ -223,7 +224,7 @@ def hub_cozy_interiors():
 
 
 def hub_park_alley():
-    sky(0.7, (0.4, 0.5, 0.62))
+    sky()
     box("grass", (24, 18, 0.1), (0, 4, -0.04), mat("grass"), coll("Props"))
     street(-12, -12, 12, -5)
     for i, (x, y) in enumerate(((-8, 2), (-3, 8), (4, 6), (9, 1), (-9, 10), (7, 11))):
@@ -240,7 +241,7 @@ def hub_park_alley():
 
 
 def hub_rooftop_bridge():
-    sky(1.0, (0.55, 0.6, 0.78))
+    sky()
     box("roof_deck", (14, 12, 0.3), (0, 0, 9.85), mat("concrete"), coll("Props"))
     box("bridge", (4, 14, 0.25), (0, 13, 9.9), mat("metal"), coll("Props"))
     for i, x in enumerate((-2, 2)):

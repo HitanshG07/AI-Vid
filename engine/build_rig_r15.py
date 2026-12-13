@@ -91,23 +91,18 @@ def material(name, rgb):
     return m
 
 
-def face_decal_patch(head, radius, height, centre_z):
-    """90 deg front cylindrical quad strip just outside the head's front face, UVs spanning [0,1]."""
-    segs, verts, faces, uvs = 8, [], [], []
-    for i in range(segs + 1):
-        u = i / segs
-        a = math.radians(-45 + 90 * u)
-        x, y = math.sin(a) * radius, -math.cos(a) * radius
-        verts += [(x, y, centre_z - height / 2), (x, y, centre_z + height / 2)]
-    for i in range(segs):
-        faces.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+def face_decal_patch(head, half_depth, height, centre_z, width=None):
+    """Flat front quad 0.0025 m in front of the box head's front face, UVs spanning [0,1].
+    (A cylindrical strip sinks inside a box head away from the centre line - only a sliver would show.)"""
+    w = width or height
+    y = -(half_depth + 0.0025)
+    verts = [(-w / 2, y, centre_z - height / 2), (w / 2, y, centre_z - height / 2),
+             (w / 2, y, centre_z + height / 2), (-w / 2, y, centre_z + height / 2)]
     me = bpy.data.meshes.new("Face_Decal_Patch")
-    me.from_pydata(verts, [], faces)
+    me.from_pydata(verts, [], [(0, 1, 2, 3)])
     uvl = me.uv_layers.new(name="UVMap")
-    for poly in me.polygons:
-        for li in poly.loop_indices:
-            vi = me.loops[li].vertex_index
-            uvl.data[li].uv = ((vi // 2) / segs, vi % 2)
+    for li, uv in zip(me.polygons[0].loop_indices, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        uvl.data[li].uv = uv
     o = bpy.data.objects.new("Face_Decal_Patch", me)
     bpy.context.collection.objects.link(o)
     return o
@@ -163,7 +158,7 @@ def build():
         p.data.materials.append(skin if bone.startswith("forearm") else pants)
         objs.append((p, bone))
     head = next(o for o, b in objs if o.name == "Head")
-    patch = face_decal_patch(head, radius=0.6 * S + 0.0025, height=1.2 * S * 0.9, centre_z=4.60 * S)
+    patch = face_decal_patch(head, half_depth=0.6 * S, height=1.2 * S * 0.92, centre_z=4.60 * S, width=1.2 * S * 0.92)
     patch.location.x = 0
     objs.append((patch, "head"))
     for o, bone in objs:

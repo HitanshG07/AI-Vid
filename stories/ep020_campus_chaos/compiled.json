@@ -21,9 +21,9 @@
     0.25
    ],
    "skin": [
-    0.96,
-    0.8,
-    0.62
+    0.98,
+    0.74,
+    0.52
    ],
    "hair": "spiky"
   },
@@ -1021,7 +1021,7 @@
   },
   {
    "index": 14,
-   "type": "insert",
+   "type": "wide_environmental",
    "start": 727,
    "end": 744,
    "frames": 18,
@@ -1041,10 +1041,10 @@
    "mark": "yard_puddle",
    "weather": "rain",
    "camera": {
-    "lens_mm": 85,
-    "yaw_deg": -10,
+    "lens_mm": 35,
+    "yaw_deg": -12,
     "side": -1,
-    "dof": true
+    "dof": false
    }
   },
   {
@@ -1071,8 +1071,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": -40,
-    "side": -1,
+    "yaw_deg": 18,
+    "side": 1,
     "dof": false
    }
   },
@@ -1097,8 +1097,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
@@ -1187,8 +1187,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
@@ -1281,8 +1281,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
@@ -1363,8 +1363,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -34,
-    "side": -1,
+    "yaw_deg": 34,
+    "side": 1,
     "dof": false
    },
    "audio": {
@@ -1449,8 +1449,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
@@ -1519,8 +1519,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
@@ -1619,8 +1619,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": 12,
-    "side": 1,
+    "yaw_deg": -12,
+    "side": -1,
     "dof": false
    }
   },
@@ -1645,8 +1645,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
@@ -1751,8 +1751,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
@@ -1837,8 +1837,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": -22,
-    "side": -1,
+    "yaw_deg": 22,
+    "side": 1,
     "dof": true
    },
    "audio": {
@@ -1915,8 +1915,8 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 34,
-    "side": 1,
+    "yaw_deg": -34,
+    "side": -1,
     "dof": false
    },
    "audio": {
@@ -1988,7 +1988,7 @@
    "camera": {
     "lens_mm": 24,
     "yaw_deg": 0,
-    "side": -1,
+    "side": 1,
     "dof": false
    },
    "audio": {

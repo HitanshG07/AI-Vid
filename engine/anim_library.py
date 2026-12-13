@@ -29,8 +29,8 @@ CLIPS = {
                           "root": (0, 0, -1.6), "hold": 30},
     "stumble_back":      {"pose": {"chest": (-25, 0, 0), "upperarm.R": (-60, 0, 40), "upperarm.L": (-60, 0, -40),
                                    "thigh.R": (-30, 0, 0)}, "root": (0, 1.2, 0), "hold": 8},
-    "cross_arms":        {"pose": {"upperarm.R": (-25, 70, 0), "forearm.R": (-105, 0, 0), "upperarm.L": (-25, -70, 0),
-                                   "forearm.L": (-105, 0, 0), "head": (-5, 0, 0)}, "hold": 40},
+    "cross_arms":        {"pose": {"upperarm.R": (-12, 70, 0), "forearm.R": (-95, 0, 0), "upperarm.L": (-12, -70, 0),
+                                   "forearm.L": (-95, 0, 0), "head": (-5, 0, 0)}, "hold": 40},
     "grab_arm":          {"pose": {"upperarm.R": (-80, 0, -25), "forearm.R": (-20, 0, 0), "chest": (10, -10, 0)}, "hold": 18},
     "head_on_desk":      {"pose": {"chest": (35, 0, 0), "head": (28, 0, 0), "upperarm.R": (-50, 0, 0),
                                    "upperarm.L": (-50, 0, 0), "forearm.R": (-100, 0, 0), "forearm.L": (-100, 0, 0)}, "hold": 40},
@@ -90,7 +90,11 @@ CLIPS = {
     "slapstick_recoil":  {"pose": {"chest": (-35, 0, 12), "head": (-25, 0, 0), "upperarm.R": (-40, 0, 60),
                                    "upperarm.L": (-40, 0, -60)}, "root": (0, 0.8, 0.3), "hold": 6, "impact": True},
 }
+# prop-driven helper pose (not one of the 28 catalog clips): umbrella held overhead
+EXTRA = {"hold_umbrella": {"loop": 60, "track": "acting", "base": {"upperarm.R": (-165, 0, -12), "forearm.R": (-15, 0, 0)},
+                           "osc": {"upperarm.R": ((2, 0, 0), 0)}}}
 assert len(CLIPS) == 28
+CLIPS.update(EXTRA)
 
 
 def _clamp(bone, rot):
@@ -183,7 +187,7 @@ def push_clip(arm, name, frame):
 def write_manifest(path):
     out = {n: {"type": "loop" if "loop" in s else "snap", "track": s.get("track", "acting"),
                "frames": s["loop"] if "loop" in s else snap_length(s), "impact": bool(s.get("impact"))}
-           for n, s in CLIPS.items()}
+           for n, s in CLIPS.items() if n not in EXTRA}
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"version": 1, "fps": 30, "clips": out}, f, indent=1)
 
@@ -207,7 +211,7 @@ def _selftest():
     strip = push_clip(arm, "point_accuse", 10)
     assert strip.blend_type == "COMBINE"
     assert push_clip(arm, "walk_confident", 1).blend_type == "REPLACE"
-    print(f"ANIM_LIBRARY_OK clips={len(CLIPS)}")
+    print(f"ANIM_LIBRARY_OK clips={len(CLIPS) - len(EXTRA)} (+{len(EXTRA)} prop poses)")
 
 
 if __name__ == "__main__":

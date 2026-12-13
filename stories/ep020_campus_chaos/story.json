@@ -26,9 +26,9 @@
     0.25
    ],
    "skin": [
-    0.96,
-    0.8,
-    0.62
+    0.98,
+    0.74,
+    0.52
    ],
    "hair": "spiky"
   },
@@ -213,7 +213,7 @@
    "weather": "rain"
   },
   {
-   "shot": "insert",
+   "shot": "wide_environmental",
    "speaker": null,
    "hold_sec": 0.6,
    "acting": [
