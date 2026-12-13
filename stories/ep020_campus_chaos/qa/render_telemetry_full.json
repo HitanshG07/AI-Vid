@@ -1,0 +1,74 @@
+{
+ "frames": 1404,
+ "partial_shots": null,
+ "rendered_now": 1404,
+ "wall_s": 1665.9,
+ "s_per_frame": 1.187,
+ "vram_base_mb": 752,
+ "vram_peak_mb": 2166,
+ "chunks": [
+  {
+   "chunk": [
+    0,
+    299
+   ],
+   "frames": 300,
+   "sec": 337.8,
+   "s_per_frame": 1.126,
+   "vram_before_mb": 752,
+   "vram_peak_mb": 2143,
+   "vram_after_mb": 763
+  },
+  {
+   "chunk": [
+    300,
+    599
+   ],
+   "frames": 300,
+   "sec": 347.4,
+   "s_per_frame": 1.158,
+   "vram_before_mb": 763,
+   "vram_peak_mb": 2143,
+   "vram_after_mb": 763
+  },
+  {
+   "chunk": [
+    600,
+    899
+   ],
+   "frames": 300,
+   "sec": 420.4,
+   "s_per_frame": 1.401,
+   "vram_before_mb": 763,
+   "vram_peak_mb": 2165,
+   "vram_after_mb": 763
+  },
+  {
+   "chunk": [
+    900,
+    1199
+   ],
+   "frames": 300,
+   "sec": 303.8,
+   "s_per_frame": 1.013,
+   "vram_before_mb": 763,
+   "vram_peak_mb": 2160,
+   "vram_after_mb": 768
+  },
+  {
+   "chunk": [
+    1200,
+    1403
+   ],
+   "frames": 204,
+   "sec": 246.2,
+   "s_per_frame": 1.207,
+   "vram_before_mb": 768,
+   "vram_peak_mb": 2166,
+   "vram_after_mb": 767
+  }
+ ],
+ "pct": 100,
+ "samples": 32,
+ "gpu_backend": "opengl"
+}

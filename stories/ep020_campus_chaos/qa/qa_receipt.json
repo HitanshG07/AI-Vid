@@ -1,0 +1,19 @@
+{
+ "episode": "ep020_campus_chaos",
+ "signed_at": "2026-12-13T19:54:06+0530",
+ "stages": {
+  "stage0": true,
+  "stage1": true,
+  "stage2": true,
+  "stage3": true
+ },
+ "sha256": {
+  "output/final.mp4": "167a10e4efb60abd8154565ef455ca57370c258470127ebc33e18404b60858c7",
+  "output/thumbnail.jpg": "225066c58326aef2953e9cfda0207899614dad2d083fab02b9c2967346467a3b",
+  "compiled.json": "8fdbc8888dfdb8e7482b49589a781011fa964e2fb3b6ca38548f5436ed83e458",
+  "qa/stage1.json": "eed27cfeb8b47e398a100b302fd0b90fb1b5e3e0e77a2d71c298988ff6d809c0",
+  "qa/stage2.json": "61c9f9bec1149981fa58985ab85bf0f84f57021dbe021a689dafca4ed0a51e3f",
+  "qa/stage3.json": "53adea1cd1d674568b632822e187dd7f59fa6bbbd5b9c9fe0e780449e91d011f"
+ },
+ "hmac_sha256": "c05932b9a0ce4c8a3ff290ac925c251960fd49eea2899b1ed5d50c843314c12d"
+}

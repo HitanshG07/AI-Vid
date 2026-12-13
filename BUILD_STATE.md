@@ -103,3 +103,13 @@ Shot fixes (source, no threshold changes):
 - render_episode.py: per-chunk VRAM before/peak/after, --shots partial re-render, --range benchmark.
 Pre-render check: all 27 mid-frames pass Stage 3 wall/face metrics; Stage 1 + Stage 2 PASS.
 Running: full render -> thumb -> finish -> stage3 -> receipt (`episode_cli.py stories/ep020_campus_chaos --from render`).
+
+## Run 3 result (2026-12-13 ~19:55) - CHECKPOINT (c) REACHED, no upload
+Full render 1404 f: 1.187 s/f avg (chunks 1.01-1.40), VRAM peak 2166 MB, back to baseline after every chunk
+(qa/render_telemetry_full.json; qa/render_telemetry.json = last partial run).
+Stage 3 run 3: 1 issue (shot 17 face canny 1.5%: laugh_bend pointed the face at the floor) -> laugh_bend head counter-tilt
+-18 deg; full-quality diff vs rendered frames: only shot 17 changed (16/18 <0.15% px) -> `render_episode.py --shots 16,17,18`.
+Stage 3 PASS, receipt signed + verified. Audio -14.7 LUFS / TP -1.0 / LRA 3.4, WER 0.01. Close-up mouth r 0.26-0.73;
+shot 18 (now medium) r 0.585. Thumbnail: shot 13 (auto-pick passed the face check). Contact sheet qa/contact_sheet.jpg.
+Known, not gated: shots 14/15 wide have street-lamp pole close to camera mid-frame; Max shirt reads darker indoors than
+outdoors (lighting); scene rebuilds differ in 8-sample noise only (32-sample frames 73 dB identical).

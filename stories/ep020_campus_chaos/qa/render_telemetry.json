@@ -1,50 +1,47 @@
 {
  "frames": 1404,
- "rendered_now": 1404,
- "wall_s": 2288.8,
- "s_per_frame": 1.63,
- "vram_base_mb": 573,
- "vram_peak_mb": 1968,
+ "partial_shots": "16,17,18",
+ "rendered_now": 150,
+ "wall_s": 196.1,
+ "s_per_frame": 1.308,
+ "vram_base_mb": 753,
+ "vram_peak_mb": 2153,
  "chunks": [
   {
    "chunk": [
-    0,
-    299
+    775,
+    829
    ],
-   "frames": 300,
-   "sec": 428.3
+   "frames": 55,
+   "sec": 77.6,
+   "s_per_frame": 1.411,
+   "vram_before_mb": 753,
+   "vram_peak_mb": 2153,
+   "vram_after_mb": 747
   },
   {
    "chunk": [
-    300,
-    599
+    830,
+    881
    ],
-   "frames": 300,
-   "sec": 486.4
+   "frames": 52,
+   "sec": 63.1,
+   "s_per_frame": 1.213,
+   "vram_before_mb": 747,
+   "vram_peak_mb": 2104,
+   "vram_after_mb": 747
   },
   {
    "chunk": [
-    600,
-    899
+    882,
+    924
    ],
-   "frames": 300,
-   "sec": 567.5
-  },
-  {
-   "chunk": [
-    900,
-    1199
-   ],
-   "frames": 300,
-   "sec": 414.2
-  },
-  {
-   "chunk": [
-    1200,
-    1403
-   ],
-   "frames": 204,
-   "sec": 392.3
+   "frames": 43,
+   "sec": 49.3,
+   "s_per_frame": 1.147,
+   "vram_before_mb": 747,
+   "vram_peak_mb": 2104,
+   "vram_after_mb": 747
   }
  ],
  "pct": 100,

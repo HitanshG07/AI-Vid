@@ -59,7 +59,7 @@ CLIPS = {
                           "osc": {"upperarm.R": ((-60, 0, 0), 0), "upperarm.L": ((-60, 0, 0), .5),
                                   "thigh.R": ((-50, 0, 0), .5), "thigh.L": ((-50, 0, 0), 0)}},
     "laugh_bend":        {"loop": 10, "track": "acting", "base": {"chest": (25, 0, 0), "upperarm.R": (-20, 0, 0),
-                                                                   "forearm.R": (-60, 0, 0)},
+                                                                   "forearm.R": (-60, 0, 0), "head": (-18, 0, 0)},   # head counters the bend: face stays up
                           "osc": {"chest": ((6, 0, 0), 0), "head": ((-8, 0, 0), .2)}},
     "panic_run":         {"loop": 14, "track": "locomotion", "base": {"chest": (12, 0, 0), "upperarm.R": (-140, 0, 0),
                                                                        "upperarm.L": (-140, 0, 0)},

@@ -8,9 +8,9 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.4056436035726545,
-    "canny_pct": 1.7139274691358026,
-    "empty_cells": 5,
+    "entropy": 6.5207352652309165,
+    "canny_pct": 2.2809437639737595,
+    "empty_cells": 4,
     "bottom_sky_frac": 0.0
    }
   },
@@ -22,16 +22,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.380711396344463,
-    "canny_pct": 1.9247685185185184,
-    "empty_cells": 1,
+    "entropy": 6.663972544061803,
+    "canny_pct": 2.6420703962694376,
+    "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 149.0,
-    "nonskin_pct": 12.670565302144249,
-    "canny_pct": 3.645224171539961,
-    "mean_Y": 132.83989603638727
+    "blackhat_p98": 158.0,
+    "nonskin_pct": 10.606883074584736,
+    "canny_pct": 3.484963630441863,
+    "mean_Y": 144.2383020301813
    }
   },
   {
@@ -42,19 +42,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.958565157724653,
-    "canny_pct": 1.8844521604938274,
-    "empty_cells": 0,
+    "entropy": 6.402487431712435,
+    "canny_pct": 2.8610366897372925,
+    "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 87.0,
-    "nonskin_pct": 20.8510353594487,
-    "canny_pct": 1.7913892884621818,
-    "mean_Y": 113.31304987789784
+    "blackhat_p98": 156.0,
+    "nonskin_pct": 15.866110098575264,
+    "canny_pct": 2.1086875575675625,
+    "mean_Y": 137.5235855527466
    },
-   "mad_median": 0.924878716468811,
-   "mouth_r": 0.023871770352819486
+   "mad_median": 1.8809417486190796,
+   "mouth_r": 0.5097142492894252
   },
   {
    "shot": 4,
@@ -64,16 +64,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.3023158504691414,
-    "canny_pct": 2.0005787037037037,
-    "empty_cells": 1,
+    "entropy": 6.658026809507453,
+    "canny_pct": 2.573600815718771,
+    "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 142.0,
-    "nonskin_pct": 12.357324032974,
-    "canny_pct": 3.836398224476855,
-    "mean_Y": 130.3765852885225
+    "blackhat_p98": 157.0,
+    "nonskin_pct": 10.852878464818764,
+    "canny_pct": 3.795309168443497,
+    "mean_Y": 146.16652452025588
    }
   },
   {
@@ -84,19 +84,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.552115885482191,
-    "canny_pct": 1.4907407407407407,
-    "empty_cells": 0,
+    "entropy": 6.243176358756768,
+    "canny_pct": 2.2505328335721897,
+    "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 76.0,
-    "nonskin_pct": 30.276734666260698,
-    "canny_pct": 2.4256571602557595,
-    "mean_Y": 101.5117730640414
+    "blackhat_p98": 149.0,
+    "nonskin_pct": 24.221222721972346,
+    "canny_pct": 2.823588205897052,
+    "mean_Y": 121.54620606363486
    },
-   "mad_median": 0.5779906809329987,
-   "mouth_r": -0.111236786328357
+   "mad_median": 1.3091317415237427,
+   "mouth_r": 0.7309600593276839
   },
   {
    "shot": 6,
@@ -106,38 +106,38 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.4942687373243615,
-    "canny_pct": 1.3892746913580247,
+    "entropy": 6.398633843222015,
+    "canny_pct": 2.3575972641023757,
     "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 112.0,
-    "nonskin_pct": 16.689570926859062,
-    "canny_pct": 1.8357340391238697,
-    "mean_Y": 123.6133591218337
+    "blackhat_p98": 169.0,
+    "nonskin_pct": 13.176406926406928,
+    "canny_pct": 2.13952713952714,
+    "mean_Y": 151.814165001665
    },
-   "mad_median": 0.9281936883926392,
-   "mouth_r": 0.04124394359419667
+   "mad_median": 2.173266887664795,
+   "mouth_r": 0.26298348399512633
   },
   {
    "shot": 7,
    "frame": 391,
    "bloom": {
-    "low70_pct": 0.0,
-    "global_pct": 0.0
+    "low70_pct": 0.0022045855379188716,
+    "global_pct": 0.00154320987654321
    },
    "wall": {
-    "entropy": 6.329190016888047,
-    "canny_pct": 2.082175925925926,
-    "empty_cells": 1,
+    "entropy": 7.214645648984725,
+    "canny_pct": 2.8627901574607177,
+    "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 123.0,
-    "nonskin_pct": 24.50655624568668,
-    "canny_pct": 4.968944099378882,
-    "mean_Y": 96.87129054520359
+    "blackhat_p98": 108.0,
+    "nonskin_pct": 39.63809523809524,
+    "canny_pct": 4.90952380952381,
+    "mean_Y": 124.58304761904762
    }
   },
   {
@@ -148,8 +148,8 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.692911117528407,
-    "canny_pct": 2.2961033950617287,
+    "entropy": 7.188114579392954,
+    "canny_pct": 3.6951712712566387,
     "empty_cells": 0,
     "bottom_sky_frac": 0.0
    }
@@ -162,16 +162,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.483844480948187,
-    "canny_pct": 2.879243827160494,
+    "entropy": 5.991398115910566,
+    "canny_pct": 3.5674330514446795,
     "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
     "blackhat_p98": 99.0,
-    "nonskin_pct": 20.971736596736594,
-    "canny_pct": 5.375874125874126,
-    "mean_Y": 84.58937937062937
+    "nonskin_pct": 24.201757205614484,
+    "canny_pct": 4.384978034929819,
+    "mean_Y": 83.56916318439944
    }
   },
   {
@@ -182,16 +182,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.2964456776483,
-    "canny_pct": 2.8136574074074074,
+    "entropy": 6.179555465059281,
+    "canny_pct": 3.1876404996808905,
     "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 99.0,
-    "nonskin_pct": 18.348187759952467,
-    "canny_pct": 3.4759358288770055,
-    "mean_Y": 82.96375519904932
+    "blackhat_p98": 98.0,
+    "nonskin_pct": 16.77157094151587,
+    "canny_pct": 4.0650406504065035,
+    "mean_Y": 83.60267505900866
    }
   },
   {
@@ -202,9 +202,9 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.640724727031536,
-    "canny_pct": 2.478780864197531,
-    "empty_cells": 1,
+    "entropy": 6.618629979757248,
+    "canny_pct": 2.879840531146748,
+    "empty_cells": 3,
     "bottom_sky_frac": 0.0
    }
   },
@@ -216,16 +216,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.653612372544007,
-    "canny_pct": 2.4375,
+    "entropy": 7.356769171499627,
+    "canny_pct": 2.5754564650353995,
     "empty_cells": 2,
-    "bottom_sky_frac": 0.0
+    "bottom_sky_frac": 0.0001286008230452675
    },
    "face": {
-    "blackhat_p98": 145.0,
-    "nonskin_pct": 34.50946643717728,
-    "canny_pct": 5.560704355885079,
-    "mean_Y": 111.55017873692573
+    "blackhat_p98": 190.0,
+    "nonskin_pct": 21.643433602347763,
+    "canny_pct": 4.622157006603081,
+    "mean_Y": 185.1333822450477
    }
   },
   {
@@ -236,19 +236,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.030004145373583,
-    "canny_pct": 1.7507716049382716,
+    "entropy": 6.605172913419928,
+    "canny_pct": 2.4093377442107236,
     "empty_cells": 0,
-    "bottom_sky_frac": 0.0
+    "bottom_sky_frac": 0.00015432098765432098
    },
    "face": {
-    "blackhat_p98": 87.0,
-    "nonskin_pct": 26.28954117982331,
-    "canny_pct": 2.060772299800513,
-    "mean_Y": 117.77461527500712
+    "blackhat_p98": 188.0,
+    "nonskin_pct": 15.191197473497878,
+    "canny_pct": 2.250920282421097,
+    "mean_Y": 176.5524711845996
    },
-   "mad_median": 3.0297434329986572,
-   "mouth_r": 0.1468328047139115
+   "mad_median": 1.8007253408432007,
+   "mouth_r": 0.27726204397582105
   },
   {
    "shot": 14,
@@ -258,9 +258,9 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.794053191541585,
-    "canny_pct": 2.276427469135802,
-    "empty_cells": 3,
+    "entropy": 6.85118530935387,
+    "canny_pct": 4.628528424311668,
+    "empty_cells": 1,
     "bottom_sky_frac": 0.0
    }
   },
@@ -269,12 +269,12 @@
    "frame": 759,
    "bloom": {
     "low70_pct": 0.0,
-    "global_pct": 0.0
+    "global_pct": 0.24672067901234568
    },
    "wall": {
-    "entropy": 6.402700966535896,
-    "canny_pct": 2.839891975308642,
-    "empty_cells": 2,
+    "entropy": 6.888324825369635,
+    "canny_pct": 3.670355828979503,
+    "empty_cells": 3,
     "bottom_sky_frac": 0.0
    }
   },
@@ -286,19 +286,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.95029320806058,
-    "canny_pct": 1.3207947530864197,
-    "empty_cells": 1,
+    "entropy": 6.124557457736869,
+    "canny_pct": 2.0889644182669036,
+    "empty_cells": 2,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 10.0,
-    "nonskin_pct": 30.66830148260894,
-    "canny_pct": 1.7461525452393032,
-    "mean_Y": 137.84259259259258
+    "blackhat_p98": 163.0,
+    "nonskin_pct": 14.941399296506743,
+    "canny_pct": 1.8299369134589367,
+    "mean_Y": 148.8652397430968
    },
-   "mad_median": 3.6448343992233276,
-   "mouth_r": 0.4150784462997347
+   "mad_median": 2.6971850395202637,
+   "mouth_r": 0.3130558597572214
   },
   {
    "shot": 17,
@@ -308,16 +308,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.2861257728398705,
-    "canny_pct": 1.4814814814814816,
+    "entropy": 6.735278613321611,
+    "canny_pct": 2.008344750280234,
     "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 22.0,
-    "nonskin_pct": 33.01476301476301,
-    "canny_pct": 0.3108003108003108,
-    "mean_Y": 46.635275835275834
+    "blackhat_p98": 50.0,
+    "nonskin_pct": 14.788404175988068,
+    "canny_pct": 1.9528337061894108,
+    "mean_Y": 86.55970357941834
    }
   },
   {
@@ -328,19 +328,17 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.121245802224692,
-    "canny_pct": 1.3634259259259258,
+    "entropy": 6.396952700542411,
+    "canny_pct": 2.903017778666013,
     "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 25.0,
-    "nonskin_pct": 17.060714285714283,
-    "canny_pct": 2.0107142857142857,
-    "mean_Y": 57.482035714285715
-   },
-   "mad_median": 3.273863673210144,
-   "mouth_r": 0.2343178474213212
+    "blackhat_p98": 109.0,
+    "nonskin_pct": 19.152408528560148,
+    "canny_pct": 4.237957357199263,
+    "mean_Y": 90.68533824690708
+   }
   },
   {
    "shot": 19,
@@ -350,16 +348,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.43824424487953,
-    "canny_pct": 2.8483796296296293,
+    "entropy": 6.66748253659844,
+    "canny_pct": 3.732642065670428,
     "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 116.0,
-    "nonskin_pct": 33.39143064633261,
-    "canny_pct": 5.751633986928105,
-    "mean_Y": 91.11779230210603
+    "blackhat_p98": 150.0,
+    "nonskin_pct": 20.30636292223095,
+    "canny_pct": 4.713275726630008,
+    "mean_Y": 126.43997119664834
    }
   },
   {
@@ -370,19 +368,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 4.6171682933645855,
-    "canny_pct": 1.0856481481481481,
-    "empty_cells": 2,
-    "bottom_sky_frac": 0.0
+    "entropy": 6.303158633281185,
+    "canny_pct": 2.0854409475371516,
+    "empty_cells": 0,
+    "bottom_sky_frac": 3.8580246913580246e-05
    },
    "face": {
-    "blackhat_p98": 26.0,
-    "nonskin_pct": 34.80429582124497,
-    "canny_pct": 2.03084440372576,
-    "mean_Y": 65.75607811201031
+    "blackhat_p98": 189.0,
+    "nonskin_pct": 19.247886070315978,
+    "canny_pct": 2.4072500708014726,
+    "mean_Y": 188.7325929522191
    },
-   "mad_median": 1.5812747478485107,
-   "mouth_r": -0.13059944927859132
+   "mad_median": 1.4516636729240417,
+   "mouth_r": 0.4650742113153194
   },
   {
    "shot": 21,
@@ -392,16 +390,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 4.410824230831709,
-    "canny_pct": 1.8111496913580247,
-    "empty_cells": 1,
-    "bottom_sky_frac": 1.2860082304526749e-05
+    "entropy": 6.937233466637912,
+    "canny_pct": 3.4708918249380676,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0005787037037037037
    },
    "face": {
-    "blackhat_p98": 68.0,
-    "nonskin_pct": 20.07583060214639,
-    "canny_pct": 4.344193817878028,
-    "mean_Y": 55.71325750273119
+    "blackhat_p98": 191.0,
+    "nonskin_pct": 17.237862097103225,
+    "canny_pct": 4.085067319461444,
+    "mean_Y": 178.140911872705
    }
   },
   {
@@ -412,8 +410,8 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.741610988814521,
-    "canny_pct": 3.7885802469135803,
+    "entropy": 6.861667273904898,
+    "canny_pct": 4.665107212475633,
     "empty_cells": 2,
     "bottom_sky_frac": 0.0
    }
@@ -426,16 +424,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.973687400921204,
-    "canny_pct": 2.615354938271605,
-    "empty_cells": 1,
+    "entropy": 7.212237035724975,
+    "canny_pct": 3.426950061906727,
+    "empty_cells": 0,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 57.0,
-    "nonskin_pct": 54.28824049513705,
-    "canny_pct": 6.18921308576481,
-    "mean_Y": 65.9515312273933
+    "blackhat_p98": 84.0,
+    "nonskin_pct": 54.54872532894737,
+    "canny_pct": 4.594983552631579,
+    "mean_Y": 82.62032277960526
    }
   },
   {
@@ -446,19 +444,17 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 4.265682242924136,
-    "canny_pct": 0.9222608024691359,
-    "empty_cells": 4,
-    "bottom_sky_frac": 0.0
+    "entropy": 7.118793537989495,
+    "canny_pct": 3.4673215178988532,
+    "empty_cells": 0,
+    "bottom_sky_frac": 3.8580246913580246e-05
    },
    "face": {
-    "blackhat_p98": 21.0,
-    "nonskin_pct": 23.953329775247585,
-    "canny_pct": 0.5841190772697622,
-    "mean_Y": 55.94613947696139
-   },
-   "mad_median": 7.1317808628082275,
-   "mouth_r": 0.19506840668498643
+    "blackhat_p98": 189.0,
+    "nonskin_pct": 16.751956652618905,
+    "canny_pct": 3.2360024081878387,
+    "mean_Y": 194.8707104154124
+   }
   },
   {
    "shot": 25,
@@ -468,19 +464,19 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.4062801498139175,
-    "canny_pct": 1.4758873456790123,
-    "empty_cells": 0,
+    "entropy": 6.673187574565897,
+    "canny_pct": 1.877724222227347,
+    "empty_cells": 1,
     "bottom_sky_frac": 0.0
    },
    "face": {
-    "blackhat_p98": 52.0,
-    "nonskin_pct": 47.298623092797456,
-    "canny_pct": 2.4848607869007746,
-    "mean_Y": 77.3906255286038
+    "blackhat_p98": 184.0,
+    "nonskin_pct": 13.731765864467285,
+    "canny_pct": 2.396339837098131,
+    "mean_Y": 183.82897355409204
    },
-   "mad_median": 1.8999431133270264,
-   "mouth_r": 0.22094208543831867
+   "mad_median": 1.125472903251648,
+   "mouth_r": 0.5107585783106314
   },
   {
    "shot": 26,
@@ -490,16 +486,16 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 6.364933052875504,
-    "canny_pct": 4.44212962962963,
+    "entropy": 7.345254273413634,
+    "canny_pct": 4.015342932813784,
     "empty_cells": 0,
-    "bottom_sky_frac": 0.0
+    "bottom_sky_frac": 0.00028292181069958846
    },
    "face": {
-    "blackhat_p98": 149.0,
-    "nonskin_pct": 94.38931297709924,
-    "canny_pct": 7.395038167938932,
-    "mean_Y": 94.77853053435115
+    "blackhat_p98": 188.0,
+    "nonskin_pct": 13.46127946127946,
+    "canny_pct": 4.053872053872054,
+    "mean_Y": 198.92047138047138
    }
   },
   {
@@ -510,9 +506,9 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.975829349047364,
-    "canny_pct": 5.028742283950617,
-    "empty_cells": 2,
+    "entropy": 6.785731032771276,
+    "canny_pct": 7.335517145246724,
+    "empty_cells": 3,
     "bottom_sky_frac": 0.0
    }
   }
@@ -529,41 +525,11 @@
  ],
  "wer": 0.01,
  "thumb": {
-  "blackhat_p98": 20.0,
-  "nonskin_pct": 32.33265817901235,
-  "canny_pct": 1.8960583847736627,
-  "mean_Y": 70.18615772890946
+  "blackhat_p98": 54.0,
+  "nonskin_pct": 37.68004115226338,
+  "canny_pct": 1.8164866255144032,
+  "mean_Y": 167.44340760030863
  },
- "fails": [
-  "shot 3: invisible face (blackhat 87, nonskin 20.9%, canny 1.8%)",
-  "shot 3: mouth/audio correlation r=0.02 < 0.25 (frozen mouth?)",
-  "shot 5: blank wall (entropy 5.55, canny 1.49%, empty 0/12)",
-  "shot 5: invisible face (blackhat 76, nonskin 30.3%, canny 2.4%)",
-  "shot 5: mouth/audio correlation r=-0.11 < 0.25 (frozen mouth?)",
-  "shot 6: blank wall (entropy 5.49, canny 1.39%, empty 0/12)",
-  "shot 6: invisible face (blackhat 112, nonskin 16.7%, canny 1.8%)",
-  "shot 6: mouth/audio correlation r=0.04 < 0.25 (frozen mouth?)",
-  "shot 13: invisible face (blackhat 87, nonskin 26.3%, canny 2.1%)",
-  "shot 13: mouth/audio correlation r=0.15 < 0.25 (frozen mouth?)",
-  "shot 16: blank wall (entropy 5.95, canny 1.32%, empty 1/12)",
-  "shot 16: invisible face (blackhat 10, nonskin 30.7%, canny 1.7%)",
-  "shot 17: blank wall (entropy 6.29, canny 1.48%, empty 0/12)",
-  "shot 17: invisible face (blackhat 22, nonskin 33.0%, canny 0.3%)",
-  "shot 18: blank wall (entropy 5.12, canny 1.36%, empty 1/12)",
-  "shot 18: invisible face (blackhat 25, nonskin 17.1%, canny 2.0%)",
-  "shot 18: mouth/audio correlation r=0.23 < 0.25 (frozen mouth?)",
-  "shot 20: blank wall (entropy 4.62, canny 1.09%, empty 2/12)",
-  "shot 20: invisible face (blackhat 26, nonskin 34.8%, canny 2.0%)",
-  "shot 20: mouth/audio correlation r=-0.13 < 0.25 (frozen mouth?)",
-  "shot 24: blank wall (entropy 4.27, canny 0.92%, empty 4/12)",
-  "shot 24: invisible face (blackhat 21, nonskin 24.0%, canny 0.6%)",
-  "shot 24: close-up motion MAD 7.13 outside (0.35, 3.8)",
-  "shot 24: mouth/audio correlation r=0.20 < 0.25 (frozen mouth?)",
-  "shot 25: blank wall (entropy 5.41, canny 1.48%, empty 0/12)",
-  "shot 25: invisible face (blackhat 52, nonskin 47.3%, canny 2.5%)",
-  "shot 25: mouth/audio correlation r=0.22 < 0.25 (frozen mouth?)",
-  "shot 26: invisible face (blackhat 149, nonskin 94.4%, canny 7.4%)",
-  "thumbnail: no clear face/detail in the centre"
- ],
- "pass": false
+ "fails": [],
+ "pass": true
 }
