@@ -1,5 +1,4 @@
 pyyaml
-edge-tts
 faster-whisper
 kokoro
 misaki[en]

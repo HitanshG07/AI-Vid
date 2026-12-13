@@ -6,6 +6,8 @@ assert_no_key_on_cuts() rejects any camera key placed on a cut frame.
 import math
 
 import bpy
+
+from .bl52_compat import fcurves_of, find_fcurve
 from mathutils import Vector
 
 from . import RES
@@ -168,7 +170,7 @@ def assert_no_key_on_cuts():
         for idb in (ob, ob.data):
             ad = idb.animation_data
             if ad and ad.action:
-                for fc in ad.action.fcurves:
+                for fc in fcurves_of(ad.action):
                     bad += [(ob.name, fc.data_path, int(k.co.x)) for k in fc.keyframe_points if int(round(k.co.x)) in cuts]
     if bad:
         raise AssertionError(f"camera keyframes on cut frames: {bad}")
@@ -202,7 +204,7 @@ def _key_loc(cam, frame, loc, interp="BEZIER"):
     cam.location = loc
     _clamp_floor(cam)
     cam.keyframe_insert("location", frame=frame)
-    for fc in cam.animation_data.action.fcurves:
+    for fc in fcurves_of(cam.animation_data.action):
         if fc.data_path == "location":
             for k in fc.keyframe_points:
                 if int(round(k.co.x)) == frame:
@@ -214,7 +216,7 @@ def _loc_at(cam, frame):
     if not (ad and ad.action):
         return cam.location.copy()
     v = cam.location.copy()
-    for fc in ad.action.fcurves:
+    for fc in fcurves_of(ad.action):
         if fc.data_path == "location":
             v[fc.array_index] = fc.evaluate(frame)
     return v
@@ -332,7 +334,7 @@ def add_orbit(cam, target_loc, f0, f1, radius, height, start_deg=0.0, end_deg=18
 
 def _unwrap_rot(cam):
     """Keep keyed euler Z continuous (no 360 deg spin between keys)."""
-    fc = cam.animation_data.action.fcurves.find("rotation_euler", index=2)
+    fc = find_fcurve(cam.animation_data.action, "rotation_euler", index=2)
     if not fc:
         return
     prev = None

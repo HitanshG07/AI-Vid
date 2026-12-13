@@ -52,32 +52,43 @@ def fcurves_of(action, obj=None):
     return list(anim_utils.action_ensure_channelbag_for_slot(action, slot).fcurves)
 
 
+def find_fcurve(action, data_path, index=0, id_obj=None):
+    """5.x replacement for action.fcurves.find(path, index=i); None when absent or action is None."""
+    if action is None:
+        return None
+    return next((fc for fc in fcurves_of(action, id_obj) if fc.data_path == data_path and fc.array_index == index), None)
+
+
 def set_constant_interp(action, obj=None):
     for fc in fcurves_of(action, obj):
         for k in fc.keyframe_points:
             k.interpolation = "CONSTANT"
 
 
-def setup_compositor_nodes(sc, glare_threshold=1.65):
-    """Blender 5.x compositor: a CompositorNodeTree assigned to scene.compositing_node_group.
-    Render Layers -> Glare (bloom, threshold 1.65) -> group output."""
+def setup_compositor_nodes(sc, glare_threshold=2.2, glare_mix=-0.35, sat=1.18, value=1.02):
+    """Blender 5.x compositor (scene.compositing_node_group): Render Layers -> Glare FOG_GLOW (only true
+    emissives bloom) -> Hue/Sat (saturation lift) -> group output. Rebuilt on each call."""
+    old = sc.compositing_node_group
     tree = bpy.data.node_groups.new(f"{sc.name}_Comp", "CompositorNodeTree")
     tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     rl = tree.nodes.new("CompositorNodeRLayers")
     glare = tree.nodes.new("CompositorNodeGlare")
-    out = tree.nodes.new("NodeGroupOutput")
-    for attr, val in (("glare_type", "BLOOM"), ("threshold", glare_threshold)):
+    for sock, val in (("Type", "Fog Glow"), ("Threshold", glare_threshold), ("Strength", 1.0 + glare_mix)):
+        if sock in glare.inputs:
+            glare.inputs[sock].default_value = val
+    for attr, val in (("glare_type", "FOG_GLOW"), ("threshold", glare_threshold), ("mix", glare_mix)):
         if hasattr(glare, attr):
             setattr(glare, attr, val)
-    for sock, val in (("Type", "Bloom"), ("Threshold", glare_threshold)):
-        if sock in glare.inputs:
-            try:
-                glare.inputs[sock].default_value = val
-            except TypeError:
-                pass
+    hs = tree.nodes.new("CompositorNodeHueSat")
+    hs.inputs["Saturation"].default_value = sat
+    hs.inputs["Value"].default_value = value
+    out = tree.nodes.new("NodeGroupOutput")
     tree.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    tree.links.new(glare.outputs["Image"], out.inputs[0])
+    tree.links.new(glare.outputs["Image"], hs.inputs["Image"])
+    tree.links.new(hs.outputs["Image"], out.inputs[0])
     sc.compositing_node_group = tree
+    if old and old.users == 0:
+        bpy.data.node_groups.remove(old)
     return tree
 
 
@@ -105,12 +116,13 @@ def _selftest():
     ob.location.x = 2; ob.keyframe_insert("location", frame=10)
     set_constant_interp(ob.animation_data.action, ob)
     fcs = fcurves_of(ob.animation_data.action, ob)
+    assert find_fcurve(ob.animation_data.action, "location", 0, ob) and find_fcurve(None, "x") is None
     assert fcs and all(k.interpolation == "CONSTANT" for fc in fcs for k in fc.keyframe_points)
     act2 = bpy.data.actions.new("Wave")
     strip = bind_slotted_action(ob, act2, track="acting", blend="COMBINE", start=5)
     assert strip.blend_type == "COMBINE" and strip.action_slot is not None
     tree = setup_compositor_nodes(sc)
-    assert sc.compositing_node_group == tree
+    assert sc.compositing_node_group == tree and any(n.bl_idname == "CompositorNodeHueSat" for n in tree.nodes)
     print("BL52_COMPAT_OK")
 
 

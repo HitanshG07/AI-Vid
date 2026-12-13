@@ -13,6 +13,8 @@ Generated card textures are cached as PNGs in assets_cache/vfx/ (never packed).
 import math
 
 import bpy
+
+from .bl52_compat import fcurves_of, find_fcurve
 from mathutils import Vector
 
 from . import ROOT
@@ -126,7 +128,7 @@ def _card(name, kind, color, size, loc, f0, f1, rise=0.6, delay=0, parent=None):
     for fr, dz in ((a, 0.0), (f1, rise)):
         ob.location = Vector(loc) + Vector((0, 0, dz))
         ob.keyframe_insert("location", index=2, frame=fr)
-    for fc in ob.animation_data.action.fcurves:
+    for fc in fcurves_of(ob.animation_data.action):
         for k in fc.keyframe_points:
             if fc.data_path == "scale" and int(k.co.x) == a:
                 k.interpolation, k.easing, k.back = "BACK", "EASE_OUT", 2.0
@@ -271,7 +273,7 @@ def status_window(arm, title, lines, color="#4CC9F0", f0=0, f1=48, width=2.6, he
     for fr, s in ((f0 - 1, 0.0), (f0, 0.05), (f0 + 5, 1.0), (max(f0 + 6, f1 - 4), 1.0), (f1, 0.0)):
         panel.scale = (s, s, s)
         panel.keyframe_insert("scale", frame=fr)
-    for fc in panel.animation_data.action.fcurves:
+    for fc in fcurves_of(panel.animation_data.action):
         for k in fc.keyframe_points:
             if int(k.co.x) == f0:
                 k.interpolation, k.easing, k.back = "BACK", "EASE_OUT", 1.6
@@ -326,7 +328,7 @@ def _rim_material(name, color, strength):
     nt.links.new(tr.outputs[0], mix.inputs[1])
     nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
-    m.blend_method = "BLEND"
+    m.surface_render_method = "BLENDED"
     return m
 
 

@@ -113,3 +113,17 @@ Stage 3 PASS, receipt signed + verified. Audio -14.7 LUFS / TP -1.0 / LRA 3.4, W
 shot 18 (now medium) r 0.585. Thumbnail: shot 13 (auto-pick passed the face check). Contact sheet qa/contact_sheet.jpg.
 Known, not gated: shots 14/15 wide have street-lamp pole close to camera mid-frame; Max shirt reads darker indoors than
 outdoors (lighting); scene rebuilds differ in 8-sample noise only (32-sample frames 73 dB identical).
+
+## V10.1 recovery (owner brief 2026-12-13) - ep020 REJECTED (1/10 quality), DO NOT UPLOAD
+Target: stop at Gate-0.5 look-dev preview (qa/gate05_*), no full render until owner approves.
+- [x] Step 1 assets: assets/rigs/starter_rigs/ (7 Starter rigs), assets/hair/ (11 UGC .glb + manifest, from V7.4),
+  assets/outfits/ (27 585x559 PNGs from V7.4 stories 017/018, named <story>_<file>), engine/make_layered_faces.py,
+  pipeline/voice_subs.py (V7.4), assets/bgm/roblox-story-bg.mp3. Deleted build_rig_r15.py + R15 blend, V8/,
+  threejs-r6-cinema skill, edge-tts req, Fish refs in audio_bridge. (outfit detail / cube hair / synth bgm go with Step 3/4 rewrites)
+- [x] Step 2: bl52_compat.find_fcurve; 19 .fcurves sites ported (rig/camera/world/vfx helpers); vfx BLENDED;
+  graphic_tee emblem + cross_arms qa_gate.allow removed; compositor FOG_GLOW 2.2/-0.35 + HueSat 1.18/1.02
+  (bl52_compat.setup_compositor_nodes, lighting_helpers routes through it); edgewear: Bevel removed, AO multiply, rough +0.08 max.
+  Note: world_helpers.py:509 still calls qa_gate.allow for extras (V7 API) - resolve with Step 5 qa_gate port.
+- [ ] Step 3 scene_builder rebuild (stud space, Starter rigs, lighting, cameras, anim)  <- NEXT
+- [ ] Step 4 audio (kokoro worker, 5-bus mix, 96pt subs)
+- [ ] Step 5 QA loopholes + gate05_preview.py

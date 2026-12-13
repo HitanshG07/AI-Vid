@@ -2,6 +2,8 @@
 import os
 
 import bpy
+
+from .bl52_compat import fcurves_of, find_fcurve
 from mathutils import Matrix, Vector
 
 from . import ROOT
@@ -616,14 +618,14 @@ def drift_particles_fast(name, bounds, count=200, material=None, radius_range=No
     emitter.keyframe_insert("location", frame=f0)
     emitter.location = drift
     emitter.keyframe_insert("location", frame=f1)
-    for fc in emitter.animation_data.action.fcurves:
+    for fc in fcurves_of(emitter.animation_data.action):
         for k in fc.keyframe_points:
             k.interpolation = "LINEAR"
     if freeze_at_frame is not None:
         emitter.location = drift * ((freeze_at_frame - f0) / max(1, f1 - f0))
         emitter.keyframe_insert("location", frame=freeze_at_frame)
         emitter.keyframe_insert("location", frame=f1)
-        for fc in emitter.animation_data.action.fcurves:
+        for fc in fcurves_of(emitter.animation_data.action):
             for k in fc.keyframe_points:
                 k.interpolation = "LINEAR" if k.co.x < freeze_at_frame else "CONSTANT"
     return emitter
@@ -633,7 +635,7 @@ def particles_clear_of_cams(emitter, clearance=3.5, cams=None):
     """Test helper: True when no particle comes within clearance of any camera over the drift."""
     sc = bpy.context.scene
     cams = cams if cams is not None else [o for o in sc.objects if o.type == "CAMERA"]
-    fc = {i: emitter.animation_data.action.fcurves.find("location", index=i) for i in range(3)}
+    fc = {i: find_fcurve(emitter.animation_data.action, "location", index=i) for i in range(3)}
     for fr in range(sc.frame_start, sc.frame_end + 1, 4):
         off = Vector(tuple(fc[i].evaluate(fr) for i in range(3)))
         for v in emitter.data.vertices:
@@ -655,7 +657,7 @@ def hide_inactive_zones(zone_collections, shot_zones):
                 ob.keyframe_insert("hide_render", frame=f0)
     for coll in zone_collections.values():
         for ob in coll.all_objects:
-            for fc in ob.animation_data.action.fcurves:
+            for fc in fcurves_of(ob.animation_data.action):
                 if fc.data_path == "hide_render":
                     for k in fc.keyframe_points:
                         k.interpolation = "CONSTANT"

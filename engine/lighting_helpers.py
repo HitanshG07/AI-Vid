@@ -59,26 +59,10 @@ def use_optix(sc=None):
 
 
 def setup_compositor(sc=None, bloom=True, sat=1.18):
-    """Render Layers -> Glare (FOG_GLOW bloom on emissives/windows) -> Hue/Sat (saturation lift) -> Composite.
-    Idempotent (rebuilds the tree). bloom=False skips the glare; sat=1.0 = neutral."""
+    """FOG_GLOW (threshold 2.2, mix -0.35) -> Hue/Sat (sat, value 1.02) via the 5.x compositor node group."""
+    from .bl52_compat import setup_compositor_nodes
     sc = sc or bpy.context.scene
-    sc.use_nodes = True
-    nt = sc.node_tree
-    nt.nodes.clear()
-    rl = nt.nodes.new("CompositorNodeRLayers")
-    out = nt.nodes.new("CompositorNodeComposite")
-    src = rl.outputs["Image"]
-    if bloom:
-        g = nt.nodes.new("CompositorNodeGlare")
-        g.glare_type, g.quality, g.threshold, g.size, g.mix = "FOG_GLOW", "MEDIUM", 2.2, 7, -0.35   # only true emissives bloom
-        nt.links.new(src, g.inputs["Image"])
-        src = g.outputs["Image"]
-    hs = nt.nodes.new("CompositorNodeHueSat")
-    hs.inputs["Saturation"].default_value = sat
-    hs.inputs["Value"].default_value = 1.02
-    nt.links.new(src, hs.inputs["Image"])
-    nt.links.new(hs.outputs["Image"], out.inputs["Image"])
-    return nt
+    return setup_compositor_nodes(sc, glare_threshold=2.2 if bloom else 1e6, sat=sat)
 
 
 def setup_scene(duration_sec, samples=16, name=None, engine="EEVEE", bloom=True, sat=1.18):

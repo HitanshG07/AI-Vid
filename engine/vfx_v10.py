@@ -185,22 +185,15 @@ def edgewear_group():
     N, L = g.nodes, g.links.new
     gi, go = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
     bsdf = N.new("ShaderNodeBsdfPrincipled")
-    bev = N.new("ShaderNodeBevel"); bev.inputs["Radius"].default_value = 0.035          # 0.025-0.045 m
-    geo = N.new("ShaderNodeNewGeometry")
-    dot = N.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
-    L(bev.outputs[0], dot.inputs[0]); L(geo.outputs["Normal"], dot.inputs[1])
-    mask = N.new("ShaderNodeMapRange"); mask.inputs["From Min"].default_value = 0.98; mask.inputs["From Max"].default_value = 0.7
-    L(dot.outputs["Value"], mask.inputs["Value"])
-    ao = N.new("ShaderNodeAmbientOcclusion")
-    light = N.new("ShaderNodeMix"); light.data_type = "RGBA"; light.blend_type = "SCREEN"
-    light.inputs["B"].default_value = (0.25, 0.25, 0.25, 1)                              # >= 20% albedo delta
-    L(mask.outputs["Result"], light.inputs["Factor"]); L(gi.outputs["Base Color"], light.inputs["A"])
+    ao = N.new("ShaderNodeAmbientOcclusion")                    # EEVEE-native; Cycles-only Bevel removed
     dark = N.new("ShaderNodeMix"); dark.data_type = "RGBA"; dark.blend_type = "MULTIPLY"
     dark.inputs["Factor"].default_value = 0.35
-    L(light.outputs["Result"], dark.inputs["A"]); L(ao.outputs["AO"], dark.inputs["B"])
+    L(gi.outputs["Base Color"], dark.inputs["A"]); L(ao.outputs["AO"], dark.inputs["B"])
     L(dark.outputs["Result"], bsdf.inputs["Base Color"])
-    rough = N.new("ShaderNodeMath"); rough.operation = "MULTIPLY_ADD"; rough.inputs[1].default_value = 0.25
-    L(mask.outputs["Result"], rough.inputs[0]); L(gi.outputs["Roughness"], rough.inputs[2])
+    inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+    L(ao.outputs["AO"], inv.inputs[1])
+    rough = N.new("ShaderNodeMath"); rough.operation = "MULTIPLY_ADD"; rough.inputs[1].default_value = 0.08   # +0.08 max
+    L(inv.outputs[0], rough.inputs[0]); L(gi.outputs["Roughness"], rough.inputs[2])
     L(rough.outputs[0], bsdf.inputs["Roughness"]); L(bsdf.outputs[0], go.inputs[0])
     return g
 

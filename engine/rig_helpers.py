@@ -5,6 +5,8 @@ import math
 import os
 
 import bpy
+
+from .bl52_compat import fcurves_of, find_fcurve
 from mathutils import Matrix, Vector
 
 RIG_KINDS = ("Blocky", "2.0", "Man", "Boy", "Superhero", "Girl", "Woman")
@@ -12,7 +14,8 @@ FACES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 
 
 def starter_rigs_dir():
-    return os.path.join(bpy.utils.user_resource("SCRIPTS", path="addons"), "Roblox Starter Rigs", "Rigs")
+    own = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "rigs", "starter_rigs")
+    return own if os.path.isdir(own) else os.path.join(bpy.utils.user_resource("SCRIPTS", path="addons"), "Roblox Starter Rigs", "Rigs")
 
 
 # ---------------------------------------------------------------- spawn
@@ -231,7 +234,7 @@ def face_schedule(arm, schedule):
             sock.default_value = 1.0 if cur == f else 0.0
             sock.keyframe_insert("default_value", frame=fr)
     if nt.animation_data and nt.animation_data.action:
-        for fc in nt.animation_data.action.fcurves:
+        for fc in fcurves_of(nt.animation_data.action):
             for k in fc.keyframe_points:
                 k.interpolation = "CONSTANT"
 
@@ -306,7 +309,7 @@ def _key_layer(arm, prefix, schedule):
             sock.keyframe_insert("default_value", frame=fr)
     nt = _face_material(arm).node_tree
     if nt.animation_data and nt.animation_data.action:
-        for fc in nt.animation_data.action.fcurves:
+        for fc in fcurves_of(nt.animation_data.action):
             for k in fc.keyframe_points:
                 k.interpolation = "CONSTANT"
 
@@ -517,7 +520,7 @@ def _bone_rot_at(arm, bone, frame):
     path = f'pose.bones["{bone}"].rotation_euler'
     out = []
     for i in range(3):
-        fc = act.fcurves.find(path, index=i) if act else None
+        fc = find_fcurve(act, path, index=i) if act else None
         out.append(math.degrees(fc.evaluate(frame)) if fc else math.degrees(arm.pose.bones[bone].rotation_euler[i]))
     return out
 
@@ -550,7 +553,7 @@ def pose(arm, frame, bones=None, preset=None, xy=None, interpolation="BEZIER", e
         arm.keyframe_insert("location", index=0, frame=frame)
         arm.keyframe_insert("location", index=1, frame=frame)
     keyed = {f'pose.bones["{n}"].rotation_euler' for n in want}
-    for fc in (arm.animation_data.action.fcurves if arm.animation_data and arm.animation_data.action else []):
+    for fc in (fcurves_of(arm.animation_data.action) if arm.animation_data and arm.animation_data.action else []):
         pts = sorted(fc.keyframe_points, key=lambda k: k.co.x)
         for i, k in enumerate(pts):
             if int(round(k.co.x)) == frame:
@@ -992,8 +995,6 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
         _fill(sh, fx, fy + fh - 12, fw, 12, dark_p)
     elif style == "graphic_tee":
         _fill(sh, fx + 44, fy, 40, 8, a_col)
-        _fill(sh, fx + 54, fy + 34, 20, 48, a_col)
-        _fill(sh, fx + 40, fy + 50, 48, 16, a_col)
     elif style == "polo":                                          # collar + 2-button placket
         _fill(sh, fx + 34, fy, 60, 12, a_col)
         _fill(sh, fx + 60, fy + 12, 8, 30, dark_p)
@@ -1024,14 +1025,14 @@ def make_outfit_textures(style, out_dir, primary=(0.18, 0.30, 0.55), accent=(0.8
 
 # ---------------------------------------------------------------- living animation helpers
 def _yaw_at(arm, frame):
-    fc = arm.animation_data.action.fcurves.find("rotation_euler", index=2) if arm.animation_data and arm.animation_data.action else None
+    fc = find_fcurve(arm.animation_data.action, "rotation_euler", index=2) if arm.animation_data and arm.animation_data.action else None
     return fc.evaluate(frame) if fc else arm.rotation_euler.z
 
 
 def _key_yaw(arm, frame, yaw, interpolation="BEZIER"):
     arm.rotation_euler.z = yaw
     arm.keyframe_insert("rotation_euler", index=2, frame=frame)
-    fc = arm.animation_data.action.fcurves.find("rotation_euler", index=2)
+    fc = find_fcurve(arm.animation_data.action, "rotation_euler", index=2)
     for k in fc.keyframe_points:
         if int(round(k.co.x)) == frame:
             k.interpolation = interpolation
@@ -1105,7 +1106,7 @@ def animate_walk(arm, start_frame, end_frame, start_pos, end_pos, run=False, aut
         arm.keyframe_insert("location", index=1, frame=f)
     act = arm.animation_data.action
     for i in (0, 1):
-        fc = act.fcurves.find("location", index=i)
+        fc = find_fcurve(act, "location", index=i)
         for k in list(fc.keyframe_points):
             if start_frame < k.co.x < end_frame:                     # drop stray root keys inside the walk
                 fc.keyframe_points.remove(k)
@@ -1216,7 +1217,7 @@ def _key_root(arm, frame, z=None, pitch=None, roll=None):
 
 def _root_z(arm, frame):
     act = arm.animation_data.action if arm.animation_data else None
-    fc = act.fcurves.find("location", index=2) if act else None
+    fc = find_fcurve(act, "location", index=2) if act else None
     return fc.evaluate(frame) if fc else arm.location.z
 
 
@@ -1261,8 +1262,6 @@ def animate_cross_arms(arm, f0, f1):
     """Folded arms (annoyed / tsundere): forearms stacked IN FRONT of the chest, never through it."""
     t = 0.25 if f1 - f0 > 16 else 0.5
     _act(arm, f0, f1, [(0, REST_ARMS, None), (t, CROSS, None), (1, CROSS | {"Head": (2, 6, 0)}, None)])
-    from . import qa_gate     # folded forearms rest ON the chest: the arm's single OBB touches the torso by design
-    qa_gate.allow(f"{arm.name}: * Arm in Torso", frames=(f0 + 2, bpy.context.scene.frame_end))   # pose holds after f1
 
 
 def animate_crouch_pickup(arm, f0, f1, prop=None):
@@ -1361,7 +1360,7 @@ def animate_crawl(arm, f0, f1, start_xy, end_xy):
         arm.keyframe_insert("location", index=0, frame=f)
         arm.keyframe_insert("location", index=1, frame=f)
     for i in (0, 1):
-        for k in arm.animation_data.action.fcurves.find("location", index=i).keyframe_points:
+        for k in find_fcurve(arm.animation_data.action, "location", index=i).keyframe_points:
             if int(round(k.co.x)) == f0:
                 k.interpolation = "LINEAR"
     _ground(arm, range(f0, f1 + 1, 2))
