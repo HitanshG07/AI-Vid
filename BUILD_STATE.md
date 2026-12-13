@@ -24,9 +24,9 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | Gate | Result |
 |---|---|
 | Smoke 1 (Qwen3-TTS 1.7B CustomVoice bf16 + Whisper small.en int8) | **PASS** 2026-12-13. WER l01 .042, l02 0, l03 0, l04 .062, l05 0 (<=0.12). VRAM before 2545 / after 2395 MB (worker fully released). Model load 39 s, peak alloc 4467 MB, 5 lines 66 s wall. Speakers: ryan (rant), aiden (side). Note: delivered 146-217 WPM, brief targets ~240. Whisper hears "Robux" as "roebucks" (counted as error). Files: audio/worker_qwen3.py, audio/smoke1.py, audio/wer.py, audio/smoke/s1/smoke1_result.json |
-| Smoke 2 (Blender 5.2.5 OpenGL, 300 f, 32 spp, mblur 0.5/3) | **FAIL (contaminated)**: 1.504 s/f (limit 1.3), device VRAM peak 7712 MB (limit 5.8 GB; baseline 2504 MB, Blender delta 5208 MB). PUBG (TslGame.exe) was running on the GPU during the run. Elbow gap: none (plug fix verified on close-up). Rain visible, crowd OK. Files: engine/smoke2_scene.py, engine/smoke2_run.py, tools/smoke2/smoke2_result.json |
+| Smoke 2 (Blender 5.2.5 OpenGL, 300 f, 32 spp, mblur 0.5/3) | **PASS** 2026-12-13 (GPU free; first run failed while PUBG was running). 0.785 s/f (<=1.3), device VRAM peak 1956 MB (<=5.8 GB). Rain under awning: 0 of 441,690 drop-frames (`engine/smoke2_checks.py`; fixed by Realize Instances before Raycast). Puddle shimmer: 0.000 levels with rain hidden (`engine/smoke2_shimmer.py`). Rain visible at 390 px (`tools/smoke2/phone_390.png`). Elbow: no gap at 120 deg (close-up). |
+| WER slang map | DONE `audio/wer.py` SLANG (roebucks->robux, ...), owner-approved |
 
 ## NEXT
-1. Re-run Smoke 2 with no game running: `venvs/audio_cpu/Scripts/python.exe engine/smoke2_run.py` (rebuild scene first via smoke2_scene.py). Not yet checked: puddle shimmer, rain under roof (top view), rain at 390 px.
-2. If still > 1.3 s/f on a clean GPU: profile (shadow pool, motion-blur steps, rain instance count) - never lower thresholds.
-3. Then: old Blender/Python cleanup (owner-approved), Phase 2.
+1. Old Blender 4.2/4.5 + Python 3.11/3.14 cleanup (owner-approved; backup 4.x config to tools/blender_4x_config_backup first; Python only if no outside dependents).
+2. Phase 2: engine/bl52_compat.py, rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.

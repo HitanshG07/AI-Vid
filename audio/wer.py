@@ -16,11 +16,17 @@ def spell(n):
     return spell(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + spell(n % 1000))   # ponytail: < 1e6 only
 
 
+# Roblox slang: ASR mishearings -> canonical spelling (applied to ref and hyp). Owner-approved 2026-12-13.
+SLANG = {"roebucks": "robux", "robucks": "robux", "robox": "robux", "roebux": "robux", "robuxs": "robux",
+         "obby": "obby", "obbies": "obbies", "obi": "obby", "roblocks": "roblox", "noobs": "noobs", "newb": "noob",
+         "nub": "noob", "lol": "lol", "brb": "brb", "afk": "afk", "op": "op", "oof": "oof", "uff": "oof"}
+
+
 def norm(s):
     s = s.lower().replace("-", " ").replace(",", "")
     s = re.sub(r"\d+", lambda m: " " + spell(int(m.group())) + " ", s)
     s = re.sub(r"[^a-z' ]+", " ", s)
-    return s.replace("'", "").split()
+    return [SLANG.get(w, w) for w in s.replace("'", "").split()]
 
 
 def wer(ref, hyp):
@@ -39,5 +45,7 @@ if __name__ == "__main__":
     assert wer("I have 3 cats", "i have three cats") == 0
     assert wer("five hundred Robux", "500 Robux") == 0
     assert wer("twenty one", "21") == 0 and spell(1205) == "one thousand two hundred five"
+    assert wer("five hundred Robux", "500 roebucks") == 0 and wer("my obby", "my obi") == 0
+    assert wer("robots", "robux") == 1.0                # a real mishearing still counts
     assert wer("a b", "") == 1.0
     print("wer OK")

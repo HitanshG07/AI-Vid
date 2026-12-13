@@ -207,7 +207,8 @@ ci = N.new("GeometryNodeCollectionInfo"); ci.inputs["Collection"].default_value 
 ci.transform_space = "RELATIVE"
 ray = N.new("GeometryNodeRaycast"); ray.inputs["Ray Direction"].default_value = (0, 0, 1)
 ray.inputs["Ray Length"].default_value = 50
-L(ci.outputs[0], ray.inputs["Target Geometry"])
+real = N.new("GeometryNodeRealizeInstances"); L(ci.outputs[0], real.inputs[0])
+L(real.outputs[0], ray.inputs["Target Geometry"])   # raycast only hits real geometry, not instances
 dl = N.new("GeometryNodeDeleteGeometry"); dl.domain = "POINT"
 L(setp.outputs[0], dl.inputs["Geometry"]); L(ray.outputs["Is Hit"], dl.inputs["Selection"])
 # Cull 2: only keep drops in front of the camera (y < 4.5); the grid is already sized to the frustum
