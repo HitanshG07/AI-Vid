@@ -1,6 +1,6 @@
 """Draw an ORIGINAL classic-blocky face layer set (our own art, Pillow) for 3-layer lip-sync faces.
-    python blender_v7/tools/make_layered_faces.py
-Writes assets_cache/faces_layered/: eyes-*.png, mouth-*.png, decal-*.png (V7.3 2D emotions) (transparent 1024x1024, same layout as the HD faces:
+    python engine/make_layered_faces.py
+Writes assets/faces_layered/: eyes-*.png, mouth-*.png, decal-*.png (V7.3 2D emotions) (transparent 1024x1024, same layout as the HD faces:
 eyes ~25-45 % height, mouth ~62-80 %), plus pack.json. Re-run safe (overwrites).
 """
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent.parent / "assets_cache" / "faces_layered"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "faces_layered"
 S = 1024
 SS = 4                                   # supersample for smooth edges
 INK, WHITE, MOUTH, TONGUE, TEETH = (20, 20, 20, 255), (255, 255, 255, 255), (60, 12, 16, 255), (200, 70, 80, 255), (250, 250, 250, 255)

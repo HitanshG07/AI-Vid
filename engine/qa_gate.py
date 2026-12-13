@@ -1,106 +1,269 @@
-"""Stage 2 scene gate (inside Blender, on scene.blend):
+"""Stage 2 scene gate (inside Blender, on scene.blend, stud space):
     blender -b scene.blend --python engine/qa_gate.py -- <compiled.json> <qa_dir>
 -> <qa_dir>/stage2.json + stage2_rois.json; exit 3 on any issue.
 
-Per shot (mid frame, the shot's camera): lead head top / eye line / horizontal position in NDC vs mobile bounds
-(v_top [0.16,0.28], v_eye [0.30,0.42], u [0.08,0.84] - close/medium shots), 5-ray face line of sight (eyes, mouth,
-cheeks) unobstructed by any other object, camera not inside geometry (>= 0.12 m from surfaces, not below floor /
-above ceiling of its room), props/VFX not covering the face. Exports per-shot face/mouth boxes for Stage 3.
+Per shot, the shot's own camera:
+  * framing   lead head top / eye line / u in NDC vs mobile bounds (close/medium shots)
+  * LOS       5-ray face line of sight (eyes, mouth, mouth corners) unobstructed - EVERY shot type, wides included
+  * facing    face normal . direction to camera >= 0.5 at start / mid / end (close/medium shots)
+  * camera    >= 0.12 m (0.43 studs) from any surface, not at floor/ceiling of its room, and it MOVES inside the shot
+  * collision V7.4 SAT oriented boxes per body part (driving-bone axes), 5 frames per shot: self (beyond the rig's
+              rest overlap), actor-vs-actor, actor-vs-furniture, prop-vs-head, floor (sunk < -0.06 / floating > 0.35)
+Exports per-shot face / mouth / eye boxes (projected from the posed head's front face) for Stage 3.
+allow(pattern, frames) records a bounded exception on the scene (used only for background extras' faces).
 """
+import fnmatch
 import json
 import os
 import sys
 
 import bpy
+import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-S = 0.28
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from engine import rig_helpers as rig  # noqa: E402
+from engine.bl52_compat import fcurves_of  # noqa: E402
+
+K = 1 / 0.28
 FRAMED = ("close_up", "medium", "medium_ots")
-FACING_MIN = 0.5            # cos 60 deg: decal normal vs direction to camera; below = rear / profile camera
-MOUTH_UV = (0.26, 0.10, 0.74, 0.37)   # drawn mouth extent on the decal (atlas cell alpha bbox mapped through the layer)
+FACING_MIN = 0.5
+FACE_UV = {"face": (0.0, 0.0, 1.0, 1.0), "mouth": (0.33, 0.60, 0.67, 0.82),
+           "eyeL": (0.27, 0.27, 0.45, 0.47), "eyeR": (0.55, 0.27, 0.73, 0.47)}    # faces_layered canvas (u, v_top)
+LOS_PTS = ((0.36, 0.37), (0.64, 0.37), (0.5, 0.71), (0.36, 0.71), (0.64, 0.71))
+PARTS = ("Head", "Torso", "Right Arm", "Left Arm", "Right Leg", "Left Leg")
+PART_BONE = {"Head": "Head", "Torso": "Uppertorso", "Right Arm": "Upperarm.R", "Left Arm": "Upperarm.L",
+             "Right Leg": "Upperleg.R", "Left Leg": "Upperleg.L"}
+SELF_PAIRS = (("Left Arm", "Torso"), ("Right Arm", "Torso"), ("Left Leg", "Right Leg"),
+              ("Left Arm", "Left Leg"), ("Right Arm", "Right Leg"))
+SELF_SHRINK, RIG_SHRINK, SELF_TOL = 0.04, 0.03, 0.15
+FLOOR_SUNK, FLOOR_FLOAT = -0.06, 0.35
+FURN_SKIP = ("floor", "wall", "ground", "road", "street", "grass", "ceiling", "roof", "wing", "upper_floor", "side",
+             "house", "pavement", "kerb", "curb", "puddle", "sky", "_indoor", "panel")
+ALLOW_KEY = "qa_allow"
 
 
-def face_decal(name):
-    """World frame of <name>'s face decal quad: (origin at uv 0,0, U edge, V edge, outward normal)."""
-    o = bpy.data.objects[f"{name}_Face_Decal_Patch"]
+# ---------------------------------------------------------------- allow list (stored in scene.blend)
+def allow(pattern, frames=None, scene=None):
+    sc = scene or bpy.context.scene
+    rules = json.loads(sc.get(ALLOW_KEY, "[]"))
+    rules.append({"pattern": pattern, "frames": list(frames) if frames else None})
+    sc[ALLOW_KEY] = json.dumps(rules)
+
+
+def _allowed(msg, frame, rules):
+    return any(fnmatch.fnmatch(msg, r["pattern"]) and (not r["frames"] or r["frames"][0] <= frame <= r["frames"][1])
+               for r in rules)
+
+
+# ---------------------------------------------------------------- geometry
+def rigs(sc):
+    return [o for o in sc.objects if o.type == "ARMATURE" and not o.hide_render and "head_lo" in o]
+
+
+def _parts(arm):
+    found = {}
+    for c in arm.children_recursive:
+        if c.type != "MESH" or c.hide_render or c.get("is_vfx") or "Hair" in c.name:
+            continue
+        for p in PARTS:
+            if p in c.name and p not in found:
+                found[p] = c
+    return found
+
+
+def _world_verts(ob, dg):
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    try:
+        n = len(me.vertices)
+        co = np.empty(n * 3); me.vertices.foreach_get("co", co)
+        mw = np.array(ev.matrix_world)
+        return co.reshape(n, 3) @ mw[:3, :3].T + mw[:3, 3]
+    finally:
+        ev.to_mesh_clear()
+
+
+def part_axes(arm, part):
+    pb = arm.pose.bones.get(PART_BONE.get(part, ""))
+    return None if pb is None else np.array((arm.matrix_world @ pb.matrix).to_3x3().normalized()).T
+
+
+def obb(points, shrink=0.0, axes=None):
+    c = points.mean(axis=0)
+    q = points - c
+    vt = np.linalg.svd(q, full_matrices=False)[2] if axes is None else np.asarray(axes, dtype=np.float64)
+    proj = q @ vt.T
+    lo, hi = proj.min(axis=0), proj.max(axis=0)
+    return c + ((lo + hi) / 2) @ vt, vt, np.maximum((hi - lo) / 2 - shrink, 0.0)
+
+
+def penetration(a, b):
+    """SAT over 15 axes: overlap depth along the best separating axis (<= 0 = apart)."""
+    (ca, ua, ea), (cb, ub, eb) = a, b
+    t, best = cb - ca, np.inf
+    for ax in [*ua, *ub] + [np.cross(x, y) for x in ua for y in ub]:
+        n = np.linalg.norm(ax)
+        if n < 1e-9:
+            continue
+        ax = ax / n
+        best = min(best, np.sum(ea * np.abs(ua @ ax)) + np.sum(eb * np.abs(ub @ ax)) - abs(t @ ax))
+    return float(best)
+
+
+def self_depth(arm, a, pa, b, pb):
+    """V7.4: SAT overlap of the two parts' bone-aligned OBBs (shrunk by SELF_SHRINK)."""
+    return penetration(obb(pa, SELF_SHRINK, part_axes(arm, a)), obb(pb, SELF_SHRINK, part_axes(arm, b)))
+
+
+def rest_baseline(arm):
+    saved = {pb.name: pb.matrix_basis.copy() for pb in arm.pose.bones}
+    ad = arm.animation_data
+    mute = ad.use_nla if ad else None
+    try:
+        if ad:
+            ad.use_nla = False
+        for pb in arm.pose.bones:
+            pb.matrix_basis.identity()
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        parts, base = _parts(arm), {}
+        for a, b in SELF_PAIRS:
+            if a in parts and b in parts:
+                base[(a, b)] = self_depth(arm, a, _world_verts(parts[a], dg), b, _world_verts(parts[b], dg))
+        return base
+    finally:
+        if ad:
+            ad.use_nla = mute
+        for pb in arm.pose.bones:
+            pb.matrix_basis = saved[pb.name]
+        bpy.context.view_layer.update()
+
+
+def furniture(sc):
+    """Static set pieces an actor can walk into: Props meshes smaller than a room, as world OBBs."""
     dg = bpy.context.evaluated_depsgraph_get()
-    ev = o.evaluated_get(dg)
-    vs = [ev.matrix_world @ v.co for v in ev.data.vertices]
-    p0, u, v = vs[0], vs[1] - vs[0], vs[3] - vs[0]
-    return p0, u, v, u.cross(v).normalized()
+    out = []
+    owned = {c.name for a in rigs(sc) for c in a.children_recursive}
+    for o in sc.objects:
+        if o.type != "MESH" or o.hide_render or o.name in owned or o.name.startswith(("Prop_", "SV_", "Extra")):
+            continue
+        if any(k in o.name.lower() for k in FURN_SKIP) or max(o.dimensions) > 20 or min(o.dimensions) < 0.02:
+            continue
+        pts = _world_verts(o, dg)
+        if len(pts) < 4 or pts[:, 2].max() < 0.25:                # floor-flat decals (mats, lines) can't be walked into
+            continue
+        out.append((o.name, obb(pts, 0.0, np.array(o.matrix_world.to_3x3().normalized()).T)))
+    return out
 
 
-def decal_pt(fr, a, b):
-    return fr[0] + fr[1] * a + fr[2] * b
+def collisions(sc, frames, base, furn, rules):
+    chars = rigs(sc)
+    props = [o for o in sc.objects if o.name.startswith("Prop_")]
+    issues = []
+    for fr in frames:
+        sc.frame_set(fr)
+        dg = bpy.context.evaluated_depsgraph_get()
+        bodies = {a: _parts(a) for a in chars}
+        boxes, msgs = {}, []
+        for arm, parts in bodies.items():
+            pts = {p: _world_verts(ob, dg) for p, ob in parts.items()}
+            for a, b in SELF_PAIRS:
+                if a in pts and b in pts:
+                    if self_depth(arm, a, pts[a], b, pts[b]) > base[arm].get((a, b), 0.0) + SELF_TOL:
+                        msgs.append(f"{arm.name}: {a} in {b}")
+            legs = [pts[p] for p in ("Right Leg", "Left Leg") if p in pts]
+            if legs:
+                low = min(float(l[:, 2].min()) for l in legs)
+                if low < FLOOR_SUNK:
+                    msgs.append(f"{arm.name}: under the floor ({low:+.2f})")
+                elif low > FLOOR_FLOAT:
+                    msgs.append(f"{arm.name}: floating ({low:+.2f})")
+            for p in pts:
+                boxes[(arm, p)] = obb(pts[p], RIG_SHRINK, part_axes(arm, p))
+            here = arm.matrix_world.translation
+            for fname, fb in furn:
+                if np.linalg.norm(fb[0][:2] - np.array(here[:2])) > 8.0 + float(np.max(fb[2])):
+                    continue
+                for p in pts:
+                    if penetration(boxes[(arm, p)], fb) > 0:
+                        msgs.append(f"{arm.name}: {p} in furniture {fname}")
+        for i, a1 in enumerate(chars):
+            for a2 in chars[i + 1:]:
+                if (a1.matrix_world.translation - a2.matrix_world.translation).length > 4.5:
+                    continue
+                for p1 in bodies[a1]:
+                    for p2 in bodies[a2]:
+                        if penetration(boxes[(a1, p1)], boxes[(a2, p2)]) > 0:
+                            msgs.append(f"{a1.name}: {p1} in {a2.name}: {p2}")
+        for pr in props:
+            if pr.hide_render:
+                continue
+            pb = obb(_world_verts(pr, dg), RIG_SHRINK)
+            for arm in chars:
+                if "Head" in bodies[arm] and penetration(pb, boxes[(arm, "Head")]) > 0:
+                    msgs.append(f"{pr.name} in {arm.name}: Head")
+        issues += [f"f{fr} {m}" for m in msgs if not _allowed(m, fr, rules)]
+    return issues
 
 
-def facing(name, cam_pos):
-    fr = face_decal(name)
-    centre = decal_pt(fr, 0.5, 0.5)
-    return fr[3].dot((cam_pos - centre).normalized())
-
-
-def world_bvh(exclude_prefix):
+def world_bvh(skip):
     dg = bpy.context.evaluated_depsgraph_get()
     verts, polys = [], []
     for inst in dg.object_instances:
         o = inst.object
         if inst.is_instance and inst.parent and inst.parent.original.name.startswith("SV_Rain"):
-            continue                                  # weather particles are not solid geometry
-        if o.type != "MESH" or o.name.startswith(exclude_prefix) or o.hide_render:
             continue
-        if any(c.name in ("Col_IndoorExclude",) for c in o.original.users_collection):
+        if o.type != "MESH" or o.name.startswith(skip) or o.hide_render or "glass" in o.name.lower():
             continue
-        if "glass" in o.name.lower():
+        if any(c.name == "Col_IndoorExclude" for c in o.original.users_collection):
             continue
-        me = o.evaluated_get(dg).to_mesh() if hasattr(o, "to_mesh") else None
-        if me is None:
-            continue
-        mw = inst.matrix_world.copy()
-        base = len(verts)
+        ev = o.evaluated_get(dg); me = ev.to_mesh()
+        mw = inst.matrix_world.copy(); base = len(verts)
         verts += [mw @ v.co for v in me.vertices]
         polys += [[base + i for i in p.vertices] for p in me.polygons]
-        o.evaluated_get(dg).to_mesh_clear()
+        ev.to_mesh_clear()
     return BVHTree.FromPolygons(verts, polys) if polys else None
 
 
 def ndc(sc, cam, p):
     c = world_to_camera_view(sc, cam, p)
-    return c.x, 1.0 - c.y, c.z                  # u, v-from-top, depth
+    return c.x, 1.0 - c.y, c.z
 
 
-def head_points(arm):
-    pb = arm.pose.bones["head"]
-    m = arm.matrix_world @ pb.matrix
-    base = m.translation
-    up = (m.to_3x3() @ Vector((0, 1, 0))).normalized()          # bone Y = up the head
-    fwd = (m.to_3x3() @ Vector((0, 0, -1))).normalized()        # rig faces -Y in rest: bone -Z after Y-up
-    fwd = (arm.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
-    right = up.cross(fwd).normalized()
-    top = base + up * 1.2 * S
-    eye = base + up * 0.75 * S + fwd * 0.62 * S
-    mouth = base + up * 0.35 * S + fwd * 0.62 * S
-    return {"top": top, "eye": eye, "mouth": mouth, "eyeL": eye + right * 0.2 * S, "eyeR": eye - right * 0.2 * S,
-            "cheekL": mouth + right * 0.32 * S, "cheekR": mouth - right * 0.32 * S, "chin": base + fwd * 0.6 * S}
+def cam_moves(cam, f0, f1):
+    ad = cam.animation_data
+    if not (ad and ad.action):
+        return False
+    vals = [tuple(round(fc.evaluate(f), 4) for fc in fcurves_of(ad.action) if fc.data_path in ("location", "rotation_euler"))
+            for f in (f0 + 1, (f0 + f1) // 2, f1 - 1)]
+    return len(set(vals)) > 1
 
 
 def check(compiled, qa_dir):
     sc = bpy.context.scene
+    rules = json.loads(sc.get(ALLOW_KEY, "[]"))
     issues, rois, rows = [], {}, []
-    indoor = [o for o in bpy.data.collections.get("Col_IndoorExclude").objects] if "Col_IndoorExclude" in bpy.data.collections else []
+    indoor = list(bpy.data.collections["Col_IndoorExclude"].objects) if "Col_IndoorExclude" in bpy.data.collections else []
     bounds = compiled["ndc_bounds"]
+    chars = rigs(sc)
+    base = {a: rest_baseline(a) for a in chars}
+    furn = furniture(sc)
+    samples = []
     for s in compiled["shots"]:
-        mid = (s["start"] + s["end"]) // 2
+        f0, f1 = s["start"], s["end"]
+        mid = (f0 + f1) // 2
+        samples += sorted({f0 + 1, f0 + (f1 - f0) // 4, mid, f0 + 3 * (f1 - f0) // 4, f1 - 1})
         sc.frame_set(mid)
         cam = bpy.data.objects[f"Cam{s['index']:02d}"]
         lead = s["speaker"] or s.get("target") or next(iter(compiled["cast"]))
-        arm = bpy.data.objects[f"{lead}_Rig"]
-        hp = head_points(arm)
+        arm = bpy.data.objects[f"{lead}_rig"]
+        hf = rig.head_frame(arm)
         row = {"shot": s["index"], "type": s["type"], "lead": lead}
-        u_top, v_top, _ = ndc(sc, cam, hp["top"])
-        u_eye, v_eye, z_eye = ndc(sc, cam, hp["eye"])
+        u_top, v_top, _ = ndc(sc, cam, hf["top"])
+        u_eye, v_eye, z_eye = ndc(sc, cam, hf["eye"])
         row.update(v_top=round(v_top, 3), v_eye=round(v_eye, 3), u_eye=round(u_eye, 3))
         if s["type"] in FRAMED:
             if not bounds["v_top"][0] <= v_top <= bounds["v_top"][1]:
@@ -111,54 +274,54 @@ def check(compiled, qa_dir):
                 issues.append(f"shot {s['index']}: face u={u_eye:.2f} outside {bounds['u']}")
         elif not (0 <= u_eye <= 1 and 0 <= v_eye <= 1 and z_eye > 0):
             issues.append(f"shot {s['index']}: lead not in frame (u={u_eye:.2f}, v={v_eye:.2f})")
+        if not cam_moves(cam, f0, f1):
+            issues.append(f"shot {s['index']}: camera is static (every shot needs intentional motion)")
         bvh = world_bvh(f"{lead}_")
         cpos = cam.matrix_world.translation
         if bvh:
             near = bvh.find_nearest(cpos)
-            if near[0] is not None and near[3] < 0.12:
-                issues.append(f"shot {s['index']}: camera {near[3]:.2f} m from a surface (inside/through geometry)")
+            if near[0] is not None and near[3] < 0.12 * K:
+                issues.append(f"shot {s['index']}: camera {near[3]:.2f} studs from a surface (inside/through geometry)")
             blocked = []
-            for k in ("eyeL", "eyeR", "mouth", "cheekL", "cheekR"):
-                d = hp[k] - cpos
-                hit = bvh.ray_cast(cpos, d.normalized(), d.length - 0.02)
-                if hit[0] is not None:
-                    blocked.append(k)
+            for u, v in LOS_PTS:                           # every shot type: no wide exemption
+                p = hf["face_pt"](u, v); d = p - cpos
+                if bvh.ray_cast(cpos, d.normalized(), d.length - 0.1)[0] is not None:
+                    blocked.append(f"{u:.2f},{v:.2f}")
             row["los_blocked"] = blocked
-            if s["type"] in FRAMED and blocked:
+            if blocked:
                 issues.append(f"shot {s['index']}: face blocked from camera at {blocked}")
-        if s["type"] in FRAMED:                        # head-forward check at start / mid / end of the shot
+        if s["type"] in FRAMED:
             worst = 1.0
-            for f in (s["start"] + 1, mid, s["end"] - 1):
+            for f in (f0 + 1, mid, f1 - 1):
                 sc.frame_set(f)
-                worst = min(worst, facing(lead, cam.matrix_world.translation))
+                worst = min(worst, rig.facing_dot(arm, cam.matrix_world.translation))
             sc.frame_set(mid)
             row["facing_min"] = round(worst, 3)
             if worst < FACING_MIN:
-                issues.append(f"shot {s['index']}: face turned from camera (dot {worst:.2f} < {FACING_MIN}, rear/profile)")
+                issues.append(f"shot {s['index']}: face turned from camera (dot {worst:.2f} < {FACING_MIN})")
+        loc = arm.matrix_world.translation
+        inside = []
         for room in indoor:
             mn = room.matrix_world @ Vector([min(v[i] for v in room.bound_box) for i in range(3)])
             mx = room.matrix_world @ Vector([max(v[i] for v in room.bound_box) for i in range(3)])
-            inside_xy = mn.x < cpos.x < mx.x and mn.y < cpos.y < mx.y
-            if inside_xy and (cpos.z < 0.2 or cpos.z > mx.z - 0.25) and mn.z - 0.5 < cpos.z < mx.z + 0.5:
+            if mn.x < cpos.x < mx.x and mn.y < cpos.y < mx.y and mn.z - 2 < cpos.z < mx.z + 2 and \
+                    (cpos.z < 0.7 or cpos.z > mx.z - 0.9):
                 issues.append(f"shot {s['index']}: camera z={cpos.z:.2f} at floor/ceiling of {room.name}")
-        loc = arm.matrix_world.translation
-        row["indoor"] = any(
-            (r.matrix_world @ Vector([min(v[i] for v in r.bound_box) for i in range(3)])).x < loc.x <
-            (r.matrix_world @ Vector([max(v[i] for v in r.bound_box) for i in range(3)])).x and
-            (r.matrix_world @ Vector([min(v[i] for v in r.bound_box) for i in range(3)])).y < loc.y <
-            (r.matrix_world @ Vector([max(v[i] for v in r.bound_box) for i in range(3)])).y for r in indoor)
-        fr = face_decal(lead)                          # ROIs from the decal itself = where the face is actually drawn
+            inside.append(mn.x < loc.x < mx.x and mn.y < loc.y < mx.y)
+        row["indoor"] = any(inside)
 
-        def box(a0, b0, a1, b1):
-            pts = [ndc(sc, cam, decal_pt(fr, a, b))[:2] for a in (a0, a1) for b in (b0, b1)]
+        def box(u0, v0, u1, v1):
+            pts = [ndc(sc, cam, hf["face_pt"](u, v))[:2] for u in (u0, u1) for v in (v0, v1)]
             return [round(min(max(x, 0.0), 1.0), 4) for x in (min(p[0] for p in pts), min(p[1] for p in pts),
                                                                max(p[0] for p in pts), max(p[1] for p in pts))]
-        rois[str(s["index"])] = {"face": box(0, 0, 1, 1), "lead": lead, "indoor": row["indoor"],
-                                 "mouth": box(*MOUTH_UV), "speaking": bool(s.get("audio"))}
+        rois[str(s["index"])] = {k: box(*uv) for k, uv in FACE_UV.items()} | {
+            "lead": lead, "indoor": row["indoor"], "type": s["type"], "speaking": bool(s.get("audio")),
+            "start": f0, "end": f1}
         rows.append(row)
+    issues += collisions(sc, samples, base, furn, rules)
     os.makedirs(qa_dir, exist_ok=True)
     with open(os.path.join(qa_dir, "stage2.json"), "w") as f:
-        json.dump({"issues": issues, "shots": rows}, f, indent=1)
+        json.dump({"issues": issues, "shots": rows, "collision_frames": len(samples)}, f, indent=1)
     with open(os.path.join(qa_dir, "stage2_rois.json"), "w") as f:
         json.dump(rois, f, indent=1)
     return issues
@@ -168,7 +331,7 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]
     compiled = json.load(open(a[0], encoding="utf-8"))
     iss = check(compiled, a[1])
-    for i in iss:
+    for i in iss[:80]:
         print("STAGE2_FAIL", i)
     print("STAGE2_PASS" if not iss else f"STAGE2_REJECT {len(iss)}")
     sys.stdout.flush()

@@ -124,6 +124,15 @@ Target: stop at Gate-0.5 look-dev preview (qa/gate05_*), no full render until ow
   graphic_tee emblem + cross_arms qa_gate.allow removed; compositor FOG_GLOW 2.2/-0.35 + HueSat 1.18/1.02
   (bl52_compat.setup_compositor_nodes, lighting_helpers routes through it); edgewear: Bevel removed, AO multiply, rough +0.08 max.
   Note: world_helpers.py:509 still calls qa_gate.allow for extras (V7 API) - resolve with Step 5 qa_gate port.
-- [ ] Step 3 scene_builder rebuild (stud space, Starter rigs, lighting, cameras, anim)  <- NEXT
+- [~] Step 3 scene_builder rebuilt (stud space K=1/0.28 at load via matrix_basis; Starter Blocky leads, real outfits
+  (sRGB->linear), pre-aligned UGC hair via manifest head_center, faces_layered pack + blinks + J-cut visemes, NLA
+  idle/locomotion/acting/prop, walk XY + ground_pass, listen_nod, 5 extras, mood day_bright + 450 W ceiling grid +
+  rig fill/rim, no motion blur, exposure 0, every camera moves). anim_library: R15->Starter reflection (x,y,z)->(-x,-y,z),
+  arm wind-up on swing only, deep elbow lag 4. Hub: desk marks into aisles, lamp0 moved, door 1.5 m, bike wheels cylinders.
+  engine/clip_check.py = Stage 2 self-collision sweep per clip.
+  BLOCKER (owner decision): strict V7.4 SAT OBB flags 13/28 clips (any bent elbow: R6 one-piece arm OBB balloons into
+  the torso; V7.4 used qa_gate.allow for this, which the brief removed). Joint-cap exclusion was refused as gate-weakening.
+- [ ] Stage 2 rewritten (engine/qa_gate.py): Starter head_frame ROIs (face/mouth/eyeL/eyeR), LOS on all shots,
+  camera-motion required, SAT OBB 5 frames/shot incl. furniture + prop-vs-head.
 - [ ] Step 4 audio (kokoro worker, 5-bus mix, 96pt subs)
 - [ ] Step 5 QA loopholes + gate05_preview.py

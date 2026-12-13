@@ -238,7 +238,7 @@ def sky(strength=0.3, color=(0.5, 0.62, 0.85)):
 def hub_school_campus():
     sky(0.3, (0.5, 0.62, 0.85))
     room("classroom", -5, 0, 5, 8, "floor_tile", "wall_cream",
-         {"S": [(2.5, 1.6, 0.9, 2.4, "glass"), (5.0, 1.6, 0.9, 2.4, "glass"), (7.5, 1.2, 0.0, 2.2, "door")]})
+         {"S": [(2.5, 1.6, 0.9, 2.4, "glass"), (5.0, 1.6, 0.9, 2.4, "glass"), (7.5, 1.5, 0.0, 2.2, "door")]})   # 1.5 m: a walking R6 (1.12 m) clears it
     box("whiteboard", (3.5, 0.06, 1.2), (0, 7.85, 1.6), mat("board"), coll("Props"))
     box("teacher_desk", (1.8, 0.8, 0.78), (0, 6.3, 0.39), mat("desk"), coll("Props"))
     n = 0
@@ -254,7 +254,7 @@ def hub_school_campus():
     for i, (x, y) in enumerate(((-9, -6), (9, -7), (-6, -11))):
         tree(i, x, y)
     bench(0, -3.5, -5.0); bench(1, 5.5, -5.0)
-    lamp(0, -2, -8); lamp(1, 7, -9)
+    lamp(0, 1.2, -11.5); lamp(1, 7, -9)                  # lamp0 clear of the yard_puddle sightline
     # building mass around the classroom: side wings, upper floor, roof trim, grass strips, door frame accents
     pc = coll("Props")
     box("wing_L", (8, 11.2, 6.8), (-9.2, 5.6, 3.4), mat("wall_brick"), pc)
@@ -299,12 +299,12 @@ def hub_school_campus():
     for j, x in enumerate((-5.25, 5.25)):
         box(f"drainpipe{j}", (0.12, 0.12, 6.6), (x, -0.12, 3.3), mat("metal"), coll("Props"))
     trim = flat("door_trim", (0.25, 0.32, 0.4))                         # entrance door frame + sign (behind awning shots)
-    for j, dx in enumerate((-0.68, 0.68)):
+    for j, dx in enumerate((-0.82, 0.82)):
         box(f"door_jamb{j}", (0.14, 0.26, 2.3), (2.5 + dx, -0.03, 1.15), trim, coll("Props"))
-    box("door_head", (1.5, 0.26, 0.14), (2.5, -0.03, 2.27), trim, coll("Props"))
-    box("door_leaf", (0.06, 1.1, 2.15), (2.5 + 0.58, 0.62, 1.08), flat("door_leaf", (0.62, 0.42, 0.24)), coll("Props"),
+    box("door_head", (1.78, 0.26, 0.14), (2.5, -0.03, 2.27), trim, coll("Props"))
+    box("door_leaf", (0.06, 1.1, 2.15), (2.5 + 0.88, 0.62, 1.08), flat("door_leaf", (0.62, 0.42, 0.24)), coll("Props"),
         math.radians(-15))
-    box("door_leaf_win", (0.07, 0.4, 0.6), (2.5 + 0.58, 0.62, 1.55), flat("house_glass", (0.12, 0.16, 0.22)), coll("Props"),
+    box("door_leaf_win", (0.07, 0.4, 0.6), (2.5 + 0.88, 0.62, 1.55), flat("house_glass", (0.12, 0.16, 0.22)), coll("Props"),
         math.radians(-15))
     box("door_mat", (1.2, 0.7, 0.02), (2.5, -0.5, 0.01), flat("door_mat", (0.3, 0.2, 0.18)), coll("Props"))
     poster("door_sign", 1.3, -0.1, 1.55, 0.45, 0.6, "S", 3)
@@ -338,7 +338,7 @@ def hub_school_campus():
                     window_frame(f"s{side}_{i}_{r}_{dy:+.0f}", xf, y + dy, z, 1.1, 1.1, nrm)
                     _on_wall(f"s{side}_{i}_g{r}{dy:+.0f}", (1.1, 0.03, 1.1), xf, y + dy, z, nrm, coll("Props"),
                              flat("house_glass", (0.12, 0.16, 0.22)))
-    mark("class_front", 0, 5.4, 180); mark("class_desk_a", -3, 2.5, 0); mark("class_desk_b", 3, 2.5, 0)
+    mark("class_front", 0, 5.4, 180); mark("class_desk_a", -1.5, 2.6, 0); mark("class_desk_b", 1.5, 2.6, 0)   # aisles: clear of chairs (y 2.3-2.8 at x +-3)
     mark("class_door_in", 2.5, 0.8, 0); mark("hall_lockers", -1, 9.6, 0)
     mark("yard_awning", 2.5, -1.0, 0); mark("yard_center", 0, -5.5, 0); mark("yard_puddle", -2, -7.5, 0)
     mark("yard_bench", -3.5, -5.8, 0)                     # in front of the bench: bench reads behind the actor
@@ -350,7 +350,12 @@ def hub_school_campus():
     box("bikerack_rail", (1.5, 0.05, 0.05), (-4.3, -9.9, 0.74), mat("metal"), pc)
     box("bike_frame", (1.1, 0.05, 0.08), (-4.45, -9.75, 0.55), mat("rail"), pc)
     for k, dx in enumerate((-0.45, 0.45)):
-        box(f"bike_wheel{k}", (0.6, 0.04, 0.6), (-4.45 + dx, -9.75, 0.32), flat("tyre", (0.06, 0.06, 0.07)), pc)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.3, depth=0.04, location=(-4.45 + dx, -9.75, 0.32),
+                                            rotation=(math.pi / 2, 0, 0))
+        w = bpy.context.object; w.name = f"bike_wheel{k}"; w.data.materials.append(flat("tyre", (0.06, 0.06, 0.07)))
+        for c0 in list(w.users_collection):
+            c0.objects.unlink(w)
+        pc.objects.link(w)
     for k, dx in enumerate((-0.85, 0.85)):                   # school notice board on posts, head height, SW of the puddle
         box(f"notice_post{k}", (0.08, 0.08, 2.5), (-4.6 + dx, -9.3, 1.25), mat("metal"), pc)
     box("notice_roof", (2.0, 0.35, 0.08), (-4.6, -9.3, 2.52), mat("wall_teal"), pc)

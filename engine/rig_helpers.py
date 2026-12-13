@@ -158,6 +158,35 @@ def head_world(arm):
     return sum((h.matrix_world @ Vector(c) for c in h.bound_box), Vector()) / 8
 
 
+def store_head_rest(arm):
+    """Cache the rest-pose head box (rig space) on the rig; head_frame() needs it. Call right after spawn_rig."""
+    lo, hi = _head_bounds(arm)
+    arm["head_lo"], arm["head_hi"] = list(lo), list(hi)
+
+
+def head_frame(arm):
+    """Posed head: centre, fwd (face normal), up, right, size (studs) + face_pt(u, v_top) on the front face, where
+    (u, v_top) are face-canvas fractions (faces_layered: eyes v 0.37, mouth v 0.71)."""
+    pb = arm.pose.bones["Head"]
+    T = arm.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()      # rest rig space -> posed world
+    lo, hi = Vector(arm["head_lo"]), Vector(arm["head_hi"])
+    R = T.to_3x3().normalized()
+    c, size = T @ ((lo + hi) / 2), hi - lo
+    fwd, up = (R @ Vector((0, 1, 0))).normalized(), (R @ Vector((0, 0, 1))).normalized()
+    right = fwd.cross(up).normalized()
+
+    def face_pt(u, v):
+        return c + right * (u - 0.5) * size.x + up * (0.5 - v) * size.z + fwd * size.y / 2
+    return {"centre": c, "fwd": fwd, "up": up, "right": right, "size": size, "face_pt": face_pt,
+            "top": c + up * size.z / 2, "eye": face_pt(0.5, 0.37), "mouth": face_pt(0.5, 0.71)}
+
+
+def facing_dot(arm, cam_pos):
+    """cos(angle) between the face normal and the direction to the camera (1 = straight on)."""
+    h = head_frame(arm)
+    return h["fwd"].dot((cam_pos - h["eye"]).normalized())
+
+
 def forward(arm):
     """World facing vector (rigs face local +Y)."""
     return (arm.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
@@ -262,7 +291,7 @@ def set_face_emission(arm, face_name, strength=5.0, color=(1.0, 0.12, 0.08), sta
 
 
 # ---------------------------------------------------------------- 3-layer faces + lip-sync
-FACES_LAYERED = os.path.join(os.path.dirname(FACES_DIR), "faces_layered")
+FACES_LAYERED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "faces_layered")
 
 
 def _face_pack(pack_dir=None):
@@ -434,6 +463,11 @@ def _template_uv(ob, region):
             uvl.data[li].uv = ((x + u * w) / TW, 1 - (y + v * h) / TH)
 
 
+def srgb_to_linear(c):
+    """sRGB 0-1 triple (what a designer picks / story.json stores) -> linear for shader sockets."""
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c[:3])
+
+
 TOY_ROUGHNESS, TOY_COAT = 0.34, 0.20      # V7.4: semi-gloss vinyl toy sheen (catches rim light; never chalky matte)
 
 
@@ -450,13 +484,13 @@ def _outfit_material(name, png, color):
     bsdf = nt.nodes["Principled BSDF"]
     toy_plastic(bsdf)
     if not png:
-        bsdf.inputs["Base Color"].default_value = (*color[:3], 1)
+        bsdf.inputs["Base Color"].default_value = (*srgb_to_linear(color), 1)
         return m
     uvn = nt.nodes.new("ShaderNodeUVMap"); uvn.uv_map = "RobloxTemplate"
     img = nt.nodes.new("ShaderNodeTexImage"); img.interpolation = "Closest"
     img.image = bpy.data.images.load(png, check_existing=True)
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
-    mix.inputs[6].default_value = (*color[:3], 1)   # skin shows through transparent template areas
+    mix.inputs[6].default_value = (*srgb_to_linear(color), 1)   # skin shows through transparent template areas
     nt.links.new(uvn.outputs[0], img.inputs[0])
     nt.links.new(img.outputs["Alpha"], mix.inputs[0])
     nt.links.new(img.outputs["Color"], mix.inputs[7])
@@ -482,7 +516,7 @@ def apply_outfit(arm, shirt=None, pants=None, skin=(0.96, 0.80, 0.69), shirt_col
     # head: replace the body-atlas input under the face with flat skin
     nt = _face_material(arm).node_tree
     mix = next(l.to_node for l in nt.links if l.from_node.name == "Face Texture" and l.from_socket.name == "Alpha")
-    rgb = nt.nodes.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*skin, 1)
+    rgb = nt.nodes.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*srgb_to_linear(skin), 1)
     nt.links.new(rgb.outputs[0], mix.inputs[6])
 
 
@@ -596,7 +630,7 @@ def _join_boxes(name, boxes):
     return me
 
 
-HAIR_DIR = os.environ.get("AIVID_HAIR_DIR") or os.path.join(os.path.dirname(FACES_DIR), "hair")
+HAIR_DIR = os.environ.get("AIVID_HAIR_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "hair")
 HAIR_CATALOG = "hair_catalog.json"
 BOX_STYLES = ("messy_spiky", "side_part", "bob", "beanie")
 
@@ -825,6 +859,15 @@ def _glb_library(path):
     return lib, mname
 
 
+def _hair_manifest(path):
+    import json
+    mf = os.path.join(os.path.dirname(path), "manifest.json")
+    if not os.path.isfile(mf):
+        return None
+    with open(mf, encoding="utf-8") as f:
+        return json.load(f).get(os.path.splitext(os.path.basename(path))[0])
+
+
 def attach_glb_hair(arm, path, attach=(0.0, 0.0, 0.0), attach_name="HairAttachment", offset=(0.0, 0.0, 0.0),
                     nudge=(0.0, 0.0, 0.0), inner_fill=True, color_tint=None):
     """Roblox accessory hair from a .glb in studs (e.g. via tools/fetch_assets.py), placed by attachment maths:
@@ -841,12 +884,19 @@ def attach_glb_hair(arm, path, attach=(0.0, 0.0, 0.0), attach_name="HairAttachme
         for i, slot in enumerate(ob.material_slots):
             slot.link = "OBJECT"
             slot.material = _tint_material(me.materials[i], color_tint)
-    rx, ry, rz = (HEAD_ATT[attach_name][i] - attach[i] + offset[i] + nudge[i] for i in range(3))
-    ry += FRINGE_LIFT
     hlo, hhi = _head_bounds(arm)
     k = (hhi - hlo).x / 1.2
-    rel = Vector((rx, -rz, ry)) * k                  # Roblox (x, y-up, -z forward) -> rig (x, +y forward, z-up)
-    ob.matrix_world = arm.matrix_world @ Matrix.Translation((hlo + hhi) / 2 + rel) @ Matrix.Diagonal((k, k, k, 1.0))
+    man = _hair_manifest(path)
+    if man:                                          # pre-aligned UGC (assets/hair): verts already around head_center
+        hx, hy, hz = man["head_center"]
+        src = Vector((hx, -hz, hy))                  # glTF (x, y-up, z) -> Blender (x, -z, y)
+        dst = (hlo + hhi) / 2 + Vector(nudge)
+        ob.matrix_world = arm.matrix_world @ Matrix.Translation(dst) @ Matrix.Diagonal((k, k, k, 1.0)) @ Matrix.Translation(-src)
+    else:
+        rx, ry, rz = (HEAD_ATT[attach_name][i] - attach[i] + offset[i] + nudge[i] for i in range(3))
+        ry += FRINGE_LIFT
+        rel = Vector((rx, -rz, ry)) * k              # Roblox (x, y-up, -z forward) -> rig (x, +y forward, z-up)
+        ob.matrix_world = arm.matrix_world @ Matrix.Translation((hlo + hhi) / 2 + rel) @ Matrix.Diagonal((k, k, k, 1.0))
     bpy.context.view_layer.update()
     mw = ob.matrix_world.copy()
     if arm.data.bones.get("Head"):
