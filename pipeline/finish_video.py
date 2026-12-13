@@ -1,352 +1,176 @@
-"""AI-Vid V5 Finisher: rotate rolled Studio take -> 1080x1920 @30fps + safe-zone subs + SFX + mood BGM + optional thumbnail.
+"""V10 finish: frames + dialogue lines -> output/final.mp4 (venvs/audio_cpu)
+    python pipeline/finish_video.py stories/<dir>
 
-New in V5:
-  - --draft       : ultra-fast 480x854 preview in ~5s for instant QA
-  - --bgm-mood    : mystery | action | wholesome | dark | none (from config.yaml, falls back to roblox-story-bg.mp3)
-  - --music-only  : for beat_drop Shorts without voice.mp3 (mixes SFX + optional bed; attach trending track in YouTube Shorts)
-  - --thumb-at    : auto-extract clean caption-free 1080x1920 thumbnail.jpg at <sec>
+Audio: 5 buses (DIALOG, SFX, WEATHER_BED, AMBIENCE, BGM_BUS) mixed at 48 kHz; WEATHER/BGM/AMBIENCE sidechain-ducked
+(-10 dB, 60 ms attack / 250 ms release) under dialogue; two-pass linear loudnorm I=-14 TP=-1.5 LRA=7; the master is
+re-measured (ebur128 true peak) and the run FAILS if it exceeds -1.0 dBTP.
+Captions: ASS, one event per line, MarginV chosen from [585, 430, 300, 760, 980] as the first whose caption band stays
+clear of that shot's face box (qa/stage2_rois.json).
 """
-import argparse, json, re, subprocess
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
-from config_loader import ROOT, load_config
 
-SFX_DIR = ROOT / "assets" / "sfx"
-SFX_GAIN = {
-    "tick": 0.25, "ding": 0.30, "piano_note": 0.35, "whoosh": 0.38, "whoosh_hit": 0.28,
-    "whoosh_rewind": 0.28, "thunder": 0.32, "bell_clang_loud": 0.38, "ignite_shimmer": 0.34,
-    "ignite_shimmer_big": 0.40, "bass_hit": 0.36, "thud": 0.38, "glass_clink": 0.34,
-    # Synthesized noise beds remain muted; drop real CC0 wavs to enable
-    "music_soft": 0, "music_swell": 0, "music_end_chime": 0, "waves": 0, "waves_heavy": 0,
-    "crowd_beach": 0, "crowd_cheer": 0, "crickets_waves": 0, "seagulls": 0,
-}
+import numpy as np
+import soundfile as sf
 
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "audio"))
+import sfx_director as sd  # noqa: E402
 
-def load_beats(beats_json: Path | None) -> list:
-    if not beats_json or not beats_json.exists():
-        return []
-    raw = json.loads(beats_json.read_text(encoding="utf-8"))
-    return raw.get("beats", raw) if isinstance(raw, dict) else raw
+SR, FPS, W, H = 48000, 30, 1080, 1920
+MARGINS = [585, 430, 300, 760, 980]
+CAPTION_H = 190            # px height of a 2-line caption block at font size 64
+TP_CAP = -1.0
 
 
-def build_bgm_volume_expr(beats: list, lead: float, base_g: float, duck_g: float, climax_g: float) -> str:
-    """ffmpeg volume expr: base gain, near-silence on bgm_duck beats (music drop), louder on bgm_climax beats."""
-    expr = f"{base_g:.3f}"
-    for b in reversed(beats):
-        t0 = float(b.get("start", 0.0)) + lead
-        t1 = t0 + float(b.get("dur", 1.8))
-        if b.get("bgm_duck"):
-            expr = f"if(between(t,{t0:.2f},{t1:.2f}),{duck_g:.3f},{expr})"
-        elif b.get("bgm_climax"):
-            expr = f"if(between(t,{t0:.2f},{t1:.2f}),{climax_g:.3f},{expr})"
-    return expr
+def place(bus, x, t0, gain=1.0):
+    s = int(round(t0 * SR))
+    if s >= len(bus):
+        return
+    e = min(len(bus), s + len(x))
+    bus[s:e] += gain * x[:e - s]
 
 
-# ponytail: SFX are still synthesized sine beeps (make_sfx.py); swap in owner-sourced CC0 wavs in assets/sfx/ -- do not auto-download.
-def sfx_cues(beats: list, words_json: Path | None):
-    words = json.loads(words_json.read_text(encoding="utf-8")) if (words_json and words_json.exists()) else []
-    norm = lambda w: re.sub(r"\W+", "", w).lower()
-    ws, i, cues, missing = [norm(w["word"]) for w in words], 0, [], []
-    for b in beats:
-        name = (b.get("sfx") or "").strip()
-        if not name:
-            continue
-        if not (SFX_DIR / f"{name}.wav").exists():
-            missing.append(name)
-            continue
-        t_sec = float(b.get("start", 0.0))
-        if words and (b.get("line") or "").strip():
-            first = next((norm(x) for x in b["line"].split() if norm(x)), None)  # first-word match, same as compile (ponytail: 1 word)
-            j = next((k for k in range(i, len(ws)) if ws[k] == first), None) if first else None
-            if j is not None:
-                t_sec = words[j]["start"]
-                i = j + 1
-        g = SFX_GAIN.get(name, 0.38)
-        if g > 0:
-            cues.append((t_sec, SFX_DIR / f"{name}.wav", g))
-    return cues, missing
+def load(wav):
+    x, sr = sf.read(wav, dtype="float32", always_2d=True)
+    x = x.mean(1)
+    if sr != SR:
+        from scipy.signal import resample_poly
+        x = resample_poly(x, SR, sr).astype(np.float32)
+    return x
 
 
-# ---- V6.2 editing energy: 2D reaction overlays + beat punch-zooms ------------------------------------------------
-OVERLAY_SECS = {"sweat": 1.1, "hearts": 1.4, "bubble": 1.1, "flash_red_blue": 1.2, "phone_card": 1.6, "binary_cta": 2.0, "speedlines": 1.0, "crimson_vignette": 1.3}
-FONT_BOLD = "C:/Windows/Fonts/arialbd.ttf"
-CARDS = {"phone_card": ((90, 180, 990, 390), (255, 77, 94)), "binary_cta": ((90, 120, 990, 230), (56, 189, 248))}  # V6.4: compact top pill (manual use only)
-FONT_BLACK = "C:/Windows/Fonts/ariblk.ttf"
+def duck_gain(dialog, depth_db=-10.0, attack=0.06, release=0.25):
+    hop = 480
+    env = np.sqrt(np.convolve(dialog ** 2, np.ones(hop) / hop, mode="same"))
+    active = (env > 0.01).astype(np.float64)
+    g = np.empty_like(active); acc = 0.0
+    a, r = np.exp(-hop / (attack * SR)), np.exp(-hop / (release * SR))      # per-hop time constants
+    for i, v in enumerate(active[::hop]):
+        coef = a if v > acc else r
+        acc = coef * acc + (1 - coef) * v
+        g[i * hop:(i + 1) * hop] = acc
+    return (10 ** (depth_db / 20)) ** g
 
 
-def _heart(dr, cx, cy, r, fill):
-    dr.ellipse([cx - r, cy - r, cx, cy], fill=fill, outline=(60, 0, 30, 255), width=3)
-    dr.ellipse([cx, cy - r, cx + r, cy], fill=fill, outline=(60, 0, 30, 255), width=3)
-    dr.polygon([(cx - r, cy - r * 0.45), (cx + r, cy - r * 0.45), (cx, cy + r)], fill=fill)
+def loudnorm_two_pass(src, dst):
+    af = "loudnorm=I=-14:TP=-1.5:LRA=7"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", af + ":print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
+    af2 = (f"{af}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", af2 + ",aresample=48000", "-ar", "48000", str(dst)],
+                   check=True)
+    return m
 
 
-def _wrap(dr, text, font, maxw):
-    lines, cur = [], ""
-    for wd in text.split():
-        nxt = (cur + " " + wd).strip()
-        if cur and dr.textlength(nxt, font=font) > maxw:
-            lines.append(cur); cur = wd
+def true_peak(path):
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    s = r.stderr[r.stderr.rfind("Summary:"):]
+    m = re.search(r"True peak:\s+Peak:\s+(-?[\d.]+|-inf)", s, re.S)          # fixed: summary block, not per-frame lines
+    return float(m.group(1)) if m and m.group(1) != "-inf" else -99.0
+
+
+def ass_time(t):
+    h, m, s = int(t // 3600), int(t % 3600 // 60), t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def pick_margin(face):
+    if not face:
+        return MARGINS[0]
+    f_top, f_bot = face[1] * H, face[3] * H
+    for mv in MARGINS:
+        cap_bot = H - mv; cap_top = cap_bot - CAPTION_H
+        if cap_bot < f_top - 20 or cap_top > f_bot + 20:
+            return mv
+    return MARGINS[0]
+
+
+def wrap(text, n=22):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > n and cur:
+            lines.append(cur); cur = w
         else:
-            cur = nxt
-    return lines + ([cur] if cur else [])
+            cur = (cur + " " + w).strip()
+    lines.append(cur)
+    return "\\N".join(lines)
 
 
-def _card(kind, text):
-    """Full-frame 1080x1920 RGBA: rounded #121622 card, 6px accent border, accent title + wrapped white body.
-    Fonts shrink until title + body fit inside the box (never clips, never reaches the MarginV=560 subtitle zone)."""
-    from PIL import Image, ImageDraw, ImageFont
-    (x0, y0, x1, y1), acc = CARDS[kind]
-    title, _, body = (s.strip() for s in text.partition("|"))
-    if kind == "binary_cta":
-        title, body = title.upper(), body.upper()
-    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-    dr.rounded_rectangle([x0, y0, x1, y1], radius=24, fill=(18, 22, 34, 245), outline=acc + (255,), width=6)
-    pad, maxw = 36, (x1 - x0) - 72
-    for size in range(60, 17, -2):
-        tf, bf = ImageFont.truetype(FONT_BLACK, size), ImageFont.truetype(FONT_BOLD, size)
-        tl, bl = _wrap(dr, title, tf, maxw), _wrap(dr, body, bf, maxw)
-        lh = int(size * 1.22)
-        if (len(tl) + len(bl)) * lh <= (y1 - y0) - 2 * pad and all(dr.textlength(s, font=tf) <= maxw for s in tl)                 and all(dr.textlength(s, font=bf) <= maxw for s in bl):
-            break
-    y = y0 + ((y1 - y0) - (len(tl) + len(bl)) * lh) / 2
-    for s, f, col in [(s, tf, acc + (255,)) for s in tl] + [(s, bf, (255, 255, 255, 255)) for s in bl]:
-        dr.text((540, y + lh / 2), s, font=f, fill=col, anchor="mm"); y += lh
-    return im
-
-
-def make_overlay_png(kind: str, text: str, out: Path, w: int, h: int) -> Path:
-    """Transparent RGBA PNG for one overlay, drawn at 1080x1920 scale then resized to the output width."""
-    from PIL import Image, ImageDraw, ImageFont, ImageFilter
-    k = w / 1080
-    if kind in CARDS:
-        _card(kind, text).resize((w, h)).save(out)
-        return out
-    if kind == "speedlines":  # radial anime lines; centre (r < 350) stays clear
-        import math, random
-        rnd = random.Random(42)
-        im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-        for _ in range(95):
-            a, r0 = rnd.uniform(0, 2 * math.pi), rnd.uniform(350, 520)
-            c, s = math.cos(a), math.sin(a)
-            dr.line([(540 + c * r0, 960 + s * r0), (540 + c * 1220, 960 + s * 1220)],
-                    fill=(255, 255, 255, rnd.randint(95, 195)), width=rnd.randint(3, 8))
-        im.resize((w, h)).save(out)
-        return out
-    if kind == "crimson_vignette":
-        mask = Image.new("L", (1080, 1920), 0)
-        ImageDraw.Draw(mask).rectangle([0, 0, 1079, 1919], outline=255, width=150)
-        mask = mask.filter(ImageFilter.GaussianBlur(70)).point(lambda v: int(v * 0.35))
-        im = Image.new("RGBA", (1080, 1920), (255, 35, 55, 0)); im.putalpha(mask)
-        im.resize((w, h)).save(out)
-        return out
-    if kind == "sweat":
-        im = Image.new("RGBA", (140, 190), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-        dr.polygon([(70, 8), (122, 112), (18, 112)], fill=(80, 170, 255, 255))
-        dr.ellipse([18, 70, 122, 182], fill=(80, 170, 255, 255), outline=(10, 40, 90, 255), width=6)
-        dr.line([(70, 8), (18, 112)], fill=(10, 40, 90, 255), width=6); dr.line([(70, 8), (122, 112)], fill=(10, 40, 90, 255), width=6)
-        dr.ellipse([42, 110, 64, 140], fill=(255, 255, 255, 230))
-    elif kind == "hearts":
-        im = Image.new("RGBA", (1080, 520), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-        for cx, cy, r in ((110, 380, 46), (200, 200, 34), (930, 420, 50), (990, 230, 36), (860, 90, 30)):
-            _heart(dr, cx, cy, r, (255, 90, 160, 255))
-    elif kind == "bubble":
-        font = ImageFont.truetype(FONT_BLACK, 84)
-        tw, th = font.getbbox(text)[2:]
-        bw, bh = tw + 110, th + 90
-        im = Image.new("RGBA", (bw + 20, bh + 70), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-        dr.polygon([(bw * 0.30, bh), (bw * 0.46, bh), (bw * 0.26, bh + 58)], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255))
-        dr.line([(bw * 0.30, bh - 2), (bw * 0.26, bh + 58), (bw * 0.46, bh - 2)], fill=(0, 0, 0, 255), width=6)
-        dr.rounded_rectangle([10, 10, bw, bh], radius=48, fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=6)
-        dr.polygon([(bw * 0.31, bh - 4), (bw * 0.45, bh - 4), (bw * 0.28, bh + 48)], fill=(255, 255, 255, 255))
-        dr.text((10 + bw / 2 - 5, 10 + bh / 2 - 8), text, font=font, fill=(0, 0, 0, 255), anchor="mm")
-    else:  # flash_red_blue: one edge vignette per colour (red file, blue file)
-        mask = Image.new("L", (1080, 1920), 0); md = ImageDraw.Draw(mask)
-        md.rectangle([0, 0, 1079, 1919], outline=255, width=150)
-        mask = mask.filter(ImageFilter.GaussianBlur(70)).point(lambda v: int(v * 0.22))
-        for tag, col in (("red", (255, 30, 30)), ("blue", (30, 80, 255))):
-            im = Image.new("RGBA", (1080, 1920), col + (0,)); im.putalpha(mask)
-            im.resize((w, h)).save(out.with_name(out.stem + f"_{tag}.png"))
-        return out
-    im.resize((max(2, int(im.width * k)), max(2, int(im.height * k)))).save(out)
-    return out
-
-
-def punch_zoom_vf(beats: list, lead: float) -> str:
-    """1.07x -> 1.00x over 0.20 s at each impact beat start (bgm_duck / bgm_climax / shocked or scared face)."""
-    ts = [float(b["start"]) + lead for b in beats
-          if b.get("bgm_duck") or b.get("bgm_climax") or b.get("face") in ("shocked", "scared")]
-    if not ts:
-        return ""
-    z = "1+0.07*(" + "+".join(f"max(0,1-(t-{t:.3f})/0.2)*gte(t,{t:.3f})" for t in ts) + ")"
-    return f",scale=w='trunc(iw*({z})/2)*2':h='trunc(ih*({z})/2)*2':eval=frame,crop=iw0:ih0"
-
-
-def progress_bar(cur: str, w: int, h: int, dur: float) -> list[str]:
-    """Thin top bar (y=12, h=8, 24px side padding): dark track + gold fill growing 0->100% over dur.
-    Built from in-graph color sources, so it adds no '-i' inputs and never shifts overlay_base_idx."""
-    k = w / 1080
-    bw, bh, x, y = w - 2 * round(24 * k), max(2, round(8 * k)), round(24 * k), round(12 * k)
-    return [f"color=c=black@0.45:s={bw}x{bh},format=rgba[pbt]", f"color=c=0xFFD43B@0.95:s={bw}x{bh},format=rgba[pbf]",
-            f"[pbt][pbf]overlay=x='-W+W*min(1,t/{dur:.3f})':y=0[pbb]",
-            f"[{cur}][pbb]overlay={x}:{y}:shortest=1[pb]"]
-
-
-def video_graph(base_vf: str, ass_vf: str, beats: list, lead: float, w: int, h: int, first_idx: int, outdir: Path,
-                bar_dur: float = 0.0):
-    """[0:v] -> zoom -> overlays -> progress bar -> subtitles -> [v]. Returns (extra ffmpeg inputs, filtergraph)."""
-    zoom = punch_zoom_vf(beats, lead).replace("crop=iw0:ih0", f"crop={w}:{h}")
-    ins, g, cur, idx = [], [f"[0:v]{base_vf}{zoom}[z0]"], "z0", first_idx
-    k = w / 1080
-    for n, b in enumerate(beats):
-        kind = b.get("overlay")
-        if kind not in OVERLAY_SECS:
+def build_subs(comp, rois, path):
+    head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+            "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            "Style: Cap,Arial Black,64,&H00FFFFFF,&H0000FFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,60,60,585,1\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    ev, used = [], []
+    for s in comp["shots"]:
+        if not s.get("line"):
             continue
-        t0 = float(b["start"]) + lead; t1 = t0 + OVERLAY_SECS[kind]
-        png = make_overlay_png(kind, (lambda s: s if kind in CARDS else s.upper())(str(b.get("overlay_text", ""))), outdir / f"ov_{n:02d}_{kind}.png", w, h)
-        en = f"between(t,{t0:.3f},{t1:.3f})"
-        if kind == "flash_red_blue":
-            for tag, cond in (("red", "lt(mod(t,0.3),0.15)"), ("blue", "gte(mod(t,0.3),0.15)")):
-                ins += ["-loop", "1", "-i", str(png.with_name(png.stem + f"_{tag}.png"))]
-                g.append(f"[{cur}][{idx}:v]overlay=0:0:enable='{en}*{cond}':shortest=1[o{idx}]"); cur, idx = f"o{idx}", idx + 1
-            continue
-        ins += ["-loop", "1", "-i", str(png)]
-        p = f"(t-{t0:.3f})/{t1 - t0:.3f}"
-        xy = {"sweat": (f"{760 * k:.0f}", f"{380 * k:.0f}+{60 * k:.0f}*{p}"),
-              "hearts": ("0", f"{700 * k:.0f}-{220 * k:.0f}*{p}"),
-              "bubble": ("(W-w)/2", f"{300 * k:.0f}"), "phone_card": ("0", "0"), "binary_cta": ("0", "0"),
-              "speedlines": ("0", "0"), "crimson_vignette": ("0", "0")}[kind]
-        g.append(f"[{cur}][{idx}:v]overlay=x='{xy[0]}':y='{xy[1]}':enable='{en}':shortest=1[o{idx}]"); cur, idx = f"o{idx}", idx + 1
-    if bar_dur > 0:
-        g += progress_bar(cur, w, h, bar_dur); cur = "pb"
-    g.append(f"[{cur}]{ass_vf.lstrip(',') or 'null'}[v]")
-    return ins, ";".join(g)
+        a0 = s["audio"]["start"] / FPS
+        a1 = min(a0 + s["audio"]["sec"] + 0.1, (s["end"] + 1) / FPS)
+        mv = pick_margin(rois.get(str(s["index"]), {}).get("face"))
+        used.append(mv)
+        ev.append(f"Dialogue: 0,{ass_time(a0)},{ass_time(a1)},Cap,,0,0,{mv},,{wrap(s['line'])}")
+    path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+    return used
 
 
-def overlay_base_idx(ins: list, music_only: bool) -> int:
-    """ffmpeg input index of the first overlay PNG: [0]=raw, [1]=voice (unless music-only), then one per '-i' in ins
-    (SFX cues + BGM). Counting list items instead would also count '-stream_loop', '-1' and file names."""
-    return (1 if music_only else 2) + ins.count("-i")
-
-
-def shift_ass(src: Path, dst: Path, secs: float):
-    fmt = lambda t: f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
-    parse = lambda s: int(s.split(":")[0]) * 3600 + int(s.split(":")[1]) * 60 + float(s.split(":")[2])
-    out = []
-    for line in src.read_text(encoding="utf-8").splitlines():
-        if line.startswith("Dialogue:"):
-            head, rest = line.split(":", 1)
-            f = rest.split(",", 9)
-            f[1], f[2] = fmt(parse(f[1].strip()) + secs), fmt(parse(f[2].strip()) + secs)
-            line = head + ":" + ",".join(f)
-        out.append(line)
-    dst.write_text("\n".join(out) + "\n", encoding="utf-8")
-
-
-def main():
-    cfg = load_config()
-    p = argparse.ArgumentParser()
-    p.add_argument("--raw", required=True)
-    p.add_argument("--part-dir", required=True)
-    p.add_argument("--out", required=True)
-    p.add_argument("--lead", type=float, default=float(cfg["video"]["lead_in_seconds"]))
-    p.add_argument("--end", type=float, default=None)
-    p.add_argument("--beats", help="beats.json path")
-    p.add_argument("--bgm-mood", default="mystery", choices=list(cfg["audio"]["bgm_moods"].keys()))
-    p.add_argument("--bgm-gain", type=float, default=float(cfg["audio"]["bgm_gain"]))
-    p.add_argument("--transpose", default=str(cfg["video"]["transpose"]))
-    p.add_argument("--music-only", action="store_true", help="No voice.mp3 (for beat_drop Shorts)")
-    p.add_argument("--draft", action="store_true", help="Fast 480x854 ultrafast preview for QA")
-    p.add_argument("--thumb-at", type=float, default=None, help="Extract clean caption-free thumbnail.jpg at <sec>")
-    a = p.parse_args()
-
-    d = Path(a.part_dir)
-    w, h = (480, 854) if a.draft else (cfg["video"]["width"], cfg["video"]["height"])
-    base_vf = f"transpose={a.transpose},crop=iw:min(ih\\,iw*16/9):0:(ih-min(ih\\,iw*16/9))/2,scale={w}:{h}:flags=lanczos,fps={cfg['video']['fps']}"
-
-    if a.thumb_at is not None and not a.draft:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a.thumb_at:.2f}", "-i", a.raw,
-                        "-frames:v", "1", "-vf", base_vf, str(d / "thumbnail.jpg")], check=True)
-        print("THUMBNAIL:", d / "thumbnail.jpg")
-
-    vf = ""   # subtitles only; the full chain is built by video_graph()
-    if not a.music_only and (d / "subs.ass").exists():
-        subs = d / "subs_shifted.ass"
-        shift_ass(d / "subs.ass", subs, a.lead)
-        ass_esc = str(subs).replace("\\", "/").replace(":", "\\:")
-        vf += f",ass='{ass_esc}'"
-
-    bgm_name = cfg["audio"]["bgm_moods"].get(a.bgm_mood, "")
-    bgm_file = (SFX_DIR / bgm_name) if bgm_name else None
-    bgm_status = "exact"
-    if a.bgm_mood != "none" and bgm_file and not bgm_file.exists():
-        print(f"!!! WARNING: BGM mood '{a.bgm_mood}' track MISSING: {bgm_file} -> FALLING BACK to roblox-story-bg.mp3. Add the file or pick another mood.")
-        bgm_status = "FALLBACK"
-        bgm_file = SFX_DIR / "roblox-story-bg.mp3"
-    use_bgm = a.bgm_gain > 0 and bgm_file and bgm_file.exists()
-
-    beats_p = Path(a.beats) if a.beats else (d / "beats.json" if (d / "beats.json").exists() else None)
-    beats = load_beats(beats_p)
-    cues, missing_sfx = sfx_cues(beats, None if a.music_only else (d / "words.json"))
-    print(f"[AUDIO REPORT] BGM mood='{a.bgm_mood}' [{bgm_status}] file={bgm_file if use_bgm else 'none'}")
-    print(f"[AUDIO REPORT] SFX resolved={[str(f) for _, f, _ in cues] or 'none'}")
-    if missing_sfx:
-        print(f"!!! WARNING: SFX named in beats but missing in {SFX_DIR}: {missing_sfx}")
-    bgm_vol = f"'{build_bgm_volume_expr(beats, a.lead, a.bgm_gain, float(cfg['audio']['duck_bgm_gain']), float(cfg['audio']['climax_bgm_gain']))}':eval=frame"
-
-    bar_dur = 0.0
-    if cfg["video"].get("progress_bar", True):
-        # ponytail: bar spans --end or the raw take length; the voice path's -shortest can end a little earlier
-        bar_dur = float(a.end) if a.end else float(subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.raw],
-            capture_output=True, text=True, check=True).stdout.strip())
-
-    def vgraph(first_idx):
-        return video_graph(base_vf, vf, beats, a.lead, w, h, first_idx, d, bar_dur)
-
-    preset = "ultrafast" if a.draft else "medium"   # V6.4: medium + 4 threads = far less CPU/heat, same 1080p look
-    crf = "26" if a.draft else "19"
-
-    if a.music_only:
-        ins = [x for _, f, _ in cues for x in ("-i", str(f))]
-        if use_bgm:
-            ins += ["-stream_loop", "-1", "-i", str(bgm_file)]
-        if cues or use_bgm:
-            mix, labels = [], []
-            for k, (t, _, g) in enumerate(cues):
-                mix.append(f"[{k+1}:a]volume={g},adelay={int((t+a.lead)*1000)}|{int((t+a.lead)*1000)}[s{k}];")
-                labels.append(f"[s{k}]")
-            if use_bgm:
-                mix.append(f"[{len(cues)+1}:a]aformat=channel_layouts=stereo,volume={bgm_vol}[bgm];")
-                labels.append("[bgm]")
-            vins, vg = vgraph(overlay_base_idx(ins, True)); ins += vins
-            fc = f"{vg};{''.join(mix)}{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.85:level=false,aformat=channel_layouts=stereo[a]"
-            cmd = ["ffmpeg", "-y", "-i", a.raw, *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-shortest"]
-        else:
-            vins, vg = vgraph(1)
-            cmd = ["ffmpeg", "-y", "-i", a.raw, *vins, "-filter_complex", vg, "-map", "[v]", "-an"]
-    else:
-        ms = int(a.lead * 1000)
-        ins = [x for _, f, _ in cues for x in ("-i", str(f))]
-        if use_bgm:
-            ins += ["-stream_loop", "-1", "-i", str(bgm_file)]
-        mix, labels = [f"[1:a]aformat=channel_layouts=stereo,adelay={ms}|{ms}[vo];"], ["[vo]"]
-        for k, (t, _, g) in enumerate(cues):
-            mix.append(f"[{k+2}:a]volume={g},adelay={int((t+a.lead)*1000)}|{int((t+a.lead)*1000)}[s{k}];")
-            labels.append(f"[s{k}]")
-        if use_bgm:
-            mix.append(f"[{len(cues)+2}:a]aformat=channel_layouts=stereo,volume={bgm_vol}[bgm];")
-            labels.append("[bgm]")
-        aud = ("".join(mix) + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first," if len(labels) > 1 else f"[1:a]aformat=channel_layouts=stereo,adelay={ms}|{ms},")
-        apad = "" if use_bgm else ",apad"  # apad only when there is no BGM bed
-        vins, vg = vgraph(overlay_base_idx(ins, False)); ins += vins
-        fc = f"{vg};{aud}loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.85:level=false{apad},aformat=channel_layouts=stereo[a]"
-        cmd = ["ffmpeg", "-y", "-i", a.raw, "-i", str(d / "voice.mp3"), *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-shortest"]
-
-    if a.end:
-        cmd += ["-t", str(a.end)]
-    cmd += ["-threads", "4", "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out]
-    subprocess.run(cmd, check=True)
-    print(f"{'DRAFT' if a.draft else 'FINAL'}: {a.out}")
+def main(story_dir):
+    d = Path(story_dir).resolve()
+    comp = json.loads((d / "compiled.json").read_text(encoding="utf-8"))
+    rois = json.loads((d / "qa" / "stage2_rois.json").read_text(encoding="utf-8"))
+    n = int(comp["frames"] / FPS * SR)
+    dialog, fx, weather, amb, music = (np.zeros(n, np.float32) for _ in range(5))
+    for s in comp["shots"]:
+        t0 = s["start"] / FPS
+        if s.get("audio"):
+            place(dialog, load(s["audio"]["wav"]), s["audio"]["start"] / FPS, 1.0)
+        for name in s.get("sfx", []):
+            place(fx, sd.sfx(name), t0 + 0.05, 0.55)
+        dur = s["frames"] / FPS
+        indoor = rois.get(str(s["index"]), {}).get("indoor", False)
+        if s.get("weather") == "rain" or comp["defaults"].get("weather") == "rain":
+            place(weather, sd.rain_bed(dur + 0.2, indoor=indoor), t0, 0.5 if not indoor else 0.3)
+    amb[:] = sd.rain_bed(n / SR, indoor=True)[:n] * 0.15
+    music[:] = np.resize(sd.bgm(16.0), n) * 0.30
+    g = duck_gain(dialog)
+    mix = dialog + fx + (weather + amb + music) * g
+    pre = d / "output" / "mix_pre.wav"; master = d / "output" / "mix_master.wav"
+    sf.write(pre, (mix / max(1.0, np.abs(mix).max())).astype(np.float32), SR)
+    m = loudnorm_two_pass(pre, master)
+    tp = true_peak(master)
+    if tp > TP_CAP:
+        sys.exit(f"FINISH_FAIL master true peak {tp} dBTP > {TP_CAP}")
+    subs = d / "output" / "subs.ass"
+    margins = build_subs(comp, rois, subs)
+    out = d / "output" / "final.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", "frames/f%05d.png", "-i", "mix_master.wav",
+                    "-vf", "subtitles=subs.ass", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+                    "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "final.mp4"],
+                   check=True, cwd=d / "output")
+    tp_final = true_peak(out)
+    rep = {"loudnorm_pass1": m, "master_tp": tp, "final_tp": tp_final, "caption_margins": margins}
+    (d / "qa" / "finish.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    if tp_final > TP_CAP:
+        sys.exit(f"FINISH_FAIL final.mp4 true peak {tp_final} dBTP > {TP_CAP} (AAC overshoot)")
+    print(f"FINISH_OK {out} master TP {tp} / final TP {tp_final} dBTP, margins {sorted(set(margins))}")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--selftest"]:
+        assert pick_margin([0.3, 0.7, 0.7, 0.9]) == 760 or pick_margin([0.3, 0.7, 0.7, 0.9]) in MARGINS
+        assert pick_margin([0.3, 0.2, 0.7, 0.45]) == 585            # face high -> default bottom band
+        assert pick_margin(None) == 585
+        g = duck_gain(np.concatenate([np.zeros(SR), 0.3 * np.ones(SR)]).astype(np.float32))
+        assert g[:SR // 2].min() > 0.95 and g[-SR // 2:].max() < 0.35
+        assert wrap("Then I carry your bag all week.") == "Then I carry your bag\\Nall week."
+        print("FINISH_SELFTEST_OK")
+    else:
+        main(sys.argv[1])

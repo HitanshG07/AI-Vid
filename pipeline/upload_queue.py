@@ -8,6 +8,8 @@ Safety invariants:
 """
 from __future__ import annotations
 import argparse, datetime as dt, json, re, sys, time
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent))
 from pathlib import Path
 import yaml
 from config_loader import ROOT, load_config
@@ -197,9 +199,12 @@ def upload_and_schedule(ep: dict, cfg: dict, db: PipelineDB, dry_run: bool = Fal
     """refresh_only: already scheduled/published -> update metadata/thumbnail/playlist, never touch the schedule."""
     yt_cfg = cfg["automation"]["youtube"]
     sdir = Path(ep["story_dir"])
-    spec = yaml.safe_load((sdir / "story.yaml").read_text(encoding="utf-8"))
+    from qa_receipt import verify as verify_receipt          # V10: fail closed - signed QA receipt + thumbnail required
+    verify_receipt(sdir)
+    spec = (json.loads((sdir / "story.json").read_text(encoding="utf-8")) if (sdir / "story.json").exists()
+            else yaml.safe_load((sdir / "story.yaml").read_text(encoding="utf-8")))
     ep_id = ep["episode_id"]
-    video_file = sdir / f"{ep_id}_FINAL.mp4"
+    video_file = sdir / "output" / "final.mp4" if (sdir / "output" / "final.mp4").exists() else sdir / f"{ep_id}_FINAL.mp4"
     thumb_file = find_thumbnail(sdir)
     if not video_file.exists():
         raise FileNotFoundError(f"Missing final MP4: {video_file}")
