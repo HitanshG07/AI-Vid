@@ -25,8 +25,7 @@ sc.render.use_motion_blur = True
 sc.render.motion_blur_shutter = 0.5
 sc.eevee.motion_blur_steps = 3
 sc.view_settings.view_transform = "AgX"
-looks = [i.identifier for i in bpy.types.ColorManagedViewSettings.bl_rna.properties["look"].enum_items]
-sc.view_settings.look = next((l for l in looks if "Punchy" in l), "None")
+sc.view_settings.look = "AgX - Punchy"      # look enum is dynamic per view transform; assign directly
 
 
 def mat(name, color, rough=0.6, emit=None, emit_strength=0.0):

@@ -19,9 +19,9 @@ def setup_scene(sc, samples=32):
     sc.eevee.taa_render_samples = samples
     sc.eevee.shadow_pool_size = "512"
     sc.eevee.use_volumetric_shadows = False
+    sc.eevee.use_raytracing = True               # screen-space GI/reflections: stops sky light washing interiors
     sc.view_settings.view_transform = "AgX"
-    looks = [i.identifier for i in type(sc.view_settings).bl_rna.properties["look"].enum_items]
-    sc.view_settings.look = next((l for l in looks if "Punchy" in l), "None")
+    sc.view_settings.look = "AgX - Punchy"      # look enum is dynamic per view transform; assign directly
     return sc
 
 
@@ -96,7 +96,7 @@ def add_movie_strip(sc, path, channel=1, frame=1):
 
 def _selftest():
     sc = setup_scene(bpy.context.scene)
-    assert sc.render.fps == 30 and sc.render.engine == "BLENDER_EEVEE"
+    assert sc.render.fps == 30 and sc.render.engine == "BLENDER_EEVEE" and sc.view_settings.look == "AgX - Punchy"
     bpy.ops.mesh.primitive_cube_add()
     ob = bpy.context.object
     act = bpy.data.actions.new("T")
