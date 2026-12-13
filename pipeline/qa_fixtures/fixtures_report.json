@@ -15,8 +15,8 @@
     "global_pct": 0.01871141975308642
    },
    "wall": {
-    "entropy": 5.480641650085817,
-    "canny_pct": 7.61130401234568,
+    "entropy": 5.412963269396618,
+    "canny_pct": 7.888347461211782,
     "empty_cells": 0,
     "bottom_sky_frac": 0.05806327160493827
    },
@@ -27,7 +27,7 @@
     "mean_Y": 152.21773009599096
    },
    "mad_median": 3.449428081512451,
-   "mouth_r": 0.760131802482271
+   "mouth_r": 0.9534383004538823
   }
  },
  "FAIL_INVISIBLE_FACE": {
@@ -49,8 +49,8 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 5.385374457329105,
-    "canny_pct": 7.352623456790123,
+    "entropy": 5.411422449459841,
+    "canny_pct": 7.885809518975348,
     "empty_cells": 0,
     "bottom_sky_frac": 0.05814043209876543
    },
@@ -67,10 +67,10 @@
  "FAIL_BLANK_WALL": {
   "verdict": "CAUGHT",
   "fails": [
-   "shot 1: blank wall (entropy 0.07, canny 0.00%, empty 12/12)",
+   "shot 1: blank wall (entropy 0.08, canny 0.00%, empty 12/12)",
    "shot 1: invisible face (blackhat 0, nonskin 0.0%, canny 0.0%)",
    "shot 1: close-up motion MAD 0.00 outside (0.35, 3.8)",
-   "shot 1: mouth/audio correlation r=-0.05 < 0.25 (frozen mouth?)"
+   "shot 1: mouth/audio correlation r=0.00 < 0.25 (frozen mouth?)"
   ],
   "loudness": {
    "I": -14.0,
@@ -85,7 +85,7 @@
     "global_pct": 0.0
    },
    "wall": {
-    "entropy": 0.06952964699480783,
+    "entropy": 0.07501336101333095,
     "canny_pct": 0.0,
     "empty_cells": 12,
     "bottom_sky_frac": 0.0
@@ -97,14 +97,13 @@
     "mean_Y": 182.0
    },
    "mad_median": 0.0,
-   "mouth_r": -0.04525028192652358
+   "mouth_r": 0.0
   }
  },
  "FAIL_FROZEN_MOUTH": {
   "verdict": "CAUGHT",
   "fails": [
-   "shot 1: invisible face (blackhat 163, nonskin 12.7%, canny 2.5%)",
-   "shot 1: mouth/audio correlation r=-0.05 < 0.25 (frozen mouth?)"
+   "shot 1: mouth/audio correlation r=0.00 < 0.25 (frozen mouth?)"
   ],
   "loudness": {
    "I": -14.0,
@@ -119,8 +118,8 @@
     "global_pct": 0.01871141975308642
    },
    "wall": {
-    "entropy": 5.4426642262901375,
-    "canny_pct": 7.56057098765432,
+    "entropy": 5.414060913461613,
+    "canny_pct": 7.887501480466305,
     "empty_cells": 0,
     "bottom_sky_frac": 0.05830761316872428
    },
@@ -131,7 +130,7 @@
     "mean_Y": 166.04479578392622
    },
    "mad_median": 3.206803321838379,
-   "mouth_r": -0.04866318228033886
+   "mouth_r": 0.0
   }
  },
  "FAIL_AUDIO_CLIPPING": {
@@ -153,8 +152,8 @@
     "global_pct": 0.01871141975308642
    },
    "wall": {
-    "entropy": 5.480641650085817,
-    "canny_pct": 7.61130401234568,
+    "entropy": 5.412963269396618,
+    "canny_pct": 7.888347461211782,
     "empty_cells": 0,
     "bottom_sky_frac": 0.05806327160493827
    },
@@ -165,7 +164,7 @@
     "mean_Y": 152.21773009599096
    },
    "mad_median": 3.449428081512451,
-   "mouth_r": 0.7590392593033067
+   "mouth_r": 0.9534236425724838
   }
  }
 }

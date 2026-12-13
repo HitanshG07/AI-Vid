@@ -426,6 +426,18 @@ def build(compiled_path, out_blend):
         other = next((actors[o][0] for o in actors if o != lead), None) if s.get("target") else None
         cam = solve_camera(s, actors[lead][0], other, scene_bvh([f"{lead}_", "Face_Decal"]))
         m = sc.timeline_markers.new(f"S{s['index']:02d}", frame=s["start"]); m.camera = cam
+        fill = bpy.data.objects.get("SV_FaceFill")
+        if fill is None:
+            ld = bpy.data.lights.new("SV_FaceFill", "AREA"); ld.size = 1.2; ld.color = (1.0, 0.93, 0.85)
+            fill = bpy.data.objects.new("SV_FaceFill", ld); sc.collection.objects.link(fill)
+        eye = head_frame(actors[lead][0])[0]
+        cpos = cam.matrix_world.translation
+        fill.location = cpos + (eye - cpos) * 0.35 + Vector((0, 0, 0.6))          # soft key from just above camera
+        fill.rotation_euler = (eye - fill.location).to_track_quat("-Z", "Y").to_euler()
+        fill.data.energy = 25 if s["type"] in ("close_up", "insert") else 45
+        for path in ("location", "rotation_euler"):
+            fill.keyframe_insert(path, frame=s["start"])
+        fill.data.keyframe_insert("energy", frame=s["start"])
         s["_cam"] = cam.name
     sc.camera = bpy.data.objects[C["shots"][0]["_cam"]]
     for s in C["shots"]:

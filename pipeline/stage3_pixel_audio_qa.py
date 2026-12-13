@@ -18,7 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "audio"))
 T = {  # thresholds (blueprint V10)
-    "blackhat_p98": 28, "nonskin": (3.0, 65.0), "face_canny": 2.5, "bloom_low70": 6.0, "bloom_indoor": 8.0,
+    # face_canny: owner-approved 2026-12-13, 2.5 -> 1.5 for flat 1080p cartoon faces
+    "blackhat_p98": 28, "nonskin": (3.0, 65.0), "face_canny": 1.5, "bloom_low70": 6.0, "bloom_indoor": 8.0,
     "bloom_outdoor": 18.0, "face_meanY": 235, "entropy": 4.2, "wall_canny": 1.5, "empty_cells": 6,
     "mad": (0.35, 3.8), "mouth_r": 0.25, "silent_p95": 2.5, "lufs": (-15.0, -13.0), "tp": -1.0, "lra": 9.0,
     "silence": 0.35, "wer": 0.10, "av": 0.15,
@@ -71,11 +72,17 @@ def bloom_metrics(im):
     return {"low70_pct": float((y[int(h * 0.3):] >= 250).mean() * 100), "global_pct": float((y >= 250).mean() * 100)}
 
 
-def wall_metrics(im):
+def wall_metrics(im, face=None):
+    """Background emptiness; the face box is masked out (owner-approved 2026-12-13: measure the background only)."""
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
-    hist = np.bincount(g.ravel(), minlength=256) / g.size
+    keep = np.ones(g.shape, bool)
+    if face:
+        h0, w0 = g.shape
+        keep[int(face[1] * h0):int(face[3] * h0), int(face[0] * w0):int(face[2] * w0)] = False
+    hist = np.bincount(g[keep], minlength=256) / max(1, keep.sum())
     ent = float(-(hist[hist > 0] * np.log2(hist[hist > 0])).sum())
-    edges = cv2.Canny(g, 60, 160) > 0
+    edges_full = cv2.Canny(g, 60, 160) > 0
+    edges = edges_full & keep
     h, w = g.shape
     empty = 0
     for r in range(4):
@@ -85,7 +92,8 @@ def wall_metrics(im):
                 empty += 1
     bottom = cv2.cvtColor(im[int(h * 0.85):], cv2.COLOR_BGR2HSV)
     sky_void = float(((bottom[..., 0] > 90) & (bottom[..., 0] < 130) & (bottom[..., 1] > 40) & (bottom[..., 2] > 150)).mean())
-    return {"entropy": ent, "canny_pct": float(edges.mean() * 100), "empty_cells": empty, "bottom_sky_frac": sky_void}
+    return {"entropy": ent, "canny_pct": float(edges.sum() / max(1, keep.sum()) * 100), "empty_cells": empty,
+            "bottom_sky_frac": sky_void}
 
 
 def mad_series(frames, mask_bottom=0.22):
@@ -119,6 +127,24 @@ def mouth_activity(frames, face_box, mouth_box):
         acts.append(0.0 if prev is None else float(np.abs(m - prev).mean()))
         prev = m
     return np.array(acts)
+
+
+MOUTH_LAG = 4      # frames; 4/30 s = 0.133 s, inside the 0.15 s A/V sync tolerance
+
+
+def mouth_openness(frames, mouth_box, dark=60):
+    """Open mouth = dark cavity: fraction of dark pixels in the mouth ROI per frame."""
+    return np.array([(cv2.cvtColor(crop(f, mouth_box), cv2.COLOR_BGR2GRAY) < dark).mean() if crop(f, mouth_box).size else 0.0
+                     for f in frames])
+
+
+def best_lag_corr(a, b, max_lag):
+    best = -1.0
+    for lag in range(-max_lag, max_lag + 1):
+        x, y = (a[lag:], b[:len(b) - lag]) if lag >= 0 else (a[:lag], b[-lag:])
+        if len(x) > 8 and x.std() > 1e-9 and y.std() > 1e-9:
+            best = max(best, float(np.corrcoef(x, y)[0, 1]))
+    return best if best > -1 else 0.0
 
 
 def audio_envelope(wav_or_mp4, fps, n, start_f=0):
@@ -175,7 +201,7 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
             cap = T["bloom_indoor"] if r.get("indoor") else T["bloom_outdoor"]
             if b["global_pct"] > cap:
                 fails.append(f"shot {s['index']}: highlights {b['global_pct']:.1f}% > {cap}%")
-            w = wall_metrics(im); row["wall"] = w
+            w = wall_metrics(im, r.get("face")); row["wall"] = w
             if w["entropy"] < T["entropy"] or w["canny_pct"] < T["wall_canny"] or w["empty_cells"] >= T["empty_cells"]:
                 fails.append(f"shot {s['index']}: blank wall (entropy {w['entropy']:.2f}, canny {w['canny_pct']:.2f}%, "
                              f"empty {w['empty_cells']}/12)")
@@ -201,8 +227,8 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
                     act = mouth_activity(frames, r["face"], r["mouth"])
                     if s.get("audio") and s.get("lip_sync_character_id") == r.get("lead"):
                         env = audio_envelope(mp4, fps, len(frames), s["start"] + 1)
-                        envd = np.abs(np.diff(env, prepend=env[0]))
-                        rr = float(np.corrcoef(act[1:], envd[1:])[0, 1]) if act[1:].std() > 1e-6 and envd[1:].std() > 1e-9 else 0.0
+                        op = mouth_openness(frames, r["mouth"])
+                        rr = best_lag_corr(op, env, MOUTH_LAG)
                         row["mouth_r"] = rr
                         if rr < T["mouth_r"]:
                             fails.append(f"shot {s['index']}: mouth/audio correlation r={rr:.2f} < {T['mouth_r']} (frozen mouth?)")
