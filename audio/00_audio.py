@@ -56,11 +56,28 @@ def run(story_dir):
     out = story_dir / "audio" / "lines"; out.mkdir(parents=True, exist_ok=True)
     from faster_whisper import WhisperModel
     wm = WhisperModel("small.en", device="cpu", compute_type="int8")
-    results, todo = {}, lines
+    results, todo = {}, []
+    old = story_dir / "audio" / "audio_manifest.json"
+    cache = {}
+    if old.exists():                                   # reuse lines that already passed with identical text/voice/style
+        for r in json.loads(old.read_text(encoding="utf-8"))["lines"]:
+            if r["wer"] <= WER_MAX and Path(r["wav"]).exists():
+                cache[(r["text"], r["voice"], r["instruct"])] = r
+    for l in lines:
+        hit = cache.get((l["text"], l["voice"], l["instruct"]))
+        if hit:
+            results[l["id"]] = {**hit, **l, "cached": True}
+            print(f"  {l['id']} {l['speaker']:<14} WER {hit['wer']:.3f} cached")
+        else:
+            todo.append(l)
     for attempt in range(1 + RETRIES):
         if not todo:
             break
         gen = tts(todo, out, f"a{attempt}")
+        for l in todo:                                 # unique wav per text so cached files are never overwritten
+            g = gen[l["id"]]; src = Path(g["wav"])
+            dst = src.with_name(f"{l['id']}_{abs(hash((l['text'], l['voice']))) % 10**8}.wav")
+            src.replace(dst); g["wav"] = str(dst)
         retry = []
         for l in todo:
             g = gen[l["id"]]
@@ -74,7 +91,8 @@ def run(story_dir):
     if todo:
         raise SystemExit(f"AUDIO FAIL: WER > {WER_MAX} after {RETRIES} retries: {[l['id'] for l in todo]}")
     for r in results.values():
-        r["lipsync"] = visemes_for(r["wav"], r["text"])
+        if not r.get("cached") or "lipsync" not in r:
+            r["lipsync"] = visemes_for(r["wav"], r["text"])
     man = {"fps": 30, "lines": [results[l["id"]] for l in lines]}
     (story_dir / "audio" / "audio_manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
     print(f"AUDIO_OK {len(lines)} lines, total {sum(r['sec'] for r in results.values()):.1f}s, "

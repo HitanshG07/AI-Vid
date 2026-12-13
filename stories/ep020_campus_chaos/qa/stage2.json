@@ -1,0 +1,283 @@
+{
+ "issues": [],
+ "shots": [
+  {
+   "shot": 1,
+   "type": "wide_establishing",
+   "lead": "Max",
+   "v_top": 0.415,
+   "v_eye": 0.435,
+   "u_eye": 0.495,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 2,
+   "type": "medium",
+   "lead": "Max",
+   "v_top": 0.26,
+   "v_eye": 0.339,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 3,
+   "type": "close_up",
+   "lead": "Juno",
+   "v_top": 0.211,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 4,
+   "type": "medium_ots",
+   "lead": "Max",
+   "v_top": 0.261,
+   "v_eye": 0.33,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 5,
+   "type": "close_up",
+   "lead": "Juno",
+   "v_top": 0.211,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 6,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.21,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 7,
+   "type": "medium",
+   "lead": "Juno",
+   "v_top": 0.26,
+   "v_eye": 0.336,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 8,
+   "type": "wide_environmental",
+   "lead": "Max",
+   "v_top": 0.368,
+   "v_eye": 0.4,
+   "u_eye": 0.515,
+   "los_blocked": [],
+   "indoor": true
+  },
+  {
+   "shot": 9,
+   "type": "medium",
+   "lead": "Max",
+   "v_top": 0.261,
+   "v_eye": 0.324,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 10,
+   "type": "medium",
+   "lead": "Max",
+   "v_top": 0.26,
+   "v_eye": 0.339,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 11,
+   "type": "wide_environmental",
+   "lead": "Max",
+   "v_top": 0.371,
+   "v_eye": 0.404,
+   "u_eye": 0.47,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 12,
+   "type": "medium",
+   "lead": "Max",
+   "v_top": 0.26,
+   "v_eye": 0.338,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 13,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.214,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 14,
+   "type": "insert",
+   "lead": "Max",
+   "v_top": 0.255,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [
+    "eyeL",
+    "cheekL"
+   ],
+   "indoor": false
+  },
+  {
+   "shot": 15,
+   "type": "wide_environmental",
+   "lead": "Max",
+   "v_top": 0.583,
+   "v_eye": 0.594,
+   "u_eye": 0.546,
+   "los_blocked": [
+    "eyeL",
+    "cheekL"
+   ],
+   "indoor": false
+  },
+  {
+   "shot": 16,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.22,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 17,
+   "type": "medium",
+   "lead": "Juno",
+   "v_top": 0.261,
+   "v_eye": 0.328,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 18,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.213,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 19,
+   "type": "medium_ots",
+   "lead": "Juno",
+   "v_top": 0.261,
+   "v_eye": 0.33,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 20,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.21,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 21,
+   "type": "medium",
+   "lead": "Max",
+   "v_top": 0.26,
+   "v_eye": 0.339,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 22,
+   "type": "wide_environmental",
+   "lead": "Max",
+   "v_top": 0.368,
+   "v_eye": 0.4,
+   "u_eye": 0.492,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 23,
+   "type": "medium",
+   "lead": "Juno",
+   "v_top": 0.26,
+   "v_eye": 0.339,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 24,
+   "type": "close_up",
+   "lead": "Max",
+   "v_top": 0.222,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 25,
+   "type": "close_up",
+   "lead": "Juno",
+   "v_top": 0.211,
+   "v_eye": 0.37,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 26,
+   "type": "medium_ots",
+   "lead": "Max",
+   "v_top": 0.261,
+   "v_eye": 0.33,
+   "u_eye": 0.5,
+   "los_blocked": [],
+   "indoor": false
+  },
+  {
+   "shot": 27,
+   "type": "wide_establishing",
+   "lead": "Juno",
+   "v_top": 0.382,
+   "v_eye": 0.411,
+   "u_eye": 0.496,
+   "los_blocked": [
+    "cheekL"
+   ],
+   "indoor": false
+  }
+ ]
+}

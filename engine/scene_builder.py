@@ -193,33 +193,137 @@ def mark_pos(name):
     return o.matrix_world.translation.copy(), o.rotation_euler.z
 
 
-def place_camera(shot, subj_loc, subj_face_z, other_loc=None):
+V_EYE_BY = {"close_up": 0.37, "insert": 0.37, "medium": 0.345, "medium_ots": 0.345}
+
+
+def head_frame(arm):
+    """Same head points as engine/qa_gate.head_points: eye, head-up, facing (armature -Y)."""
+    m = arm.matrix_world @ arm.pose.bones["head"].matrix
+    up = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+    fwd = (arm.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    eye = m.translation + up * 0.75 * S + fwd * 0.62 * S
+    top = m.translation + up * 1.2 * S
+    return eye, up, fwd, top
+
+
+def scene_bvh(skip_prefixes):
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    verts, polys = [], []
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or o.hide_render or any(o.name.startswith(p) for p in skip_prefixes):
+            continue
+        if "glass" in o.name.lower() or any(c.name == vfx.INDOOR for c in o.users_collection) or o.name.startswith("SV_Rain"):
+            continue
+        ev = o.evaluated_get(dg); me = ev.to_mesh()
+        base = len(verts); verts += [o.matrix_world @ v.co for v in me.vertices]
+        polys += [[base + i for i in p.vertices] for p in me.polygons]
+        ev.to_mesh_clear()
+    return BVHTree.FromPolygons(verts, polys) if polys else None
+
+
+def solve_camera(shot, arm, other_arm, bvh):
+    from mathutils import Matrix
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
     typ = shot["type"]
     lens = shot["camera"]["lens_mm"]
-    vfov = 2 * math.atan(18.0 / lens)                       # sensor fit: 36 mm on the long (vertical) side
+    vfov = 2 * math.atan(18.0 / lens)
     H = FRAME_H[typ]
-    d = (H / 2) / math.tan(vfov / 2)
-    yaw = math.radians(shot["camera"]["yaw_deg"])
-    fwd = Vector((math.sin(subj_face_z), -math.cos(subj_face_z), 0))   # direction the subject faces
-    if other_loc is not None and (other_loc - subj_loc).length > 0.3:
-        fwd = (other_loc - subj_loc); fwd.z = 0; fwd.normalize()
-        fwd = Vector((fwd.x, fwd.y, 0))
-    rot = Vector((fwd.x * math.cos(yaw) - fwd.y * math.sin(yaw), fwd.x * math.sin(yaw) + fwd.y * math.cos(yaw), 0))
-    eye = subj_loc + Vector((0, 0, EYE_Z))
-    if typ.startswith("wide"):
-        eye = subj_loc + Vector((0, 0, 0.9))
-    aim = eye - Vector((0, 0, (0.5 - V_EYE) * H)) if not typ.startswith("wide") else eye
-    cam_pos = aim + rot * d
-    cam_pos.z = eye.z + (0.05 if not typ.startswith("wide") else 0.7)
+    eye, up, fwd, top = head_frame(arm)
+    if other_arm is not None and typ in ("medium_ots", "medium", "close_up"):
+        o_eye = head_frame(other_arm)[0]
+        v = o_eye - eye; v.z = 0
+        if 0.3 < v.length < 8:
+            fwd = v.normalized()
+    upright = abs(up.z) > 0.7
+    aim_up = Vector((0, 0, 1)) if upright else up
+    wide = typ.startswith("wide")
+    aim = (arm.matrix_world.translation + Vector((0, 0, 0.9))) if wide else eye - aim_up * (0.5 - V_EYE_BY[typ]) * H
     cd = bpy.data.cameras.new(f"Cam{shot['index']:02d}"); cd.lens = lens; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36
     cd.clip_start = 0.05
-    if shot["camera"]["dof"]:
-        cd.dof.use_dof = True; cd.dof.focus_distance = (cam_pos - eye).length; cd.dof.aperture_fstop = 2.8
-    cam = bpy.data.objects.new(f"Cam{shot['index']:02d}", cd); bpy.context.scene.collection.objects.link(cam)
-    cam.location = cam_pos
-    direction = aim - cam_pos
-    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    cam = bpy.data.objects.new(f"Cam{shot['index']:02d}", cd); sc.collection.objects.link(cam)
+
+    def place(pos):
+        cam.matrix_world = Matrix.Translation(pos) @ (aim - pos).to_track_quat("-Z", "Y").to_matrix().to_4x4()
+        bpy.context.view_layer.update()
+        if not upright:                                   # roll so the head's up points up in frame
+            fwd_c = (aim - pos).normalized()
+            cam_up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
+            want = (aim_up - fwd_c * aim_up.dot(fwd_c)).normalized()
+            ang = cam_up.angle(want)
+            sign = 1 if fwd_c.dot(cam_up.cross(want)) < 0 else -1
+            cam.matrix_world = Matrix.Translation(pos) @ Matrix.Rotation(sign * ang, 4, fwd_c) @                 Matrix.Translation(-pos) @ cam.matrix_world
+            bpy.context.view_layer.update()
+        if not wide:                                      # NDC correction on the evaluated head
+            for _ in range(8):
+                v_eye = 1 - world_to_camera_view(sc, cam, eye).y
+                v_top = 1 - world_to_camera_view(sc, cam, top).y
+                # shift s (subtracted from v) must keep top in [0.18,0.26] and eye in [0.31,0.41]
+                lo = max(v_top - 0.26, v_eye - 0.41)
+                hi = min(v_top - 0.18, v_eye - 0.31)
+                want = v_eye - V_EYE_BY[typ]
+                err = min(max(want, lo), hi) if lo <= hi else (lo + hi) / 2
+                if abs(err) < 0.004:
+                    break
+                cu = (cam.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
+                cam.matrix_world = Matrix.Translation(-cu * err * H) @ cam.matrix_world
+                bpy.context.view_layer.update()
+        p = cam.matrix_world.translation
+        if os.environ.get("SV_CAMDEBUG") == str(shot["index"]):
+            print("CAMDBG", shot["index"], sc.frame_current, round(1 - world_to_camera_view(sc, cam, top).y, 3),
+                  round(1 - world_to_camera_view(sc, cam, eye).y, 3))
+        if bvh:
+            n = bvh.find_nearest(p)
+            if n[0] is not None and n[3] < 0.3:
+                return False
+            for tgt in (eye, eye - aim_up * 0.12):
+                dv = tgt - p
+                if bvh.ray_cast(p, dv.normalized(), dv.length - 0.05)[0] is not None:
+                    return False
+        return True
+
+    base_yaw = shot["camera"]["yaw_deg"]
+    axis = Vector((0, 0, 1)) if upright else up
+    for dyaw in (0, 8, -8, 16, -16, 24, -24, 32, -32):
+        for dscale in (1.0, 0.85, 0.72, 1.2):
+            d = (H / 2) / math.tan(vfov / 2) * dscale
+            dirv = (Matrix.Rotation(math.radians(base_yaw + dyaw), 3, axis) @ fwd).normalized()
+            pos = aim + dirv * d
+            if wide:
+                pos.z = max(pos.z, aim.z + 0.6)
+            elif upright:
+                pos.z = eye.z + 0.04
+            if place(pos):
+                if shot["camera"]["dof"]:
+                    cd.dof.use_dof = True; cd.dof.focus_distance = (cam.matrix_world.translation - eye).length
+                    cd.dof.aperture_fstop = 2.8
+                return cam
+    print(f"CAMERA_WARN shot {shot['index']}: no clear position; Stage 2 will judge")
     return cam
+
+
+def push_trimmed(arm, clip, c0, c1):
+    """Push `clip` at c0 on its NLA track; earlier strips still running are trimmed to end at c0 - 1.
+    Loop clips repeat to fill [c0, c1]."""
+    spec = al.CLIPS[clip]
+    track = spec.get("track", "acting")
+    if track == "idle":                              # the living idle is always on (pushed once over the whole timeline)
+        return None
+    tr = arm.animation_data.nla_tracks.get(track) if arm.animation_data else None
+    if tr:
+        for st in list(tr.strips):
+            if st.frame_end > c0 - 1 and st.frame_start < c0:
+                keep = max(1.0, (c0 - 1 - st.frame_start) / max(st.scale, 1e-6) / max(st.repeat, 1.0))
+                st.action_frame_end = st.action_frame_start + keep
+                st.repeat = 1.0
+            elif st.frame_start >= c0:
+                tr.strips.remove(st)
+    strip = al.push_clip(arm, clip, c0)
+    strip.extrapolation = "NOTHING"                  # never hold a pose past the clip
+    if "loop" in spec:
+        strip.repeat = max(1.0, (c1 - c0 + 1) / spec["loop"])
+    return strip
 
 
 def build(compiled_path, out_blend):
@@ -269,14 +373,12 @@ def build(compiled_path, out_blend):
                 if a0 + fr <= f1:
                     key_index(fm, "mouth_col", a0 + fr, VISEME_COL[vis])
             key_index(fm, "mouth_col", min(f1, a0 + s["audio"]["lipsync"]["frames"]), 0)
-        for clip in s["acting"]:
-            if clip in al.CLIPS:
-                who = actors[lead][0]
-                strip = al.push_clip(who, clip, f0)
-                spec = al.CLIPS[clip]
-                if "loop" in spec:
-                    strip.repeat = max(1.0, s["frames"] / spec["loop"])
-                strip.frame_end = max(strip.frame_start + 1, f1 + 1) if "loop" in spec else strip.frame_end
+        clips = [c for c in s["acting"] if c in al.CLIPS]
+        for k, clip in enumerate(clips):
+            who = actors[lead][0]
+            c0 = f0 + k * s["frames"] // max(1, len(clips))
+            c1 = f0 + (k + 1) * s["frames"] // max(1, len(clips)) - 1
+            push_trimmed(who, clip, c0, c1)
         if s.get("prop"):
             owner = actors[lead][0]
             key = (s["prop"], owner.name)
@@ -286,10 +388,7 @@ def build(compiled_path, out_blend):
             if p:
                 p.hide_render = False; p.keyframe_insert("hide_render", frame=f0)
                 p.hide_render = True; p.keyframe_insert("hide_render", frame=f1 + 1)
-        other = [pos[o][0] for o in actors if o != lead]
-        cam = place_camera(s, pos[lead][0], pos[lead][1], other[0] if other and s.get("target") else None)
-        m = sc.timeline_markers.new(f"S{s['index']:02d}", frame=f0); m.camera = cam
-        s["_cam"] = cam.name
+        s["_lead"] = lead
     for arm, fm in actors.values():
         for act in [arm.animation_data.action] if arm.animation_data and arm.animation_data.action else []:
             for fc in fcurves_of(act, arm):
@@ -302,9 +401,16 @@ def build(compiled_path, out_blend):
         for name, track in (("idle_living_base", "idle"),):
             strip = al.push_clip(arm, name, 0)
             strip.repeat = max(1.0, C["frames"] / al.CLIPS[name]["loop"])
+    for s in C["shots"]:                                  # cameras from the evaluated pose at each shot's middle
+        sc.frame_set((s["start"] + s["end"]) // 2)
+        lead = s["_lead"]
+        other = next((actors[o][0] for o in actors if o != lead), None) if s.get("target") else None
+        cam = solve_camera(s, actors[lead][0], other, scene_bvh([f"{lead}_", "Face_Decal"]))
+        m = sc.timeline_markers.new(f"S{s['index']:02d}", frame=s["start"]); m.camera = cam
+        s["_cam"] = cam.name
     sc.camera = bpy.data.objects[C["shots"][0]["_cam"]]
     for s in C["shots"]:
-        s.pop("_cam", None)
+        s.pop("_cam", None); s.pop("_lead", None)
     bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=True)
     print(f"SCENE_OK {out_blend} shots={len(C['shots'])} frames={C['frames']} actors={len(actors)}")
 

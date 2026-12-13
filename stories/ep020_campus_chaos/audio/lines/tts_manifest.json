@@ -1,187 +1,25 @@
 {
  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
- "load_s": 37.0,
+ "load_s": 36.2,
  "lines": [
   {
-   "id": "s02",
-   "text": "Rain is just lag. I can outrun it.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s02.wav",
-   "sec": 2.4,
-   "gen_s": 3.19
-  },
-  {
-   "id": "s03",
-   "text": "That's not how rain works.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s03.wav",
-   "sec": 1.84,
-   "gen_s": 1.08
-  },
-  {
-   "id": "s04",
-   "text": "Speed run. Door to the gate. Zero drops.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s04.wav",
-   "sec": 2.64,
-   "gen_s": 1.47
-  },
-  {
-   "id": "s05",
-   "text": "And if you get wet?",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s05.wav",
-   "sec": 1.36,
-   "gen_s": 0.85
-  },
-  {
-   "id": "s06",
-   "text": "Then I carry your bag all week.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s06.wav",
-   "sec": 1.92,
-   "gen_s": 1.22
-  },
-  {
-   "id": "s07",
-   "text": "Deal. I'm filming this.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s07.wav",
-   "sec": 2.16,
-   "gen_s": 1.46
-  },
-  {
-   "id": "s09",
-   "text": "Calculating drop gaps.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s09.wav",
-   "sec": 1.92,
-   "gen_s": 1.24
-  },
-  {
-   "id": "s10",
-   "text": "Three, two, one, go!",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s10.wav",
-   "sec": 2.56,
-   "gen_s": 1.53
-  },
-  {
-   "id": "s12",
-   "text": "Dodge, dodge, dodge, dodge!",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s12.wav",
-   "sec": 1.68,
-   "gen_s": 0.94
-  },
-  {
-   "id": "s13",
-   "text": "Why are there so many?",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s13.wav",
-   "sec": 1.6,
-   "gen_s": 0.9
-  },
-  {
-   "id": "s16",
-   "text": "Okay. That was one drop.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s16.wav",
-   "sec": 1.68,
-   "gen_s": 0.91
-  },
-  {
-   "id": "s17",
-   "text": "That was a whole puddle.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s17.wav",
-   "sec": 1.6,
-   "gen_s": 0.87
-  },
-  {
-   "id": "s18",
-   "text": "The puddle was lagging!",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18.wav",
-   "sec": 1.28,
-   "gen_s": 0.74
-  },
-  {
-   "id": "s19",
-   "text": "Want to try the gate part?",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s19.wav",
-   "sec": 1.6,
-   "gen_s": 1.12
-  },
-  {
    "id": "s20",
-   "text": "I'm soaked. I'm literally a sponge.",
+   "text": "I'm soaked.",
    "speaker": "ryan",
    "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s20.wav",
-   "sec": 3.04,
-   "gen_s": 1.67
+   "sec": 0.96,
+   "gen_s": 2.49
   },
   {
-   "id": "s22",
-   "text": "Come on. Umbrella's big enough.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s22.wav",
-   "sec": 2.4,
-   "gen_s": 1.27
-  },
-  {
-   "id": "s23",
-   "text": "You brought that the whole time?",
+   "id": "s21",
+   "text": "I'm literally a sponge.",
    "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Natural, casual, conversational pace.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s23.wav",
-   "sec": 1.68,
-   "gen_s": 0.96
-  },
-  {
-   "id": "s24",
-   "text": "Somebody had to.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s24.wav",
-   "sec": 1.6,
-   "gen_s": 0.88
-  },
-  {
-   "id": "s25",
-   "text": "Still carrying your bag, huh?",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s25.wav",
-   "sec": 1.6,
-   "gen_s": 1.03
-  },
-  {
-   "id": "s26",
-   "text": "All week, speedrunner.",
-   "speaker": "serena",
-   "instruct": "Teen girl, calm, dry and deadpan. Fast, bright, excited and playful.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s26.wav",
-   "sec": 1.52,
-   "gen_s": 0.99
+   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s21.wav",
+   "sec": 2.48,
+   "gen_s": 1.43
   }
  ],
- "peak_vram_mb": 4336
+ "peak_vram_mb": 4320
 }
