@@ -53,3 +53,7 @@ assets/voices/
 audio-sample/
 .f5_venv/
 packages/
+
+# V10 local-only
+tools/
+venvs/
