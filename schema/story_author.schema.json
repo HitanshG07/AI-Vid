@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StudVerse V10 lean author story",
+  "type": "object",
+  "required": ["episode_id", "title", "format", "series", "defaults", "cast", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "episode_id": {"type": "string", "pattern": "^ep[0-9]{3}_[a-z0-9_]+$"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 90},
+    "logline": {"type": "string"},
+    "format": {"enum": ["micro_punch", "sprint", "epic"]},
+    "series": {"enum": ["standalone", "stillpoint"]},
+    "teaser": {"type": "string", "maxLength": 40},
+    "defaults": {
+      "type": "object", "required": ["location", "lighting"], "additionalProperties": false,
+      "properties": {
+        "location": {"enum": ["hub_school_campus", "hub_town_square", "hub_cozy_interiors", "hub_park_alley", "hub_rooftop_bridge"]},
+        "lighting": {"type": "string"},
+        "weather": {"enum": ["none", "rain", "snow"]}
+      }
+    },
+    "cast": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {
+        "type": "object", "required": ["voice", "gender"], "additionalProperties": false,
+        "properties": {
+          "voice": {"enum": ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]},
+          "gender": {"enum": ["m", "f"]},
+          "style": {"type": "string"},
+          "shirt": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "pants": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "skin": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "hair": {"enum": ["none", "short", "spiky", "long", "cap"]}
+        }
+      }
+    },
+    "shots": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "required": ["shot"], "additionalProperties": false,
+        "not": {"anyOf": [{"required": ["time_range_sec"]}, {"required": ["lip_sync_character_id"]}]},
+        "properties": {
+          "shot": {"enum": ["close_up", "medium_ots", "medium", "wide_environmental", "wide_establishing", "insert"]},
+          "speaker": {"type": ["string", "null"]},
+          "target": {"type": ["string", "null"]},
+          "line": {"type": "string", "maxLength": 160},
+          "emotion": {"enum": ["neutral", "happy_excited", "angry_tense"]},
+          "acting": {"type": "array", "items": {"type": "string"}},
+          "prop": {"type": ["string", "null"]},
+          "sfx": {"type": "array", "items": {"type": "string"}},
+          "hold_sec": {"type": "number", "minimum": 0.3, "maximum": 2.8},
+          "location": {"type": "string"},
+          "mark": {"type": "string"},
+          "weather": {"enum": ["none", "rain", "snow"]},
+          "time_range_sec": {},
+          "lip_sync_character_id": {}
+        }
+      }
+    }
+  }
+}

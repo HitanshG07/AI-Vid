@@ -1,0 +1,52 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+ "load_s": 25.3,
+ "lines": [
+  {
+   "id": "s04",
+   "text": "Speedrun. Door to the gate. Zero drops.",
+   "speaker": "ryan",
+   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, bright, excited and playful.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s04.wav",
+   "sec": 2.4,
+   "gen_s": 2.38
+  },
+  {
+   "id": "s07",
+   "text": "Deal. I'm filming this.",
+   "speaker": "serena",
+   "instruct": "Teen girl, calm, dry and deadpan. Fast, bright, excited and playful.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s07.wav",
+   "sec": 1.84,
+   "gen_s": 1.03
+  },
+  {
+   "id": "s12",
+   "text": "Dodge, dodge, dodge, dodge!",
+   "speaker": "ryan",
+   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s12.wav",
+   "sec": 2.0,
+   "gen_s": 1.08
+  },
+  {
+   "id": "s16",
+   "text": "Okay. That was one drop.",
+   "speaker": "ryan",
+   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Natural, casual, conversational pace.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s16.wav",
+   "sec": 3.2,
+   "gen_s": 1.66
+  },
+  {
+   "id": "s18",
+   "text": "The puddle was lagging!",
+   "speaker": "ryan",
+   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18.wav",
+   "sec": 1.44,
+   "gen_s": 0.82
+  }
+ ],
+ "peak_vram_mb": 4341
+}

@@ -1,0 +1,43 @@
+{
+  "episode_id": "ep020_campus_chaos",
+  "title": "He Tried To Run Between The Raindrops",
+  "logline": "Max bets he can sprint across the rainy schoolyard without getting wet. Physics disagrees. Juno brings an umbrella anyway.",
+  "format": "sprint",
+  "series": "standalone",
+  "teaser": "SPEEDRUN: RAIN",
+  "defaults": {"location": "hub_school_campus", "lighting": "indoor_classroom_day", "weather": "rain"},
+  "cast": {
+    "Max": {"voice": "ryan", "gender": "m", "style": "Teen boy, cocky, very fast rapid-fire talker.",
+            "shirt": [0.9, 0.35, 0.1], "pants": [0.15, 0.15, 0.25], "skin": [0.96, 0.8, 0.62], "hair": "spiky"},
+    "Juno": {"voice": "serena", "gender": "f", "style": "Teen girl, calm, dry and deadpan.",
+             "shirt": [0.3, 0.7, 0.45], "pants": [0.2, 0.2, 0.3], "skin": [0.78, 0.58, 0.42], "hair": "long"}
+  },
+  "shots": [
+    {"shot": "wide_establishing", "speaker": null, "hold_sec": 1.0, "acting": ["idle_living_base"], "sfx": ["rain_indoor_muffled"], "location": "hub_school_campus", "mark": "class_desk_a"},
+    {"shot": "medium", "speaker": "Max", "target": "Juno", "line": "Rain is just lag. I can outrun it.", "emotion": "happy_excited", "acting": ["continuous_talk_gestures"], "mark": "class_desk_a"},
+    {"shot": "close_up", "speaker": "Juno", "target": "Max", "line": "That's not how rain works.", "emotion": "neutral", "acting": ["cross_arms"], "mark": "class_desk_b"},
+    {"shot": "medium_ots", "speaker": "Max", "target": "Juno", "line": "Speedrun. Door to the gate. Zero drops.", "emotion": "happy_excited", "acting": ["point_accuse"], "mark": "class_desk_a"},
+    {"shot": "close_up", "speaker": "Juno", "target": "Max", "line": "And if you get wet?", "emotion": "neutral", "acting": ["idle_living_base"], "mark": "class_desk_b"},
+    {"shot": "close_up", "speaker": "Max", "target": "Juno", "line": "Then I carry your bag all week.", "emotion": "happy_excited", "acting": ["slam_table"], "sfx": ["desk_slam_heavy"], "mark": "class_desk_a"},
+    {"shot": "medium", "speaker": "Juno", "target": "Max", "line": "Deal. I'm filming this.", "emotion": "happy_excited", "acting": ["hold_phone_scroll"], "prop": "phone", "mark": "class_desk_b"},
+    {"shot": "wide_environmental", "speaker": null, "hold_sec": 0.9, "acting": ["walk_confident"], "sfx": ["door_creak"], "mark": "class_door_in"},
+    {"shot": "medium", "speaker": "Max", "target": null, "line": "Calculating drop gaps.", "emotion": "angry_tense", "acting": ["peek_window"], "location": "hub_school_campus", "mark": "yard_awning", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": null, "line": "Three, two, one, go!", "emotion": "angry_tense", "acting": ["crouch_pickup"], "mark": "yard_awning", "weather": "rain"},
+    {"shot": "wide_environmental", "speaker": null, "hold_sec": 0.8, "acting": ["panic_run"], "sfx": ["whoosh_fast"], "mark": "yard_center", "weather": "rain"},
+    {"shot": "medium", "speaker": "Max", "target": null, "line": "Dodge, dodge, dodge, dodge!", "emotion": "angry_tense", "acting": ["panic_run"], "mark": "yard_center", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": null, "line": "Why are there so many?", "emotion": "angry_tense", "acting": ["shield_rain"], "mark": "yard_center", "weather": "rain"},
+    {"shot": "insert", "speaker": null, "hold_sec": 0.6, "acting": ["stumble_back"], "sfx": ["splash_slip"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "wide_environmental", "speaker": null, "hold_sec": 1.0, "acting": ["fall_flat"], "sfx": ["thud_cartoon", "splash_big"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": null, "line": "Okay. That was one drop.", "emotion": "neutral", "acting": ["idle_living_base"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "medium", "speaker": "Juno", "target": "Max", "line": "That was a whole puddle.", "emotion": "happy_excited", "acting": ["laugh_bend"], "mark": "yard_awning", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": "Juno", "line": "The puddle was lagging!", "emotion": "angry_tense", "acting": ["point_accuse"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "medium_ots", "speaker": "Juno", "target": "Max", "line": "Want to try the gate part?", "emotion": "neutral", "acting": ["cross_arms"], "mark": "yard_awning", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": "Juno", "line": "I'm soaked. I'm literally a sponge.", "emotion": "angry_tense", "acting": ["shiver_cold"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "wide_environmental", "speaker": null, "hold_sec": 1.0, "acting": ["walk_confident"], "sfx": ["umbrella_open"], "prop": "umbrella", "mark": "yard_bench", "weather": "rain"},
+    {"shot": "medium", "speaker": "Juno", "target": "Max", "line": "Come on. Umbrella's big enough.", "emotion": "neutral", "acting": ["idle_living_base"], "prop": "umbrella", "mark": "yard_bench", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Max", "target": "Juno", "line": "You brought that the whole time?", "emotion": "neutral", "acting": ["double_take"], "mark": "yard_puddle", "weather": "rain"},
+    {"shot": "close_up", "speaker": "Juno", "target": "Max", "line": "Somebody had to.", "emotion": "happy_excited", "acting": ["idle_living_base"], "prop": "umbrella", "mark": "yard_bench", "weather": "rain"},
+    {"shot": "medium_ots", "speaker": "Max", "target": "Juno", "line": "Still carrying your bag, huh?", "emotion": "happy_excited", "acting": ["continuous_talk_gestures"], "mark": "yard_bench", "weather": "rain"},
+    {"shot": "wide_establishing", "speaker": "Juno", "target": "Max", "line": "All week, speedrunner.", "emotion": "happy_excited", "acting": ["walk_confident"], "prop": "umbrella", "sfx": ["stinger_comedy"], "mark": "yard_center", "weather": "rain"}
+  ]
+}
