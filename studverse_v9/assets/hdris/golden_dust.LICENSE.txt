@@ -1,0 +1,3 @@
+belfast_sunset_puresky (2k) from https://polyhaven.com/a/belfast_sunset_puresky
+License: CC0 1.0
+Source: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/belfast_sunset_puresky_2k.hdr

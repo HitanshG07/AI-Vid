@@ -1,0 +1,706 @@
+[
+ {
+  "word": "My",
+  "start": 0.4,
+  "end": 0.613,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "sister",
+  "start": 0.625,
+  "end": 1.137,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "says",
+  "start": 1.15,
+  "end": 1.463,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "our",
+  "start": 1.475,
+  "end": 1.638,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "town",
+  "start": 1.65,
+  "end": 2.05,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "is",
+  "start": 2.062,
+  "end": 2.262,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "totally",
+  "start": 2.275,
+  "end": 2.775,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "normal",
+  "start": 2.787,
+  "end": 3.337,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 1
+ },
+ {
+  "word": "Niko",
+  "start": 3.767,
+  "end": 4.467,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "That's",
+  "start": 5.33,
+  "end": 5.68,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "the",
+  "start": 5.692,
+  "end": 5.805,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "third",
+  "start": 5.817,
+  "end": 6.105,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "pot",
+  "start": 6.117,
+  "end": 6.355,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "this",
+  "start": 6.367,
+  "end": 6.555,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "month",
+  "start": 6.567,
+  "end": 6.992,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "It's",
+  "start": 7.422,
+  "end": 7.685,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "Friday",
+  "start": 7.697,
+  "end": 8.172,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "stew",
+  "start": 8.185,
+  "end": 8.66,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "It's",
+  "start": 9.523,
+  "end": 9.76,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "supposed",
+  "start": 9.773,
+  "end": 10.248,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "to",
+  "start": 10.26,
+  "end": 10.348,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "hurt",
+  "start": 10.36,
+  "end": 10.785,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 2
+ },
+ {
+  "word": "Eat",
+  "start": 12.4,
+  "end": 12.863,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "And",
+  "start": 13.713,
+  "end": 13.925,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "stay",
+  "start": 13.938,
+  "end": 14.213,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "away",
+  "start": 14.225,
+  "end": 14.488,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "from",
+  "start": 14.5,
+  "end": 14.675,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "the",
+  "start": 14.688,
+  "end": 14.775,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "fence",
+  "start": 14.788,
+  "end": 15.325,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "Shift's",
+  "start": 16.188,
+  "end": 16.663,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "in",
+  "start": 16.675,
+  "end": 16.8,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "eleven",
+  "start": 16.812,
+  "end": 17.163,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "days",
+  "start": 17.175,
+  "end": 17.675,
+  "speaker": "sora",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "Nothing's",
+  "start": 18.105,
+  "end": 18.668,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "even",
+  "start": 18.68,
+  "end": 18.993,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "happened",
+  "start": 19.005,
+  "end": 19.505,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "since",
+  "start": 19.518,
+  "end": 19.818,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "last",
+  "start": 19.83,
+  "end": 20.193,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "year",
+  "start": 20.205,
+  "end": 20.568,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 3
+ },
+ {
+  "word": "Once",
+  "start": 24.4,
+  "end": 24.762,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "a",
+  "start": 24.775,
+  "end": 24.825,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "year",
+  "start": 24.838,
+  "end": 25.238,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "part",
+  "start": 25.5,
+  "end": 25.775,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "of",
+  "start": 25.788,
+  "end": 25.9,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "our",
+  "start": 25.913,
+  "end": 26.075,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "street",
+  "start": 26.088,
+  "end": 26.475,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "vanishes",
+  "start": 26.488,
+  "end": 27.163,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "overnight",
+  "start": 27.175,
+  "end": 27.825,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "and",
+  "start": 28.15,
+  "end": 28.3,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "a",
+  "start": 28.312,
+  "end": 28.388,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "piece",
+  "start": 28.4,
+  "end": 28.738,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "of",
+  "start": 28.75,
+  "end": 28.875,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "somewhere",
+  "start": 28.888,
+  "end": 29.35,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "else",
+  "start": 29.363,
+  "end": 29.65,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "drops",
+  "start": 29.663,
+  "end": 30.1,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "in",
+  "start": 30.113,
+  "end": 30.413,
+  "speaker": "niko",
+  "mode": "VO",
+  "shot": 4
+ },
+ {
+  "word": "Easy",
+  "start": 48.4,
+  "end": 48.862,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "kid",
+  "start": 49.087,
+  "end": 49.55,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "You",
+  "start": 50.412,
+  "end": 50.575,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "know",
+  "start": 50.587,
+  "end": 50.75,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "the",
+  "start": 50.762,
+  "end": 50.862,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "rule",
+  "start": 50.875,
+  "end": 51.225,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "don't",
+  "start": 51.537,
+  "end": 51.775,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "touch",
+  "start": 51.787,
+  "end": 52.037,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "anything",
+  "start": 52.05,
+  "end": 52.425,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "past",
+  "start": 52.438,
+  "end": 52.762,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "the",
+  "start": 52.775,
+  "end": 52.862,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "line",
+  "start": 52.875,
+  "end": 53.312,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "It",
+  "start": 53.742,
+  "end": 53.905,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "was",
+  "start": 53.917,
+  "end": 54.105,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "mine",
+  "start": 54.117,
+  "end": 54.53,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "before",
+  "start": 54.542,
+  "end": 54.955,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "the",
+  "start": 54.968,
+  "end": 55.093,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "last",
+  "start": 55.105,
+  "end": 55.48,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "Shift",
+  "start": 55.492,
+  "end": 56.017,
+  "speaker": "niko",
+  "mode": "on_screen",
+  "shot": 6
+ },
+ {
+  "word": "Doesn't",
+  "start": 62.4,
+  "end": 62.725,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "matter",
+  "start": 62.737,
+  "end": 63.05,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "what",
+  "start": 63.062,
+  "end": 63.188,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "it",
+  "start": 63.2,
+  "end": 63.262,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "was",
+  "start": 63.275,
+  "end": 63.438,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "before",
+  "start": 63.45,
+  "end": 64.025,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "Once",
+  "start": 64.888,
+  "end": 65.212,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "it's",
+  "start": 65.225,
+  "end": 65.35,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "across",
+  "start": 65.362,
+  "end": 65.725,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "the",
+  "start": 65.737,
+  "end": 65.837,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "border",
+  "start": 65.85,
+  "end": 66.263,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "leave",
+  "start": 66.462,
+  "end": 66.688,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ },
+ {
+  "word": "it",
+  "start": 66.7,
+  "end": 66.925,
+  "speaker": "hale",
+  "mode": "on_screen",
+  "shot": 7
+ }
+]

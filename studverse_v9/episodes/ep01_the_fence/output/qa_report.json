@@ -1,0 +1,63 @@
+{
+ "phase": 7,
+ "gates": {
+  "schema": 0,
+  "lint": 0,
+  "collision": 0,
+  "framing": 0,
+  "gpu_memory_leak": false,
+  "missing_audio_sfx": 0,
+  "lipsync": {
+   "result": "PASS",
+   "on_screen_lines": 13,
+   "mouth_changes": 34,
+   "frozen": 0
+  },
+  "black_nan_check": "pass"
+ },
+ "brightness": {
+  "shot1": 0.571,
+  "shot3": 0.554,
+  "shot5": 0.425,
+  "shot8": 0.281
+ },
+ "audio_md5_unchanged": {
+  "voice.mp3": "9caff43d96b11f8419f1adb7d0516660",
+  "words.json": "b4e901700a14839680d65bd43132899b",
+  "speakers.json": "d301da383796f3a7905edb45a00bea45",
+  "bgm_royalty_free.mp3": "4caec6993289d3ade2ec7f63827ee0e7 (unchanged, no new track dropped in)"
+ },
+ "parts": {
+  "niko_hair": "hair (2).glb, crown loop removed, 7476 tris",
+  "sora_hair": "hair (5).glb, stray islands trimmed, 11922 tris",
+  "hale_hair": "hair.glb, 5704 tris",
+  "outerwear": "Roblox-native 3D shells from each Starter Rig's own torso+arm meshes (+6 mm offset, 4 mm solidify, rig weights), sculpted collar/hood/pouch/drawstrings/lapels/tabs/buttons/buckle/tails"
+ },
+ "glb_mb": {
+  "niko_11": 2.69,
+  "sora": 2.77,
+  "hale": 2.22,
+  "animations_bank": 0.61
+ },
+ "clips": {
+  "relaxed_idle": "mixamo:relaxed_idle.fbx 251f 8.33s",
+  "casual_talk": "mixamo:casual_talk.fbx 114f 3.77s",
+  "stir_pot": "procedural_fallback 49f 1.60s",
+  "hand_over_mug": "mixamo:hand_over_mug.fbx 121f 4.00s",
+  "crouch_sneak": "mixamo:crouch_sneak.fbx 76f 2.50s (root XZ locked)",
+  "kid_bounce_walk": "mixamo:child_run.fbx 23f 0.73s (root XZ locked)",
+  "adult_stride": "mixamo:adult_stride.fbx 32f 1.03s (root XZ locked)",
+  "freeze_lookback": "mixamo:freeze_lookback.fbx 195f 6.47s",
+  "skipped": "Looking Behind.fbx (not an Episode clip name)"
+ },
+ "shot5_face_rgb": [
+  0.756,
+  0.618,
+  0.498
+ ],
+ "shot5_face_clipped_frac": 0.005,
+ "lighting": {
+  "shot5_sun_scale": 0.6,
+  "LIGHT_seam_bounce": "4 -> 2.5"
+ }
+}

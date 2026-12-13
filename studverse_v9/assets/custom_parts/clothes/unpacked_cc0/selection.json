@@ -1,0 +1,87 @@
+{
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "instructions": "Import each original GLB once. Duplicate or instance it according to its copies value.",
+  "models": [
+    {
+      "name": "Black Hoodie",
+      "file": "black-hoodie.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19982,
+      "source": "https://mint.gg/free-3d-models/black-hoodie",
+      "glbUrl": "https://mint.gg/api/free-models/black-hoodie"
+    },
+    {
+      "name": "White Hoodie",
+      "file": "white-hoodie.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 18440,
+      "source": "https://mint.gg/free-3d-models/white-hoodie",
+      "glbUrl": "https://mint.gg/api/free-models/white-hoodie"
+    },
+    {
+      "name": "Zip Up Hoodie",
+      "file": "zip-up-hoodie.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19486,
+      "source": "https://mint.gg/free-3d-models/zip-up-hoodie",
+      "glbUrl": "https://mint.gg/api/free-models/zip-up-hoodie"
+    },
+    {
+      "name": "Black Leather Biker Jacket",
+      "file": "black-leather-biker-jacket.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19662,
+      "source": "https://mint.gg/free-3d-models/black-leather-biker-jacket",
+      "glbUrl": "https://mint.gg/api/free-models/black-leather-biker-jacket"
+    },
+    {
+      "name": "Blue Denim Jacket",
+      "file": "blue-denim-jacket.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19604,
+      "source": "https://mint.gg/free-3d-models/blue-denim-jacket",
+      "glbUrl": "https://mint.gg/api/free-models/blue-denim-jacket"
+    },
+    {
+      "name": "Leather Bomber Jacket",
+      "file": "leather-bomber-jacket.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19714,
+      "source": "https://mint.gg/free-3d-models/leather-bomber-jacket",
+      "glbUrl": "https://mint.gg/api/free-models/leather-bomber-jacket"
+    },
+    {
+      "name": "Men's Casual Jacket",
+      "file": "mens-casual-jacket.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19692,
+      "source": "https://mint.gg/free-3d-models/mens-casual-jacket",
+      "glbUrl": "https://mint.gg/api/free-models/mens-casual-jacket"
+    },
+    {
+      "name": "Man in Trench Coat",
+      "file": "man-in-trench-coat.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19670,
+      "source": "https://mint.gg/free-3d-models/man-in-trench-coat",
+      "glbUrl": "https://mint.gg/api/free-models/man-in-trench-coat"
+    },
+    {
+      "name": "Man in Winter Coat",
+      "file": "man-in-winter-coat.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 18888,
+      "source": "https://mint.gg/free-3d-models/man-in-winter-coat",
+      "glbUrl": "https://mint.gg/api/free-models/man-in-winter-coat"
+    },
+    {
+      "name": "Tan Trench Coat",
+      "file": "tan-trench-coat.glb",
+      "copies": 1,
+      "trianglesPerOriginal": 19840,
+      "source": "https://mint.gg/free-3d-models/tan-trench-coat",
+      "glbUrl": "https://mint.gg/api/free-models/tan-trench-coat"
+    }
+  ]
+}

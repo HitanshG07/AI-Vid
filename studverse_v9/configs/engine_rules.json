@@ -1,0 +1,78 @@
+{
+  "project": "Studverse (@studversetales)",
+  "engine_root": "studverse_v9/",
+  "workspace_repo": "HitanshG07/AI-Vid (branch: stillpoint)",
+  "host_os": "Windows 11 (PowerShell, NVIDIA GPU, Node 20+, FFmpeg)",
+  "clean_slate_zero_reuse_policy": true,
+  "override_root_claude_and_core_md": true,
+  "protected_paths_do_not_touch_or_import": [
+    "three_v8/",
+    "stillpoint_v9/",
+    "V8/",
+    "stories/",
+    "assets/v8_cache/",
+    "pipeline/",
+    "templates/",
+    "docs/",
+    "CLAUDE.md",
+    "CORE.md",
+    "AGENTS.md",
+    "GEMINI.md",
+    "START_HERE.md",
+    "config.yaml",
+    ".gitignore"
+  ],
+  "format": {
+    "platform": "YouTube Shorts ONLY",
+    "aspect_ratio": "9:16",
+    "capture_resolution": [
+      1440,
+      2560
+    ],
+    "watch_preview_window": [
+      450,
+      800
+    ],
+    "fps": 60,
+    "deterministic_delta_seconds": 0.016666666666666666,
+    "ffmpeg_pix_fmt": "yuv420p",
+    "ffmpeg_crf": 16
+  },
+  "rendering_and_qa_rules": {
+    "renderer": "Three.js ES Modules (WebGL2 via local Playwright/Chromium + Vite dev server + FFmpeg)",
+    "use_google_colab": false,
+    "use_roblox_studio_export": false,
+    "reuse_legacy_code_or_assets": false,
+    "asset_pipeline": "Brand-new Blender 4.2 -> glTF 2.0 Binary (.glb, Y-up, Front +Z, PBR Metallic-Roughness) using Poly Haven CC0 + ambientCG CC0 + Fab Quixel Megascans 1K-2K WebP/KTX2 textures + Draco compression",
+    "face_pipeline": "Brand-new procedural 1024x1024 Canvas2D vector face/viseme renderer inside studverse_v9/engine/face_compositor.js (ZERO files copied from assets/v8_cache/ or stillpoint_v9/)",
+    "banned_effects": [
+      "BrightnessContrastEffect"
+    ],
+    "color_grading_rule": "Use clamped linear color grading max(vec3(0.0), color) + ACESFilmicToneMapping + loader PBR sanitization to prevent NaN white streaks.",
+    "black_frame_detector_grid": [
+      16,
+      16
+    ],
+    "gpu_memory_leak": false,
+    "watch_flag_required": true,
+    "watch_stdout_format": "[STEP X/Y] <status>",
+    "dry_run_gate": {
+      "max_schema_errors": 0,
+      "max_lint_errors": 0,
+      "max_collision_errors": 0,
+      "max_framing_errors": 0
+    },
+    "proof_first_gate": {
+      "require_proof_stills_before_full_render": true,
+      "proof_sheet_filename": "quick_sheet.png",
+      "stop_for_user_approval_before_60fps_capture": true
+    },
+    "multi_agent_audit_passes_required": 2
+  },
+  "safety_and_git": {
+    "allow_auto_git_commit": false,
+    "allow_auto_git_push": false,
+    "allow_auto_publish_episode": false,
+    "audio_copyright_rule": "Shorts >60s with ANY copyright claim are blocked globally by YouTube. Use ONLY YouTube Audio Library royalty-free tracks, CC0 SFX, or cleared original stems."
+  }
+}

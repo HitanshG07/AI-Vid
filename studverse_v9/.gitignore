@@ -1,0 +1,4 @@
+node_modules/
+dist/
+episodes/*/output/*.mp4
+episodes/*/output/frames/
