@@ -1,0 +1,52 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+ "load_s": 39.0,
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "ryan",
+   "instruct": "Very fast, frustrated teenage rant, rapid-fire delivery.",
+   "text": "Okay so I spent all my Robux on this sword and it literally broke on the first swing, are you kidding me right now?",
+   "wav": "C:\\AI-Vid\\audio\\smoke\\s1\\l01.wav",
+   "sec": 7.44,
+   "gen_s": 7.49
+  },
+  {
+   "id": "l02",
+   "speaker": "ryan",
+   "instruct": "Very fast, panicked and loud.",
+   "text": "No no no, the lava is rising, grab the ladder, grab the ladder, why is nobody grabbing the ladder?",
+   "wav": "C:\\AI-Vid\\audio\\smoke\\s1\\l02.wav",
+   "sec": 5.92,
+   "gen_s": 3.41
+  },
+  {
+   "id": "l03",
+   "speaker": "aiden",
+   "instruct": "Calm, dry, slightly amused side character.",
+   "text": "Maybe read the item description next time, it clearly says wooden sword.",
+   "wav": "C:\\AI-Vid\\audio\\smoke\\s1\\l03.wav",
+   "sec": 4.24,
+   "gen_s": 2.87
+  },
+  {
+   "id": "l04",
+   "speaker": "ryan",
+   "instruct": "Very fast, outraged, rapid-fire.",
+   "text": "Wooden? Wooden? Who sells a wooden sword for five hundred Robux in a dragon fighting game?",
+   "wav": "C:\\AI-Vid\\audio\\smoke\\s1\\l04.wav",
+   "sec": 6.56,
+   "gen_s": 3.86
+  },
+  {
+   "id": "l05",
+   "speaker": "aiden",
+   "instruct": "Deadpan, quick.",
+   "text": "The same guy who sold you that invisible backpack last week.",
+   "wav": "C:\\AI-Vid\\audio\\smoke\\s1\\l05.wav",
+   "sec": 3.04,
+   "gen_s": 1.89
+  }
+ ],
+ "peak_vram_mb": 4467
+}
