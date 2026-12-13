@@ -118,3 +118,29 @@ automation:
     playlist_name: "StudVerse Stories"     # every upload is added here (idempotent)
     playlist_id: ""                       # optional; auto-resolved by name on first run when blank
     default_tags: ["roblox", "roblox stories", "roblox shorts", "in this world", "roblox storytime", "roblox drama", "roblox animation", "shorts", "studversetales", "roblox twist", "roblox roleplay"]
+
+# ---------------------------------------------------------------- StudVerse V10 (branch v10)
+v10:
+  blender:
+    exe: tools/blender-5.2.5/blender.exe       # portable 5.2.5 LTS, sha256-verified
+    gpu_backend: opengl                        # never vulkan
+    engine: BLENDER_EEVEE
+    view_transform: AgX
+    look: "AgX - Punchy"
+    fps: 30
+    resolution: [1080, 1920]
+    samples: 32
+    motion_blur: {shutter: 0.5, steps: 3}
+    shadow_pool: "512"
+    chunk_frames: 300
+    thumbnail: {engine: CYCLES, device: OPTIX, samples: 128}
+  venvs:
+    tts: venvs/qwen3_tts                       # faster-qwen3-tts 0.5.4, transformers 5.15.1, torch cu124
+    cpu: venvs/audio_cpu                       # kokoro 0.9.4, faster-whisper, cv2, jsonschema
+  tts: {model: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, dtype: bfloat16, warmup_prefill: 100}
+  qa:
+    whisper: {model: small.en, compute: int8, wer_max: 0.12, retries: 3}
+    loudness: {I: -14, TP: -1.5, LRA: 7, accept_I: [-15, -13], tp_cap: -1.0, lra_max: 9.0}
+    formats: {micro_punch: [20, 30], sprint: [31, 56], epic: [100, 165], deadzone: [56.1, 99.9]}
+    ndc: {v_top: [0.16, 0.28], v_eye: [0.30, 0.42], u: [0.08, 0.84]}
+  caption_margins: [585, 430, 300, 760, 980]

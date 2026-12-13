@@ -41,3 +41,17 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | audio/00_audio.py, rhubarb_sync.py | DONE; ep020 run 1: s04 'Speedrun' failed WER 3x (Whisper writes 'speed run') -> script line changed to 'Speed run.' and rerun |
 | engine/scene_builder.py | WRITTEN, untested |
 | TODO | stage1_asset_preflight, qa_gate (stage2 + rois), finish_video V10 patches, thumbnail (Cycles), upload_queue receipt, episode_cli |
+
+## Phase 3-5 progress (2026-12-13)
+| Item | Status |
+|---|---|
+| ep020 audio | 21 lines, all WER 0.000, Rhubarb tier 1; s04 reworded 'Speed run'; shot 20 split (close-up max hold) |
+| ep020 compile | 46.8 s sprint, 27 shots, 1404 frames |
+| Stage 1 | PASS (+ negative test: REPEAT extension and LINEAR face key both caught) |
+| Stage 2 | PASS after fixes: post-animation camera solver, NDC interval correction, gate excluded rain particles from BVH |
+| Visual fixes from quick sheets | flat face decal (cylinder sank into box head), hair scale bug, warm key light / less sky fill, umbrella overhead pose, body-coverage rays, cross_arms lowered |
+| Render | running `pipeline/render_episode.py` (~1.3 s/f steady) |
+| Pending | thumbnail -> finish_video -> stage3 -> qa_receipt sign -> Checkpoint (c) |
+| config.yaml | v10 block appended (automation/approval sections untouched) |
+| schema/story_compiled.schema.json | DONE; ep020 compiled.json validates |
+Resume: `venvs/audio_cpu/Scripts/python.exe pipeline/episode_cli.py stories/ep020_campus_chaos --from render`

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StudVerse V10 compiled timeline (written by engine/story_compiler.py)",
+  "type": "object",
+  "required": ["episode_id", "fps", "frames", "duration_sec", "format", "cast", "defaults", "ndc_bounds", "shots"],
+  "properties": {
+    "fps": {"const": 30},
+    "frames": {"type": "integer", "minimum": 600},
+    "duration_sec": {"type": "number", "not": {"minimum": 56.1, "maximum": 99.9}},
+    "shots": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["index", "type", "start", "end", "frames", "camera", "lip_sync_character_id"],
+        "properties": {
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 0},
+          "camera": {"type": "object", "required": ["lens_mm", "yaw_deg"],
+                     "properties": {"lens_mm": {"enum": [24, 35, 50, 85]}}},
+          "audio": {"type": "object", "required": ["wav", "start", "sec"]}
+        }
+      }
+    }
+  }
+}
