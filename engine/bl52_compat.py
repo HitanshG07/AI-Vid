@@ -81,6 +81,13 @@ def setup_compositor_nodes(sc, glare_threshold=1.65):
     return tree
 
 
+def set_modifier_input(mod, name, value):
+    """Geometry Nodes modifier input by socket *name* (5.x: mod.properties.inputs.<identifier>.value)."""
+    sid = next(i.identifier for i in mod.node_group.interface.items_tree
+               if getattr(i, "in_out", "") == "INPUT" and i.name == name)
+    getattr(mod.properties.inputs, sid).value = value
+
+
 def add_movie_strip(sc, path, channel=1, frame=1):
     se = sc.sequence_editor or sc.sequence_editor_create()
     coll = se.strips if hasattr(se, "strips") else se.sequences
