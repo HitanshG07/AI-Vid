@@ -28,4 +28,4 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | WER slang map | DONE `audio/wer.py` SLANG (roebucks->robux, ...), owner-approved |
 
 ## NEXT
-1. Phase 2: engine/bl52_compat.py, rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.
+1. Phase 2 (bl52_compat DONE, self-test `blender -b --factory-startup --python engine/bl52_compat.py`): rigs, atlases, anim_library (28 clips), lib_vfx_v10.blend, 5 hubs, audio pipeline.
