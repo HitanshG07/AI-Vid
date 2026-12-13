@@ -36,14 +36,23 @@ print("THUMB_RENDER_OK", [d.name for d in prefs.devices if d.use])
 '''
 
 
-def pick(comp):
-    best = None
-    for s in comp["shots"]:
-        if s["type"] == "close_up" and s.get("speaker") and s["emotion"] != "neutral":
-            score = (s["emotion"] == "angry_tense") * 2 + ("slam_table" in s["acting"] or "point_accuse" in s["acting"])
-            if best is None or score > best[0]:
-                best = (score, s)
-    return best[1] if best else comp["shots"][0]
+def pick(comp, frames_dir=None):
+    """Most expressive speaking close-up whose rendered EEVEE frame passes the Stage 3 thumbnail face check."""
+    cands = [s for s in comp["shots"] if s["type"] == "close_up" and s.get("speaker") and s["emotion"] != "neutral"]
+    cands.sort(key=lambda s: -((s["emotion"] == "angry_tense") * 2 + ("slam_table" in s["acting"] or "point_accuse" in s["acting"])))
+    if frames_dir:
+        import cv2
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        from stage3_pixel_audio_qa import ANALYSIS, T, face_metrics
+        for s in cands:
+            im = cv2.imread(str(Path(frames_dir) / f"f{(s['start'] + s['end']) // 2:05d}.png"))
+            if im is None:
+                continue
+            im = cv2.resize(im, ANALYSIS); h, w = im.shape[:2]
+            fm = face_metrics(im[int(h * 0.2):int(h * 0.6), int(w * 0.2):int(w * 0.8)])
+            if fm["canny_pct"] >= T["face_canny"] and fm["blackhat_p98"] >= T["blackhat_p98"]:
+                return s
+    return cands[0] if cands else comp["shots"][0]
 
 
 def main(story_dir, shot=None):
@@ -51,7 +60,7 @@ def main(story_dir, shot=None):
     d = Path(story_dir).resolve()
     comp = json.loads((d / "compiled.json").read_text(encoding="utf-8"))
     story = json.loads((d / "story.json").read_text(encoding="utf-8"))
-    s = comp["shots"][int(shot) - 1] if shot else pick(comp)
+    s = comp["shots"][int(shot) - 1] if shot else pick(comp, d / "output" / "frames")
     frame = (s["start"] + s["end"]) // 2
     raw = d / "output" / "thumb_raw.png"
     script = d / "output" / "_thumb_bl.py"; script.write_text(BL, encoding="utf-8")

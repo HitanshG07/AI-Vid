@@ -18,6 +18,28 @@ from mathutils.bvhtree import BVHTree
 
 S = 0.28
 FRAMED = ("close_up", "medium", "medium_ots")
+FACING_MIN = 0.5            # cos 60 deg: decal normal vs direction to camera; below = rear / profile camera
+MOUTH_UV = (0.26, 0.10, 0.74, 0.37)   # drawn mouth extent on the decal (atlas cell alpha bbox mapped through the layer)
+
+
+def face_decal(name):
+    """World frame of <name>'s face decal quad: (origin at uv 0,0, U edge, V edge, outward normal)."""
+    o = bpy.data.objects[f"{name}_Face_Decal_Patch"]
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = o.evaluated_get(dg)
+    vs = [ev.matrix_world @ v.co for v in ev.data.vertices]
+    p0, u, v = vs[0], vs[1] - vs[0], vs[3] - vs[0]
+    return p0, u, v, u.cross(v).normalized()
+
+
+def decal_pt(fr, a, b):
+    return fr[0] + fr[1] * a + fr[2] * b
+
+
+def facing(name, cam_pos):
+    fr = face_decal(name)
+    centre = decal_pt(fr, 0.5, 0.5)
+    return fr[3].dot((cam_pos - centre).normalized())
 
 
 def world_bvh(exclude_prefix):
@@ -104,6 +126,15 @@ def check(compiled, qa_dir):
             row["los_blocked"] = blocked
             if s["type"] in FRAMED and blocked:
                 issues.append(f"shot {s['index']}: face blocked from camera at {blocked}")
+        if s["type"] in FRAMED:                        # head-forward check at start / mid / end of the shot
+            worst = 1.0
+            for f in (s["start"] + 1, mid, s["end"] - 1):
+                sc.frame_set(f)
+                worst = min(worst, facing(lead, cam.matrix_world.translation))
+            sc.frame_set(mid)
+            row["facing_min"] = round(worst, 3)
+            if worst < FACING_MIN:
+                issues.append(f"shot {s['index']}: face turned from camera (dot {worst:.2f} < {FACING_MIN}, rear/profile)")
         for room in indoor:
             mn = room.matrix_world @ Vector([min(v[i] for v in room.bound_box) for i in range(3)])
             mx = room.matrix_world @ Vector([max(v[i] for v in room.bound_box) for i in range(3)])
@@ -116,15 +147,14 @@ def check(compiled, qa_dir):
             (r.matrix_world @ Vector([max(v[i] for v in r.bound_box) for i in range(3)])).x and
             (r.matrix_world @ Vector([min(v[i] for v in r.bound_box) for i in range(3)])).y < loc.y <
             (r.matrix_world @ Vector([max(v[i] for v in r.bound_box) for i in range(3)])).y for r in indoor)
-        pts = [ndc(sc, cam, hp[k]) for k in ("top", "eyeL", "eyeR", "cheekL", "cheekR", "chin")]
-        us, vs = [p[0] for p in pts], [p[1] for p in pts]
-        face = [max(0, min(us) - 0.02), max(0, min(vs)), min(1, max(us) + 0.02), min(1, max(vs) + 0.02)]
-        mu, mv, _ = ndc(sc, cam, hp["mouth"])
-        hw = (face[2] - face[0]) * 0.28
-        rois[str(s["index"])] = {"face": [round(x, 4) for x in face], "lead": lead, "indoor": row["indoor"],
-                                 "mouth": [round(x, 4) for x in (mu - hw, mv - hw * 0.45 * 1080 / 1920 * 1.8, mu + hw,
-                                                                 mv + hw * 0.45 * 1080 / 1920 * 1.8)],
-                                 "speaking": bool(s.get("audio"))}
+        fr = face_decal(lead)                          # ROIs from the decal itself = where the face is actually drawn
+
+        def box(a0, b0, a1, b1):
+            pts = [ndc(sc, cam, decal_pt(fr, a, b))[:2] for a in (a0, a1) for b in (b0, b1)]
+            return [round(min(max(x, 0.0), 1.0), 4) for x in (min(p[0] for p in pts), min(p[1] for p in pts),
+                                                               max(p[0] for p in pts), max(p[1] for p in pts))]
+        rois[str(s["index"])] = {"face": box(0, 0, 1, 1), "lead": lead, "indoor": row["indoor"],
+                                 "mouth": box(*MOUTH_UV), "speaking": bool(s.get("audio"))}
         rows.append(row)
     os.makedirs(qa_dir, exist_ok=True)
     with open(os.path.join(qa_dir, "stage2.json"), "w") as f:

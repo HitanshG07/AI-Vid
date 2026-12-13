@@ -68,3 +68,38 @@ Remaining 29 on the old render:
  C) METRIC?: mouth/audio r 0.0-0.23 < 0.25 even where lip-sync is visibly working.
 B and C need the owner: recalibrate (weakening a gate) or change art style (textured faces/shirts, busier BGs).
 Resume after decision: rebuild scene -> stage2 -> render -> `episode_cli.py stories/ep020_campus_chaos --from thumb`.
+
+## Run 2 -> owner-directed fix pass (2026-12-13, evening)
+Run 2 (after recalibration): Stage 3 REJECT 13 (blank wall 5,6,16,18,20,24,25; invisible face 16,17,25,26; mouth r 18; thumbnail).
+Render 2.78 s/f avg, "VRAM 3.0->5.4 GB climb".
+Owner order: fix speed first (30-frame bench <= 1.2 s/f), fix the 9 shots + Stage 2 head-forward check, partial re-render.
+Owner decisions (AskUserQuestion): FULL re-render (fixes are global: 55-99% px changed in all 27 shots); owner closes
+Roblox for benchmark; outfit detail approved (+ f/8 close-ups).
+
+Speed diagnosis (measured):
+- Each chunk = fresh blender.exe OS process (Popen per chunk). VRAM returns to baseline after every chunk (1624->1620 MB).
+  Old telemetry `peak` was never reset and nvidia-smi counts all apps -> "climb" was other apps (Roblox/PUBG), not a leak.
+- No GeoNodes simulation zones; rain GN eval 3 ms/frame.
+- Costs found: PNG zlib 15 (~0.3 s/f) -> compression 1; rain drops CAST SHADOWS (every shadow map re-rendered each frame,
+  2.77 -> 1.30 s/f, 0.07-0.17% px) -> SV_Rain.visible_shadow False; sun shadow max res 1 mm -> 4 mm (>= 44 dB PSNR, -25% on
+  wides); street point lamps cutoff 8 m (65 dB, 0 px); rain + planar probe keyframed off on tight indoor shots (0 px).
+- Rejected (visible): shadow_resolution_scale 0.5 (softer shadow edges), motion_blur_steps 1 (0.3% px), RT 1/4.
+- Bench (30 f incl. ~5 s Blender start, Roblox in background): indoor 1.157, outdoor 1.22, wide shot 15 1.887 s/f.
+  Wides (~150 frames) stay above 1.2: remaining cost is sun shadow over a large area.
+
+Shot fixes (source, no threshold changes):
+- Stage 2: head-forward check (decal normal . dir-to-camera >= 0.5 at start/mid/end, FRAMED shots) - caught shot 26;
+  face/mouth ROIs now projected from the face decal quad (mouth = drawn atlas extent) instead of armature guesses.
+- Camera solver rejects positions failing the same facing test; actors never share a mark (shot 26 overlap).
+- Close-up FRAME_H 0.75 -> 1.0, DOF f/2.8 -> f/8; face fill shadowless, energy ~ distance^2, aimed along face normal.
+- Umbrella casts no shadow (dark band over Juno's face); rain near-camera cull 1.8 -> 3.0 m (streak across shot-18 face).
+- Campus hub dressing: brick mortar texture, wainscot, posters, cork boards, clock, shelf+books, window frames, door frame
+  + sign, wing windows, drainpipes, wall lamps, street houses S/W/E, fence, bus stop, notice board, bin, bike rack,
+  leaf clusters, slatted benches; mark yard_bench moved in front of the bench.
+- Characters: catalog-style outfit detail (collar, placket, pocket, hem, belt+buckle) - owner approved.
+- double_take clip: look/back/snap/front finishes by frame 25 (was whipping through the spoken line to frame 48).
+- story.json shot 18 close_up -> medium (shows the point_accuse gesture); 11 viseme cues confirmed.
+- thumbnail.py picks the first expressive close-up whose EEVEE frame passes the Stage 3 thumbnail face check.
+- render_episode.py: per-chunk VRAM before/peak/after, --shots partial re-render, --range benchmark.
+Pre-render check: all 27 mid-frames pass Stage 3 wall/face metrics; Stage 1 + Stage 2 PASS.
+Running: full render -> thumb -> finish -> stage3 -> receipt (`episode_cli.py stories/ep020_campus_chaos --from render`).

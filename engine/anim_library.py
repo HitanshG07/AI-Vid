@@ -146,6 +146,13 @@ def build_clip(arm, name):
     else:
         pose, hold = spec["pose"], spec.get("hold", 10)
         end_in = ANTIC + ACTION + SETTLE
+        if spec.get("repeat"):                                 # double take: look, back, SNAP look, face front to talk
+            A = ANTIC + ACTION
+            for b, tgt in pose.items():
+                lag = LAG.get(b, 0)
+                for f, frac in ((0, 0), (ANTIC, -ANTIC_FRAC), (A, 1), (A + 4, 0), (A + 7, 1.1), (A + 13, 0)):
+                    key(b, f + (lag if f else 0), tuple(v * frac for v in tgt))
+            pose = {}                                          # done; skip the generic snap keys
         for b, tgt in pose.items():
             lag = LAG.get(b, 0)
             antic = spec.get("antic", {}).get(b)             # explicit wind-up pose, else 18% opposite
@@ -153,9 +160,7 @@ def build_clip(arm, name):
                 rot = antic if (antic and f == ANTIC) else tuple(v * frac for v in tgt)
                 key(b, f + (lag if f else 0), rot)
             key(b, end_in + hold, tgt)
-            if spec.get("repeat"):                              # double take: look, back, look again
-                key(b, end_in + hold + 4, (0, 0, 0)); key(b, end_in + hold + 10, tgt)
-            key(b, snap_length(spec) + (16 if spec.get("repeat") else 0) + lag, (0, 0, 0))
+            key(b, snap_length(spec) + lag, (0, 0, 0))
         root = spec.get("root")
         if root:
             pb = pbs["root"]

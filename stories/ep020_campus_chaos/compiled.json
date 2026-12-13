@@ -1262,7 +1262,7 @@
   },
   {
    "index": 18,
-   "type": "close_up",
+   "type": "medium",
    "start": 882,
    "end": 924,
    "frames": 43,
@@ -1280,10 +1280,10 @@
    "mark": "yard_puddle",
    "weather": "rain",
    "camera": {
-    "lens_mm": 85,
-    "yaw_deg": -22,
+    "lens_mm": 50,
+    "yaw_deg": -28,
     "side": -1,
-    "dof": true
+    "dof": false
    },
    "audio": {
     "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18.wav",
@@ -1732,7 +1732,7 @@
   },
   {
    "index": 24,
-   "type": "close_up",
+   "type": "medium",
    "start": 1195,
    "end": 1249,
    "frames": 55,
@@ -1750,10 +1750,10 @@
    "mark": "yard_puddle",
    "weather": "rain",
    "camera": {
-    "lens_mm": 85,
-    "yaw_deg": -22,
+    "lens_mm": 50,
+    "yaw_deg": -28,
     "side": -1,
-    "dof": true
+    "dof": false
    },
    "audio": {
     "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s23.wav",

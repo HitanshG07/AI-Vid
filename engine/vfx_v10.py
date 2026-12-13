@@ -91,14 +91,14 @@ def weather_group(kind="rain"):
         dl = N.new("GeometryNodeDeleteGeometry"); dl.domain = "POINT"
         L(geo, dl.inputs["Geometry"]); L(ray.outputs["Is Hit"], dl.inputs["Selection"])
         geo = dl.outputs[0]
-    # near-camera cull: drops within 1.8 m of the active camera would smear across faces as giant blurred streaks
+    # near-camera cull: drops within 3.0 m of the active camera would smear across faces (close-ups sit 1-2 m away)
     cam = N.new("GeometryNodeInputActiveCamera")
     oi = N.new("GeometryNodeObjectInfo"); oi.transform_space = "RELATIVE"; L(cam.outputs[0], oi.inputs["Object"])
     pos2 = N.new("GeometryNodeInputPosition")
     dist_n = N.new("ShaderNodeVectorMath"); dist_n.operation = "DISTANCE"
     L(pos2.outputs[0], dist_n.inputs[0]); L(oi.outputs["Location"], dist_n.inputs[1])
     near = N.new("FunctionNodeCompare"); near.data_type = "FLOAT"; near.operation = "LESS_THAN"
-    near.inputs["B"].default_value = 1.8; L(dist_n.outputs["Value"], near.inputs["A"])
+    near.inputs["B"].default_value = 3.0; L(dist_n.outputs["Value"], near.inputs["A"])
     dn = N.new("GeometryNodeDeleteGeometry"); dn.domain = "POINT"
     L(geo, dn.inputs["Geometry"]); L(near.outputs["Result"], dn.inputs["Selection"])
     geo = dn.outputs[0]
@@ -125,6 +125,7 @@ def weather_group(kind="rain"):
 def add_weather(kind="rain", location=(0, 0, 0), size=(14, 10), height=8.0):
     me = bpy.data.meshes.new(f"SV_{kind}_emitter")
     o = bpy.data.objects.new(f"SV_{kind.title()}", me); bpy.context.collection.objects.link(o)
+    o.visible_shadow = False                    # moving drops would re-render every shadow map each frame (2x cost, ~0.1% px)
     o.location = location
     mod = o.modifiers.new(kind, "NODES"); mod.node_group = weather_group(kind)
     from engine.bl52_compat import set_modifier_input
@@ -151,7 +152,7 @@ def puddle_material(name="SV_WetRoad"):
 def add_puddle_probe(size=20.0, z=0.015):
     """Planar light probe for the wet floor (+0.015 m)."""
     bpy.ops.object.lightprobe_add(type="PLANE", location=(0, 0, z))
-    p = bpy.context.object; p.scale = (size / 2, size / 2, 1)
+    p = bpy.context.object; p.name = "SV_PuddleProbe"; p.scale = (size / 2, size / 2, 1)
     return p
 
 

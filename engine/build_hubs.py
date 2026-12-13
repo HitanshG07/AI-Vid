@@ -25,11 +25,83 @@ PALETTE = {
     "grass": (0.25, 0.55, 0.22), "leaf": (0.2, 0.5, 0.2), "trunk": (0.35, 0.22, 0.12), "bench": (0.55, 0.35, 0.2),
     "sofa": (0.75, 0.3, 0.25), "rug": (0.6, 0.5, 0.75), "concrete": (0.55, 0.55, 0.55), "rail": (0.85, 0.2, 0.15),
     "awning": (0.85, 0.2, 0.2), "bin": (0.2, 0.45, 0.25), "bed": (0.3, 0.45, 0.8),
+    "leaf_dark": (0.12, 0.36, 0.14), "leaf_lite": (0.36, 0.62, 0.26),
 }
 
 
 def mat(key):
-    return vfx.edgewear_material(f"SV_{key}", PALETTE[key])
+    m = vfx.edgewear_material(f"SV_{key}", PALETTE[key])
+    if key == "wall_brick" and not any(n.type == "TEX_BRICK" for n in m.node_tree.nodes):
+        nt = m.node_tree                                       # mortar lines: brick reads as brick, not a flat slab
+        br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 2.2
+        br.inputs["Color1"].default_value = (*PALETTE[key], 1)
+        br.inputs["Color2"].default_value = (*(c * 0.72 for c in PALETTE[key]), 1)
+        br.inputs["Mortar"].default_value = (0.62, 0.58, 0.52, 1); br.inputs["Mortar Size"].default_value = 0.025
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+        grp = next(n for n in nt.nodes if n.type == "GROUP")
+        nt.links.new(br.outputs["Color"], grp.inputs["Base Color"])
+    return m
+
+
+def flat(name, rgb):
+    return vfx.edgewear_material(f"SV_{name}", rgb, 0.7)
+
+
+POSTER_COLS = [((0.95, 0.85, 0.3), (0.85, 0.2, 0.2), (0.2, 0.45, 0.85)), ((0.25, 0.6, 0.85), (0.98, 0.95, 0.9), (0.95, 0.55, 0.15)),
+               ((0.9, 0.35, 0.5), (0.98, 0.95, 0.9), (0.2, 0.6, 0.3)), ((0.98, 0.95, 0.9), (0.2, 0.3, 0.7), (0.9, 0.25, 0.2))]
+
+
+def _on_wall(name, size, x, y, z, normal, c, m):
+    """Thin box on a wall: size=(w, depth, h) in wall terms; normal 'N'|'S'|'E'|'W' = direction the face looks."""
+    w, d, h = size
+    if normal in ("N", "S"):
+        return box(name, (w, d, h), (x, y + (d / 2 if normal == "N" else -d / 2), z), m, c)
+    return box(name, (d, w, h), (x + (d / 2 if normal == "E" else -d / 2), y, z), m, c)
+
+
+def poster(n, x, y, z, w, h, normal, k=0):
+    """Framed poster: frame, header band, picture block, three text bars (strong edges at any distance)."""
+    c = coll("Props"); bg, head, pic = POSTER_COLS[k % len(POSTER_COLS)]
+    tx, ty = (1, 0) if normal in ("N", "S") else (0, 1)
+    _on_wall(f"poster{n}_frame", (w + 0.06, 0.02, h + 0.06), x, y, z, normal, c, flat("poster_frame", (0.15, 0.12, 0.1)))
+    _on_wall(f"poster{n}_bg", (w, 0.03, h), x, y, z, normal, c, flat(f"poster_bg{k % 4}", bg))
+    _on_wall(f"poster{n}_head", (w * 0.9, 0.04, h * 0.2), x, y, z + h * 0.34, normal, c, flat(f"poster_head{k % 4}", head))
+    _on_wall(f"poster{n}_pic", (w * 0.5, 0.04, h * 0.32), x - tx * w * 0.18, y - ty * w * 0.18, z + h * 0.02, normal, c,
+             flat(f"poster_pic{k % 4}", pic))
+    for i in range(3):
+        _on_wall(f"poster{n}_txt{i}", (w * 0.78, 0.04, h * 0.035), x, y, z - h * (0.22 + i * 0.09), normal, c,
+                 flat("poster_ink", (0.08, 0.08, 0.1)))
+
+
+def corkboard(n, x, y, z, normal):
+    c = coll("Props"); tx, ty = (1, 0) if normal in ("N", "S") else (0, 1)
+    _on_wall(f"cork{n}", (1.6, 0.03, 1.0), x, y, z, normal, c, flat("cork", (0.62, 0.45, 0.28)))
+    for i, (dx, dz, k) in enumerate(((-0.5, 0.2, 0), (-0.05, 0.25, 1), (0.45, 0.15, 2), (-0.35, -0.22, 3), (0.2, -0.2, 1))):
+        _on_wall(f"cork{n}_note{i}", (0.34, 0.045, 0.4), x + tx * dx, y + ty * dx, z + dz, normal, c,
+                 flat(f"note{k}", POSTER_COLS[k][0] if k else (0.98, 0.95, 0.9)))
+
+
+def clock(n, x, y, z, normal):
+    c = coll("Props")
+    _on_wall(f"clock{n}", (0.42, 0.04, 0.42), x, y, z, normal, c, flat("clock_rim", (0.1, 0.1, 0.12)))
+    _on_wall(f"clock{n}_face", (0.36, 0.05, 0.36), x, y, z, normal, c, flat("clock_face", (0.98, 0.97, 0.94)))
+    _on_wall(f"clock{n}_h", (0.03, 0.06, 0.14), x, y, z + 0.05, normal, c, flat("poster_ink", (0.08, 0.08, 0.1)))
+
+
+def window_frame(n, x, y, z, w, h, normal):
+    """Mullions + sill around a glass hole."""
+    c = coll("Props"); m = flat("window_frame", (0.95, 0.95, 0.92)); tx, ty = (1, 0) if normal in ("N", "S") else (0, 1)
+    for k, dz in enumerate((-h / 2, 0, h / 2)):
+        _on_wall(f"win{n}_h{k}", (w + 0.1, 0.06, 0.07), x, y, z + dz, normal, c, m)
+    for k, du in enumerate((-w / 2, 0, w / 2)):
+        _on_wall(f"win{n}_v{k}", (0.07, 0.06, h), x + tx * du, y + ty * du, z, normal, c, m)
+    _on_wall(f"win{n}_sill", (w + 0.3, 0.16, 0.06), x, y, z - h / 2 - 0.05, normal, c, flat("sill", (0.55, 0.55, 0.55)))
+
+
+def wainscot(n, x0, x1, y, normal, rgb):
+    c = coll("Props")
+    _on_wall(f"wainscot{n}", (x1 - x0, 0.03, 0.9), (x0 + x1) / 2, y, 0.45, normal, c, flat(f"wainscot{n}", rgb))
+    _on_wall(f"wainscot{n}_rail", (x1 - x0, 0.06, 0.06), (x0 + x1) / 2, y, 0.92, normal, c, flat("rail_wood", (0.45, 0.3, 0.18)))
 
 
 def box(name, size, loc, m, coll=None, rot_z=0.0):
@@ -120,12 +192,18 @@ def tree(n, x, y, h=4.0):
     box(f"tree{n}_trunk", (0.35, 0.35, h * 0.45), (x, y, h * 0.225), mat("trunk"), c)
     box(f"tree{n}_crown", (2.0, 2.0, h * 0.55), (x, y, h * 0.72), mat("leaf"), c)
     box(f"tree{n}_crown2", (1.4, 1.4, 0.8), (x, y, h * 1.05), mat("leaf"), c)
+    for k, (dx, dy, dz, s) in enumerate(((-0.9, -0.6, 0.55, 0.8), (0.85, -0.7, 0.75, 0.7), (-0.3, -1.0, 0.95, 0.6),
+                                         (0.6, 0.8, 0.6, 0.75), (-0.8, 0.7, 0.85, 0.6), (0.2, -0.95, 0.5, 0.55))):
+        box(f"tree{n}_leaf{k}", (s, s, s), (x + dx, y + dy, h * dz + 0.6), mat("leaf_dark" if k % 2 else "leaf_lite"), c)
 
 
 def bench(n, x, y, r=0.0):
     c = coll("Props")
     box(f"bench{n}_seat", (1.6, 0.45, 0.08), (x, y, 0.45), mat("bench"), c, r)
-    box(f"bench{n}_back", (1.6, 0.08, 0.4), (x, y + 0.22, 0.72), mat("bench"), c, r)
+    for k, z in enumerate((0.58, 0.72, 0.86)):                 # slatted back (reads as a bench, not a plank)
+        box(f"bench{n}_back{k}", (1.6, 0.06, 0.1), (x, y + 0.22, z), mat("bench"), c, r)
+    for k, dx in enumerate((-0.7, 0.0, 0.7)):
+        box(f"bench{n}_post{k}", (0.06, 0.06, 0.5), (x + dx, y + 0.25, 0.7), mat("metal"), c, r)
     for i, dx in enumerate((-0.7, 0.7)):
         box(f"bench{n}_leg{i}", (0.08, 0.4, 0.45), (x + dx, y, 0.22), mat("metal"), c, r)
 
@@ -135,6 +213,8 @@ def lamp(n, x, y):
     box(f"lamp{n}_pole", (0.12, 0.12, 3.6), (x, y, 1.8), mat("metal"), c)
     box(f"lamp{n}_head", (0.5, 0.3, 0.15), (x, y, 3.6), vfx.sign_material("SV_LampGlow", (1.0, 0.85, 0.55), 1.1), c)
     bpy.ops.object.light_add(type="POINT", location=(x, y, 3.4)); bpy.context.object.data.energy = 150
+    bpy.context.object.data.use_custom_distance = True        # 150 W lamp: 0 px beyond 8 m (measured 65 dB); its cube
+    bpy.context.object.data.cutoff_distance = 8.0             # shadow map no longer re-renders for far actors
     bpy.context.object.data.color = (1.0, 0.8, 0.55)
 
 
@@ -151,6 +231,7 @@ def sky(strength=0.3, color=(0.5, 0.62, 0.85)):
     bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(35)))
     bpy.context.object.data.energy = 4.5
     bpy.context.object.data.color = (1.0, 0.9, 0.78)
+    bpy.context.object.data.shadow_maximum_resolution = 0.004   # 1 mm -> 4 mm: -25% s/f on wides, >= 44 dB PSNR (measured)
 
 
 # ---------------------------------------------------------------- hubs
@@ -186,10 +267,104 @@ def hub_school_campus():
     box("sign_school", (4.0, 0.1, 0.7), (0, -0.08, 3.65), vfx.sign_material("SV_Sign_School", (0.95, 0.75, 0.15), 1.0), pc)
     for i, x in enumerate((-10, 10)):
         box(f"grass{i}", (8, 6, 0.05), (x, -4, -0.005), mat("grass"), pc)
+    # --- set dressing (Stage 3 blank-wall fix): every wall a camera can see behind a face carries detail
+    for i, (x0, x1) in enumerate(((-4.9, -3.4), (-1.6, -0.9), (0.9, 1.6), (3.3, 4.9))):    # classroom S wall, inside
+        wainscot(f"cS{i}", x0, x1, 0.1, "N", (0.55, 0.72, 0.75))
+    wainscot("cN", -4.9, 4.9, 7.9, "S", (0.55, 0.72, 0.75))
+    for xw, nm in ((-4.9, "E"), (4.9, "W")):
+        _on_wall(f"wains_{nm}", (7.8, 0.03, 0.9), xw, 4.0, 0.45, nm, coll("Props"), flat("wainscotcN", (0.55, 0.72, 0.75)))
+    k = 0
+    for (x, y, z, w, h, nrm) in ((-3.6, 7.9, 1.75, 0.8, 1.1, "S"), (3.6, 7.9, 1.75, 0.8, 1.1, "S"),
+                                 (-4.9, 1.6, 1.7, 0.7, 1.0, "E"), (-4.9, 5.8, 1.7, 0.7, 1.0, "E"),
+                                 (4.9, 2.0, 1.7, 0.7, 1.0, "W"), (4.9, 6.2, 1.7, 0.7, 1.0, "W"),
+                                 (-4.2, 0.1, 1.7, 0.6, 0.9, "N"), (4.2, 0.1, 1.7, 0.6, 0.9, "N")):
+        poster(f"c{k}", x, y, z, w, h, nrm, k); k += 1
+    corkboard("cW", -4.9, 3.7, 1.75, "E"); corkboard("cE", 4.9, 4.1, 1.75, "W")
+    clock("c", 0, 7.9, 2.65, "S")
+    for i, x in enumerate((-2.5, 0.0)):
+        window_frame(f"cS{i}", x, 0.1, 1.65, 1.6, 1.5, "N")
+        window_frame(f"oS{i}", x, -0.1, 1.65, 1.6, 1.5, "S")
+    box("shelf", (1.6, 0.35, 1.2), (-4.7 + 0.18, 6.9, 0.6), flat("shelf", (0.5, 0.33, 0.2)), coll("Props"), math.radians(90))
+    for i in range(6):
+        box(f"book{i}", (0.22, 0.06 + 0.02 * (i % 2), 0.3), (-4.5, 6.4 + i * 0.18, 1.36), flat(f"book{i % 4}", POSTER_COLS[i % 4][i % 3]),
+            coll("Props"), math.radians(90))
+    # exterior facade (seen behind yard close-ups): base band, notice board, posters, wall lamps, drainpipes, ground-floor wing windows
+    wainscot("oS", -4.9, 1.8, -0.1, "S", (0.45, 0.45, 0.48))
+    corkboard("o", -4.15, -0.1, 1.6, "S")
+    for j, (x, z) in enumerate(((-1.2, 1.55), (4.2, 1.6))):
+        poster(f"o{j}", x, -0.1, z, 0.6, 0.95, "S", j + 1)
+    for j, x in enumerate((-12.2, -10.4, -8.6, -6.8, 6.8, 8.6, 10.4, 12.2)):
+        window_frame(f"w{j}", x, -0.02, 1.7, 1.4, 1.5, "S")
+        box(f"wing_glass{j}", (1.4, 0.03, 1.5), (x, -0.03, 1.7), vfx.glass_material(), coll("Props"))
+    for j, x in enumerate((-5.25, 5.25)):
+        box(f"drainpipe{j}", (0.12, 0.12, 6.6), (x, -0.12, 3.3), mat("metal"), coll("Props"))
+    trim = flat("door_trim", (0.25, 0.32, 0.4))                         # entrance door frame + sign (behind awning shots)
+    for j, dx in enumerate((-0.68, 0.68)):
+        box(f"door_jamb{j}", (0.14, 0.26, 2.3), (2.5 + dx, -0.03, 1.15), trim, coll("Props"))
+    box("door_head", (1.5, 0.26, 0.14), (2.5, -0.03, 2.27), trim, coll("Props"))
+    box("door_leaf", (0.06, 1.1, 2.15), (2.5 + 0.58, 0.62, 1.08), flat("door_leaf", (0.62, 0.42, 0.24)), coll("Props"),
+        math.radians(-15))
+    box("door_leaf_win", (0.07, 0.4, 0.6), (2.5 + 0.58, 0.62, 1.55), flat("house_glass", (0.12, 0.16, 0.22)), coll("Props"),
+        math.radians(-15))
+    box("door_mat", (1.2, 0.7, 0.02), (2.5, -0.5, 0.01), flat("door_mat", (0.3, 0.2, 0.18)), coll("Props"))
+    poster("door_sign", 1.3, -0.1, 1.55, 0.45, 0.6, "S", 3)
+    for j, x in enumerate((-3.2, 4.0)):
+        box(f"walllamp{j}", (0.3, 0.18, 0.22), (x, -0.2, 2.75), vfx.sign_material("SV_LampGlow", (1.0, 0.85, 0.55), 1.0), coll("Props"))
+    for j, x in enumerate((-12.2, -10.4, -8.6, -6.8, 6.8, 8.6, 10.4, 12.2)):    # wing upper floor windows
+        window_frame(f"wu{j}", x, -0.02, 4.6, 1.4, 1.3, "S")
+        box(f"wing_glass_u{j}", (1.4, 0.03, 1.3), (x, -0.03, 4.6), vfx.glass_material(), coll("Props"))
+    # far side of the street (behind every yard close-up, which looks south): railing + a row of houses
+    for i in range(29):
+        box(f"fence_post{i}", (0.08, 0.08, 1.1), (-14 + i, -14.4, 0.55), mat("metal"), coll("Props"))
+    for k, z in enumerate((0.45, 1.0)):
+        box(f"fence_rail{k}", (28.2, 0.06, 0.06), (0, -14.4, z), mat("metal"), coll("Props"))
+    for i, (x, h, m) in enumerate(((-13, 7.0, "wall_brick"), (-6.6, 5.6, "wall_cream"), (0, 6.8, "wall_teal"),
+                                   (6.6, 5.4, "wall_brick"), (13, 6.4, "wall_cream"))):
+        box(f"house{i}", (6.2, 5.0, h), (x, -19.0, h / 2), mat(m), coll("Props"))
+        box(f"house{i}_roof", (6.6, 5.4, 0.3), (x, -19.0, h + 0.15), mat("concrete"), coll("Props"))
+        for r, z in enumerate((1.6, 4.2)):
+            for cdx in (-1.8, 0.0, 1.8):
+                window_frame(f"h{i}_{r}_{cdx:+.0f}", x + cdx, -16.5, z, 1.1, 1.1, "N")
+                box(f"h{i}_glass{r}{cdx:+.0f}", (1.1, 0.03, 1.1), (x + cdx, -16.49, z), flat("house_glass", (0.12, 0.16, 0.22)),
+                    coll("Props"))
+        poster(f"h{i}", x - 2.6, -16.5, 1.6, 0.5, 0.7, "N", i)
+    for side, xf, nrm in ((-1, -16.5, "E"), (1, 16.5, "W")):               # west + east rows close the yard
+        for i, (y, h, m) in enumerate(((-11.0, 6.0, "wall_cream"), (-4.6, 7.2, "wall_brick"), (1.8, 5.8, "wall_teal"))):
+            x = xf + side * 2.5
+            box(f"side{side}_{i}", (5.0, 6.2, h), (x, y, h / 2), mat(m), coll("Props"))
+            box(f"side{side}_{i}_roof", (5.4, 6.6, 0.3), (x, y, h + 0.15), mat("concrete"), coll("Props"))
+            for r, z in enumerate((1.6, 4.2)):
+                for dy in (-1.8, 0.0, 1.8):
+                    window_frame(f"s{side}_{i}_{r}_{dy:+.0f}", xf, y + dy, z, 1.1, 1.1, nrm)
+                    _on_wall(f"s{side}_{i}_g{r}{dy:+.0f}", (1.1, 0.03, 1.1), xf, y + dy, z, nrm, coll("Props"),
+                             flat("house_glass", (0.12, 0.16, 0.22)))
     mark("class_front", 0, 5.4, 180); mark("class_desk_a", -3, 2.5, 0); mark("class_desk_b", 3, 2.5, 0)
     mark("class_door_in", 2.5, 0.8, 0); mark("hall_lockers", -1, 9.6, 0)
     mark("yard_awning", 2.5, -1.0, 0); mark("yard_center", 0, -5.5, 0); mark("yard_puddle", -2, -7.5, 0)
-    mark("yard_bench", -3.5, -4.6, 0)
+    mark("yard_bench", -3.5, -5.8, 0)                     # in front of the bench: bench reads behind the actor
+    # street furniture right behind the puddle mark (close-up backgrounds within DOF range)
+    pc = coll("Props")
+    box("bin0", (0.5, 0.5, 0.9), (-3.4, -9.3, 0.45), mat("bin"), pc); box("bin0_lid", (0.56, 0.56, 0.08), (-3.4, -9.3, 0.94), mat("metal"), pc)
+    for k in range(5):
+        box(f"bikerack{k}", (0.05, 0.6, 0.75), (-5.0 + k * 0.35, -9.9, 0.38), mat("metal"), pc)
+    box("bikerack_rail", (1.5, 0.05, 0.05), (-4.3, -9.9, 0.74), mat("metal"), pc)
+    box("bike_frame", (1.1, 0.05, 0.08), (-4.45, -9.75, 0.55), mat("rail"), pc)
+    for k, dx in enumerate((-0.45, 0.45)):
+        box(f"bike_wheel{k}", (0.6, 0.04, 0.6), (-4.45 + dx, -9.75, 0.32), flat("tyre", (0.06, 0.06, 0.07)), pc)
+    for k, dx in enumerate((-0.85, 0.85)):                   # school notice board on posts, head height, SW of the puddle
+        box(f"notice_post{k}", (0.08, 0.08, 2.5), (-4.6 + dx, -9.3, 1.25), mat("metal"), pc)
+    box("notice_roof", (2.0, 0.35, 0.08), (-4.6, -9.3, 2.52), mat("wall_teal"), pc)
+    corkboard("street", -4.6, -9.26, 1.75, "N")
+    # bus stop on the west edge of the yard (behind bench-mark close-ups): dark posts, roof, high-contrast timetable
+    for k, dy in enumerate((-1.0, 1.0)):
+        box(f"busstop_post{k}", (0.09, 0.09, 2.4), (-6.2, -4.4 + dy, 1.2), flat("post_dark", (0.08, 0.09, 0.1)), pc)
+    box("busstop_roof", (0.9, 2.3, 0.1), (-6.3, -4.4, 2.42), flat("post_dark", (0.08, 0.09, 0.1)), pc)
+    _on_wall("busstop_back", (2.0, 0.03, 1.5), -6.55, -4.4, 1.45, "E", pc, flat("busstop_glass", (0.55, 0.65, 0.7)))
+    poster("busstop", -6.5, -4.65, 1.6, 0.7, 1.0, "E", 3)
+    poster("busstop2", -6.5, -3.85, 1.7, 0.5, 0.7, "E", 0)
+    box("busstop_sign", (0.05, 0.5, 0.5), (-6.2, -5.55, 2.25), flat("bus_sign", (0.1, 0.35, 0.75)), pc)
+    poster("street_sign", -0.6, -9.64, 1.95, 0.55, 0.55, "N", 1)
+    box("sign_post", (0.07, 0.07, 2.2), (-0.6, -9.68, 1.1), mat("metal"), pc)
 
 
 def hub_town_square():

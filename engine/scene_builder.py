@@ -18,12 +18,13 @@ sys.path.insert(0, ROOT)
 from engine import anim_library as al  # noqa: E402
 from engine import vfx_v10 as vfx  # noqa: E402
 from engine.bl52_compat import bind_slotted_action, fcurves_of, setup_scene  # noqa: E402
+from engine.qa_gate import FACING_MIN, face_decal, facing  # noqa: E402
 
 S = 0.28
 EYE_Z = 4.75 * S                    # eye height of the R15 rig (m)
 HEAD_TOP = 5.2 * S
 # vertical metres covered by the frame at the subject, per shot type
-FRAME_H = {"close_up": 0.75, "insert": 0.9, "medium": 1.55, "medium_ots": 1.75, "wide_environmental": 4.2,
+FRAME_H = {"close_up": 1.0, "insert": 0.9, "medium": 1.55, "medium_ots": 1.75, "wide_environmental": 4.2,
            "wide_establishing": 6.5}
 V_EYE = 0.36                        # eyes at 36% from the top (NDC safe band 0.30-0.42)
 VISEME_COL = {v: i for i, v in enumerate("XABCDEFGH")}
@@ -117,6 +118,37 @@ def key_index(mat, node_name, frame, value):
     n.inputs[1].keyframe_insert("default_value", frame=frame)
 
 
+def _detail(part, name, size, loc, rgb):
+    """Small box in `part`'s local space (moves with the part)."""
+    me = bpy.data.meshes.new(name); sx, sy, sz = (s / 2 for s in size)
+    me.from_pydata([(x * sx + loc[0], y * sy + loc[1], z * sz + loc[2]) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], [],
+                   [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    m = bpy.data.materials.get(f"{name}_m") or bpy.data.materials.new(f"{name}_m")
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = 0.7
+    me.materials.append(m)
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    o.parent = part; o.matrix_parent_inverse.identity()
+    return o
+
+
+def add_outfit_detail(name, shirt):
+    """Catalog-style clothing detail (owner-approved 2026-12-13): collar, placket, pocket, hem, belt + buckle."""
+    def bounds(o):
+        bb = [Vector(v) for v in o.bound_box]
+        return Vector([min(v[i] for v in bb) for i in range(3)]), Vector([max(v[i] for v in bb) for i in range(3)])
+    ut, lt = bpy.data.objects[f"{name}_UpperTorso"], bpy.data.objects[f"{name}_LowerTorso"]
+    mn, mx = bounds(ut); w, d, h = mx - mn; fy = mn.y - 0.004; cz = (mn.z + mx.z) / 2
+    dk = tuple(c * 0.55 for c in shirt); lite = tuple(min(1.0, c * 1.25 + 0.08) for c in shirt)
+    _detail(ut, f"{name}_collar", (w * 0.42, 0.012, h * 0.1), (0, fy, mx.z - h * 0.06), dk)
+    _detail(ut, f"{name}_placket", (w * 0.07, 0.012, h * 0.75), (0, fy, cz - h * 0.08), dk)
+    _detail(ut, f"{name}_pocket", (w * 0.2, 0.012, h * 0.2), (-w * 0.24, fy, cz + h * 0.12), lite)
+    _detail(ut, f"{name}_hem", (w * 1.01, d * 1.01, h * 0.07), (0, (mn.y + mx.y) / 2, mn.z + h * 0.035), dk)
+    mn, mx = bounds(lt); w, d, h = mx - mn
+    _detail(lt, f"{name}_belt", (w * 1.01, d * 1.01, h * 0.2), (0, (mn.y + mx.y) / 2, mx.z - h * 0.1), (0.12, 0.09, 0.07))
+    _detail(lt, f"{name}_buckle", (w * 0.14, 0.012, h * 0.14), (0, mn.y - 0.006, mx.z - h * 0.1), (0.8, 0.7, 0.35))
+
+
 def add_character(name, spec, rig_blend):
     objs = append_all(rig_blend)
     arm = next(o for o in objs if o.type == "ARMATURE")
@@ -137,6 +169,7 @@ def add_character(name, spec, rig_blend):
                     b.inputs["Base Color"].default_value = (*recol[base], 1)
                     made[base] = m
                 o.material_slots[i].material = made[base]
+    add_outfit_detail(name, recol["SV_Shirt"])
     face = next(o for o in objs if o.name.endswith("Face_Decal_Patch"))
     fm = face_material(name); face.data.materials.clear(); face.data.materials.append(fm)
     hair = spec.get("hair", "none")
@@ -184,6 +217,7 @@ def add_prop(kind, arm):
     if kind == "umbrella":
         p.location = (0, 0.02, 0); p.rotation_euler = (math.radians(-90), 0, 0)   # canopy along the raised hand bone
         vfx.collection(vfx.OCCLUDERS)                          # umbrella blocks rain on its owner
+        p.visible_shadow = False                               # no hard shadow band across the holder's face
     p.hide_render = True; p.keyframe_insert("hide_render", frame=0)
     return p
 
@@ -272,6 +306,8 @@ def solve_camera(shot, arm, other_arm, bvh):
                 cam.matrix_world = Matrix.Translation(-cu * err * H) @ cam.matrix_world
                 bpy.context.view_layer.update()
         p = cam.matrix_world.translation
+        if not wide and facing(arm.name[:-4], p) < FACING_MIN + 0.05:
+            return False
         if os.environ.get("SV_CAMDEBUG") == str(shot["index"]):
             print("CAMDBG", shot["index"], sc.frame_current, round(1 - world_to_camera_view(sc, cam, top).y, 3),
                   round(1 - world_to_camera_view(sc, cam, eye).y, 3))
@@ -313,7 +349,7 @@ def solve_camera(shot, arm, other_arm, bvh):
             if place(pos):
                 if shot["camera"]["dof"]:
                     cd.dof.use_dof = True; cd.dof.focus_distance = (cam.matrix_world.translation - eye).length
-                    cd.dof.aperture_fstop = 2.8
+                    cd.dof.aperture_fstop = 8.0            # 85 mm @ ~1 m: still shallow, the dressed set stays legible
                 return cam
     print(f"CAMERA_WARN shot {shot['index']}: no clear position; Stage 2 will judge")
     return cam
@@ -363,6 +399,9 @@ def build(compiled_path, out_blend):
         lead = speaker or (s["target"] if s.get("target") else None) or next(iter(actors))
         if mk_loc is not None:
             pos[lead] = (mk_loc, mk_rot)
+            for n in actors:                                  # never stack two actors on one mark
+                if n != lead and pos[n] is not None and (pos[n][0] - mk_loc).length < 1.0:
+                    pos[n] = (mk_loc + Vector((1.6, 0.8, 0)), pos[n][1])
         for n in actors:
             if pos[n] is None:
                 off = Vector((1.6, 0.8, 0)) if n != lead else Vector((0, 0, 0))
@@ -429,16 +468,24 @@ def build(compiled_path, out_blend):
         fill = bpy.data.objects.get("SV_FaceFill")
         if fill is None:
             ld = bpy.data.lights.new("SV_FaceFill", "AREA"); ld.size = 1.2; ld.color = (1.0, 0.93, 0.85)
+            ld.use_shadow = False
             fill = bpy.data.objects.new("SV_FaceFill", ld); sc.collection.objects.link(fill)
         eye = head_frame(actors[lead][0])[0]
         cpos = cam.matrix_world.translation
-        fill.location = cpos + (eye - cpos) * 0.35 + Vector((0, 0, 0.6))          # soft key from just above camera
+        nrm = face_decal(lead)[3]                          # soft key along the face's own normal, blended toward camera
+        dirn = (nrm * 0.6 + (cpos - eye).normalized() * 0.4 + Vector((0, 0, 0.25))).normalized()
+        fill.location = eye + dirn * max(0.6, (cpos - eye).length * 0.65)
         fill.rotation_euler = (eye - fill.location).to_track_quat("-Z", "Y").to_euler()
-        fill.data.energy = 25 if s["type"] in ("close_up", "insert") else 45
+        fill.data.energy = min(400.0, 70.0 * (eye - fill.location).length_squared)   # = 25 W at 0.6 m
         for path in ("location", "rotation_euler"):
             fill.keyframe_insert(path, frame=s["start"])
         fill.data.keyframe_insert("energy", frame=s["start"])
         s["_cam"] = cam.name
+        tight_in = (s.get("mark") or "").startswith(("class_", "hall_")) and s["type"] in ("close_up", "insert", "medium_ots")
+        for nm in ("SV_Rain", "SV_PuddleProbe"):
+            ob = bpy.data.objects.get(nm)
+            if ob:
+                ob.hide_render = tight_in; ob.keyframe_insert("hide_render", frame=s["start"])
     sc.camera = bpy.data.objects[C["shots"][0]["_cam"]]
     for s in C["shots"]:
         s.pop("_cam", None); s.pop("_lead", None)
