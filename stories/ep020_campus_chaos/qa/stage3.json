@@ -1,0 +1,569 @@
+{
+ "shots": [
+  {
+   "shot": 1,
+   "frame": 14,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.4056436035726545,
+    "canny_pct": 1.7139274691358026,
+    "empty_cells": 5,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 2,
+   "frame": 67,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.380711396344463,
+    "canny_pct": 1.9247685185185184,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 149.0,
+    "nonskin_pct": 12.670565302144249,
+    "canny_pct": 3.645224171539961,
+    "mean_Y": 132.83989603638727
+   }
+  },
+  {
+   "shot": 3,
+   "frame": 135,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.958565157724653,
+    "canny_pct": 1.8844521604938274,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 87.0,
+    "nonskin_pct": 20.8510353594487,
+    "canny_pct": 1.7913892884621818,
+    "mean_Y": 113.31304987789784
+   },
+   "mad_median": 0.924878716468811,
+   "mouth_r": 0.023871770352819486
+  },
+  {
+   "shot": 4,
+   "frame": 207,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.3023158504691414,
+    "canny_pct": 2.0005787037037037,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 142.0,
+    "nonskin_pct": 12.357324032974,
+    "canny_pct": 3.836398224476855,
+    "mean_Y": 130.3765852885225
+   }
+  },
+  {
+   "shot": 5,
+   "frame": 272,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.552115885482191,
+    "canny_pct": 1.4907407407407407,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 76.0,
+    "nonskin_pct": 30.276734666260698,
+    "canny_pct": 2.4256571602557595,
+    "mean_Y": 101.5117730640414
+   },
+   "mad_median": 0.5779906809329987,
+   "mouth_r": -0.111236786328357
+  },
+  {
+   "shot": 6,
+   "frame": 325,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.4942687373243615,
+    "canny_pct": 1.3892746913580247,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 112.0,
+    "nonskin_pct": 16.689570926859062,
+    "canny_pct": 1.8357340391238697,
+    "mean_Y": 123.6133591218337
+   },
+   "mad_median": 0.9281936883926392,
+   "mouth_r": 0.04124394359419667
+  },
+  {
+   "shot": 7,
+   "frame": 391,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.329190016888047,
+    "canny_pct": 2.082175925925926,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 123.0,
+    "nonskin_pct": 24.50655624568668,
+    "canny_pct": 4.968944099378882,
+    "mean_Y": 96.87129054520359
+   }
+  },
+  {
+   "shot": 8,
+   "frame": 439,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.692911117528407,
+    "canny_pct": 2.2961033950617287,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 9,
+   "frame": 483,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.483844480948187,
+    "canny_pct": 2.879243827160494,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 99.0,
+    "nonskin_pct": 20.971736596736594,
+    "canny_pct": 5.375874125874126,
+    "mean_Y": 84.58937937062937
+   }
+  },
+  {
+   "shot": 10,
+   "frame": 555,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.2964456776483,
+    "canny_pct": 2.8136574074074074,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 99.0,
+    "nonskin_pct": 18.348187759952467,
+    "canny_pct": 3.4759358288770055,
+    "mean_Y": 82.96375519904932
+   }
+  },
+  {
+   "shot": 11,
+   "frame": 607,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.640724727031536,
+    "canny_pct": 2.478780864197531,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 12,
+   "frame": 647,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.653612372544007,
+    "canny_pct": 2.4375,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 145.0,
+    "nonskin_pct": 34.50946643717728,
+    "canny_pct": 5.560704355885079,
+    "mean_Y": 111.55017873692573
+   }
+  },
+  {
+   "shot": 13,
+   "frame": 700,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.030004145373583,
+    "canny_pct": 1.7507716049382716,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 87.0,
+    "nonskin_pct": 26.28954117982331,
+    "canny_pct": 2.060772299800513,
+    "mean_Y": 117.77461527500712
+   },
+   "mad_median": 3.0297434329986572,
+   "mouth_r": 0.1468328047139115
+  },
+  {
+   "shot": 14,
+   "frame": 735,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.794053191541585,
+    "canny_pct": 2.276427469135802,
+    "empty_cells": 3,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 15,
+   "frame": 759,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.402700966535896,
+    "canny_pct": 2.839891975308642,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 16,
+   "frame": 802,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.95029320806058,
+    "canny_pct": 1.3207947530864197,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 10.0,
+    "nonskin_pct": 30.66830148260894,
+    "canny_pct": 1.7461525452393032,
+    "mean_Y": 137.84259259259258
+   },
+   "mad_median": 3.6448343992233276,
+   "mouth_r": 0.4150784462997347
+  },
+  {
+   "shot": 17,
+   "frame": 855,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.2861257728398705,
+    "canny_pct": 1.4814814814814816,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 22.0,
+    "nonskin_pct": 33.01476301476301,
+    "canny_pct": 0.3108003108003108,
+    "mean_Y": 46.635275835275834
+   }
+  },
+  {
+   "shot": 18,
+   "frame": 903,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.121245802224692,
+    "canny_pct": 1.3634259259259258,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 25.0,
+    "nonskin_pct": 17.060714285714283,
+    "canny_pct": 2.0107142857142857,
+    "mean_Y": 57.482035714285715
+   },
+   "mad_median": 3.273863673210144,
+   "mouth_r": 0.2343178474213212
+  },
+  {
+   "shot": 19,
+   "frame": 950,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.43824424487953,
+    "canny_pct": 2.8483796296296293,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 116.0,
+    "nonskin_pct": 33.39143064633261,
+    "canny_pct": 5.751633986928105,
+    "mean_Y": 91.11779230210603
+   }
+  },
+  {
+   "shot": 20,
+   "frame": 993,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 4.6171682933645855,
+    "canny_pct": 1.0856481481481481,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 26.0,
+    "nonskin_pct": 34.80429582124497,
+    "canny_pct": 2.03084440372576,
+    "mean_Y": 65.75607811201031
+   },
+   "mad_median": 1.5812747478485107,
+   "mouth_r": -0.13059944927859132
+  },
+  {
+   "shot": 21,
+   "frame": 1049,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 4.410824230831709,
+    "canny_pct": 1.8111496913580247,
+    "empty_cells": 1,
+    "bottom_sky_frac": 1.2860082304526749e-05
+   },
+   "face": {
+    "blackhat_p98": 68.0,
+    "nonskin_pct": 20.07583060214639,
+    "canny_pct": 4.344193817878028,
+    "mean_Y": 55.71325750273119
+   }
+  },
+  {
+   "shot": 22,
+   "frame": 1103,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.741610988814521,
+    "canny_pct": 3.7885802469135803,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   }
+  },
+  {
+   "shot": 23,
+   "frame": 1156,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.973687400921204,
+    "canny_pct": 2.615354938271605,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 57.0,
+    "nonskin_pct": 54.28824049513705,
+    "canny_pct": 6.18921308576481,
+    "mean_Y": 65.9515312273933
+   }
+  },
+  {
+   "shot": 24,
+   "frame": 1222,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 4.265682242924136,
+    "canny_pct": 0.9222608024691359,
+    "empty_cells": 4,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 21.0,
+    "nonskin_pct": 23.953329775247585,
+    "canny_pct": 0.5841190772697622,
+    "mean_Y": 55.94613947696139
+   },
+   "mad_median": 7.1317808628082275,
+   "mouth_r": 0.19506840668498643
+  },
+  {
+   "shot": 25,
+   "frame": 1275,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.4062801498139175,
+    "canny_pct": 1.4758873456790123,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 52.0,
+    "nonskin_pct": 47.298623092797456,
+    "canny_pct": 2.4848607869007746,
+    "mean_Y": 77.3906255286038
+   },
+   "mad_median": 1.8999431133270264,
+   "mouth_r": 0.22094208543831867
+  },
+  {
+   "shot": 26,
+   "frame": 1327,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.364933052875504,
+    "canny_pct": 4.44212962962963,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 149.0,
+    "nonskin_pct": 94.38931297709924,
+    "canny_pct": 7.395038167938932,
+    "mean_Y": 94.77853053435115
+   }
+  },
+  {
+   "shot": 27,
+   "frame": 1378,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 5.975829349047364,
+    "canny_pct": 5.028742283950617,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   }
+  }
+ ],
+ "loudness": {
+  "I": -14.7,
+  "LRA": 3.4,
+  "TP": -1.0
+ },
+ "max_silence": 0.0,
+ "durations": [
+  46.8,
+  46.8
+ ],
+ "wer": 0.01,
+ "thumb": {
+  "blackhat_p98": 20.0,
+  "nonskin_pct": 32.33265817901235,
+  "canny_pct": 1.8960583847736627,
+  "mean_Y": 70.18615772890946
+ },
+ "fails": [
+  "shot 3: invisible face (blackhat 87, nonskin 20.9%, canny 1.8%)",
+  "shot 3: mouth/audio correlation r=0.02 < 0.25 (frozen mouth?)",
+  "shot 5: blank wall (entropy 5.55, canny 1.49%, empty 0/12)",
+  "shot 5: invisible face (blackhat 76, nonskin 30.3%, canny 2.4%)",
+  "shot 5: mouth/audio correlation r=-0.11 < 0.25 (frozen mouth?)",
+  "shot 6: blank wall (entropy 5.49, canny 1.39%, empty 0/12)",
+  "shot 6: invisible face (blackhat 112, nonskin 16.7%, canny 1.8%)",
+  "shot 6: mouth/audio correlation r=0.04 < 0.25 (frozen mouth?)",
+  "shot 13: invisible face (blackhat 87, nonskin 26.3%, canny 2.1%)",
+  "shot 13: mouth/audio correlation r=0.15 < 0.25 (frozen mouth?)",
+  "shot 16: blank wall (entropy 5.95, canny 1.32%, empty 1/12)",
+  "shot 16: invisible face (blackhat 10, nonskin 30.7%, canny 1.7%)",
+  "shot 17: blank wall (entropy 6.29, canny 1.48%, empty 0/12)",
+  "shot 17: invisible face (blackhat 22, nonskin 33.0%, canny 0.3%)",
+  "shot 18: blank wall (entropy 5.12, canny 1.36%, empty 1/12)",
+  "shot 18: invisible face (blackhat 25, nonskin 17.1%, canny 2.0%)",
+  "shot 18: mouth/audio correlation r=0.23 < 0.25 (frozen mouth?)",
+  "shot 20: blank wall (entropy 4.62, canny 1.09%, empty 2/12)",
+  "shot 20: invisible face (blackhat 26, nonskin 34.8%, canny 2.0%)",
+  "shot 20: mouth/audio correlation r=-0.13 < 0.25 (frozen mouth?)",
+  "shot 24: blank wall (entropy 4.27, canny 0.92%, empty 4/12)",
+  "shot 24: invisible face (blackhat 21, nonskin 24.0%, canny 0.6%)",
+  "shot 24: close-up motion MAD 7.13 outside (0.35, 3.8)",
+  "shot 24: mouth/audio correlation r=0.20 < 0.25 (frozen mouth?)",
+  "shot 25: blank wall (entropy 5.41, canny 1.48%, empty 0/12)",
+  "shot 25: invisible face (blackhat 52, nonskin 47.3%, canny 2.5%)",
+  "shot 25: mouth/audio correlation r=0.22 < 0.25 (frozen mouth?)",
+  "shot 26: invisible face (blackhat 149, nonskin 94.4%, canny 7.4%)",
+  "thumbnail: no clear face/detail in the centre"
+ ],
+ "pass": false
+}

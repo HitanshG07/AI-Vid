@@ -91,6 +91,17 @@ def weather_group(kind="rain"):
         dl = N.new("GeometryNodeDeleteGeometry"); dl.domain = "POINT"
         L(geo, dl.inputs["Geometry"]); L(ray.outputs["Is Hit"], dl.inputs["Selection"])
         geo = dl.outputs[0]
+    # near-camera cull: drops within 1.8 m of the active camera would smear across faces as giant blurred streaks
+    cam = N.new("GeometryNodeInputActiveCamera")
+    oi = N.new("GeometryNodeObjectInfo"); oi.transform_space = "RELATIVE"; L(cam.outputs[0], oi.inputs["Object"])
+    pos2 = N.new("GeometryNodeInputPosition")
+    dist_n = N.new("ShaderNodeVectorMath"); dist_n.operation = "DISTANCE"
+    L(pos2.outputs[0], dist_n.inputs[0]); L(oi.outputs["Location"], dist_n.inputs[1])
+    near = N.new("FunctionNodeCompare"); near.data_type = "FLOAT"; near.operation = "LESS_THAN"
+    near.inputs["B"].default_value = 1.8; L(dist_n.outputs["Value"], near.inputs["A"])
+    dn = N.new("GeometryNodeDeleteGeometry"); dn.domain = "POINT"
+    L(geo, dn.inputs["Geometry"]); L(near.outputs["Result"], dn.inputs["Selection"])
+    geo = dn.outputs[0]
     if kind == "rain":
         shape = N.new("GeometryNodeMeshCylinder"); shape.inputs["Vertices"].default_value = 4
         shape.inputs["Radius"].default_value = (r0 + r1) / 2; shape.inputs["Depth"].default_value = (l0 + l1) / 2

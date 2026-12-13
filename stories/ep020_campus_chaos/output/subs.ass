@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,64,&H00FFFFFF,&H0000FFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,60,60,585,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.90,0:00:03.40,Cap,,0,0,585,,Rain is just lag. I\Ncan outrun it.
+Dialogue: 0,0:00:03.43,0:00:05.37,Cap,,0,0,300,,That's not how rain\Nworks.
+Dialogue: 0,0:00:05.43,0:00:08.17,Cap,,0,0,585,,Speed run. Door to the\Ngate. Zero drops.
+Dialogue: 0,0:00:08.23,0:00:09.69,Cap,,0,0,300,,And if you get wet?
+Dialogue: 0,0:00:09.73,0:00:11.75,Cap,,0,0,300,,Then I carry your bag\Nall week.
+Dialogue: 0,0:00:11.80,0:00:14.06,Cap,,0,0,585,,Deal. I'm filming\Nthis.
+Dialogue: 0,0:00:15.00,0:00:17.02,Cap,,0,0,585,,Calculating drop gaps.
+Dialogue: 0,0:00:17.07,0:00:19.73,Cap,,0,0,585,,Three, two, one, go!
+Dialogue: 0,0:00:20.57,0:00:22.35,Cap,,0,0,585,,Dodge, dodge, dodge,\Ndodge!
+Dialogue: 0,0:00:22.40,0:00:24.10,Cap,,0,0,430,,Why are there so many?
+Dialogue: 0,0:00:25.73,0:00:27.51,Cap,,0,0,430,,Okay. That was one\Ndrop.
+Dialogue: 0,0:00:27.57,0:00:29.27,Cap,,0,0,585,,That was a whole\Npuddle.
+Dialogue: 0,0:00:29.30,0:00:30.68,Cap,,0,0,430,,The puddle was\Nlagging!
+Dialogue: 0,0:00:30.73,0:00:32.43,Cap,,0,0,585,,Want to try the gate\Npart?
+Dialogue: 0,0:00:32.47,0:00:33.53,Cap,,0,0,430,,I'm soaked.
+Dialogue: 0,0:00:33.57,0:00:36.15,Cap,,0,0,585,,I'm literally a\Nsponge.
+Dialogue: 0,0:00:37.20,0:00:39.70,Cap,,0,0,585,,Come on. Umbrella's\Nbig enough.
+Dialogue: 0,0:00:39.73,0:00:41.51,Cap,,0,0,430,,You brought that the\Nwhole time?
+Dialogue: 0,0:00:41.57,0:00:43.27,Cap,,0,0,300,,Somebody had to.
+Dialogue: 0,0:00:43.30,0:00:45.00,Cap,,0,0,585,,Still carrying your\Nbag, huh?
+Dialogue: 0,0:00:45.03,0:00:46.65,Cap,,0,0,585,,All week, speedrunner.

@@ -55,3 +55,16 @@ Branch `v10` (from `studversev9` @ 626a5eb, already pushed = archive). Plan: ~/.
 | config.yaml | v10 block appended (automation/approval sections untouched) |
 | schema/story_compiled.schema.json | DONE; ep020 compiled.json validates |
 Resume: `venvs/audio_cpu/Scripts/python.exe pipeline/episode_cli.py stories/ep020_campus_chaos --from render`
+
+## STOPPED - Stage 3 rejects ep020 (needs owner decision) 2026-12-13
+Render: 1404 frames, 1.38-1.89 s/f per chunk (over the Smoke-2 1.3 s/f target), VRAM peak 1968 MB.
+Audio PASSES: -14.7 LUFS, TP -1.0 dBTP, LRA 3.4, silence 0.0 s, WER 0.01, A/V 46.8/46.8 s.
+Stage 3 run 1: 48 issues. Fixed (principled, fixtures re-proven 4/4 + control PASS): pixel metrics now at fixed 540x960
+analysis res (were resolution-dependent). Real defects fixed in source (need re-render): near-camera rain cull (giant blurred
+drop over shot-20 face), shot 24 whip close-up -> medium.
+Remaining 29 on the old render:
+ A) REAL: dark outdoor faces (shots 17,18,20,24 mean_Y 46-66) -> add face fill light. Mine to fix.
+ B) CALIBRATION: clear cartoon close-ups fail face canny >=2.5% (1.8-2.4) and blank-wall canny >=1.5% (0.9-1.49).
+ C) METRIC?: mouth/audio r 0.0-0.23 < 0.25 even where lip-sync is visibly working.
+B and C need the owner: recalibrate (weakening a gate) or change art style (textured faces/shirts, busier BGs).
+Resume after decision: rebuild scene -> stage2 -> render -> `episode_cli.py stories/ep020_campus_chaos --from thumb`.

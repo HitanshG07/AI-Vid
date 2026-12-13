@@ -26,7 +26,10 @@ T = {  # thresholds (blueprint V10)
 
 
 # ---------------------------------------------------------------- video io
-def read_frames(mp4, frames, size=None):
+ANALYSIS = (540, 960)      # all pixel metrics run at this fixed resolution (thresholds calibrated here)
+
+
+def read_frames(mp4, frames, size=ANALYSIS):
     cap = cv2.VideoCapture(str(mp4))
     out = {}
     for f in sorted(set(frames)):
@@ -239,7 +242,7 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
         if not thumb or not Path(thumb).exists() or Path(thumb).stat().st_size < 10_000:
             fails.append("thumbnail.jpg missing or empty")
         else:
-            im = cv2.imread(str(thumb))
+            im = cv2.resize(cv2.imread(str(thumb)), ANALYSIS)
             h, w = im.shape[:2]
             centre = im[int(h * 0.2):int(h * 0.6), int(w * 0.2):int(w * 0.8)]
             fm = face_metrics(centre); report["thumb"] = fm
