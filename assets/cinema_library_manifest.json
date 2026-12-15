@@ -1,0 +1,153 @@
+{
+  "version": "v11_hybrid",
+  "textures": {
+    "cobblestone": {
+      "slug": "cobblestone_floor_04",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/cobblestone/diff.jpg",
+        "Rough": "assets/textures_pbr/cobblestone/rough.jpg",
+        "nor_gl": "assets/textures_pbr/cobblestone/nor_gl.jpg"
+      }
+    },
+    "stone_wall": {
+      "slug": "rustic_stone_wall_02",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/stone_wall/diff.jpg",
+        "Rough": "assets/textures_pbr/stone_wall/rough.jpg",
+        "nor_gl": "assets/textures_pbr/stone_wall/nor_gl.jpg"
+      }
+    },
+    "plaster_wall": {
+      "slug": "painted_plaster_wall",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/plaster_wall/diff.jpg",
+        "Rough": "assets/textures_pbr/plaster_wall/rough.jpg",
+        "nor_gl": "assets/textures_pbr/plaster_wall/nor_gl.jpg"
+      }
+    },
+    "roof_tiles": {
+      "slug": "roof_09",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/roof_tiles/diff.jpg",
+        "Rough": "assets/textures_pbr/roof_tiles/rough.jpg",
+        "nor_gl": "assets/textures_pbr/roof_tiles/nor_gl.jpg"
+      }
+    },
+    "cliff_rock": {
+      "slug": "coast_sand_rocks_02",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/cliff_rock/diff.jpg",
+        "Rough": "assets/textures_pbr/cliff_rock/rough.jpg",
+        "nor_gl": "assets/textures_pbr/cliff_rock/nor_gl.jpg"
+      }
+    },
+    "wood_planks": {
+      "slug": "weathered_brown_planks",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/wood_planks/diff.jpg",
+        "Rough": "assets/textures_pbr/wood_planks/rough.jpg",
+        "nor_gl": "assets/textures_pbr/wood_planks/nor_gl.jpg"
+      }
+    },
+    "asphalt": {
+      "slug": "asphalt_02",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/asphalt/diff.jpg",
+        "Rough": "assets/textures_pbr/asphalt/rough.jpg",
+        "nor_gl": "assets/textures_pbr/asphalt/nor_gl.jpg"
+      }
+    },
+    "bark_log": {
+      "slug": "bark_brown_02",
+      "maps": {
+        "Diffuse": "assets/textures_pbr/bark_log/diff.jpg",
+        "Rough": "assets/textures_pbr/bark_log/rough.jpg",
+        "nor_gl": "assets/textures_pbr/bark_log/nor_gl.jpg"
+      }
+    }
+  },
+  "hdris": {
+    "golden_sunset": {
+      "slug": "the_sky_is_on_fire",
+      "file": "assets/hdri/golden_sunset.exr"
+    },
+    "morning_sunrise": {
+      "slug": "spruit_sunrise",
+      "file": "assets/hdri/morning_sunrise.exr"
+    },
+    "storm_overcast": {
+      "slug": "overcast_soil_puresky",
+      "file": "assets/hdri/storm_overcast.exr"
+    },
+    "clear_day": {
+      "slug": "kloofendal_43d_clear_puresky",
+      "file": "assets/hdri/clear_day.exr"
+    },
+    "twilight_night": {
+      "slug": "dikhololo_night",
+      "file": "assets/hdri/twilight_night.exr"
+    }
+  },
+  "props": {
+    "street_lamp": {
+      "slug": "street_lamp_01",
+      "gltf": "assets/props_polyhaven/street_lamp/street_lamp_01_1k.gltf",
+      "include_count": 4
+    },
+    "lantern": {
+      "slug": "Lantern_01",
+      "gltf": "assets/props_polyhaven/lantern/Lantern_01_1k.gltf",
+      "include_count": 4
+    },
+    "barrel": {
+      "slug": "Barrel_01",
+      "gltf": "assets/props_polyhaven/barrel/Barrel_01_1k.gltf",
+      "include_count": 4
+    },
+    "wooden_crate": {
+      "slug": "wooden_crate_01",
+      "gltf": "assets/props_polyhaven/wooden_crate/wooden_crate_01_1k.gltf",
+      "include_count": 4
+    },
+    "cliff_rocks": {
+      "slug": "rock_moss_set_02",
+      "gltf": "assets/props_polyhaven/cliff_rocks/rock_moss_set_02_1k.gltf",
+      "include_count": 4
+    },
+    "plaza_bench": {
+      "slug": "modular_street_seating",
+      "gltf": "assets/props_polyhaven/plaza_bench/modular_street_seating_1k.gltf",
+      "include_count": 13
+    },
+    "oil_lamp": {
+      "slug": "vintage_oil_lamp",
+      "gltf": "assets/props_polyhaven/oil_lamp/vintage_oil_lamp_1k.gltf",
+      "include_count": 8
+    },
+    "fire_pit": {
+      "slug": "stone_fire_pit",
+      "gltf": "assets/props_polyhaven/fire_pit/stone_fire_pit_1k.gltf",
+      "include_count": 4
+    },
+    "firewood_log": {
+      "slug": "dead_tree_trunk",
+      "gltf": "assets/props_polyhaven/firewood_log/dead_tree_trunk_1k.gltf",
+      "include_count": 4
+    },
+    "wooden_table": {
+      "slug": "WoodenTable_01",
+      "gltf": "assets/props_polyhaven/wooden_table/WoodenTable_01_1k.gltf",
+      "include_count": 4
+    },
+    "wooden_chair": {
+      "slug": "WoodenChair_01",
+      "gltf": "assets/props_polyhaven/wooden_chair/WoodenChair_01_1k.gltf",
+      "include_count": 4
+    },
+    "small_tree": {
+      "slug": "tree_small_02",
+      "gltf": "assets/props_polyhaven/small_tree/tree_small_02_1k.gltf",
+      "include_count": 10
+    }
+  }
+}

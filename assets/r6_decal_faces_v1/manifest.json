@@ -1,0 +1,757 @@
+{
+  "format": "studverse_r6_decal_pack_v1",
+  "tile_px": 512,
+  "rows": 8,
+  "cols": 6,
+  "emotions": [
+    "neutral",
+    "happy",
+    "angry",
+    "sad",
+    "shocked",
+    "void_awe",
+    "strain",
+    "smug"
+  ],
+  "mouths": [
+    "idle",
+    "closed",
+    "open_mid",
+    "wide_smile",
+    "round_o",
+    "shout_big"
+  ],
+  "rhubarb_to_col": {
+    "X": 0,
+    "A": 1,
+    "B": 3,
+    "C": 2,
+    "D": 5,
+    "E": 4,
+    "F": 4,
+    "G": 1,
+    "H": 2
+  },
+  "faces": {
+    "neutral_idle": {
+      "file": "pngs/neutral_idle.png",
+      "row": 0,
+      "col": 0,
+      "emotion": "neutral",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "neutral_closed": {
+      "file": "pngs/neutral_closed.png",
+      "row": 0,
+      "col": 1,
+      "emotion": "neutral",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "neutral_open_mid": {
+      "file": "pngs/neutral_open_mid.png",
+      "row": 0,
+      "col": 2,
+      "emotion": "neutral",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "neutral_wide_smile": {
+      "file": "pngs/neutral_wide_smile.png",
+      "row": 0,
+      "col": 3,
+      "emotion": "neutral",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "neutral_round_o": {
+      "file": "pngs/neutral_round_o.png",
+      "row": 0,
+      "col": 4,
+      "emotion": "neutral",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "neutral_shout_big": {
+      "file": "pngs/neutral_shout_big.png",
+      "row": 0,
+      "col": 5,
+      "emotion": "neutral",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.875
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_idle": {
+      "file": "pngs/happy_idle.png",
+      "row": 1,
+      "col": 0,
+      "emotion": "happy",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_closed": {
+      "file": "pngs/happy_closed.png",
+      "row": 1,
+      "col": 1,
+      "emotion": "happy",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_open_mid": {
+      "file": "pngs/happy_open_mid.png",
+      "row": 1,
+      "col": 2,
+      "emotion": "happy",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_wide_smile": {
+      "file": "pngs/happy_wide_smile.png",
+      "row": 1,
+      "col": 3,
+      "emotion": "happy",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_round_o": {
+      "file": "pngs/happy_round_o.png",
+      "row": 1,
+      "col": 4,
+      "emotion": "happy",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "happy_shout_big": {
+      "file": "pngs/happy_shout_big.png",
+      "row": 1,
+      "col": 5,
+      "emotion": "happy",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.75
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_idle": {
+      "file": "pngs/angry_idle.png",
+      "row": 2,
+      "col": 0,
+      "emotion": "angry",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_closed": {
+      "file": "pngs/angry_closed.png",
+      "row": 2,
+      "col": 1,
+      "emotion": "angry",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_open_mid": {
+      "file": "pngs/angry_open_mid.png",
+      "row": 2,
+      "col": 2,
+      "emotion": "angry",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_wide_smile": {
+      "file": "pngs/angry_wide_smile.png",
+      "row": 2,
+      "col": 3,
+      "emotion": "angry",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_round_o": {
+      "file": "pngs/angry_round_o.png",
+      "row": 2,
+      "col": 4,
+      "emotion": "angry",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "angry_shout_big": {
+      "file": "pngs/angry_shout_big.png",
+      "row": 2,
+      "col": 5,
+      "emotion": "angry",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.625
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_idle": {
+      "file": "pngs/sad_idle.png",
+      "row": 3,
+      "col": 0,
+      "emotion": "sad",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_closed": {
+      "file": "pngs/sad_closed.png",
+      "row": 3,
+      "col": 1,
+      "emotion": "sad",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_open_mid": {
+      "file": "pngs/sad_open_mid.png",
+      "row": 3,
+      "col": 2,
+      "emotion": "sad",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_wide_smile": {
+      "file": "pngs/sad_wide_smile.png",
+      "row": 3,
+      "col": 3,
+      "emotion": "sad",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_round_o": {
+      "file": "pngs/sad_round_o.png",
+      "row": 3,
+      "col": 4,
+      "emotion": "sad",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "sad_shout_big": {
+      "file": "pngs/sad_shout_big.png",
+      "row": 3,
+      "col": 5,
+      "emotion": "sad",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.5
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_idle": {
+      "file": "pngs/shocked_idle.png",
+      "row": 4,
+      "col": 0,
+      "emotion": "shocked",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_closed": {
+      "file": "pngs/shocked_closed.png",
+      "row": 4,
+      "col": 1,
+      "emotion": "shocked",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_open_mid": {
+      "file": "pngs/shocked_open_mid.png",
+      "row": 4,
+      "col": 2,
+      "emotion": "shocked",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_wide_smile": {
+      "file": "pngs/shocked_wide_smile.png",
+      "row": 4,
+      "col": 3,
+      "emotion": "shocked",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_round_o": {
+      "file": "pngs/shocked_round_o.png",
+      "row": 4,
+      "col": 4,
+      "emotion": "shocked",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "shocked_shout_big": {
+      "file": "pngs/shocked_shout_big.png",
+      "row": 4,
+      "col": 5,
+      "emotion": "shocked",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.375
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_idle": {
+      "file": "pngs/void_awe_idle.png",
+      "row": 5,
+      "col": 0,
+      "emotion": "void_awe",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_closed": {
+      "file": "pngs/void_awe_closed.png",
+      "row": 5,
+      "col": 1,
+      "emotion": "void_awe",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_open_mid": {
+      "file": "pngs/void_awe_open_mid.png",
+      "row": 5,
+      "col": 2,
+      "emotion": "void_awe",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_wide_smile": {
+      "file": "pngs/void_awe_wide_smile.png",
+      "row": 5,
+      "col": 3,
+      "emotion": "void_awe",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_round_o": {
+      "file": "pngs/void_awe_round_o.png",
+      "row": 5,
+      "col": 4,
+      "emotion": "void_awe",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "void_awe_shout_big": {
+      "file": "pngs/void_awe_shout_big.png",
+      "row": 5,
+      "col": 5,
+      "emotion": "void_awe",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.25
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_idle": {
+      "file": "pngs/strain_idle.png",
+      "row": 6,
+      "col": 0,
+      "emotion": "strain",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_closed": {
+      "file": "pngs/strain_closed.png",
+      "row": 6,
+      "col": 1,
+      "emotion": "strain",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_open_mid": {
+      "file": "pngs/strain_open_mid.png",
+      "row": 6,
+      "col": 2,
+      "emotion": "strain",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_wide_smile": {
+      "file": "pngs/strain_wide_smile.png",
+      "row": 6,
+      "col": 3,
+      "emotion": "strain",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_round_o": {
+      "file": "pngs/strain_round_o.png",
+      "row": 6,
+      "col": 4,
+      "emotion": "strain",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "strain_shout_big": {
+      "file": "pngs/strain_shout_big.png",
+      "row": 6,
+      "col": 5,
+      "emotion": "strain",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.125
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_idle": {
+      "file": "pngs/smug_idle.png",
+      "row": 7,
+      "col": 0,
+      "emotion": "smug",
+      "mouth": "idle",
+      "uv_offset": [
+        0.0,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_closed": {
+      "file": "pngs/smug_closed.png",
+      "row": 7,
+      "col": 1,
+      "emotion": "smug",
+      "mouth": "closed",
+      "uv_offset": [
+        0.166667,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_open_mid": {
+      "file": "pngs/smug_open_mid.png",
+      "row": 7,
+      "col": 2,
+      "emotion": "smug",
+      "mouth": "open_mid",
+      "uv_offset": [
+        0.333333,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_wide_smile": {
+      "file": "pngs/smug_wide_smile.png",
+      "row": 7,
+      "col": 3,
+      "emotion": "smug",
+      "mouth": "wide_smile",
+      "uv_offset": [
+        0.5,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_round_o": {
+      "file": "pngs/smug_round_o.png",
+      "row": 7,
+      "col": 4,
+      "emotion": "smug",
+      "mouth": "round_o",
+      "uv_offset": [
+        0.666667,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    },
+    "smug_shout_big": {
+      "file": "pngs/smug_shout_big.png",
+      "row": 7,
+      "col": 5,
+      "emotion": "smug",
+      "mouth": "shout_big",
+      "uv_offset": [
+        0.833333,
+        0.0
+      ],
+      "uv_scale": [
+        0.166667,
+        0.125
+      ]
+    }
+  }
+}
