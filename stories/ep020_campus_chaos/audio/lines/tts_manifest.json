@@ -1,25 +1,195 @@
 {
- "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
- "load_s": 36.2,
+ "model": "hexgrad/Kokoro-82M",
+ "load_s": 5.5,
  "lines": [
   {
-   "id": "s20",
-   "text": "I'm soaked.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s20.wav",
-   "sec": 0.96,
+   "id": "s01",
+   "text": "Rain is just lag. I can outrun it.",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s01.wav",
+   "sec": 2.425,
+   "gen_s": 2.55
+  },
+  {
+   "id": "s02",
+   "text": "That's not how rain works.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s02.wav",
+   "sec": 2.075,
+   "gen_s": 2.28
+  },
+  {
+   "id": "s03",
+   "text": "Speedrun. Door to the gate. Zero drops.",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s03.wav",
+   "sec": 2.775,
    "gen_s": 2.49
   },
   {
-   "id": "s21",
+   "id": "s04",
+   "text": "And if you get wet?",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s04.wav",
+   "sec": 1.75,
+   "gen_s": 1.7
+  },
+  {
+   "id": "s05",
+   "text": "Then I carry your bag all week.",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s05.wav",
+   "sec": 2.075,
+   "gen_s": 2.04
+  },
+  {
+   "id": "s06",
+   "text": "Deal. I'm filming this.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s06.wav",
+   "sec": 2.275,
+   "gen_s": 2.13
+  },
+  {
+   "id": "s08",
+   "text": "Calculating drop gaps.",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s08.wav",
+   "sec": 1.85,
+   "gen_s": 1.96
+  },
+  {
+   "id": "s09",
+   "text": "Three, two, one, go!",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s09.wav",
+   "sec": 1.675,
+   "gen_s": 1.76
+  },
+  {
+   "id": "s11",
+   "text": "Left! Right! Dodge! Spin!",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s11.wav",
+   "sec": 1.825,
+   "gen_s": 1.78
+  },
+  {
+   "id": "s12",
+   "text": "Why are there so many?",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s12.wav",
+   "sec": 1.525,
+   "gen_s": 1.67
+  },
+  {
+   "id": "s15",
+   "text": "Okay. That was one drop.",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s15.wav",
+   "sec": 1.875,
+   "gen_s": 1.87
+  },
+  {
+   "id": "s16",
+   "text": "That was a whole puddle.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s16.wav",
+   "sec": 1.85,
+   "gen_s": 1.68
+  },
+  {
+   "id": "s17",
+   "text": "The puddle was lagging!",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s17.wav",
+   "sec": 1.6,
+   "gen_s": 1.73
+  },
+  {
+   "id": "s18",
+   "text": "Want to try the gate part?",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18.wav",
+   "sec": 1.95,
+   "gen_s": 1.92
+  },
+  {
+   "id": "s19",
+   "text": "I'm soaked.",
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s19.wav",
+   "sec": 1.25,
+   "gen_s": 1.35
+  },
+  {
+   "id": "s20",
    "text": "I'm literally a sponge.",
-   "speaker": "ryan",
-   "instruct": "Teen boy, cocky, very fast rapid-fire talker. Fast, loud, exasperated rant with sharp emphasis.",
-   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s21.wav",
-   "sec": 2.48,
-   "gen_s": 1.43
+   "speaker": "am_puck",
+   "speed": 1.09,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s20.wav",
+   "sec": 1.725,
+   "gen_s": 1.76
+  },
+  {
+   "id": "s22",
+   "text": "Come on. Umbrella's big enough.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s22.wav",
+   "sec": 2.525,
+   "gen_s": 2.46
+  },
+  {
+   "id": "s23",
+   "text": "You brought that the whole time?",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s23.wav",
+   "sec": 1.9,
+   "gen_s": 1.84
+  },
+  {
+   "id": "s24",
+   "text": "Somebody had to.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s24.wav",
+   "sec": 1.7,
+   "gen_s": 1.84
+  },
+  {
+   "id": "s25",
+   "text": "Still carrying your bag, huh?",
+   "speaker": "am_puck",
+   "speed": 1.05,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s25.wav",
+   "sec": 1.975,
+   "gen_s": 1.9
+  },
+  {
+   "id": "s26",
+   "text": "All week, speedrunner.",
+   "speaker": "af_bella",
+   "speed": 1.08,
+   "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s26.wav",
+   "sec": 1.925,
+   "gen_s": 1.86
   }
- ],
- "peak_vram_mb": 4320
+ ]
 }

@@ -1,0 +1,942 @@
+{
+  "schema_version": "studverse-r6-cinema-v1.0",
+  "episode_id": "ep021",
+  "channel": "@studversetales",
+  "title": "Never Let The Ring Go Dark 🏮",
+  "title_options": [
+    "Never Let The Ring Go Dark 🏮",
+    "The Fog Erases Your Memories 🌫️",
+    "10,000 Lanterns Keep It Out 🏮",
+    "Don't Step Into The Silver Fog 🌫️",
+    "One Tiny Spark Saved Us ✨"
+  ],
+  "render_specs": {
+    "blender_version": "5.2.5 LTS",
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration_sec": 137.0,
+    "total_frames": 4110,
+    "use_motion_blur": false,
+    "view_transform": "AgX",
+    "look": "AgX - Punchy",
+    "compositor_hue_sat": 1.18,
+    "glare_fog_glow_threshold": 1.8,
+    "chunk_size_frames": 300,
+    "scale_convention": "1 BU = 1 Roblox stud, +Y forward",
+    "hardware_safety": "Never modify Windows HAGS or TDR registry keys; keep VRAM ~2 GB via 300-frame subprocess chunks",
+    "eevee_raytracing": true
+  },
+  "cast_bible": {
+    "rig_standard": "Pure Classic Starter Blocky R6 Rig ONLY (cylindrical beveled head, 2x1x2 torso, 1x1x2 arms/legs, Roughness 0.34, Coat Weight 0.20, Specular 0.50; sRGB->Linear converted; NEVER R15 or cube heads)",
+    "face_system": "assets/r6_decal_faces_v1/r6_decal_atlas_8x6.png (48 faces: 8 emotions x 6 mouths, CONSTANT UV snaps only)",
+    "characters": [
+      {
+        "id": "Kova",
+        "role": "Protagonist (@studversetales recurring hero)",
+        "silhouette": "Open mustard-ochre zip hoodie (#D99B26) with white drawstrings over dark navy t-shirt (#1B2A4A), dark charcoal shorts (#23262E), black sneakers with white soles; messy spiky-swept dark espresso-brown UGC hair (#2D1D14) with bright amber-gold front streak (#F4A62A)",
+        "signature_props": [
+          "smooth oval river-glass pebble (pale ice-blue pinpoint glow #8CE6FF)",
+          "Mom's cracked triangular crystal pocket prism"
+        ]
+      },
+      {
+        "id": "Mrs_Finch",
+        "role": "Town elder (Beat 2 comedy setup)",
+        "silhouette": "Silver bun UGC hair, glasses decal, floral apron dress, holding dripping neon-orange paintbrush"
+      },
+      {
+        "id": "Orange_Cat",
+        "role": "Recurring comedic payoff (Shots 06 & 34)",
+        "silhouette": "Chunky geometric blocky neon-orange Roblox cat (#FF6A00) with pointy blocky ears and cute 2D decal face"
+      },
+      {
+        "id": "Mom",
+        "role": "Beat 6 flashback mentor",
+        "silhouette": "Warm dark burgundy coat over cream knit scarf, shoulder-length brown UGC hair, warm smiling decal face"
+      },
+      {
+        "id": "Torch_Keepers",
+        "role": "Rule of Three Fail #1 (3 guards)",
+        "silhouette": "Rain-soaked dark crimson hooded cloaks (#7A1C1C), wooden fire torches"
+      },
+      {
+        "id": "Mayor",
+        "role": "Rule of Three Fail #2",
+        "silhouette": "Dark charcoal tailored coat & top hat"
+      },
+      {
+        "id": "Townsfolk_And_Kids",
+        "role": "Living town crowd (12-20 varied R6 extras)",
+        "silhouette": "Varied 585x559 Roblox UV shirts/pants + UGC hair in warm Mediterranean palette"
+      }
+    ]
+  },
+  "lighting_acts": {
+    "act_1": {
+      "time_range": [
+        0.0,
+        60.2
+      ],
+      "mood": "Warm Golden-Amber Lantern Twilight",
+      "hdri_strength": 0.85,
+      "key_color_hex": "#FFB347",
+      "notes": "Warm glowing amber lanterns overhead, crisp warm cobbles, per-character parented face fill light"
+    },
+    "act_2": {
+      "time_range": [
+        60.2,
+        93.9
+      ],
+      "mood": "Freezing Rain & Icy Silver-Blue Color Flip",
+      "hdri_strength": 0.42,
+      "key_color_hex": "#7BA4C7",
+      "puddle_roughness": 0.08,
+      "rain_visible_shadow": false,
+      "notes": "Immediate hard color flip at 62.04s SHHHHHH!; wet specular puddles everywhere; encroaching volumetric silver fog"
+    },
+    "act_3": {
+      "time_range": [
+        93.9,
+        137.0
+      ],
+      "mood": "Prismatic Rainbow Climax -> Golden-Hour Sunrise",
+      "hdri_strength": 0.95,
+      "key_color_hex": "#FFD27D",
+      "notes": "Blinding golden-rainbow caustic beams at 109.40s FWOOSH! (Glare FOG_GLOW) -> clear warm pink-gold morning sunrise at 120.20s"
+    }
+  },
+  "audio_master": {
+    "voiceover": "audio/ep021_lantern_ring_vo.wav",
+    "bgm_score": "audio/ep021_bgm_score.mp3",
+    "pre_mastered_mix": "audio/ep021_master_mix.mp3",
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "bgm_dropout_window_sec": [
+      87.3,
+      93.8
+    ],
+    "bgm_climax_swell_sec": 109.4,
+    "captions_ass": "captions/ep021_subs.ass"
+  },
+  "gate_05_qa_targets": {
+    "lookdev_quad": "gate05_lookdev_quad.jpg (1: Cast lineup, 2: Kova void_awe_idle & strain_idle face close-up, 3: Act 1 amber wide vs Act 2 icy fog wide, 4: Stone archway + 98pt 1-word caption)",
+    "motion_strip": "gate05_motion_strip.jpg (6 frames step 5 of Shot 29 bell-tower sprint; verify zero wall/stair clipping and 45-75 deg R6 arm/leg arcs)",
+    "audio_preview": "gate05_audio_10s.wav (85.0s-95.0s verifying crisp CLICK foley over 87.3s-93.8s BGM dropout)"
+  },
+  "script_full": "In this world, our cliffside town lives inside a ring of ten thousand floating lanterns. Because out past the light, a wall of silver fog erases anything it touches from everyone's memory. You see, kids chase drifting lantern embers like fireflies. Delivery bikes hang glowing jars from their handlebars. Even Mrs. Finch painted her cat neon orange so she'd never lose him. He mostly just naps on top of the tallest streetlamp. Every evening, the whole town gathers at the archway to light the sky together. And there's only one rule, carved right over the stone gate: never let the ring go dark. But here's the weird part. For three nights in a row, every moth in town has been flying away from the lanterns, straight into the fog. My name is Kova. Everyone here is born with a fire spark to light lanterns. Mine never grew. All I can make is one tiny cold glow inside smooth river glass. Kids call me Dim. Before Mom left on the mountain train, she pressed her cracked pocket prism into my hand. Light doesn't need to be loud, Kova, she whispered. It just needs somewhere to bounce. I thought she was just being nice. Then came the freezing rain. SHHHHHH! Ice-cold sheets poured straight through the lantern ring. One by one, ten thousand lights blinked out. And the silver fog didn't drift. It surged down the valley like a silent wave. The Torch-Keepers raised their brightest flames. HISS! Dead in the rain. The mayor lit the giant oil bonfire in the square. One gust of wet wind... smoke. Nobody remembered the street names anymore. Everything was turning grey. I ran to the town gate, cupped my river glass, and rubbed with everything I had. CLICK. One tiny spark. Gone. The fog touched my shoes. Wait. Look down. Rain hadn't just killed the fire. It turned every cobblestone street and windowpane into a mirror. It just needs somewhere to bounce! I sprinted up the bell tower to the last dying ember, held up Mom's cracked prism, and pressed my cold glass spark straight into the crack. FWOOSH! One beam hit a puddle. Then another. Ten thousand puddles lit up like golden stars, slicing the silver fog to pieces in one giant rainbow dome. The sky cleared. Everyone remembered. Even Mrs. Finch's orange cat blinked awake on his lamp. Now the stone archway reads: every puddle holds a light. And every time it rains, kids don't hide inside. They run out carrying prisms.",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": 1,
+      "act": 1,
+      "start_sec": 0.0,
+      "end_sec": 5.55,
+      "start_frame": 0,
+      "end_frame": 165,
+      "lookdev_reference": "lookdev_references/scene_01_hook.jpg",
+      "spoken_beat": "In this world, our cliffside town lives inside a ring of ten thousand floating lanterns.",
+      "camera_move": "High crane pull-back flying out through glowing floating lanterns over terraced cliffside village",
+      "r6_action": "Kova stands at stone ridge railing turning toward camera as warm crowd watches lanterns rise",
+      "face_cues_constant": {
+        "Kova": [
+          "neutral_idle"
+        ]
+      },
+      "eye_catcher": "Ring of 10,000 floating amber lanterns framing cliffside village",
+      "sfx_cues": [
+        "crickets_waves (0.00s bed)",
+        "chime_soft (0.70s)"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "beat": 1,
+      "act": 1,
+      "start_sec": 5.55,
+      "end_sec": 11.2,
+      "start_frame": 166,
+      "end_frame": 335,
+      "lookdev_reference": "lookdev_references/scene_01_hook.jpg",
+      "spoken_beat": "Because out past the light, a wall of silver fog erases anything it touches from everyone's memory.",
+      "camera_move": "Slow dramatic push-in past town cliff edge toward towering 80-stud volumetric silver fog wall",
+      "r6_action": "Stray wooden barrel rolls into fog edge and fades translucent; town guard shudders back",
+      "face_cues_constant": {
+        "Guard": [
+          "shocked_closed"
+        ],
+        "Kova": [
+          "neutral_closed"
+        ]
+      },
+      "eye_catcher": "Towering volumetric silver fog wall looming right past the glowing outer lanterns",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 3,
+      "beat": 2,
+      "act": 1,
+      "start_sec": 11.2,
+      "end_sec": 14.1,
+      "start_frame": 336,
+      "end_frame": 422,
+      "lookdev_reference": "lookdev_references/scene_02_kids_bikes.jpg",
+      "spoken_beat": "You see, kids chase drifting lantern embers like fireflies.",
+      "camera_move": "Low-angle energetic tracking pan right along warm cobblestone lane",
+      "r6_action": "4 pure-R6 kids leap with 60-deg arm arcs chasing drifting golden ember orbs",
+      "face_cues_constant": {
+        "Kids": [
+          "happy_wide_smile"
+        ]
+      },
+      "eye_catcher": "Drifting golden lantern embers sparkling over cobblestones",
+      "sfx_cues": [
+        "ignite_shimmer (11.40s)"
+      ]
+    },
+    {
+      "shot_id": 4,
+      "beat": 2,
+      "act": 1,
+      "start_sec": 14.1,
+      "end_sec": 16.6,
+      "start_frame": 423,
+      "end_frame": 497,
+      "lookdev_reference": "lookdev_references/scene_02_kids_bikes.jpg",
+      "spoken_beat": "Delivery bikes hang glowing jars from their handlebars.",
+      "camera_move": "Fast side dolly tracking speedy R6 delivery cyclist pedaling across town lane",
+      "r6_action": "Cyclist leans 15 deg forward pedaling briskly; swinging glass lantern jar casts warm pool light",
+      "face_cues_constant": {
+        "Cyclist": [
+          "happy_idle"
+        ]
+      },
+      "eye_catcher": "Swinging glass ember jar hanging from delivery bike handlebars",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 5,
+      "beat": 2,
+      "act": 1,
+      "start_sec": 16.6,
+      "end_sec": 19.6,
+      "start_frame": 498,
+      "end_frame": 587,
+      "lookdev_reference": "lookdev_references/scene_03_orange_cat.jpg",
+      "spoken_beat": "Even Mrs. Finch painted her cat neon orange so she'd never lose him.",
+      "camera_move": "Comedic push-in on Mrs. Finch holding dripping neon-orange paintbrush beside paint can",
+      "r6_action": "Mrs. Finch scratches head looking puzzled; neon-orange paw prints lead up streetlamp pole",
+      "face_cues_constant": {
+        "Mrs_Finch": [
+          "shocked_idle"
+        ]
+      },
+      "eye_catcher": "Dripping neon-orange paint can & glowing paw prints climbing pole",
+      "sfx_cues": [
+        "ding (18.60s)"
+      ]
+    },
+    {
+      "shot_id": 6,
+      "beat": 2,
+      "act": 1,
+      "start_sec": 19.6,
+      "end_sec": 22.6,
+      "start_frame": 588,
+      "end_frame": 677,
+      "lookdev_reference": "lookdev_references/scene_03_orange_cat.jpg",
+      "spoken_beat": "He mostly just naps on top of the tallest streetlamp.",
+      "camera_move": "Fast upward tilt up wrought-iron lamp pole (leading 'naps' by 0.4s)",
+      "r6_action": "Chunky neon-orange blocky R6 cat curled happily on top of glowing streetlamp hood",
+      "face_cues_constant": {
+        "Orange_Cat": [
+          "happy_closed"
+        ]
+      },
+      "eye_catcher": "Neon-orange blocky Roblox cat napping atop glowing wrought-iron lamp",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 7,
+      "beat": 3,
+      "act": 1,
+      "start_sec": 22.6,
+      "end_sec": 26.2,
+      "start_frame": 678,
+      "end_frame": 785,
+      "lookdev_reference": "lookdev_references/scene_04_archway_rule.jpg",
+      "spoken_beat": "Every evening, the whole town gathers at the archway to light the sky together.",
+      "camera_move": "Sweeping wide low-angle dolly behind 20 pure-R6 townspeople raising lanterns",
+      "r6_action": "Crowd raises arms 65 deg skyward as golden lanterns float up through stone arch",
+      "face_cues_constant": {
+        "Crowd": [
+          "happy_wide_smile"
+        ],
+        "Kova": [
+          "happy_idle"
+        ]
+      },
+      "eye_catcher": "20-character living R6 crowd launching golden lanterns together",
+      "sfx_cues": [
+        "chime_soft (23.00s)"
+      ]
+    },
+    {
+      "shot_id": 8,
+      "beat": 3,
+      "act": 1,
+      "start_sec": 26.2,
+      "end_sec": 29.8,
+      "start_frame": 786,
+      "end_frame": 893,
+      "lookdev_reference": "lookdev_references/scene_04_archway_rule.jpg",
+      "spoken_beat": "And there's only one rule, carved right over the stone gate:",
+      "camera_move": "Dramatic low-angle upward tilt revealing massive classical carved stone archway",
+      "r6_action": "Townsfolk pause looking upward; warm wrought-iron sconces flicker along stone piers",
+      "face_cues_constant": {
+        "Kova": [
+          "neutral_closed"
+        ]
+      },
+      "eye_catcher": "Giant readable carved stone lintel revealed 0.4s early",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 9,
+      "beat": 3,
+      "act": 1,
+      "start_sec": 29.8,
+      "end_sec": 31.85,
+      "start_frame": 894,
+      "end_frame": 955,
+      "lookdev_reference": "lookdev_references/scene_04_archway_rule.jpg",
+      "spoken_beat": "never let the ring go dark.",
+      "camera_move": "Locked slow push-in framed cleanly across full stone lintel (zero edge clipping)",
+      "r6_action": "Warm flickering torchlight sweeps across chiseled capital letters",
+      "face_cues_constant": {},
+      "eye_catcher": "Diegetic carved stone sign: NEVER LET THE RING GO DARK",
+      "sfx_cues": [
+        "bass_hit_warm (29.95s)"
+      ]
+    },
+    {
+      "shot_id": 10,
+      "beat": 4,
+      "act": 1,
+      "start_sec": 31.85,
+      "end_sec": 35.4,
+      "start_frame": 956,
+      "end_frame": 1061,
+      "lookdev_reference": "lookdev_references/scene_05_moths_omen.jpg",
+      "spoken_beat": "But here's the weird part. For three nights in a row,",
+      "camera_move": "Tight eerie orbit around glowing wooden porch lantern at dusk",
+      "r6_action": "Swarm of pale moths tremble on glass and lift off simultaneously away from light",
+      "face_cues_constant": {},
+      "eye_catcher": "Chekhov's Omen: moths peeling away from bright lantern light",
+      "sfx_cues": [
+        "bell_ring_fading (32.00s)"
+      ]
+    },
+    {
+      "shot_id": 11,
+      "beat": 4,
+      "act": 1,
+      "start_sec": 35.4,
+      "end_sec": 39.0,
+      "start_frame": 1062,
+      "end_frame": 1169,
+      "lookdev_reference": "lookdev_references/scene_05_moths_omen.jpg",
+      "spoken_beat": "every moth in town has been flying away from the lanterns, straight into the fog.",
+      "camera_move": "Whip-pan following pale moth stream over terracotta roofs toward silver fog wall",
+      "r6_action": "Kova leans over cobblestone balcony railing staring after moths with worried brow",
+      "face_cues_constant": {
+        "Kova": [
+          "sad_closed",
+          "shocked_idle"
+        ]
+      },
+      "eye_catcher": "Stream of pale moths vanishing into dark silver fog treeline",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 12,
+      "beat": 5,
+      "act": 1,
+      "start_sec": 39.0,
+      "end_sec": 43.1,
+      "start_frame": 1170,
+      "end_frame": 1292,
+      "lookdev_reference": "lookdev_references/scene_06_kova_dim.jpg",
+      "spoken_beat": "My name is Kova. Everyone here is born with a fire spark to light lanterns.",
+      "camera_move": "Hero medium push-in on Kova in dusk plaza as kids blast bright orange fire sparks behind him",
+      "r6_action": "Kova glances over shoulder at blazing fire sparks, pulling mustard hoodie collar",
+      "face_cues_constant": {
+        "Kova": [
+          "neutral_idle"
+        ],
+        "Plaza_Kids": [
+          "happy_wide_smile"
+        ]
+      },
+      "eye_catcher": "High-contrast mustard-ochre hoodie silhouette vs. bright orange background sparks",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 13,
+      "beat": 5,
+      "act": 1,
+      "start_sec": 43.1,
+      "end_sec": 48.2,
+      "start_frame": 1293,
+      "end_frame": 1445,
+      "lookdev_reference": "lookdev_references/scene_06_kova_dim.jpg",
+      "spoken_beat": "Mine never grew. All I can make is one tiny cold glow inside smooth river glass.",
+      "camera_move": "Tight over-shoulder tilt down into Kova's cupped blocky hands",
+      "r6_action": "Faint pale ice-blue pinpoint spark flickers inside smooth oval river-glass pebble; Kova sighs",
+      "face_cues_constant": {
+        "Kova": [
+          "sad_idle"
+        ]
+      },
+      "eye_catcher": "Tiny cold ice-blue river-glass spark vs. warm orange world",
+      "sfx_cues": [
+        "glass_clink (46.20s)"
+      ]
+    },
+    {
+      "shot_id": 14,
+      "beat": 5,
+      "act": 1,
+      "start_sec": 48.2,
+      "end_sec": 49.85,
+      "start_frame": 1446,
+      "end_frame": 1495,
+      "lookdev_reference": "lookdev_references/scene_06_kova_dim.jpg",
+      "spoken_beat": "Kids call me Dim.",
+      "camera_move": "Quick medium 2-shot push on smug pointing bully kid behind Kova",
+      "r6_action": "Bully kid points and smirks (smug_idle); Kova lowers head sadly (sad_closed)",
+      "face_cues_constant": {
+        "Bully": [
+          "smug_idle"
+        ],
+        "Kova": [
+          "sad_closed"
+        ]
+      },
+      "eye_catcher": "Insult setup ('Dim') to be flipped in Beat 10",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 15,
+      "beat": 6,
+      "act": 1,
+      "start_sec": 49.85,
+      "end_sec": 53.95,
+      "start_frame": 1496,
+      "end_frame": 1617,
+      "lookdev_reference": "lookdev_references/scene_07_mom_prism.jpg",
+      "spoken_beat": "Before Mom left on the mountain train, she pressed her cracked pocket prism into my hand.",
+      "camera_move": "Warm golden-amber flashback dolly across steam train platform, billowing warm steam",
+      "r6_action": "Mom R6 rig kneels warmly and places cracked triangular crystal prism into Kova's blocky hands",
+      "face_cues_constant": {
+        "Mom": [
+          "happy_closed"
+        ],
+        "Kova": [
+          "neutral_idle"
+        ]
+      },
+      "eye_catcher": "Chekhov's Gift: cracked triangular crystal pocket prism catching golden light",
+      "sfx_cues": [
+        "glass_clink (51.80s)",
+        "chime_soft (52.00s)"
+      ]
+    },
+    {
+      "shot_id": 16,
+      "beat": 6,
+      "act": 1,
+      "start_sec": 53.95,
+      "end_sec": 57.95,
+      "start_frame": 1618,
+      "end_frame": 1737,
+      "lookdev_reference": "lookdev_references/scene_07_mom_prism.jpg",
+      "spoken_beat": "Light doesn't need to be loud, Kova, she whispered. It just needs somewhere to bounce.",
+      "camera_move": "Tight warm close-up on Mom's face -> gentle tilt down to prism casting tiny rainbow glint",
+      "r6_action": "Mom speaks softly with stepped CONSTANT dialogue lip-sync while holding Kova's hands",
+      "face_cues_constant": {
+        "Mom": [
+          "happy_closed",
+          "happy_open_mid",
+          "happy_idle"
+        ]
+      },
+      "eye_catcher": "Tiny prismatic rainbow refraction glint inside cracked crystal prism",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 17,
+      "beat": 6,
+      "act": 1,
+      "start_sec": 57.95,
+      "end_sec": 60.2,
+      "start_frame": 1738,
+      "end_frame": 1805,
+      "lookdev_reference": "lookdev_references/scene_07_mom_prism.jpg",
+      "spoken_beat": "I thought she was just being nice.",
+      "camera_move": "Slow emotional pull-back as mountain steam train departs into golden mist",
+      "r6_action": "Kova tucks prism into mustard hoodie pocket and stares after red tail-lamp",
+      "face_cues_constant": {
+        "Kova": [
+          "sad_idle"
+        ]
+      },
+      "eye_catcher": "Kova's hand resting over hoodie pocket holding prism",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 18,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 60.2,
+      "end_sec": 65.4,
+      "start_frame": 1806,
+      "end_frame": 1961,
+      "lookdev_reference": "lookdev_references/scene_08_storm_flip.jpg",
+      "spoken_beat": "Then came the freezing rain. SHHHHHH! Ice-cold sheets poured straight through the lantern ring.",
+      "camera_move": "SMASH-CUT low-angle sky tilt + 16px damped impact shake at 62.04s as storm slams town",
+      "r6_action": "INSTANT ACT-2 COLOR FLIP to icy slate-blue; rain streaks smash lanterns; Kova shields face shocked",
+      "face_cues_constant": {
+        "Kova": [
+          "shocked_shout_big"
+        ]
+      },
+      "eye_catcher": "Instant warm-amber -> cold-silver-blue storm flip + red ALL-CAPS SHHHHHH!",
+      "sfx_cues": [
+        "thunder (61.85s)",
+        "whoosh_hit (61.95s)",
+        "pour rain bed (61.90-109.40s)"
+      ]
+    },
+    {
+      "shot_id": 19,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 65.4,
+      "end_sec": 68.2,
+      "start_frame": 1962,
+      "end_frame": 2045,
+      "lookdev_reference": "lookdev_references/scene_08_storm_flip.jpg",
+      "spoken_beat": "One by one, ten thousand lights blinked out.",
+      "camera_move": "Fast wide pullback across cliffside sky as glowing lantern ring dies in domino wave",
+      "r6_action": "Thousands of floating paper lanterns extinguish dark and plummet through pouring rain",
+      "face_cues_constant": {
+        "Kova": [
+          "shocked_round_o"
+        ]
+      },
+      "eye_catcher": "Domino wave of 10,000 lanterns blinking dark mid-air",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 20,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 68.2,
+      "end_sec": 72.1,
+      "start_frame": 2046,
+      "end_frame": 2162,
+      "lookdev_reference": "lookdev_references/scene_08_storm_flip.jpg",
+      "spoken_beat": "And the silver fog didn't drift. It surged down the valley like a silent wave.",
+      "camera_move": "Low-angle scale shot: tiny drenched R6 Kova & guards vs. 80-stud silver fog tidal wave",
+      "r6_action": "Massive volumetric silver fog wave crests over cliffside roofs; guards scramble back",
+      "face_cues_constant": {
+        "Kova": [
+          "shocked_shout_big"
+        ],
+        "Guards": [
+          "shocked_shout_big"
+        ]
+      },
+      "eye_catcher": "Tsunami-scale silver fog wave engulfing outer cliffside village",
+      "sfx_cues": [
+        "waves_heavy (68.40s)"
+      ]
+    },
+    {
+      "shot_id": 21,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 72.1,
+      "end_sec": 75.7,
+      "start_frame": 2163,
+      "end_frame": 2270,
+      "lookdev_reference": "lookdev_references/scene_09_torch_bonfire_fail.jpg",
+      "spoken_beat": "The Torch-Keepers raised their brightest flames. HISS! Dead in the rain.",
+      "camera_move": "Tight medium push on 3 red-cloaked Torch-Keepers + 11px impact shake on HISS! (74.32s)",
+      "r6_action": "3 Torch-Keepers thrust wooden torches skyward; flames sputter out into wet grey smoke (Fail #1)",
+      "face_cues_constant": {
+        "Torch_Keepers": [
+          "angry_closed",
+          "shocked_round_o"
+        ]
+      },
+      "eye_catcher": "Rule of Three Fail #1: crimson-cloaked Torch-Keepers' smoking dead torches + red HISS!",
+      "sfx_cues": [
+        "hiss_crack (74.25s)"
+      ]
+    },
+    {
+      "shot_id": 22,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 75.7,
+      "end_sec": 79.7,
+      "start_frame": 2271,
+      "end_frame": 2390,
+      "lookdev_reference": "lookdev_references/scene_09_torch_bonfire_fail.jpg",
+      "spoken_beat": "The mayor lit the giant oil bonfire in the square. One gust of wet wind... smoke.",
+      "camera_move": "Punch-in crane onto drenched mayor beside huge soaked timber pyre in town square",
+      "r6_action": "Wet gale rips bonfire flame sideways into billowing grey ash smoke; mayor throws hands up (Fail #2)",
+      "face_cues_constant": {
+        "Mayor": [
+          "shocked_shout_big"
+        ]
+      },
+      "eye_catcher": "Rule of Three Fail #2: massive smoking dead bonfire in flooded square",
+      "sfx_cues": [
+        "whoosh (78.20s)",
+        "hiss_crack (79.05s)"
+      ]
+    },
+    {
+      "shot_id": 23,
+      "beat": 7,
+      "act": 2,
+      "start_sec": 79.7,
+      "end_sec": 83.6,
+      "start_frame": 2391,
+      "end_frame": 2507,
+      "lookdev_reference": "lookdev_references/scene_10_memory_grey.jpg",
+      "spoken_beat": "Nobody remembered the street names anymore. Everything was turning grey.",
+      "camera_move": "Slow eerie sideways tracking shot through thick desaturated silver fog in cobblestone street",
+      "r6_action": "Townspeople freeze bewildered with hollow blank eyes as wooden street signpost dissolves blank",
+      "face_cues_constant": {
+        "Townsfolk": [
+          "void_awe_idle"
+        ]
+      },
+      "eye_catcher": "Street signpost painted letters dissolving blank into silver fog",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 24,
+      "beat": 8,
+      "act": 2,
+      "start_sec": 83.6,
+      "end_sec": 88.25,
+      "start_frame": 2508,
+      "end_frame": 2647,
+      "lookdev_reference": "lookdev_references/scene_11_lowpoint_gate.jpg",
+      "spoken_beat": "I ran to the town gate, cupped my river glass, and rubbed with everything I had.",
+      "camera_move": "Fast front tracking push to stone gate as Kova skids onto knees in pouring rain",
+      "r6_action": "Kova hunches over smooth river glass rubbing furiously with shaking blocky arms (BGM DROPS OUT at 87.3s)",
+      "face_cues_constant": {
+        "Kova": [
+          "strain_idle"
+        ]
+      },
+      "eye_catcher": "Emotional low-point silhouette kneeling in front of dark stone archway",
+      "sfx_cues": [
+        "heartbeat (87.10s)"
+      ]
+    },
+    {
+      "shot_id": 25,
+      "beat": 8,
+      "act": 2,
+      "start_sec": 88.25,
+      "end_sec": 91.5,
+      "start_frame": 2648,
+      "end_frame": 2744,
+      "lookdev_reference": "lookdev_references/scene_11_lowpoint_gate.jpg",
+      "spoken_beat": "CLICK. One tiny spark. Gone.",
+      "camera_move": "Ultra-tight close-up on cupped hands + tiny cyan flash & 7px micro-shake at 88.30s",
+      "r6_action": "One fragile pale-blue spark blinks inside river glass and dies completely in silent BGM dropout",
+      "face_cues_constant": {
+        "Kova": [
+          "sad_open_mid"
+        ]
+      },
+      "eye_catcher": "Single dying ice-blue spark + crisp red CLICK. in near-silence",
+      "sfx_cues": [
+        "shutter (88.25s)",
+        "glass_clink (88.28s)",
+        "heartbeat (90.30s)"
+      ]
+    },
+    {
+      "shot_id": 26,
+      "beat": 8,
+      "act": 2,
+      "start_sec": 91.5,
+      "end_sec": 93.9,
+      "start_frame": 2745,
+      "end_frame": 2816,
+      "lookdev_reference": "lookdev_references/scene_11_lowpoint_gate.jpg",
+      "spoken_beat": "The fog touched my shoes.",
+      "camera_move": "Slow devastating tilt down wet cobblestones to Kova's blocky black sneakers",
+      "r6_action": "Ghostly silver fog tendrils curl directly over wet cobblestones touching Kova's shoes",
+      "face_cues_constant": {
+        "Kova": [
+          "sad_closed"
+        ]
+      },
+      "eye_catcher": "Creeping silver fog tendrils curling right over Kova's shoes",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 27,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 93.9,
+      "end_sec": 96.8,
+      "start_frame": 2817,
+      "end_frame": 2903,
+      "lookdev_reference": "lookdev_references/scene_12_mirror_puddle.jpg",
+      "spoken_beat": "Wait. Look down.",
+      "camera_move": "Sharp downward whip-tilt from Kova's stunned wide-eyed face toward wet cobblestones",
+      "r6_action": "Kova's face snaps to huge hollow realization orbs (void_awe_idle); soft piano re-enters at 94.6s",
+      "face_cues_constant": {
+        "Kova": [
+          "void_awe_idle"
+        ]
+      },
+      "eye_catcher": "High-contrast wide-eyed realization decal snap",
+      "sfx_cues": [
+        "piano_note (94.05s)",
+        "chime_soft (94.30s)"
+      ]
+    },
+    {
+      "shot_id": 28,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 96.8,
+      "end_sec": 101.1,
+      "start_frame": 2904,
+      "end_frame": 3032,
+      "lookdev_reference": "lookdev_references/scene_12_mirror_puddle.jpg",
+      "spoken_beat": "Rain hadn't just killed the fire. It turned every cobblestone street and windowpane into a mirror. It just needs somewhere to bounce!",
+      "camera_move": "Sweeping tilt & push-in directly into glassy rain puddle reflecting golden bell tower lantern",
+      "r6_action": "Mirror-smooth puddles across cobblestone street reflect the single glowing golden bell-tower ember",
+      "face_cues_constant": {
+        "Kova": [
+          "strain_idle"
+        ]
+      },
+      "eye_catcher": "Glossy rain puddle mirroring warm golden bell-tower lantern in dark rain",
+      "sfx_cues": []
+    },
+    {
+      "shot_id": 29,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 101.1,
+      "end_sec": 105.0,
+      "start_frame": 3033,
+      "end_frame": 3149,
+      "lookdev_reference": "lookdev_references/scene_13_bell_tower_prism.jpg",
+      "spoken_beat": "I sprinted up the bell tower to the last dying ember,",
+      "camera_move": "Dynamic low-angle upward hero push inside arched stone-and-timber cliffside bell tower",
+      "r6_action": "Rain-soaked Kova leaps up wooden tower stairs (22 deg forward lean) to single flickering lantern",
+      "face_cues_constant": {
+        "Kova": [
+          "strain_open_mid"
+        ]
+      },
+      "eye_catcher": "Single last flickering golden lantern hanging beside bronze bell in raging storm",
+      "sfx_cues": [
+        "footsteps_wood (101.20s, 102.60s)"
+      ]
+    },
+    {
+      "shot_id": 30,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 105.0,
+      "end_sec": 109.4,
+      "start_frame": 3150,
+      "end_frame": 3281,
+      "lookdev_reference": "lookdev_references/scene_13_bell_tower_prism.jpg",
+      "spoken_beat": "held up Mom's cracked prism, and pressed my cold glass spark straight into the crack.",
+      "camera_move": "Intense heroic 180-deg push-in on Kova's outstretched blocky arms & glowing prism crack",
+      "r6_action": "Kova grits teeth (strain_idle -> strain_shout_big) slamming ice-blue pebble directly into prism crack",
+      "face_cues_constant": {
+        "Kova": [
+          "strain_idle",
+          "strain_shout_big"
+        ]
+      },
+      "eye_catcher": "Blinding prismatic rainbow flare erupting from Mom's cracked crystal prism",
+      "sfx_cues": [
+        "ignite_shimmer (107.60s)"
+      ]
+    },
+    {
+      "shot_id": 31,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 109.4,
+      "end_sec": 113.2,
+      "start_frame": 3282,
+      "end_frame": 3395,
+      "lookdev_reference": "lookdev_references/scene_14_rainbow_dome.jpg",
+      "spoken_beat": "FWOOSH! One beam hit a puddle. Then another.",
+      "camera_move": "EXPLOSIVE snap zoom-out + 0.65s golden-white bloom flash + 20px shake at 109.40s",
+      "r6_action": "Blinding golden-rainbow lance blasts from bell tower, strikes square puddle, and splits into 6 beams",
+      "face_cues_constant": {
+        "Crowd": [
+          "void_awe_round_o"
+        ]
+      },
+      "eye_catcher": "FWOOSH! red ALL-CAPS + blinding rainbow laser ricocheting off wet square puddle",
+      "sfx_cues": [
+        "impact_whoosh (109.28s)",
+        "ignite_shimmer_big (109.35s)",
+        "bass_hit (109.35s)",
+        "bell_clang_loud (109.50s)",
+        "gold_dissolve (110.80s)",
+        "chime_soft (112.10s)"
+      ]
+    },
+    {
+      "shot_id": 32,
+      "beat": 9,
+      "act": 3,
+      "start_sec": 113.2,
+      "end_sec": 120.2,
+      "start_frame": 3396,
+      "end_frame": 3605,
+      "lookdev_reference": "lookdev_references/scene_14_rainbow_dome.jpg",
+      "spoken_beat": "Ten thousand puddles lit up like golden stars, slicing the silver fog to pieces in one giant rainbow dome.",
+      "camera_move": "Grandest aerial crane ascent high above the entire cliffside Mediterranean town",
+      "r6_action": "Geometric cathedral web of hundreds of golden-rainbow beams shatters towering silver fog wall into gold dust",
+      "face_cues_constant": {},
+      "eye_catcher": "Colossal golden-rainbow light dome slicing silver fog wall into sparkling mist",
+      "sfx_cues": [
+        "ignite_shimmer (114.00s)"
+      ]
+    },
+    {
+      "shot_id": 33,
+      "beat": 10,
+      "act": 3,
+      "start_sec": 120.2,
+      "end_sec": 123.0,
+      "start_frame": 3606,
+      "end_frame": 3689,
+      "lookdev_reference": "lookdev_references/scene_15_sunrise_cat.jpg",
+      "spoken_beat": "The sky cleared. Everyone remembered.",
+      "camera_move": "Warm golden sunrise dolly across freshly washed cobblestone square",
+      "r6_action": "Joyful pure-R6 townsfolk hug and cheer under clear pink-gold morning sky; Kova raises arms beaming",
+      "face_cues_constant": {
+        "Kova": [
+          "happy_wide_smile"
+        ],
+        "Crowd": [
+          "happy_wide_smile"
+        ]
+      },
+      "eye_catcher": "Instant warm golden-sunrise color restoration across sparkling wet cobbles",
+      "sfx_cues": [
+        "resolution_chord (120.35s)",
+        "crowd_cheer (121.30s)"
+      ]
+    },
+    {
+      "shot_id": 34,
+      "beat": 10,
+      "act": 3,
+      "start_sec": 123.0,
+      "end_sec": 126.2,
+      "start_frame": 3690,
+      "end_frame": 3785,
+      "lookdev_reference": "lookdev_references/scene_15_sunrise_cat.jpg",
+      "spoken_beat": "Even Mrs. Finch's orange cat blinked awake on his lamp.",
+      "camera_move": "Playful callback tilt-up & punch-in on tall ornate streetlamp in golden morning sun",
+      "r6_action": "Neon-orange blocky cat stretches and blinks awake happily atop lamp hood",
+      "face_cues_constant": {
+        "Orange_Cat": [
+          "happy_idle"
+        ]
+      },
+      "eye_catcher": "Beat-2 comedy callback: neon-orange blocky cat stretching awake on streetlamp",
+      "sfx_cues": [
+        "ding (124.20s)"
+      ]
+    },
+    {
+      "shot_id": 35,
+      "beat": 10,
+      "act": 3,
+      "start_sec": 126.2,
+      "end_sec": 130.2,
+      "start_frame": 3786,
+      "end_frame": 3905,
+      "lookdev_reference": "lookdev_references/scene_16_new_rule_ending.jpg",
+      "spoken_beat": "Now the stone archway reads: every puddle holds a light.",
+      "camera_move": "Slow triumphant push-in framed cleanly across Beat 3's rewritten carved stone gate (zero edge clipping)",
+      "r6_action": "Warm golden morning sunbeams wash over newly chiseled stone lintel letters",
+      "face_cues_constant": {},
+      "eye_catcher": "Rewritten physical rule sign: EVERY PUDDLE HOLDS A LIGHT",
+      "sfx_cues": [
+        "music_end_chime (128.30s)"
+      ]
+    },
+    {
+      "shot_id": 36,
+      "beat": 10,
+      "act": 3,
+      "start_sec": 130.2,
+      "end_sec": 137.0,
+      "start_frame": 3906,
+      "end_frame": 4109,
+      "lookdev_reference": "lookdev_references/scene_16_new_rule_ending.jpg",
+      "spoken_beat": "And every time it rains, kids don't hide inside. They run out carrying prisms.",
+      "camera_move": "Final triumphant pull-back crane over sunlit sparkling rain puddles beneath archway",
+      "r6_action": "Beaming Kova leads laughing R6 kids running out holding glowing pocket prisms casting mini rainbows",
+      "face_cues_constant": {
+        "Kova": [
+          "happy_wide_smile"
+        ],
+        "Kids": [
+          "happy_wide_smile"
+        ]
+      },
+      "eye_catcher": "Laughing R6 kids carrying glowing crystal prisms casting rainbows across sunlit puddles",
+      "sfx_cues": [
+        "chime_soft (134.50s)"
+      ]
+    }
+  ],
+  "v10_integration": {
+    "story_dir": "stories/ep021_never_let_the_ring_go_dark",
+    "reuse_v10_modules": [
+      "engine/bl52_compat.py (BLENDER_EEVEE + use_raytracing=True + AgX Punchy + 5.x slotted actions + fcurves_of + scene.compositing_node_group)",
+      "engine/render_helpers.py (wake_lock + 300-frame subprocess chunking)",
+      "engine/qa_gate.py (collisions, floor contact, face occlusion)",
+      "pipeline/stage3_pixel_audio_qa.py (pixel + audio QA)",
+      "assets/sfx/, assets/outfits/, assets/props_cc0/"
+    ],
+    "override_for_cinema_quality": [
+      "NEVER use assets/rigs/StudVerse_R15_Blocky_v1.blend (R15 forbidden)",
+      "NEVER use assets/rigs/R6_Crowd_v1.blend for named heroes (flat Roughness=0.6 random-color crowd mesh; optional for distant background extras only)",
+      "Build Hero Pure-R6 rigs (beveled cylindrical heads, Roughness=0.34, Coat Weight=0.20, 585x559 UV outfits, UGC hair) using assets/r6_decal_faces_v1/r6_decal_atlas_8x6.png with CONSTANT UV snaps",
+      "Lock 30 fps (matching bl52_compat.py) and scene.render.use_motion_blur = False"
+    ]
+  }
+}

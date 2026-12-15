@@ -1,0 +1,348 @@
+{
+ "episode": "ep021",
+ "cast": {
+  "Kova": {},
+  "Mom": {},
+  "Mrs_Finch": {},
+  "Bully": {},
+  "Cyclist": {},
+  "Guard": {},
+  "Mayor": {},
+  "Torch1": {},
+  "Torch2": {},
+  "Torch3": {},
+  "Kid1": {},
+  "Kid2": {},
+  "Kid3": {},
+  "Kid4": {},
+  "Town1": {},
+  "Town2": {},
+  "Town3": {},
+  "Town4": {},
+  "Town5": {},
+  "Town6": {},
+  "Town7": {},
+  "Town8": {},
+  "Town9": {},
+  "Town10": {},
+  "Town11": {},
+  "Town12": {},
+  "Town13": {},
+  "Town14": {}
+ },
+ "ndc_bounds": {
+  "v_top": [
+   0.16,
+   0.28
+  ],
+  "v_eye": [
+   0.3,
+   0.42
+  ],
+  "u": [
+   0.08,
+   0.84
+  ]
+ },
+ "shots": [
+  {
+   "index": 1,
+   "start": 0,
+   "end": 165,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "In this world, our cliffside town lives inside a ring of ten thousand floating lanterns."
+  },
+  {
+   "index": 2,
+   "start": 166,
+   "end": 335,
+   "type": "wide",
+   "speaker": "Guard",
+   "line": "Because out past the light, a wall of silver fog erases anything it touches from everyone's memory."
+  },
+  {
+   "index": 3,
+   "start": 336,
+   "end": 422,
+   "type": "wide",
+   "speaker": "Kid2",
+   "line": "You see, kids chase drifting lantern embers like fireflies."
+  },
+  {
+   "index": 4,
+   "start": 423,
+   "end": 497,
+   "type": "wide",
+   "speaker": "Cyclist",
+   "line": "Delivery bikes hang glowing jars from their handlebars."
+  },
+  {
+   "index": 5,
+   "start": 498,
+   "end": 587,
+   "type": "wide",
+   "speaker": "Mrs_Finch",
+   "line": "Even Mrs. Finch painted her cat neon orange so she'd never lose him."
+  },
+  {
+   "index": 6,
+   "start": 588,
+   "end": 677,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "He mostly just naps on top of the tallest streetlamp."
+  },
+  {
+   "index": 7,
+   "start": 678,
+   "end": 785,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "Every evening, the whole town gathers at the archway to light the sky together."
+  },
+  {
+   "index": 8,
+   "start": 786,
+   "end": 893,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "And there's only one rule, carved right over the stone gate:"
+  },
+  {
+   "index": 9,
+   "start": 894,
+   "end": 955,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "never let the ring go dark."
+  },
+  {
+   "index": 10,
+   "start": 956,
+   "end": 1061,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "But here's the weird part. For three nights in a row,"
+  },
+  {
+   "index": 11,
+   "start": 1062,
+   "end": 1169,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "every moth in town has been flying away from the lanterns, straight into the fog."
+  },
+  {
+   "index": 12,
+   "start": 1170,
+   "end": 1292,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "My name is Kova. Everyone here is born with a fire spark to light lanterns."
+  },
+  {
+   "index": 13,
+   "start": 1293,
+   "end": 1445,
+   "type": "close_up",
+   "speaker": "Kova",
+   "line": "Mine never grew. All I can make is one tiny cold glow inside smooth river glass.",
+   "allow_tight_crop": true
+  },
+  {
+   "index": 14,
+   "start": 1446,
+   "end": 1495,
+   "type": "wide",
+   "speaker": "Bully",
+   "line": "Kids call me Dim."
+  },
+  {
+   "index": 15,
+   "start": 1496,
+   "end": 1617,
+   "type": "wide",
+   "speaker": "Mom",
+   "line": "Before Mom left on the mountain train, she pressed her cracked pocket prism into my hand."
+  },
+  {
+   "index": 16,
+   "start": 1618,
+   "end": 1737,
+   "type": "close_up",
+   "speaker": "Mom",
+   "line": "Light doesn't need to be loud, Kova, she whispered. It just needs somewhere to bounce.",
+   "allow_tight_crop": true
+  },
+  {
+   "index": 17,
+   "start": 1738,
+   "end": 1805,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "I thought she was just being nice."
+  },
+  {
+   "index": 18,
+   "start": 1806,
+   "end": 1961,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "Then came the freezing rain. SHHHHHH! Ice-cold sheets poured straight through the lantern ring."
+  },
+  {
+   "index": 19,
+   "start": 1962,
+   "end": 2045,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "One by one, ten thousand lights blinked out."
+  },
+  {
+   "index": 20,
+   "start": 2046,
+   "end": 2162,
+   "type": "wide",
+   "speaker": "Town1",
+   "line": "And the silver fog didn't drift. It surged down the valley like a silent wave."
+  },
+  {
+   "index": 21,
+   "start": 2163,
+   "end": 2270,
+   "type": "wide",
+   "speaker": "Torch2",
+   "line": "The Torch-Keepers raised their brightest flames. HISS! Dead in the rain."
+  },
+  {
+   "index": 22,
+   "start": 2271,
+   "end": 2390,
+   "type": "wide",
+   "speaker": "Mayor",
+   "line": "The mayor lit the giant oil bonfire in the square. One gust of wet wind... smoke."
+  },
+  {
+   "index": 23,
+   "start": 2391,
+   "end": 2507,
+   "type": "wide",
+   "speaker": "Town5",
+   "line": "Nobody remembered the street names anymore. Everything was turning grey."
+  },
+  {
+   "index": 24,
+   "start": 2508,
+   "end": 2647,
+   "type": "medium",
+   "speaker": "Kova",
+   "line": "I ran to the town gate, cupped my river glass, and rubbed with everything I had."
+  },
+  {
+   "index": 25,
+   "start": 2648,
+   "end": 2744,
+   "type": "close_up",
+   "speaker": "Kova",
+   "line": "CLICK. One tiny spark. Gone.",
+   "allow_tight_crop": true
+  },
+  {
+   "index": 26,
+   "start": 2745,
+   "end": 2816,
+   "type": "close_up",
+   "speaker": "Kova",
+   "line": "The fog touched my shoes.",
+   "allow_tight_crop": true
+  },
+  {
+   "index": 27,
+   "start": 2817,
+   "end": 2898,
+   "type": "close_up",
+   "speaker": "Kova",
+   "line": "Wait. Look down.",
+   "allow_tight_crop": true
+  },
+  {
+   "index": 28,
+   "start": 2899,
+   "end": 3032,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "Rain hadn't just killed the fire. It turned every cobblestone street and windowpane into a mirror. It just needs somewhere to bounce!"
+  },
+  {
+   "index": 29,
+   "start": 3033,
+   "end": 3149,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "I sprinted up the bell tower to the last dying ember,"
+  },
+  {
+   "index": 30,
+   "start": 3150,
+   "end": 3281,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "held up Mom's cracked prism, and pressed my cold glass spark straight into the crack."
+  },
+  {
+   "index": 31,
+   "start": 3282,
+   "end": 3395,
+   "type": "wide",
+   "speaker": "Town2",
+   "line": "FWOOSH! One beam hit a puddle. Then another."
+  },
+  {
+   "index": 32,
+   "start": 3396,
+   "end": 3605,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "Ten thousand puddles lit up like golden stars, slicing the silver fog to pieces in one giant rainbow dome."
+  },
+  {
+   "index": 33,
+   "start": 3606,
+   "end": 3689,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "The sky cleared. Everyone remembered."
+  },
+  {
+   "index": 34,
+   "start": 3690,
+   "end": 3785,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "Even Mrs. Finch's orange cat blinked awake on his lamp."
+  },
+  {
+   "index": 35,
+   "start": 3786,
+   "end": 3905,
+   "type": "wide",
+   "speaker": null,
+   "allow_no_actor": true,
+   "line": "Now the stone archway reads: every puddle holds a light."
+  },
+  {
+   "index": 36,
+   "start": 3906,
+   "end": 4109,
+   "type": "wide",
+   "speaker": "Kova",
+   "line": "And every time it rains, kids don't hide inside. They run out carrying prisms."
+  }
+ ]
+}

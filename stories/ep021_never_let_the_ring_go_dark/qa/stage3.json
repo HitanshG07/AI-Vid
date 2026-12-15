@@ -1,0 +1,690 @@
+{
+ "shots": [
+  {
+   "shot": 1,
+   "frame": 82,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.018366580673193,
+    "canny_pct": 4.501236118196444,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 6.861089891975311
+  },
+  {
+   "shot": 2,
+   "frame": 250,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.392757983563724,
+    "canny_pct": 5.059905176832394,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 18.540285493827156
+  },
+  {
+   "shot": 3,
+   "frame": 379,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.714248635640412,
+    "canny_pct": 6.594263630860921,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 16.869027777777774
+  },
+  {
+   "shot": 4,
+   "frame": 460,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.871446174563288,
+    "canny_pct": 7.249384918012086,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 28.000470679012345
+  },
+  {
+   "shot": 5,
+   "frame": 542,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.936870816002585,
+    "canny_pct": 8.06950420496773,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 2.198016975308647
+  },
+  {
+   "shot": 6,
+   "frame": 632,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.673557774829093,
+    "canny_pct": 9.402006172839506,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 17.09414737654322
+  },
+  {
+   "shot": 7,
+   "frame": 731,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.782181151440534,
+    "canny_pct": 5.914386807726499,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 16.571051311728397
+  },
+  {
+   "shot": 8,
+   "frame": 839,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.0319956037748295,
+    "canny_pct": 9.184758976270343,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 18.068755787037034
+  },
+  {
+   "shot": 9,
+   "frame": 924,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.970766755011995,
+    "canny_pct": 14.961226851851853,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 0.8644656635802477
+  },
+  {
+   "shot": 10,
+   "frame": 1008,
+   "bloom": {
+    "low70_pct": 0.02287257495590829,
+    "global_pct": 0.0160108024691358
+   },
+   "wall": {
+    "entropy": 6.099661181821099,
+    "canny_pct": 2.747106481481482,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 11.698877314814808
+  },
+  {
+   "shot": 11,
+   "frame": 1115,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.867977047040473,
+    "canny_pct": 7.9205060004433046,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 8.28717399691358
+  },
+  {
+   "shot": 12,
+   "frame": 1231,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.894813485809458,
+    "canny_pct": 8.44256307104186,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 5.303410493827158
+  },
+  {
+   "shot": 13,
+   "frame": 1369,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.410096965721181,
+    "canny_pct": 3.046762400955668,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 63.0,
+    "nonskin_pct": 86.98746115100204,
+    "canny_pct": 3.8688243489443788,
+    "mean_Y": 46.11902261279606
+   },
+   "eye_dark": [
+    0.904862579281184,
+    0.4630021141649049
+   ],
+   "lum_range": 13.330987654320992,
+   "mad_median": 1.0759221911430359,
+   "silent_mouth_p95": 33.872002792358366
+  },
+  {
+   "shot": 14,
+   "frame": 1470,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.998111415578368,
+    "canny_pct": 9.602745828370027,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 2.805904706790116
+  },
+  {
+   "shot": 15,
+   "frame": 1556,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.943651701093219,
+    "canny_pct": 2.06473247702027,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 4.408993055555555
+  },
+  {
+   "shot": 16,
+   "frame": 1677,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.138810648959999,
+    "canny_pct": 1.5477294597642592,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 108.0,
+    "nonskin_pct": 59.49155524278677,
+    "canny_pct": 4.577175697865353,
+    "mean_Y": 89.34573657049026
+   },
+   "eye_dark": [
+    0.1739952718676123,
+    0.18055555555555555
+   ],
+   "lum_range": 3.293086419753081,
+   "mad_median": 0.7819815874099731,
+   "silent_mouth_p95": 60.39458312988279
+  },
+  {
+   "shot": 17,
+   "frame": 1771,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.336250708625509,
+    "canny_pct": 1.1579495186052562,
+    "empty_cells": 5,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 7.313379629629637
+  },
+  {
+   "shot": 18,
+   "frame": 1883,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.524508023863035,
+    "canny_pct": 3.8971198576350945,
+    "empty_cells": 0,
+    "bottom_sky_frac": 2.5720164609053497e-05
+   },
+   "lum_range": 41.051051311728386
+  },
+  {
+   "shot": 19,
+   "frame": 2003,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.948601612655231,
+    "canny_pct": 6.606100286029368,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 22.36649691358025
+  },
+  {
+   "shot": 20,
+   "frame": 2104,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.124936848296697,
+    "canny_pct": 5.884090855373561,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 4.790183256172838
+  },
+  {
+   "shot": 21,
+   "frame": 2216,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.999060733106116,
+    "canny_pct": 7.732941208634554,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 3.5047897376543204
+  },
+  {
+   "shot": 22,
+   "frame": 2330,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.839243865580911,
+    "canny_pct": 12.154755111468244,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 5.813607253086417
+  },
+  {
+   "shot": 23,
+   "frame": 2449,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.234322171669344,
+    "canny_pct": 2.97007457423135,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 5.339971064814819
+  },
+  {
+   "shot": 24,
+   "frame": 2577,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.666166739350153,
+    "canny_pct": 2.495894840195016,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 62.0,
+    "nonskin_pct": 77.73755656108598,
+    "canny_pct": 6.798642533936651,
+    "mean_Y": 70.89626696832579
+   },
+   "eye_dark": [
+    0.7876794258373205,
+    0.44910868315123637
+   ],
+   "lum_range": 26.716211419753094
+  },
+  {
+   "shot": 25,
+   "frame": 2696,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 4.153467117161237,
+    "canny_pct": 0.7064774025126448,
+    "empty_cells": 6,
+    "bottom_sky_frac": 0.01768261316872428
+   },
+   "face": {
+    "blackhat_p98": 5.0,
+    "nonskin_pct": 68.25197688564477,
+    "canny_pct": 2.06242396593674,
+    "mean_Y": 69.96951034063261
+   },
+   "eye_dark": [
+    0.9274378416505026,
+    0.40095238095238095
+   ],
+   "lum_range": 10.256325231481483,
+   "mad_median": 0.6232310831546783,
+   "silent_mouth_p95": 61.534445953369136
+  },
+  {
+   "shot": 26,
+   "frame": 2780,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.311862349584931,
+    "canny_pct": 2.0189057363519276,
+    "empty_cells": 2,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 43.0,
+    "nonskin_pct": 87.26733684127856,
+    "canny_pct": 4.058352312887772,
+    "mean_Y": 81.74397235529726
+   },
+   "eye_dark": [
+    0.6700759789596727,
+    0.6502463054187192
+   ],
+   "lum_range": 2.6841049382716022,
+   "mad_median": 2.1050381660461426,
+   "silent_mouth_p95": 3.227068567276
+  },
+  {
+   "shot": 27,
+   "frame": 2860,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.1958332434215935,
+    "canny_pct": 1.5500551403014338,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.0
+   },
+   "face": {
+    "blackhat_p98": 49.0,
+    "nonskin_pct": 68.40936341835622,
+    "canny_pct": 2.7550686723348594,
+    "mean_Y": 87.49093906692828
+   },
+   "eye_dark": [
+    0.8600216684723727,
+    0.6340195016251354
+   ],
+   "lum_range": 21.372629243827163,
+   "mad_median": 1.54967200756073,
+   "silent_mouth_p95": 24.359155750274653
+  },
+  {
+   "shot": 28,
+   "frame": 2968,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.415824546071736,
+    "canny_pct": 1.5284717265445316,
+    "empty_cells": 1,
+    "bottom_sky_frac": 0.00016718106995884774
+   },
+   "lum_range": 4.917905092592591
+  },
+  {
+   "shot": 29,
+   "frame": 3091,
+   "bloom": {
+    "low70_pct": 0.12703924162257496,
+    "global_pct": 0.08892746913580246
+   },
+   "wall": {
+    "entropy": 7.201117421812032,
+    "canny_pct": 12.158130089238641,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.013953189300411523
+   },
+   "lum_range": 56.46988425925925
+  },
+  {
+   "shot": 30,
+   "frame": 3215,
+   "bloom": {
+    "low70_pct": 0.537092151675485,
+    "global_pct": 0.3759645061728395
+   },
+   "wall": {
+    "entropy": 6.705748529078837,
+    "canny_pct": 1.8231138026747413,
+    "empty_cells": 1,
+    "bottom_sky_frac": 1.2860082304526749e-05
+   },
+   "lum_range": 13.175875771604936
+  },
+  {
+   "shot": 31,
+   "frame": 3338,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 6.970511844411985,
+    "canny_pct": 15.159373666414997,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 89.93326388888887
+  },
+  {
+   "shot": 32,
+   "frame": 3500,
+   "bloom": {
+    "low70_pct": 0.0013778659611992945,
+    "global_pct": 0.00154320987654321
+   },
+   "wall": {
+    "entropy": 6.797559697546989,
+    "canny_pct": 6.15625,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 19.820922067901222
+  },
+  {
+   "shot": 33,
+   "frame": 3647,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.297568156837568,
+    "canny_pct": 8.454473809468075,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 39.00234182098765
+  },
+  {
+   "shot": 34,
+   "frame": 3737,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.011033985510316,
+    "canny_pct": 7.303047839506173,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 21.330422453703704
+  },
+  {
+   "shot": 35,
+   "frame": 3845,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.445395507233085,
+    "canny_pct": 13.066165123456791,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 1.4917457561728327
+  },
+  {
+   "shot": 36,
+   "frame": 4007,
+   "bloom": {
+    "low70_pct": 0.0,
+    "global_pct": 0.0
+   },
+   "wall": {
+    "entropy": 7.0620377558849405,
+    "canny_pct": 16.126185109863474,
+    "empty_cells": 0,
+    "bottom_sky_frac": 0.0
+   },
+   "lum_range": 13.123877314814806
+  }
+ ],
+ "ghost": [
+  0.001,
+  0.003,
+  0.072,
+  0.002,
+  0.002,
+  0.001,
+  0.005,
+  0.0,
+  0.0,
+  0.004,
+  0.011,
+  0.038,
+  0.0,
+  0.0,
+  0.0,
+  0.023,
+  0.001,
+  0.001,
+  0.013,
+  0.0,
+  0.0,
+  0.001,
+  0.008,
+  0.085,
+  0.001,
+  0.001,
+  0.001,
+  0.359,
+  0.019,
+  0.054,
+  0.023,
+  0.001,
+  0.0,
+  0.0,
+  0.003
+ ],
+ "loudness": {
+  "I": -13.8,
+  "LRA": 4.6,
+  "TP": -1.0
+ },
+ "max_silence": 0.0,
+ "durations": [
+  137.0,
+  137.0
+ ],
+ "wer": 0.029,
+ "fails": [
+  "cut 28->29: ghosted cut frame (alpha 0.36 >= 0.1)",
+  "shot 2: luminance flicker (mean Y range 18.5 > 18.0)",
+  "shot 4: luminance flicker (mean Y range 28.0 > 18.0)",
+  "shot 8: luminance flicker (mean Y range 18.1 > 18.0)",
+  "shot 13: invisible face (blackhat 63, nonskin 87.0%, canny 3.9%)",
+  "shot 13: mouth moving while silent (p95 33.87)",
+  "shot 16: mouth moving while silent (p95 60.39)",
+  "shot 17: blank wall (entropy 6.34, canny 1.16%, empty 5/12)",
+  "shot 18: luminance flicker (mean Y range 41.1 > 18.0)",
+  "shot 19: luminance flicker (mean Y range 22.4 > 18.0)",
+  "shot 24: invisible face (blackhat 62, nonskin 77.7%, canny 6.8%)",
+  "shot 24: luminance flicker (mean Y range 26.7 > 18.0)",
+  "shot 25: blank wall (entropy 4.15, canny 0.71%, empty 6/12)",
+  "shot 25: invisible face (blackhat 5, nonskin 68.3%, canny 2.1%)",
+  "shot 25: mouth moving while silent (p95 61.53)",
+  "shot 26: invisible face (blackhat 43, nonskin 87.3%, canny 4.1%)",
+  "shot 26: mouth moving while silent (p95 3.23)",
+  "shot 27: invisible face (blackhat 49, nonskin 68.4%, canny 2.8%)",
+  "shot 27: luminance flicker (mean Y range 21.4 > 18.0)",
+  "shot 27: mouth moving while silent (p95 24.36)",
+  "shot 29: luminance flicker (mean Y range 56.5 > 18.0)",
+  "shot 31: luminance flicker (mean Y range 89.9 > 18.0)",
+  "shot 32: luminance flicker (mean Y range 19.8 > 18.0)",
+  "shot 33: luminance flicker (mean Y range 39.0 > 18.0)",
+  "shot 34: luminance flicker (mean Y range 21.3 > 18.0)"
+ ],
+ "pass": false
+}

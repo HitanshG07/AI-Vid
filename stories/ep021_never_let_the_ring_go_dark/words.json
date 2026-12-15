@@ -1,0 +1,4131 @@
+{
+  "episode_id": "ep021",
+  "audio_file": "audio/ep021_lantern_ring_vo.wav",
+  "fps": 30,
+  "duration_sec": 135.67,
+  "total_runtime_sec": 137.0,
+  "word_count": 419,
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 0.66,
+      "text": "In this world,"
+    },
+    {
+      "id": 1,
+      "start": 0.86,
+      "end": 5.42,
+      "text": "our cliffside town lives inside a ring of ten thousand floating lanterns."
+    },
+    {
+      "id": 2,
+      "start": 5.6,
+      "end": 11.04,
+      "text": "Because out past the light, a wall of silver fog erases anything it touches from everyone's memory."
+    },
+    {
+      "id": 3,
+      "start": 11.38,
+      "end": 13.96,
+      "text": "You see, kids chase drifting lantern embers like fireflies."
+    },
+    {
+      "id": 4,
+      "start": 14.18,
+      "end": 16.36,
+      "text": "Delivery bikes hang glowing jars from their handlebars."
+    },
+    {
+      "id": 5,
+      "start": 16.72,
+      "end": 20.1,
+      "text": "Even Mrs. Finch painted her cat neon orange so she'd never lose him."
+    },
+    {
+      "id": 6,
+      "start": 20.4,
+      "end": 22.22,
+      "text": "He mostly just naps on top of the tallest streetlamp."
+    },
+    {
+      "id": 7,
+      "start": 22.92,
+      "end": 28.0,
+      "text": "Every evening, the whole town gathers at the archway to light the sky together. And there's only one rule,"
+    },
+    {
+      "id": 8,
+      "start": 28.2,
+      "end": 29.6,
+      "text": "carved right over the stone gate:"
+    },
+    {
+      "id": 9,
+      "start": 30.0,
+      "end": 31.38,
+      "text": "never let the ring go dark."
+    },
+    {
+      "id": 10,
+      "start": 32.02,
+      "end": 33.0,
+      "text": "But here's the weird part."
+    },
+    {
+      "id": 11,
+      "start": 33.42,
+      "end": 38.32,
+      "text": "For three nights in a row, every moth in town has been flying away from the lanterns, straight into the fog."
+    },
+    {
+      "id": 12,
+      "start": 39.16,
+      "end": 39.84,
+      "text": "My name is Kova."
+    },
+    {
+      "id": 13,
+      "start": 40.3,
+      "end": 43.1,
+      "text": "Everyone here is born with a fire spark to light lanterns."
+    },
+    {
+      "id": 14,
+      "start": 43.3,
+      "end": 44.26,
+      "text": "Mine never grew."
+    },
+    {
+      "id": 15,
+      "start": 44.72,
+      "end": 48.02,
+      "text": "All I can make is one tiny cold glow inside smooth river glass."
+    },
+    {
+      "id": 16,
+      "start": 48.44,
+      "end": 49.16,
+      "text": "Kids call me Dim."
+    },
+    {
+      "id": 17,
+      "start": 50.0,
+      "end": 53.82,
+      "text": "Before Mom left on the mountain train, she pressed her cracked pocket prism into my hand."
+    },
+    {
+      "id": 18,
+      "start": 54.12,
+      "end": 56.26,
+      "text": "Light doesn't need to be loud, Kova, she whispered."
+    },
+    {
+      "id": 19,
+      "start": 56.66,
+      "end": 57.78,
+      "text": "It just needs somewhere to bounce."
+    },
+    {
+      "id": 20,
+      "start": 58.32,
+      "end": 59.48,
+      "text": "I thought she was just being nice."
+    },
+    {
+      "id": 21,
+      "start": 60.32,
+      "end": 61.56,
+      "text": "Then came the freezing rain."
+    },
+    {
+      "id": 22,
+      "start": 62.04,
+      "end": 62.76,
+      "text": "SHHHHHH!"
+    },
+    {
+      "id": 23,
+      "start": 62.84,
+      "end": 65.18,
+      "text": "Ice-cold sheets poured straight through the lantern ring."
+    },
+    {
+      "id": 24,
+      "start": 65.54,
+      "end": 67.9,
+      "text": "One by one, ten thousand lights blinked out."
+    },
+    {
+      "id": 25,
+      "start": 68.34,
+      "end": 71.92,
+      "text": "And the silver fog didn't drift. It surged down the valley like a silent wave."
+    },
+    {
+      "id": 26,
+      "start": 72.3,
+      "end": 74.18,
+      "text": "The Torch-Keepers raised their brightest flames."
+    },
+    {
+      "id": 27,
+      "start": 74.32,
+      "end": 74.74,
+      "text": "HISS!"
+    },
+    {
+      "id": 28,
+      "start": 74.9,
+      "end": 75.6,
+      "text": "Dead in the rain."
+    },
+    {
+      "id": 29,
+      "start": 75.8,
+      "end": 77.86,
+      "text": "The mayor lit the giant oil bonfire in the square."
+    },
+    {
+      "id": 30,
+      "start": 77.96,
+      "end": 79.0,
+      "text": "One gust of wet wind..."
+    },
+    {
+      "id": 31,
+      "start": 79.18,
+      "end": 79.52,
+      "text": "smoke."
+    },
+    {
+      "id": 32,
+      "start": 79.94,
+      "end": 81.38,
+      "text": "Nobody remembered the street names anymore."
+    },
+    {
+      "id": 33,
+      "start": 81.84,
+      "end": 83.04,
+      "text": "Everything was turning grey."
+    },
+    {
+      "id": 34,
+      "start": 83.88,
+      "end": 86.82,
+      "text": "I ran to the town gate, cupped my river glass,"
+    },
+    {
+      "id": 35,
+      "start": 87.02,
+      "end": 87.8,
+      "text": "and rubbed with everything I had."
+    },
+    {
+      "id": 36,
+      "start": 88.3,
+      "end": 88.48,
+      "text": "CLICK."
+    },
+    {
+      "id": 37,
+      "start": 89.2,
+      "end": 89.74,
+      "text": "One tiny spark."
+    },
+    {
+      "id": 38,
+      "start": 90.7,
+      "end": 90.92,
+      "text": "Gone."
+    },
+    {
+      "id": 39,
+      "start": 91.66,
+      "end": 93.28,
+      "text": "The fog touched my shoes."
+    },
+    {
+      "id": 40,
+      "start": 93.56,
+      "end": 93.78,
+      "text": "Wait."
+    },
+    {
+      "id": 41,
+      "start": 94.08,
+      "end": 94.44,
+      "text": "Look down."
+    },
+    {
+      "id": 42,
+      "start": 94.98,
+      "end": 99.12,
+      "text": "Rain hadn't just killed the fire. It turned every cobblestone street and windowpane into a mirror."
+    },
+    {
+      "id": 43,
+      "start": 99.44,
+      "end": 100.72,
+      "text": "It just needs somewhere to bounce!"
+    },
+    {
+      "id": 44,
+      "start": 101.3,
+      "end": 103.88,
+      "text": "I sprinted up the bell tower to the last dying ember,"
+    },
+    {
+      "id": 45,
+      "start": 104.26,
+      "end": 108.96,
+      "text": "held up Mom's cracked prism, and pressed my cold glass spark straight into the crack."
+    },
+    {
+      "id": 46,
+      "start": 109.4,
+      "end": 110.2,
+      "text": "FWOOSH!"
+    },
+    {
+      "id": 47,
+      "start": 110.66,
+      "end": 111.72,
+      "text": "One beam hit a puddle."
+    },
+    {
+      "id": 48,
+      "start": 112.08,
+      "end": 112.6,
+      "text": "Then another."
+    },
+    {
+      "id": 49,
+      "start": 112.94,
+      "end": 119.72,
+      "text": "Ten thousand puddles lit up like golden stars, slicing the silver fog to pieces in one giant rainbow dome."
+    },
+    {
+      "id": 50,
+      "start": 120.38,
+      "end": 121.22,
+      "text": "The sky cleared."
+    },
+    {
+      "id": 51,
+      "start": 121.58,
+      "end": 122.4,
+      "text": "Everyone remembered."
+    },
+    {
+      "id": 52,
+      "start": 122.84,
+      "end": 125.64,
+      "text": "Even Mrs. Finch's orange cat blinked awake on his lamp."
+    },
+    {
+      "id": 53,
+      "start": 126.42,
+      "end": 127.92,
+      "text": "Now the stone archway reads:"
+    },
+    {
+      "id": 54,
+      "start": 128.32,
+      "end": 129.86,
+      "text": "every puddle holds a light."
+    },
+    {
+      "id": 55,
+      "start": 130.48,
+      "end": 133.28,
+      "text": "And every time it rains, kids don't hide inside."
+    },
+    {
+      "id": 56,
+      "start": 133.82,
+      "end": 134.34,
+      "text": "They run out"
+    },
+    {
+      "id": 57,
+      "start": 134.64,
+      "end": 135.54,
+      "text": "carrying prisms."
+    }
+  ],
+  "words": [
+    {
+      "index": 0,
+      "segment": 0,
+      "word": "In",
+      "start": 0.0,
+      "end": 0.168,
+      "start_frame": 0,
+      "end_frame": 5
+    },
+    {
+      "index": 1,
+      "segment": 0,
+      "word": "this",
+      "start": 0.168,
+      "end": 0.382,
+      "start_frame": 5,
+      "end_frame": 11
+    },
+    {
+      "index": 2,
+      "segment": 0,
+      "word": "world,",
+      "start": 0.382,
+      "end": 0.66,
+      "start_frame": 11,
+      "end_frame": 20
+    },
+    {
+      "index": 3,
+      "segment": 1,
+      "word": "our",
+      "start": 0.86,
+      "end": 1.084,
+      "start_frame": 26,
+      "end_frame": 33
+    },
+    {
+      "index": 4,
+      "segment": 1,
+      "word": "cliffside",
+      "start": 1.084,
+      "end": 1.757,
+      "start_frame": 33,
+      "end_frame": 53
+    },
+    {
+      "index": 5,
+      "segment": 1,
+      "word": "town",
+      "start": 1.757,
+      "end": 2.008,
+      "start_frame": 53,
+      "end_frame": 60
+    },
+    {
+      "index": 6,
+      "segment": 1,
+      "word": "lives",
+      "start": 2.008,
+      "end": 2.43,
+      "start_frame": 60,
+      "end_frame": 73
+    },
+    {
+      "index": 7,
+      "segment": 1,
+      "word": "inside",
+      "start": 2.43,
+      "end": 3.022,
+      "start_frame": 73,
+      "end_frame": 91
+    },
+    {
+      "index": 8,
+      "segment": 1,
+      "word": "a",
+      "start": 3.022,
+      "end": 3.193,
+      "start_frame": 91,
+      "end_frame": 96
+    },
+    {
+      "index": 9,
+      "segment": 1,
+      "word": "ring",
+      "start": 3.193,
+      "end": 3.444,
+      "start_frame": 96,
+      "end_frame": 103
+    },
+    {
+      "index": 10,
+      "segment": 1,
+      "word": "of",
+      "start": 3.444,
+      "end": 3.641,
+      "start_frame": 103,
+      "end_frame": 109
+    },
+    {
+      "index": 11,
+      "segment": 1,
+      "word": "ten",
+      "start": 3.641,
+      "end": 3.865,
+      "start_frame": 109,
+      "end_frame": 116
+    },
+    {
+      "index": 12,
+      "segment": 1,
+      "word": "thousand",
+      "start": 3.865,
+      "end": 4.368,
+      "start_frame": 116,
+      "end_frame": 131
+    },
+    {
+      "index": 13,
+      "segment": 1,
+      "word": "floating",
+      "start": 4.368,
+      "end": 4.87,
+      "start_frame": 131,
+      "end_frame": 146
+    },
+    {
+      "index": 14,
+      "segment": 1,
+      "word": "lanterns.",
+      "start": 4.87,
+      "end": 5.42,
+      "start_frame": 146,
+      "end_frame": 163
+    },
+    {
+      "index": 15,
+      "segment": 2,
+      "word": "Because",
+      "start": 5.6,
+      "end": 6.114,
+      "start_frame": 168,
+      "end_frame": 183
+    },
+    {
+      "index": 16,
+      "segment": 2,
+      "word": "out",
+      "start": 6.114,
+      "end": 6.3,
+      "start_frame": 183,
+      "end_frame": 189
+    },
+    {
+      "index": 17,
+      "segment": 2,
+      "word": "past",
+      "start": 6.3,
+      "end": 6.508,
+      "start_frame": 189,
+      "end_frame": 195
+    },
+    {
+      "index": 18,
+      "segment": 2,
+      "word": "the",
+      "start": 6.508,
+      "end": 6.694,
+      "start_frame": 195,
+      "end_frame": 201
+    },
+    {
+      "index": 19,
+      "segment": 2,
+      "word": "light,",
+      "start": 6.694,
+      "end": 6.965,
+      "start_frame": 201,
+      "end_frame": 209
+    },
+    {
+      "index": 20,
+      "segment": 2,
+      "word": "a",
+      "start": 6.965,
+      "end": 7.106,
+      "start_frame": 209,
+      "end_frame": 213
+    },
+    {
+      "index": 21,
+      "segment": 2,
+      "word": "wall",
+      "start": 7.106,
+      "end": 7.315,
+      "start_frame": 213,
+      "end_frame": 219
+    },
+    {
+      "index": 22,
+      "segment": 2,
+      "word": "of",
+      "start": 7.315,
+      "end": 7.479,
+      "start_frame": 219,
+      "end_frame": 224
+    },
+    {
+      "index": 23,
+      "segment": 2,
+      "word": "silver",
+      "start": 7.479,
+      "end": 7.851,
+      "start_frame": 224,
+      "end_frame": 236
+    },
+    {
+      "index": 24,
+      "segment": 2,
+      "word": "fog",
+      "start": 7.851,
+      "end": 8.037,
+      "start_frame": 236,
+      "end_frame": 241
+    },
+    {
+      "index": 25,
+      "segment": 2,
+      "word": "erases",
+      "start": 8.037,
+      "end": 8.528,
+      "start_frame": 241,
+      "end_frame": 256
+    },
+    {
+      "index": 26,
+      "segment": 2,
+      "word": "anything",
+      "start": 8.528,
+      "end": 9.064,
+      "start_frame": 256,
+      "end_frame": 272
+    },
+    {
+      "index": 27,
+      "segment": 2,
+      "word": "it",
+      "start": 9.064,
+      "end": 9.228,
+      "start_frame": 272,
+      "end_frame": 277
+    },
+    {
+      "index": 28,
+      "segment": 2,
+      "word": "touches",
+      "start": 9.228,
+      "end": 9.623,
+      "start_frame": 277,
+      "end_frame": 289
+    },
+    {
+      "index": 29,
+      "segment": 2,
+      "word": "from",
+      "start": 9.623,
+      "end": 9.831,
+      "start_frame": 289,
+      "end_frame": 295
+    },
+    {
+      "index": 30,
+      "segment": 2,
+      "word": "everyone's",
+      "start": 9.831,
+      "end": 10.509,
+      "start_frame": 295,
+      "end_frame": 315
+    },
+    {
+      "index": 31,
+      "segment": 2,
+      "word": "memory.",
+      "start": 10.509,
+      "end": 11.04,
+      "start_frame": 315,
+      "end_frame": 331
+    },
+    {
+      "index": 32,
+      "segment": 3,
+      "word": "You",
+      "start": 11.38,
+      "end": 11.536,
+      "start_frame": 341,
+      "end_frame": 346
+    },
+    {
+      "index": 33,
+      "segment": 3,
+      "word": "see,",
+      "start": 11.536,
+      "end": 11.725,
+      "start_frame": 346,
+      "end_frame": 352
+    },
+    {
+      "index": 34,
+      "segment": 3,
+      "word": "kids",
+      "start": 11.725,
+      "end": 11.9,
+      "start_frame": 352,
+      "end_frame": 357
+    },
+    {
+      "index": 35,
+      "segment": 3,
+      "word": "chase",
+      "start": 11.9,
+      "end": 12.193,
+      "start_frame": 357,
+      "end_frame": 366
+    },
+    {
+      "index": 36,
+      "segment": 3,
+      "word": "drifting",
+      "start": 12.193,
+      "end": 12.542,
+      "start_frame": 366,
+      "end_frame": 376
+    },
+    {
+      "index": 37,
+      "segment": 3,
+      "word": "lantern",
+      "start": 12.542,
+      "end": 12.873,
+      "start_frame": 376,
+      "end_frame": 386
+    },
+    {
+      "index": 38,
+      "segment": 3,
+      "word": "embers",
+      "start": 12.873,
+      "end": 13.184,
+      "start_frame": 386,
+      "end_frame": 396
+    },
+    {
+      "index": 39,
+      "segment": 3,
+      "word": "like",
+      "start": 13.184,
+      "end": 13.459,
+      "start_frame": 396,
+      "end_frame": 404
+    },
+    {
+      "index": 40,
+      "segment": 3,
+      "word": "fireflies.",
+      "start": 13.459,
+      "end": 13.96,
+      "start_frame": 404,
+      "end_frame": 419
+    },
+    {
+      "index": 41,
+      "segment": 4,
+      "word": "Delivery",
+      "start": 14.18,
+      "end": 14.677,
+      "start_frame": 425,
+      "end_frame": 440
+    },
+    {
+      "index": 42,
+      "segment": 4,
+      "word": "bikes",
+      "start": 14.677,
+      "end": 14.942,
+      "start_frame": 440,
+      "end_frame": 448
+    },
+    {
+      "index": 43,
+      "segment": 4,
+      "word": "hang",
+      "start": 14.942,
+      "end": 15.1,
+      "start_frame": 448,
+      "end_frame": 453
+    },
+    {
+      "index": 44,
+      "segment": 4,
+      "word": "glowing",
+      "start": 15.1,
+      "end": 15.399,
+      "start_frame": 453,
+      "end_frame": 462
+    },
+    {
+      "index": 45,
+      "segment": 4,
+      "word": "jars",
+      "start": 15.399,
+      "end": 15.557,
+      "start_frame": 462,
+      "end_frame": 467
+    },
+    {
+      "index": 46,
+      "segment": 4,
+      "word": "from",
+      "start": 15.557,
+      "end": 15.715,
+      "start_frame": 467,
+      "end_frame": 471
+    },
+    {
+      "index": 47,
+      "segment": 4,
+      "word": "their",
+      "start": 15.715,
+      "end": 15.89,
+      "start_frame": 471,
+      "end_frame": 477
+    },
+    {
+      "index": 48,
+      "segment": 4,
+      "word": "handlebars.",
+      "start": 15.89,
+      "end": 16.36,
+      "start_frame": 477,
+      "end_frame": 491
+    },
+    {
+      "index": 49,
+      "segment": 5,
+      "word": "Even",
+      "start": 16.72,
+      "end": 17.034,
+      "start_frame": 502,
+      "end_frame": 511
+    },
+    {
+      "index": 50,
+      "segment": 5,
+      "word": "Mrs.",
+      "start": 17.034,
+      "end": 17.251,
+      "start_frame": 511,
+      "end_frame": 518
+    },
+    {
+      "index": 51,
+      "segment": 5,
+      "word": "Finch",
+      "start": 17.251,
+      "end": 17.472,
+      "start_frame": 518,
+      "end_frame": 524
+    },
+    {
+      "index": 52,
+      "segment": 5,
+      "word": "painted",
+      "start": 17.472,
+      "end": 17.85,
+      "start_frame": 524,
+      "end_frame": 535
+    },
+    {
+      "index": 53,
+      "segment": 5,
+      "word": "her",
+      "start": 17.85,
+      "end": 18.028,
+      "start_frame": 535,
+      "end_frame": 541
+    },
+    {
+      "index": 54,
+      "segment": 5,
+      "word": "cat",
+      "start": 18.028,
+      "end": 18.206,
+      "start_frame": 541,
+      "end_frame": 546
+    },
+    {
+      "index": 55,
+      "segment": 5,
+      "word": "neon",
+      "start": 18.206,
+      "end": 18.406,
+      "start_frame": 546,
+      "end_frame": 552
+    },
+    {
+      "index": 56,
+      "segment": 5,
+      "word": "orange",
+      "start": 18.406,
+      "end": 18.877,
+      "start_frame": 552,
+      "end_frame": 566
+    },
+    {
+      "index": 57,
+      "segment": 5,
+      "word": "so",
+      "start": 18.877,
+      "end": 19.034,
+      "start_frame": 566,
+      "end_frame": 571
+    },
+    {
+      "index": 58,
+      "segment": 5,
+      "word": "she'd",
+      "start": 19.034,
+      "end": 19.234,
+      "start_frame": 571,
+      "end_frame": 577
+    },
+    {
+      "index": 59,
+      "segment": 5,
+      "word": "never",
+      "start": 19.234,
+      "end": 19.569,
+      "start_frame": 577,
+      "end_frame": 587
+    },
+    {
+      "index": 60,
+      "segment": 5,
+      "word": "lose",
+      "start": 19.569,
+      "end": 19.884,
+      "start_frame": 587,
+      "end_frame": 597
+    },
+    {
+      "index": 61,
+      "segment": 5,
+      "word": "him.",
+      "start": 19.884,
+      "end": 20.1,
+      "start_frame": 597,
+      "end_frame": 603
+    },
+    {
+      "index": 62,
+      "segment": 6,
+      "word": "He",
+      "start": 20.4,
+      "end": 20.517,
+      "start_frame": 612,
+      "end_frame": 616
+    },
+    {
+      "index": 63,
+      "segment": 6,
+      "word": "mostly",
+      "start": 20.517,
+      "end": 20.783,
+      "start_frame": 616,
+      "end_frame": 623
+    },
+    {
+      "index": 64,
+      "segment": 6,
+      "word": "just",
+      "start": 20.783,
+      "end": 20.932,
+      "start_frame": 623,
+      "end_frame": 628
+    },
+    {
+      "index": 65,
+      "segment": 6,
+      "word": "naps",
+      "start": 20.932,
+      "end": 21.081,
+      "start_frame": 628,
+      "end_frame": 632
+    },
+    {
+      "index": 66,
+      "segment": 6,
+      "word": "on",
+      "start": 21.081,
+      "end": 21.198,
+      "start_frame": 632,
+      "end_frame": 636
+    },
+    {
+      "index": 67,
+      "segment": 6,
+      "word": "top",
+      "start": 21.198,
+      "end": 21.33,
+      "start_frame": 636,
+      "end_frame": 640
+    },
+    {
+      "index": 68,
+      "segment": 6,
+      "word": "of",
+      "start": 21.33,
+      "end": 21.447,
+      "start_frame": 640,
+      "end_frame": 643
+    },
+    {
+      "index": 69,
+      "segment": 6,
+      "word": "the",
+      "start": 21.447,
+      "end": 21.58,
+      "start_frame": 643,
+      "end_frame": 647
+    },
+    {
+      "index": 70,
+      "segment": 6,
+      "word": "tallest",
+      "start": 21.58,
+      "end": 21.862,
+      "start_frame": 647,
+      "end_frame": 656
+    },
+    {
+      "index": 71,
+      "segment": 6,
+      "word": "streetlamp.",
+      "start": 21.862,
+      "end": 22.22,
+      "start_frame": 656,
+      "end_frame": 667
+    },
+    {
+      "index": 72,
+      "segment": 7,
+      "word": "Every",
+      "start": 22.92,
+      "end": 23.33,
+      "start_frame": 688,
+      "end_frame": 700
+    },
+    {
+      "index": 73,
+      "segment": 7,
+      "word": "evening,",
+      "start": 23.33,
+      "end": 23.815,
+      "start_frame": 700,
+      "end_frame": 714
+    },
+    {
+      "index": 74,
+      "segment": 7,
+      "word": "the",
+      "start": 23.815,
+      "end": 23.977,
+      "start_frame": 714,
+      "end_frame": 719
+    },
+    {
+      "index": 75,
+      "segment": 7,
+      "word": "whole",
+      "start": 23.977,
+      "end": 24.284,
+      "start_frame": 719,
+      "end_frame": 729
+    },
+    {
+      "index": 76,
+      "segment": 7,
+      "word": "town",
+      "start": 24.284,
+      "end": 24.466,
+      "start_frame": 729,
+      "end_frame": 734
+    },
+    {
+      "index": 77,
+      "segment": 7,
+      "word": "gathers",
+      "start": 24.466,
+      "end": 24.811,
+      "start_frame": 734,
+      "end_frame": 744
+    },
+    {
+      "index": 78,
+      "segment": 7,
+      "word": "at",
+      "start": 24.811,
+      "end": 24.954,
+      "start_frame": 744,
+      "end_frame": 749
+    },
+    {
+      "index": 79,
+      "segment": 7,
+      "word": "the",
+      "start": 24.954,
+      "end": 25.117,
+      "start_frame": 749,
+      "end_frame": 754
+    },
+    {
+      "index": 80,
+      "segment": 7,
+      "word": "archway",
+      "start": 25.117,
+      "end": 25.462,
+      "start_frame": 754,
+      "end_frame": 764
+    },
+    {
+      "index": 81,
+      "segment": 7,
+      "word": "to",
+      "start": 25.462,
+      "end": 25.605,
+      "start_frame": 764,
+      "end_frame": 768
+    },
+    {
+      "index": 82,
+      "segment": 7,
+      "word": "light",
+      "start": 25.605,
+      "end": 25.807,
+      "start_frame": 768,
+      "end_frame": 774
+    },
+    {
+      "index": 83,
+      "segment": 7,
+      "word": "the",
+      "start": 25.807,
+      "end": 25.97,
+      "start_frame": 774,
+      "end_frame": 779
+    },
+    {
+      "index": 84,
+      "segment": 7,
+      "word": "sky",
+      "start": 25.97,
+      "end": 26.133,
+      "start_frame": 779,
+      "end_frame": 784
+    },
+    {
+      "index": 85,
+      "segment": 7,
+      "word": "together.",
+      "start": 26.133,
+      "end": 26.636,
+      "start_frame": 784,
+      "end_frame": 799
+    },
+    {
+      "index": 86,
+      "segment": 7,
+      "word": "And",
+      "start": 26.636,
+      "end": 26.799,
+      "start_frame": 799,
+      "end_frame": 804
+    },
+    {
+      "index": 87,
+      "segment": 7,
+      "word": "there's",
+      "start": 26.799,
+      "end": 27.125,
+      "start_frame": 804,
+      "end_frame": 814
+    },
+    {
+      "index": 88,
+      "segment": 7,
+      "word": "only",
+      "start": 27.125,
+      "end": 27.411,
+      "start_frame": 814,
+      "end_frame": 822
+    },
+    {
+      "index": 89,
+      "segment": 7,
+      "word": "one",
+      "start": 27.411,
+      "end": 27.679,
+      "start_frame": 822,
+      "end_frame": 830
+    },
+    {
+      "index": 90,
+      "segment": 7,
+      "word": "rule,",
+      "start": 27.679,
+      "end": 28.0,
+      "start_frame": 830,
+      "end_frame": 840
+    },
+    {
+      "index": 91,
+      "segment": 8,
+      "word": "carved",
+      "start": 28.2,
+      "end": 28.484,
+      "start_frame": 846,
+      "end_frame": 855
+    },
+    {
+      "index": 92,
+      "segment": 8,
+      "word": "right",
+      "start": 28.484,
+      "end": 28.66,
+      "start_frame": 855,
+      "end_frame": 860
+    },
+    {
+      "index": 93,
+      "segment": 8,
+      "word": "over",
+      "start": 28.66,
+      "end": 28.91,
+      "start_frame": 860,
+      "end_frame": 867
+    },
+    {
+      "index": 94,
+      "segment": 8,
+      "word": "the",
+      "start": 28.91,
+      "end": 29.052,
+      "start_frame": 867,
+      "end_frame": 872
+    },
+    {
+      "index": 95,
+      "segment": 8,
+      "word": "stone",
+      "start": 29.052,
+      "end": 29.32,
+      "start_frame": 872,
+      "end_frame": 880
+    },
+    {
+      "index": 96,
+      "segment": 8,
+      "word": "gate:",
+      "start": 29.32,
+      "end": 29.6,
+      "start_frame": 880,
+      "end_frame": 888
+    },
+    {
+      "index": 97,
+      "segment": 9,
+      "word": "never",
+      "start": 30.0,
+      "end": 30.36,
+      "start_frame": 900,
+      "end_frame": 911
+    },
+    {
+      "index": 98,
+      "segment": 9,
+      "word": "let",
+      "start": 30.36,
+      "end": 30.551,
+      "start_frame": 911,
+      "end_frame": 917
+    },
+    {
+      "index": 99,
+      "segment": 9,
+      "word": "the",
+      "start": 30.551,
+      "end": 30.742,
+      "start_frame": 917,
+      "end_frame": 922
+    },
+    {
+      "index": 100,
+      "segment": 9,
+      "word": "ring",
+      "start": 30.742,
+      "end": 30.957,
+      "start_frame": 922,
+      "end_frame": 929
+    },
+    {
+      "index": 101,
+      "segment": 9,
+      "word": "go",
+      "start": 30.957,
+      "end": 31.125,
+      "start_frame": 929,
+      "end_frame": 934
+    },
+    {
+      "index": 102,
+      "segment": 9,
+      "word": "dark.",
+      "start": 31.125,
+      "end": 31.38,
+      "start_frame": 934,
+      "end_frame": 941
+    },
+    {
+      "index": 103,
+      "segment": 10,
+      "word": "But",
+      "start": 32.02,
+      "end": 32.172,
+      "start_frame": 961,
+      "end_frame": 965
+    },
+    {
+      "index": 104,
+      "segment": 10,
+      "word": "here's",
+      "start": 32.172,
+      "end": 32.457,
+      "start_frame": 965,
+      "end_frame": 974
+    },
+    {
+      "index": 105,
+      "segment": 10,
+      "word": "the",
+      "start": 32.457,
+      "end": 32.609,
+      "start_frame": 974,
+      "end_frame": 978
+    },
+    {
+      "index": 106,
+      "segment": 10,
+      "word": "weird",
+      "start": 32.609,
+      "end": 32.798,
+      "start_frame": 978,
+      "end_frame": 984
+    },
+    {
+      "index": 107,
+      "segment": 10,
+      "word": "part.",
+      "start": 32.798,
+      "end": 33.0,
+      "start_frame": 984,
+      "end_frame": 990
+    },
+    {
+      "index": 108,
+      "segment": 11,
+      "word": "For",
+      "start": 33.42,
+      "end": 33.598,
+      "start_frame": 1003,
+      "end_frame": 1008
+    },
+    {
+      "index": 109,
+      "segment": 11,
+      "word": "three",
+      "start": 33.598,
+      "end": 33.819,
+      "start_frame": 1008,
+      "end_frame": 1015
+    },
+    {
+      "index": 110,
+      "segment": 11,
+      "word": "nights",
+      "start": 33.819,
+      "end": 34.062,
+      "start_frame": 1015,
+      "end_frame": 1022
+    },
+    {
+      "index": 111,
+      "segment": 11,
+      "word": "in",
+      "start": 34.062,
+      "end": 34.219,
+      "start_frame": 1022,
+      "end_frame": 1027
+    },
+    {
+      "index": 112,
+      "segment": 11,
+      "word": "a",
+      "start": 34.219,
+      "end": 34.354,
+      "start_frame": 1027,
+      "end_frame": 1031
+    },
+    {
+      "index": 113,
+      "segment": 11,
+      "word": "row,",
+      "start": 34.354,
+      "end": 34.571,
+      "start_frame": 1031,
+      "end_frame": 1037
+    },
+    {
+      "index": 114,
+      "segment": 11,
+      "word": "every",
+      "start": 34.571,
+      "end": 35.02,
+      "start_frame": 1037,
+      "end_frame": 1051
+    },
+    {
+      "index": 115,
+      "segment": 11,
+      "word": "moth",
+      "start": 35.02,
+      "end": 35.22,
+      "start_frame": 1051,
+      "end_frame": 1057
+    },
+    {
+      "index": 116,
+      "segment": 11,
+      "word": "in",
+      "start": 35.22,
+      "end": 35.377,
+      "start_frame": 1057,
+      "end_frame": 1061
+    },
+    {
+      "index": 117,
+      "segment": 11,
+      "word": "town",
+      "start": 35.377,
+      "end": 35.577,
+      "start_frame": 1061,
+      "end_frame": 1067
+    },
+    {
+      "index": 118,
+      "segment": 11,
+      "word": "has",
+      "start": 35.577,
+      "end": 35.755,
+      "start_frame": 1067,
+      "end_frame": 1073
+    },
+    {
+      "index": 119,
+      "segment": 11,
+      "word": "been",
+      "start": 35.755,
+      "end": 35.955,
+      "start_frame": 1073,
+      "end_frame": 1079
+    },
+    {
+      "index": 120,
+      "segment": 11,
+      "word": "flying",
+      "start": 35.955,
+      "end": 36.197,
+      "start_frame": 1079,
+      "end_frame": 1086
+    },
+    {
+      "index": 121,
+      "segment": 11,
+      "word": "away",
+      "start": 36.197,
+      "end": 36.511,
+      "start_frame": 1086,
+      "end_frame": 1095
+    },
+    {
+      "index": 122,
+      "segment": 11,
+      "word": "from",
+      "start": 36.511,
+      "end": 36.711,
+      "start_frame": 1095,
+      "end_frame": 1101
+    },
+    {
+      "index": 123,
+      "segment": 11,
+      "word": "the",
+      "start": 36.711,
+      "end": 36.889,
+      "start_frame": 1101,
+      "end_frame": 1107
+    },
+    {
+      "index": 124,
+      "segment": 11,
+      "word": "lanterns,",
+      "start": 36.889,
+      "end": 37.326,
+      "start_frame": 1107,
+      "end_frame": 1120
+    },
+    {
+      "index": 125,
+      "segment": 11,
+      "word": "straight",
+      "start": 37.326,
+      "end": 37.611,
+      "start_frame": 1120,
+      "end_frame": 1128
+    },
+    {
+      "index": 126,
+      "segment": 11,
+      "word": "into",
+      "start": 37.611,
+      "end": 37.925,
+      "start_frame": 1128,
+      "end_frame": 1138
+    },
+    {
+      "index": 127,
+      "segment": 11,
+      "word": "the",
+      "start": 37.925,
+      "end": 38.104,
+      "start_frame": 1138,
+      "end_frame": 1143
+    },
+    {
+      "index": 128,
+      "segment": 11,
+      "word": "fog.",
+      "start": 38.104,
+      "end": 38.32,
+      "start_frame": 1143,
+      "end_frame": 1150
+    },
+    {
+      "index": 129,
+      "segment": 12,
+      "word": "My",
+      "start": 39.16,
+      "end": 39.269,
+      "start_frame": 1175,
+      "end_frame": 1178
+    },
+    {
+      "index": 130,
+      "segment": 12,
+      "word": "name",
+      "start": 39.269,
+      "end": 39.487,
+      "start_frame": 1178,
+      "end_frame": 1185
+    },
+    {
+      "index": 131,
+      "segment": 12,
+      "word": "is",
+      "start": 39.487,
+      "end": 39.596,
+      "start_frame": 1185,
+      "end_frame": 1188
+    },
+    {
+      "index": 132,
+      "segment": 12,
+      "word": "Kova.",
+      "start": 39.596,
+      "end": 39.84,
+      "start_frame": 1188,
+      "end_frame": 1195
+    },
+    {
+      "index": 133,
+      "segment": 13,
+      "word": "Everyone",
+      "start": 40.3,
+      "end": 40.889,
+      "start_frame": 1209,
+      "end_frame": 1227
+    },
+    {
+      "index": 134,
+      "segment": 13,
+      "word": "here",
+      "start": 40.889,
+      "end": 41.184,
+      "start_frame": 1227,
+      "end_frame": 1236
+    },
+    {
+      "index": 135,
+      "segment": 13,
+      "word": "is",
+      "start": 41.184,
+      "end": 41.331,
+      "start_frame": 1236,
+      "end_frame": 1240
+    },
+    {
+      "index": 136,
+      "segment": 13,
+      "word": "born",
+      "start": 41.331,
+      "end": 41.518,
+      "start_frame": 1240,
+      "end_frame": 1246
+    },
+    {
+      "index": 137,
+      "segment": 13,
+      "word": "with",
+      "start": 41.518,
+      "end": 41.706,
+      "start_frame": 1246,
+      "end_frame": 1251
+    },
+    {
+      "index": 138,
+      "segment": 13,
+      "word": "a",
+      "start": 41.706,
+      "end": 41.833,
+      "start_frame": 1251,
+      "end_frame": 1255
+    },
+    {
+      "index": 139,
+      "segment": 13,
+      "word": "fire",
+      "start": 41.833,
+      "end": 42.128,
+      "start_frame": 1255,
+      "end_frame": 1264
+    },
+    {
+      "index": 140,
+      "segment": 13,
+      "word": "spark",
+      "start": 42.128,
+      "end": 42.335,
+      "start_frame": 1264,
+      "end_frame": 1270
+    },
+    {
+      "index": 141,
+      "segment": 13,
+      "word": "to",
+      "start": 42.335,
+      "end": 42.482,
+      "start_frame": 1270,
+      "end_frame": 1274
+    },
+    {
+      "index": 142,
+      "segment": 13,
+      "word": "light",
+      "start": 42.482,
+      "end": 42.69,
+      "start_frame": 1274,
+      "end_frame": 1281
+    },
+    {
+      "index": 143,
+      "segment": 13,
+      "word": "lanterns.",
+      "start": 42.69,
+      "end": 43.1,
+      "start_frame": 1281,
+      "end_frame": 1293
+    },
+    {
+      "index": 144,
+      "segment": 14,
+      "word": "Mine",
+      "start": 43.3,
+      "end": 43.64,
+      "start_frame": 1299,
+      "end_frame": 1309
+    },
+    {
+      "index": 145,
+      "segment": 14,
+      "word": "never",
+      "start": 43.64,
+      "end": 44.003,
+      "start_frame": 1309,
+      "end_frame": 1320
+    },
+    {
+      "index": 146,
+      "segment": 14,
+      "word": "grew.",
+      "start": 44.003,
+      "end": 44.26,
+      "start_frame": 1320,
+      "end_frame": 1328
+    },
+    {
+      "index": 147,
+      "segment": 15,
+      "word": "All",
+      "start": 44.72,
+      "end": 44.9,
+      "start_frame": 1342,
+      "end_frame": 1347
+    },
+    {
+      "index": 148,
+      "segment": 15,
+      "word": "I",
+      "start": 44.9,
+      "end": 45.036,
+      "start_frame": 1347,
+      "end_frame": 1351
+    },
+    {
+      "index": 149,
+      "segment": 15,
+      "word": "can",
+      "start": 45.036,
+      "end": 45.216,
+      "start_frame": 1351,
+      "end_frame": 1356
+    },
+    {
+      "index": 150,
+      "segment": 15,
+      "word": "make",
+      "start": 45.216,
+      "end": 45.532,
+      "start_frame": 1356,
+      "end_frame": 1366
+    },
+    {
+      "index": 151,
+      "segment": 15,
+      "word": "is",
+      "start": 45.532,
+      "end": 45.69,
+      "start_frame": 1366,
+      "end_frame": 1371
+    },
+    {
+      "index": 152,
+      "segment": 15,
+      "word": "one",
+      "start": 45.69,
+      "end": 45.985,
+      "start_frame": 1371,
+      "end_frame": 1380
+    },
+    {
+      "index": 153,
+      "segment": 15,
+      "word": "tiny",
+      "start": 45.985,
+      "end": 46.301,
+      "start_frame": 1380,
+      "end_frame": 1389
+    },
+    {
+      "index": 154,
+      "segment": 15,
+      "word": "cold",
+      "start": 46.301,
+      "end": 46.502,
+      "start_frame": 1389,
+      "end_frame": 1395
+    },
+    {
+      "index": 155,
+      "segment": 15,
+      "word": "glow",
+      "start": 46.502,
+      "end": 46.703,
+      "start_frame": 1395,
+      "end_frame": 1401
+    },
+    {
+      "index": 156,
+      "segment": 15,
+      "word": "inside",
+      "start": 46.703,
+      "end": 47.177,
+      "start_frame": 1401,
+      "end_frame": 1415
+    },
+    {
+      "index": 157,
+      "segment": 15,
+      "word": "smooth",
+      "start": 47.177,
+      "end": 47.421,
+      "start_frame": 1415,
+      "end_frame": 1423
+    },
+    {
+      "index": 158,
+      "segment": 15,
+      "word": "river",
+      "start": 47.421,
+      "end": 47.759,
+      "start_frame": 1423,
+      "end_frame": 1433
+    },
+    {
+      "index": 159,
+      "segment": 15,
+      "word": "glass.",
+      "start": 47.759,
+      "end": 48.02,
+      "start_frame": 1433,
+      "end_frame": 1441
+    },
+    {
+      "index": 160,
+      "segment": 16,
+      "word": "Kids",
+      "start": 48.44,
+      "end": 48.626,
+      "start_frame": 1453,
+      "end_frame": 1459
+    },
+    {
+      "index": 161,
+      "segment": 16,
+      "word": "call",
+      "start": 48.626,
+      "end": 48.812,
+      "start_frame": 1459,
+      "end_frame": 1464
+    },
+    {
+      "index": 162,
+      "segment": 16,
+      "word": "me",
+      "start": 48.812,
+      "end": 48.958,
+      "start_frame": 1464,
+      "end_frame": 1469
+    },
+    {
+      "index": 163,
+      "segment": 16,
+      "word": "Dim.",
+      "start": 48.958,
+      "end": 49.16,
+      "start_frame": 1469,
+      "end_frame": 1475
+    },
+    {
+      "index": 164,
+      "segment": 17,
+      "word": "Before",
+      "start": 50.0,
+      "end": 50.424,
+      "start_frame": 1500,
+      "end_frame": 1513
+    },
+    {
+      "index": 165,
+      "segment": 17,
+      "word": "Mom",
+      "start": 50.424,
+      "end": 50.585,
+      "start_frame": 1513,
+      "end_frame": 1518
+    },
+    {
+      "index": 166,
+      "segment": 17,
+      "word": "left",
+      "start": 50.585,
+      "end": 50.765,
+      "start_frame": 1518,
+      "end_frame": 1523
+    },
+    {
+      "index": 167,
+      "segment": 17,
+      "word": "on",
+      "start": 50.765,
+      "end": 50.906,
+      "start_frame": 1523,
+      "end_frame": 1527
+    },
+    {
+      "index": 168,
+      "segment": 17,
+      "word": "the",
+      "start": 50.906,
+      "end": 51.067,
+      "start_frame": 1527,
+      "end_frame": 1532
+    },
+    {
+      "index": 169,
+      "segment": 17,
+      "word": "mountain",
+      "start": 51.067,
+      "end": 51.426,
+      "start_frame": 1532,
+      "end_frame": 1543
+    },
+    {
+      "index": 170,
+      "segment": 17,
+      "word": "train,",
+      "start": 51.426,
+      "end": 51.659,
+      "start_frame": 1543,
+      "end_frame": 1550
+    },
+    {
+      "index": 171,
+      "segment": 17,
+      "word": "she",
+      "start": 51.659,
+      "end": 51.82,
+      "start_frame": 1550,
+      "end_frame": 1555
+    },
+    {
+      "index": 172,
+      "segment": 17,
+      "word": "pressed",
+      "start": 51.82,
+      "end": 52.161,
+      "start_frame": 1555,
+      "end_frame": 1565
+    },
+    {
+      "index": 173,
+      "segment": 17,
+      "word": "her",
+      "start": 52.161,
+      "end": 52.321,
+      "start_frame": 1565,
+      "end_frame": 1570
+    },
+    {
+      "index": 174,
+      "segment": 17,
+      "word": "cracked",
+      "start": 52.321,
+      "end": 52.662,
+      "start_frame": 1570,
+      "end_frame": 1580
+    },
+    {
+      "index": 175,
+      "segment": 17,
+      "word": "pocket",
+      "start": 52.662,
+      "end": 52.983,
+      "start_frame": 1580,
+      "end_frame": 1589
+    },
+    {
+      "index": 176,
+      "segment": 17,
+      "word": "prism",
+      "start": 52.983,
+      "end": 53.182,
+      "start_frame": 1589,
+      "end_frame": 1595
+    },
+    {
+      "index": 177,
+      "segment": 17,
+      "word": "into",
+      "start": 53.182,
+      "end": 53.464,
+      "start_frame": 1595,
+      "end_frame": 1604
+    },
+    {
+      "index": 178,
+      "segment": 17,
+      "word": "my",
+      "start": 53.464,
+      "end": 53.606,
+      "start_frame": 1604,
+      "end_frame": 1608
+    },
+    {
+      "index": 179,
+      "segment": 17,
+      "word": "hand.",
+      "start": 53.606,
+      "end": 53.82,
+      "start_frame": 1608,
+      "end_frame": 1615
+    },
+    {
+      "index": 180,
+      "segment": 18,
+      "word": "Light",
+      "start": 54.12,
+      "end": 54.324,
+      "start_frame": 1624,
+      "end_frame": 1630
+    },
+    {
+      "index": 181,
+      "segment": 18,
+      "word": "doesn't",
+      "start": 54.324,
+      "end": 54.548,
+      "start_frame": 1630,
+      "end_frame": 1636
+    },
+    {
+      "index": 182,
+      "segment": 18,
+      "word": "need",
+      "start": 54.548,
+      "end": 54.732,
+      "start_frame": 1636,
+      "end_frame": 1642
+    },
+    {
+      "index": 183,
+      "segment": 18,
+      "word": "to",
+      "start": 54.732,
+      "end": 54.877,
+      "start_frame": 1642,
+      "end_frame": 1646
+    },
+    {
+      "index": 184,
+      "segment": 18,
+      "word": "be",
+      "start": 54.877,
+      "end": 55.022,
+      "start_frame": 1646,
+      "end_frame": 1651
+    },
+    {
+      "index": 185,
+      "segment": 18,
+      "word": "loud,",
+      "start": 55.022,
+      "end": 55.241,
+      "start_frame": 1651,
+      "end_frame": 1657
+    },
+    {
+      "index": 186,
+      "segment": 18,
+      "word": "Kova,",
+      "start": 55.241,
+      "end": 55.566,
+      "start_frame": 1657,
+      "end_frame": 1667
+    },
+    {
+      "index": 187,
+      "segment": 18,
+      "word": "she",
+      "start": 55.566,
+      "end": 55.731,
+      "start_frame": 1667,
+      "end_frame": 1672
+    },
+    {
+      "index": 188,
+      "segment": 18,
+      "word": "whispered.",
+      "start": 55.731,
+      "end": 56.26,
+      "start_frame": 1672,
+      "end_frame": 1688
+    },
+    {
+      "index": 189,
+      "segment": 19,
+      "word": "It",
+      "start": 56.66,
+      "end": 56.759,
+      "start_frame": 1700,
+      "end_frame": 1703
+    },
+    {
+      "index": 190,
+      "segment": 19,
+      "word": "just",
+      "start": 56.759,
+      "end": 56.885,
+      "start_frame": 1703,
+      "end_frame": 1707
+    },
+    {
+      "index": 191,
+      "segment": 19,
+      "word": "needs",
+      "start": 56.885,
+      "end": 57.024,
+      "start_frame": 1707,
+      "end_frame": 1711
+    },
+    {
+      "index": 192,
+      "segment": 19,
+      "word": "somewhere",
+      "start": 57.024,
+      "end": 57.433,
+      "start_frame": 1711,
+      "end_frame": 1723
+    },
+    {
+      "index": 193,
+      "segment": 19,
+      "word": "to",
+      "start": 57.433,
+      "end": 57.531,
+      "start_frame": 1723,
+      "end_frame": 1726
+    },
+    {
+      "index": 194,
+      "segment": 19,
+      "word": "bounce.",
+      "start": 57.531,
+      "end": 57.78,
+      "start_frame": 1726,
+      "end_frame": 1733
+    },
+    {
+      "index": 195,
+      "segment": 20,
+      "word": "I",
+      "start": 58.32,
+      "end": 58.423,
+      "start_frame": 1750,
+      "end_frame": 1753
+    },
+    {
+      "index": 196,
+      "segment": 20,
+      "word": "thought",
+      "start": 58.423,
+      "end": 58.623,
+      "start_frame": 1753,
+      "end_frame": 1759
+    },
+    {
+      "index": 197,
+      "segment": 20,
+      "word": "she",
+      "start": 58.623,
+      "end": 58.758,
+      "start_frame": 1759,
+      "end_frame": 1763
+    },
+    {
+      "index": 198,
+      "segment": 20,
+      "word": "was",
+      "start": 58.758,
+      "end": 58.894,
+      "start_frame": 1763,
+      "end_frame": 1767
+    },
+    {
+      "index": 199,
+      "segment": 20,
+      "word": "just",
+      "start": 58.894,
+      "end": 59.045,
+      "start_frame": 1767,
+      "end_frame": 1771
+    },
+    {
+      "index": 200,
+      "segment": 20,
+      "word": "being",
+      "start": 59.045,
+      "end": 59.213,
+      "start_frame": 1771,
+      "end_frame": 1776
+    },
+    {
+      "index": 201,
+      "segment": 20,
+      "word": "nice.",
+      "start": 59.213,
+      "end": 59.48,
+      "start_frame": 1776,
+      "end_frame": 1784
+    },
+    {
+      "index": 202,
+      "segment": 21,
+      "word": "Then",
+      "start": 60.32,
+      "end": 60.506,
+      "start_frame": 1810,
+      "end_frame": 1815
+    },
+    {
+      "index": 203,
+      "segment": 21,
+      "word": "came",
+      "start": 60.506,
+      "end": 60.799,
+      "start_frame": 1815,
+      "end_frame": 1824
+    },
+    {
+      "index": 204,
+      "segment": 21,
+      "word": "the",
+      "start": 60.799,
+      "end": 60.966,
+      "start_frame": 1824,
+      "end_frame": 1829
+    },
+    {
+      "index": 205,
+      "segment": 21,
+      "word": "freezing",
+      "start": 60.966,
+      "end": 61.338,
+      "start_frame": 1829,
+      "end_frame": 1840
+    },
+    {
+      "index": 206,
+      "segment": 21,
+      "word": "rain.",
+      "start": 61.338,
+      "end": 61.56,
+      "start_frame": 1840,
+      "end_frame": 1847
+    },
+    {
+      "index": 207,
+      "segment": 22,
+      "word": "SHHHHHH!",
+      "start": 62.04,
+      "end": 62.76,
+      "start_frame": 1861,
+      "end_frame": 1883
+    },
+    {
+      "index": 208,
+      "segment": 23,
+      "word": "Ice-cold",
+      "start": 62.84,
+      "end": 63.313,
+      "start_frame": 1885,
+      "end_frame": 1899
+    },
+    {
+      "index": 209,
+      "segment": 23,
+      "word": "sheets",
+      "start": 63.313,
+      "end": 63.546,
+      "start_frame": 1899,
+      "end_frame": 1906
+    },
+    {
+      "index": 210,
+      "segment": 23,
+      "word": "poured",
+      "start": 63.546,
+      "end": 63.889,
+      "start_frame": 1906,
+      "end_frame": 1917
+    },
+    {
+      "index": 211,
+      "segment": 23,
+      "word": "straight",
+      "start": 63.889,
+      "end": 64.163,
+      "start_frame": 1917,
+      "end_frame": 1925
+    },
+    {
+      "index": 212,
+      "segment": 23,
+      "word": "through",
+      "start": 64.163,
+      "end": 64.417,
+      "start_frame": 1925,
+      "end_frame": 1932
+    },
+    {
+      "index": 213,
+      "segment": 23,
+      "word": "the",
+      "start": 64.417,
+      "end": 64.588,
+      "start_frame": 1932,
+      "end_frame": 1938
+    },
+    {
+      "index": 214,
+      "segment": 23,
+      "word": "lantern",
+      "start": 64.588,
+      "end": 64.951,
+      "start_frame": 1938,
+      "end_frame": 1949
+    },
+    {
+      "index": 215,
+      "segment": 23,
+      "word": "ring.",
+      "start": 64.951,
+      "end": 65.18,
+      "start_frame": 1949,
+      "end_frame": 1955
+    },
+    {
+      "index": 216,
+      "segment": 24,
+      "word": "One",
+      "start": 65.54,
+      "end": 65.855,
+      "start_frame": 1966,
+      "end_frame": 1976
+    },
+    {
+      "index": 217,
+      "segment": 24,
+      "word": "by",
+      "start": 65.855,
+      "end": 66.023,
+      "start_frame": 1976,
+      "end_frame": 1981
+    },
+    {
+      "index": 218,
+      "segment": 24,
+      "word": "one,",
+      "start": 66.023,
+      "end": 66.379,
+      "start_frame": 1981,
+      "end_frame": 1991
+    },
+    {
+      "index": 219,
+      "segment": 24,
+      "word": "ten",
+      "start": 66.379,
+      "end": 66.571,
+      "start_frame": 1991,
+      "end_frame": 1997
+    },
+    {
+      "index": 220,
+      "segment": 24,
+      "word": "thousand",
+      "start": 66.571,
+      "end": 67.0,
+      "start_frame": 1997,
+      "end_frame": 2010
+    },
+    {
+      "index": 221,
+      "segment": 24,
+      "word": "lights",
+      "start": 67.0,
+      "end": 67.261,
+      "start_frame": 2010,
+      "end_frame": 2018
+    },
+    {
+      "index": 222,
+      "segment": 24,
+      "word": "blinked",
+      "start": 67.261,
+      "end": 67.667,
+      "start_frame": 2018,
+      "end_frame": 2030
+    },
+    {
+      "index": 223,
+      "segment": 24,
+      "word": "out.",
+      "start": 67.667,
+      "end": 67.9,
+      "start_frame": 2030,
+      "end_frame": 2037
+    },
+    {
+      "index": 224,
+      "segment": 25,
+      "word": "And",
+      "start": 68.34,
+      "end": 68.509,
+      "start_frame": 2050,
+      "end_frame": 2055
+    },
+    {
+      "index": 225,
+      "segment": 25,
+      "word": "the",
+      "start": 68.509,
+      "end": 68.678,
+      "start_frame": 2055,
+      "end_frame": 2060
+    },
+    {
+      "index": 226,
+      "segment": 25,
+      "word": "silver",
+      "start": 68.678,
+      "end": 69.016,
+      "start_frame": 2060,
+      "end_frame": 2070
+    },
+    {
+      "index": 227,
+      "segment": 25,
+      "word": "fog",
+      "start": 69.016,
+      "end": 69.185,
+      "start_frame": 2070,
+      "end_frame": 2076
+    },
+    {
+      "index": 228,
+      "segment": 25,
+      "word": "didn't",
+      "start": 69.185,
+      "end": 69.394,
+      "start_frame": 2076,
+      "end_frame": 2082
+    },
+    {
+      "index": 229,
+      "segment": 25,
+      "word": "drift.",
+      "start": 69.394,
+      "end": 69.64,
+      "start_frame": 2082,
+      "end_frame": 2089
+    },
+    {
+      "index": 230,
+      "segment": 25,
+      "word": "It",
+      "start": 69.64,
+      "end": 69.788,
+      "start_frame": 2089,
+      "end_frame": 2094
+    },
+    {
+      "index": 231,
+      "segment": 25,
+      "word": "surged",
+      "start": 69.788,
+      "end": 70.126,
+      "start_frame": 2094,
+      "end_frame": 2104
+    },
+    {
+      "index": 232,
+      "segment": 25,
+      "word": "down",
+      "start": 70.126,
+      "end": 70.316,
+      "start_frame": 2104,
+      "end_frame": 2109
+    },
+    {
+      "index": 233,
+      "segment": 25,
+      "word": "the",
+      "start": 70.316,
+      "end": 70.485,
+      "start_frame": 2109,
+      "end_frame": 2115
+    },
+    {
+      "index": 234,
+      "segment": 25,
+      "word": "valley",
+      "start": 70.485,
+      "end": 70.822,
+      "start_frame": 2115,
+      "end_frame": 2125
+    },
+    {
+      "index": 235,
+      "segment": 25,
+      "word": "like",
+      "start": 70.822,
+      "end": 71.12,
+      "start_frame": 2125,
+      "end_frame": 2134
+    },
+    {
+      "index": 236,
+      "segment": 25,
+      "word": "a",
+      "start": 71.12,
+      "end": 71.248,
+      "start_frame": 2134,
+      "end_frame": 2137
+    },
+    {
+      "index": 237,
+      "segment": 25,
+      "word": "silent",
+      "start": 71.248,
+      "end": 71.586,
+      "start_frame": 2137,
+      "end_frame": 2148
+    },
+    {
+      "index": 238,
+      "segment": 25,
+      "word": "wave.",
+      "start": 71.586,
+      "end": 71.92,
+      "start_frame": 2148,
+      "end_frame": 2158
+    },
+    {
+      "index": 239,
+      "segment": 26,
+      "word": "The",
+      "start": 72.3,
+      "end": 72.454,
+      "start_frame": 2169,
+      "end_frame": 2174
+    },
+    {
+      "index": 240,
+      "segment": 26,
+      "word": "Torch-Keepers",
+      "start": 72.454,
+      "end": 72.973,
+      "start_frame": 2174,
+      "end_frame": 2189
+    },
+    {
+      "index": 241,
+      "segment": 26,
+      "word": "raised",
+      "start": 72.973,
+      "end": 73.282,
+      "start_frame": 2189,
+      "end_frame": 2198
+    },
+    {
+      "index": 242,
+      "segment": 26,
+      "word": "their",
+      "start": 73.282,
+      "end": 73.474,
+      "start_frame": 2198,
+      "end_frame": 2204
+    },
+    {
+      "index": 243,
+      "segment": 26,
+      "word": "brightest",
+      "start": 73.474,
+      "end": 73.838,
+      "start_frame": 2204,
+      "end_frame": 2215
+    },
+    {
+      "index": 244,
+      "segment": 26,
+      "word": "flames.",
+      "start": 73.838,
+      "end": 74.18,
+      "start_frame": 2215,
+      "end_frame": 2225
+    },
+    {
+      "index": 245,
+      "segment": 27,
+      "word": "HISS!",
+      "start": 74.32,
+      "end": 74.74,
+      "start_frame": 2230,
+      "end_frame": 2242
+    },
+    {
+      "index": 246,
+      "segment": 28,
+      "word": "Dead",
+      "start": 74.9,
+      "end": 75.081,
+      "start_frame": 2247,
+      "end_frame": 2252
+    },
+    {
+      "index": 247,
+      "segment": 28,
+      "word": "in",
+      "start": 75.081,
+      "end": 75.223,
+      "start_frame": 2252,
+      "end_frame": 2257
+    },
+    {
+      "index": 248,
+      "segment": 28,
+      "word": "the",
+      "start": 75.223,
+      "end": 75.385,
+      "start_frame": 2257,
+      "end_frame": 2262
+    },
+    {
+      "index": 249,
+      "segment": 28,
+      "word": "rain.",
+      "start": 75.385,
+      "end": 75.6,
+      "start_frame": 2262,
+      "end_frame": 2268
+    },
+    {
+      "index": 250,
+      "segment": 29,
+      "word": "The",
+      "start": 75.8,
+      "end": 75.954,
+      "start_frame": 2274,
+      "end_frame": 2279
+    },
+    {
+      "index": 251,
+      "segment": 29,
+      "word": "mayor",
+      "start": 75.954,
+      "end": 76.146,
+      "start_frame": 2279,
+      "end_frame": 2284
+    },
+    {
+      "index": 252,
+      "segment": 29,
+      "word": "lit",
+      "start": 76.146,
+      "end": 76.3,
+      "start_frame": 2284,
+      "end_frame": 2289
+    },
+    {
+      "index": 253,
+      "segment": 29,
+      "word": "the",
+      "start": 76.3,
+      "end": 76.455,
+      "start_frame": 2289,
+      "end_frame": 2294
+    },
+    {
+      "index": 254,
+      "segment": 29,
+      "word": "giant",
+      "start": 76.455,
+      "end": 76.646,
+      "start_frame": 2294,
+      "end_frame": 2299
+    },
+    {
+      "index": 255,
+      "segment": 29,
+      "word": "oil",
+      "start": 76.646,
+      "end": 76.801,
+      "start_frame": 2299,
+      "end_frame": 2304
+    },
+    {
+      "index": 256,
+      "segment": 29,
+      "word": "bonfire",
+      "start": 76.801,
+      "end": 77.227,
+      "start_frame": 2304,
+      "end_frame": 2317
+    },
+    {
+      "index": 257,
+      "segment": 29,
+      "word": "in",
+      "start": 77.227,
+      "end": 77.363,
+      "start_frame": 2317,
+      "end_frame": 2321
+    },
+    {
+      "index": 258,
+      "segment": 29,
+      "word": "the",
+      "start": 77.363,
+      "end": 77.518,
+      "start_frame": 2321,
+      "end_frame": 2326
+    },
+    {
+      "index": 259,
+      "segment": 29,
+      "word": "square.",
+      "start": 77.518,
+      "end": 77.86,
+      "start_frame": 2326,
+      "end_frame": 2336
+    },
+    {
+      "index": 260,
+      "segment": 30,
+      "word": "One",
+      "start": 77.96,
+      "end": 78.246,
+      "start_frame": 2339,
+      "end_frame": 2347
+    },
+    {
+      "index": 261,
+      "segment": 30,
+      "word": "gust",
+      "start": 78.246,
+      "end": 78.441,
+      "start_frame": 2347,
+      "end_frame": 2353
+    },
+    {
+      "index": 262,
+      "segment": 30,
+      "word": "of",
+      "start": 78.441,
+      "end": 78.594,
+      "start_frame": 2353,
+      "end_frame": 2358
+    },
+    {
+      "index": 263,
+      "segment": 30,
+      "word": "wet",
+      "start": 78.594,
+      "end": 78.768,
+      "start_frame": 2358,
+      "end_frame": 2363
+    },
+    {
+      "index": 264,
+      "segment": 30,
+      "word": "wind...",
+      "start": 78.768,
+      "end": 79.0,
+      "start_frame": 2363,
+      "end_frame": 2370
+    },
+    {
+      "index": 265,
+      "segment": 31,
+      "word": "smoke.",
+      "start": 79.18,
+      "end": 79.52,
+      "start_frame": 2375,
+      "end_frame": 2386
+    },
+    {
+      "index": 266,
+      "segment": 32,
+      "word": "Nobody",
+      "start": 79.94,
+      "end": 80.207,
+      "start_frame": 2398,
+      "end_frame": 2406
+    },
+    {
+      "index": 267,
+      "segment": 32,
+      "word": "remembered",
+      "start": 80.207,
+      "end": 80.587,
+      "start_frame": 2406,
+      "end_frame": 2418
+    },
+    {
+      "index": 268,
+      "segment": 32,
+      "word": "the",
+      "start": 80.587,
+      "end": 80.688,
+      "start_frame": 2418,
+      "end_frame": 2421
+    },
+    {
+      "index": 269,
+      "segment": 32,
+      "word": "street",
+      "start": 80.688,
+      "end": 80.825,
+      "start_frame": 2421,
+      "end_frame": 2425
+    },
+    {
+      "index": 270,
+      "segment": 32,
+      "word": "names",
+      "start": 80.825,
+      "end": 81.015,
+      "start_frame": 2425,
+      "end_frame": 2430
+    },
+    {
+      "index": 271,
+      "segment": 32,
+      "word": "anymore.",
+      "start": 81.015,
+      "end": 81.38,
+      "start_frame": 2430,
+      "end_frame": 2441
+    },
+    {
+      "index": 272,
+      "segment": 33,
+      "word": "Everything",
+      "start": 81.84,
+      "end": 82.389,
+      "start_frame": 2455,
+      "end_frame": 2472
+    },
+    {
+      "index": 273,
+      "segment": 33,
+      "word": "was",
+      "start": 82.389,
+      "end": 82.536,
+      "start_frame": 2472,
+      "end_frame": 2476
+    },
+    {
+      "index": 274,
+      "segment": 33,
+      "word": "turning",
+      "start": 82.536,
+      "end": 82.845,
+      "start_frame": 2476,
+      "end_frame": 2485
+    },
+    {
+      "index": 275,
+      "segment": 33,
+      "word": "grey.",
+      "start": 82.845,
+      "end": 83.04,
+      "start_frame": 2485,
+      "end_frame": 2491
+    },
+    {
+      "index": 276,
+      "segment": 34,
+      "word": "I",
+      "start": 83.88,
+      "end": 84.053,
+      "start_frame": 2516,
+      "end_frame": 2522
+    },
+    {
+      "index": 277,
+      "segment": 34,
+      "word": "ran",
+      "start": 84.053,
+      "end": 84.28,
+      "start_frame": 2522,
+      "end_frame": 2528
+    },
+    {
+      "index": 278,
+      "segment": 34,
+      "word": "to",
+      "start": 84.28,
+      "end": 84.48,
+      "start_frame": 2528,
+      "end_frame": 2534
+    },
+    {
+      "index": 279,
+      "segment": 34,
+      "word": "the",
+      "start": 84.48,
+      "end": 84.707,
+      "start_frame": 2534,
+      "end_frame": 2541
+    },
+    {
+      "index": 280,
+      "segment": 34,
+      "word": "town",
+      "start": 84.707,
+      "end": 84.961,
+      "start_frame": 2541,
+      "end_frame": 2549
+    },
+    {
+      "index": 281,
+      "segment": 34,
+      "word": "gate,",
+      "start": 84.961,
+      "end": 85.409,
+      "start_frame": 2549,
+      "end_frame": 2562
+    },
+    {
+      "index": 282,
+      "segment": 34,
+      "word": "cupped",
+      "start": 85.409,
+      "end": 85.863,
+      "start_frame": 2562,
+      "end_frame": 2576
+    },
+    {
+      "index": 283,
+      "segment": 34,
+      "word": "my",
+      "start": 85.863,
+      "end": 86.063,
+      "start_frame": 2576,
+      "end_frame": 2582
+    },
+    {
+      "index": 284,
+      "segment": 34,
+      "word": "river",
+      "start": 86.063,
+      "end": 86.49,
+      "start_frame": 2582,
+      "end_frame": 2595
+    },
+    {
+      "index": 285,
+      "segment": 34,
+      "word": "glass,",
+      "start": 86.49,
+      "end": 86.82,
+      "start_frame": 2595,
+      "end_frame": 2605
+    },
+    {
+      "index": 286,
+      "segment": 35,
+      "word": "and",
+      "start": 87.02,
+      "end": 87.099,
+      "start_frame": 2611,
+      "end_frame": 2613
+    },
+    {
+      "index": 287,
+      "segment": 35,
+      "word": "rubbed",
+      "start": 87.099,
+      "end": 87.257,
+      "start_frame": 2613,
+      "end_frame": 2618
+    },
+    {
+      "index": 288,
+      "segment": 35,
+      "word": "with",
+      "start": 87.257,
+      "end": 87.346,
+      "start_frame": 2618,
+      "end_frame": 2620
+    },
+    {
+      "index": 289,
+      "segment": 35,
+      "word": "everything",
+      "start": 87.346,
+      "end": 87.644,
+      "start_frame": 2620,
+      "end_frame": 2629
+    },
+    {
+      "index": 290,
+      "segment": 35,
+      "word": "I",
+      "start": 87.644,
+      "end": 87.704,
+      "start_frame": 2629,
+      "end_frame": 2631
+    },
+    {
+      "index": 291,
+      "segment": 35,
+      "word": "had.",
+      "start": 87.704,
+      "end": 87.8,
+      "start_frame": 2631,
+      "end_frame": 2634
+    },
+    {
+      "index": 292,
+      "segment": 36,
+      "word": "CLICK.",
+      "start": 88.3,
+      "end": 88.48,
+      "start_frame": 2649,
+      "end_frame": 2654
+    },
+    {
+      "index": 293,
+      "segment": 37,
+      "word": "One",
+      "start": 89.2,
+      "end": 89.383,
+      "start_frame": 2676,
+      "end_frame": 2681
+    },
+    {
+      "index": 294,
+      "segment": 37,
+      "word": "tiny",
+      "start": 89.383,
+      "end": 89.578,
+      "start_frame": 2681,
+      "end_frame": 2687
+    },
+    {
+      "index": 295,
+      "segment": 37,
+      "word": "spark.",
+      "start": 89.578,
+      "end": 89.74,
+      "start_frame": 2687,
+      "end_frame": 2692
+    },
+    {
+      "index": 296,
+      "segment": 38,
+      "word": "Gone.",
+      "start": 90.7,
+      "end": 90.92,
+      "start_frame": 2721,
+      "end_frame": 2728
+    },
+    {
+      "index": 297,
+      "segment": 39,
+      "word": "The",
+      "start": 91.66,
+      "end": 91.911,
+      "start_frame": 2750,
+      "end_frame": 2757
+    },
+    {
+      "index": 298,
+      "segment": 39,
+      "word": "fog",
+      "start": 91.911,
+      "end": 92.162,
+      "start_frame": 2757,
+      "end_frame": 2765
+    },
+    {
+      "index": 299,
+      "segment": 39,
+      "word": "touched",
+      "start": 92.162,
+      "end": 92.694,
+      "start_frame": 2765,
+      "end_frame": 2781
+    },
+    {
+      "index": 300,
+      "segment": 39,
+      "word": "my",
+      "start": 92.694,
+      "end": 92.915,
+      "start_frame": 2781,
+      "end_frame": 2787
+    },
+    {
+      "index": 301,
+      "segment": 39,
+      "word": "shoes.",
+      "start": 92.915,
+      "end": 93.28,
+      "start_frame": 2787,
+      "end_frame": 2798
+    },
+    {
+      "index": 302,
+      "segment": 40,
+      "word": "Wait.",
+      "start": 93.56,
+      "end": 93.78,
+      "start_frame": 2807,
+      "end_frame": 2813
+    },
+    {
+      "index": 303,
+      "segment": 41,
+      "word": "Look",
+      "start": 94.08,
+      "end": 94.244,
+      "start_frame": 2822,
+      "end_frame": 2827
+    },
+    {
+      "index": 304,
+      "segment": 41,
+      "word": "down.",
+      "start": 94.244,
+      "end": 94.44,
+      "start_frame": 2827,
+      "end_frame": 2833
+    },
+    {
+      "index": 305,
+      "segment": 42,
+      "word": "Rain",
+      "start": 94.98,
+      "end": 95.142,
+      "start_frame": 2849,
+      "end_frame": 2854
+    },
+    {
+      "index": 306,
+      "segment": 42,
+      "word": "hadn't",
+      "start": 95.142,
+      "end": 95.322,
+      "start_frame": 2854,
+      "end_frame": 2860
+    },
+    {
+      "index": 307,
+      "segment": 42,
+      "word": "just",
+      "start": 95.322,
+      "end": 95.484,
+      "start_frame": 2860,
+      "end_frame": 2865
+    },
+    {
+      "index": 308,
+      "segment": 42,
+      "word": "killed",
+      "start": 95.484,
+      "end": 95.773,
+      "start_frame": 2865,
+      "end_frame": 2873
+    },
+    {
+      "index": 309,
+      "segment": 42,
+      "word": "the",
+      "start": 95.773,
+      "end": 95.918,
+      "start_frame": 2873,
+      "end_frame": 2878
+    },
+    {
+      "index": 310,
+      "segment": 42,
+      "word": "fire.",
+      "start": 95.918,
+      "end": 96.204,
+      "start_frame": 2878,
+      "end_frame": 2886
+    },
+    {
+      "index": 311,
+      "segment": 42,
+      "word": "It",
+      "start": 96.204,
+      "end": 96.332,
+      "start_frame": 2886,
+      "end_frame": 2890
+    },
+    {
+      "index": 312,
+      "segment": 42,
+      "word": "turned",
+      "start": 96.332,
+      "end": 96.621,
+      "start_frame": 2890,
+      "end_frame": 2899
+    },
+    {
+      "index": 313,
+      "segment": 42,
+      "word": "every",
+      "start": 96.621,
+      "end": 96.986,
+      "start_frame": 2899,
+      "end_frame": 2910
+    },
+    {
+      "index": 314,
+      "segment": 42,
+      "word": "cobblestone",
+      "start": 96.986,
+      "end": 97.548,
+      "start_frame": 2910,
+      "end_frame": 2926
+    },
+    {
+      "index": 315,
+      "segment": 42,
+      "word": "street",
+      "start": 97.548,
+      "end": 97.745,
+      "start_frame": 2926,
+      "end_frame": 2932
+    },
+    {
+      "index": 316,
+      "segment": 42,
+      "word": "and",
+      "start": 97.745,
+      "end": 97.89,
+      "start_frame": 2932,
+      "end_frame": 2937
+    },
+    {
+      "index": 317,
+      "segment": 42,
+      "word": "windowpane",
+      "start": 97.89,
+      "end": 98.434,
+      "start_frame": 2937,
+      "end_frame": 2953
+    },
+    {
+      "index": 318,
+      "segment": 42,
+      "word": "into",
+      "start": 98.434,
+      "end": 98.689,
+      "start_frame": 2953,
+      "end_frame": 2961
+    },
+    {
+      "index": 319,
+      "segment": 42,
+      "word": "a",
+      "start": 98.689,
+      "end": 98.799,
+      "start_frame": 2961,
+      "end_frame": 2964
+    },
+    {
+      "index": 320,
+      "segment": 42,
+      "word": "mirror.",
+      "start": 98.799,
+      "end": 99.12,
+      "start_frame": 2964,
+      "end_frame": 2974
+    },
+    {
+      "index": 321,
+      "segment": 43,
+      "word": "It",
+      "start": 99.44,
+      "end": 99.553,
+      "start_frame": 2983,
+      "end_frame": 2987
+    },
+    {
+      "index": 322,
+      "segment": 43,
+      "word": "just",
+      "start": 99.553,
+      "end": 99.697,
+      "start_frame": 2987,
+      "end_frame": 2991
+    },
+    {
+      "index": 323,
+      "segment": 43,
+      "word": "needs",
+      "start": 99.697,
+      "end": 99.856,
+      "start_frame": 2991,
+      "end_frame": 2996
+    },
+    {
+      "index": 324,
+      "segment": 43,
+      "word": "somewhere",
+      "start": 99.856,
+      "end": 100.323,
+      "start_frame": 2996,
+      "end_frame": 3010
+    },
+    {
+      "index": 325,
+      "segment": 43,
+      "word": "to",
+      "start": 100.323,
+      "end": 100.436,
+      "start_frame": 3010,
+      "end_frame": 3013
+    },
+    {
+      "index": 326,
+      "segment": 43,
+      "word": "bounce!",
+      "start": 100.436,
+      "end": 100.72,
+      "start_frame": 3013,
+      "end_frame": 3022
+    },
+    {
+      "index": 327,
+      "segment": 44,
+      "word": "I",
+      "start": 101.3,
+      "end": 101.438,
+      "start_frame": 3039,
+      "end_frame": 3043
+    },
+    {
+      "index": 328,
+      "segment": 44,
+      "word": "sprinted",
+      "start": 101.438,
+      "end": 101.845,
+      "start_frame": 3043,
+      "end_frame": 3055
+    },
+    {
+      "index": 329,
+      "segment": 44,
+      "word": "up",
+      "start": 101.845,
+      "end": 102.004,
+      "start_frame": 3055,
+      "end_frame": 3060
+    },
+    {
+      "index": 330,
+      "segment": 44,
+      "word": "the",
+      "start": 102.004,
+      "end": 102.186,
+      "start_frame": 3060,
+      "end_frame": 3066
+    },
+    {
+      "index": 331,
+      "segment": 44,
+      "word": "bell",
+      "start": 102.186,
+      "end": 102.389,
+      "start_frame": 3066,
+      "end_frame": 3072
+    },
+    {
+      "index": 332,
+      "segment": 44,
+      "word": "tower",
+      "start": 102.389,
+      "end": 102.73,
+      "start_frame": 3072,
+      "end_frame": 3082
+    },
+    {
+      "index": 333,
+      "segment": 44,
+      "word": "to",
+      "start": 102.73,
+      "end": 102.89,
+      "start_frame": 3082,
+      "end_frame": 3087
+    },
+    {
+      "index": 334,
+      "segment": 44,
+      "word": "the",
+      "start": 102.89,
+      "end": 103.072,
+      "start_frame": 3087,
+      "end_frame": 3092
+    },
+    {
+      "index": 335,
+      "segment": 44,
+      "word": "last",
+      "start": 103.072,
+      "end": 103.275,
+      "start_frame": 3092,
+      "end_frame": 3098
+    },
+    {
+      "index": 336,
+      "segment": 44,
+      "word": "dying",
+      "start": 103.275,
+      "end": 103.5,
+      "start_frame": 3098,
+      "end_frame": 3105
+    },
+    {
+      "index": 337,
+      "segment": 44,
+      "word": "ember,",
+      "start": 103.5,
+      "end": 103.88,
+      "start_frame": 3105,
+      "end_frame": 3116
+    },
+    {
+      "index": 338,
+      "segment": 45,
+      "word": "held",
+      "start": 104.26,
+      "end": 104.522,
+      "start_frame": 3128,
+      "end_frame": 3136
+    },
+    {
+      "index": 339,
+      "segment": 45,
+      "word": "up",
+      "start": 104.522,
+      "end": 104.728,
+      "start_frame": 3136,
+      "end_frame": 3142
+    },
+    {
+      "index": 340,
+      "segment": 45,
+      "word": "Mom's",
+      "start": 104.728,
+      "end": 104.989,
+      "start_frame": 3142,
+      "end_frame": 3150
+    },
+    {
+      "index": 341,
+      "segment": 45,
+      "word": "cracked",
+      "start": 104.989,
+      "end": 105.485,
+      "start_frame": 3150,
+      "end_frame": 3165
+    },
+    {
+      "index": 342,
+      "segment": 45,
+      "word": "prism,",
+      "start": 105.485,
+      "end": 105.825,
+      "start_frame": 3165,
+      "end_frame": 3175
+    },
+    {
+      "index": 343,
+      "segment": 45,
+      "word": "and",
+      "start": 105.825,
+      "end": 106.058,
+      "start_frame": 3175,
+      "end_frame": 3182
+    },
+    {
+      "index": 344,
+      "segment": 45,
+      "word": "pressed",
+      "start": 106.058,
+      "end": 106.554,
+      "start_frame": 3182,
+      "end_frame": 3197
+    },
+    {
+      "index": 345,
+      "segment": 45,
+      "word": "my",
+      "start": 106.554,
+      "end": 106.76,
+      "start_frame": 3197,
+      "end_frame": 3203
+    },
+    {
+      "index": 346,
+      "segment": 45,
+      "word": "cold",
+      "start": 106.76,
+      "end": 107.022,
+      "start_frame": 3203,
+      "end_frame": 3211
+    },
+    {
+      "index": 347,
+      "segment": 45,
+      "word": "glass",
+      "start": 107.022,
+      "end": 107.311,
+      "start_frame": 3211,
+      "end_frame": 3219
+    },
+    {
+      "index": 348,
+      "segment": 45,
+      "word": "spark",
+      "start": 107.311,
+      "end": 107.601,
+      "start_frame": 3219,
+      "end_frame": 3228
+    },
+    {
+      "index": 349,
+      "segment": 45,
+      "word": "straight",
+      "start": 107.601,
+      "end": 107.975,
+      "start_frame": 3228,
+      "end_frame": 3239
+    },
+    {
+      "index": 350,
+      "segment": 45,
+      "word": "into",
+      "start": 107.975,
+      "end": 108.386,
+      "start_frame": 3239,
+      "end_frame": 3252
+    },
+    {
+      "index": 351,
+      "segment": 45,
+      "word": "the",
+      "start": 108.386,
+      "end": 108.62,
+      "start_frame": 3252,
+      "end_frame": 3259
+    },
+    {
+      "index": 352,
+      "segment": 45,
+      "word": "crack.",
+      "start": 108.62,
+      "end": 108.96,
+      "start_frame": 3259,
+      "end_frame": 3269
+    },
+    {
+      "index": 353,
+      "segment": 46,
+      "word": "FWOOSH!",
+      "start": 109.4,
+      "end": 110.2,
+      "start_frame": 3282,
+      "end_frame": 3306
+    },
+    {
+      "index": 354,
+      "segment": 47,
+      "word": "One",
+      "start": 110.66,
+      "end": 110.918,
+      "start_frame": 3320,
+      "end_frame": 3328
+    },
+    {
+      "index": 355,
+      "segment": 47,
+      "word": "beam",
+      "start": 110.918,
+      "end": 111.094,
+      "start_frame": 3328,
+      "end_frame": 3333
+    },
+    {
+      "index": 356,
+      "segment": 47,
+      "word": "hit",
+      "start": 111.094,
+      "end": 111.252,
+      "start_frame": 3333,
+      "end_frame": 3338
+    },
+    {
+      "index": 357,
+      "segment": 47,
+      "word": "a",
+      "start": 111.252,
+      "end": 111.372,
+      "start_frame": 3338,
+      "end_frame": 3341
+    },
+    {
+      "index": 358,
+      "segment": 47,
+      "word": "puddle.",
+      "start": 111.372,
+      "end": 111.72,
+      "start_frame": 3341,
+      "end_frame": 3352
+    },
+    {
+      "index": 359,
+      "segment": 48,
+      "word": "Then",
+      "start": 112.08,
+      "end": 112.222,
+      "start_frame": 3362,
+      "end_frame": 3367
+    },
+    {
+      "index": 360,
+      "segment": 48,
+      "word": "another.",
+      "start": 112.222,
+      "end": 112.6,
+      "start_frame": 3367,
+      "end_frame": 3378
+    },
+    {
+      "index": 361,
+      "segment": 49,
+      "word": "Ten",
+      "start": 112.94,
+      "end": 113.171,
+      "start_frame": 3388,
+      "end_frame": 3395
+    },
+    {
+      "index": 362,
+      "segment": 49,
+      "word": "thousand",
+      "start": 113.171,
+      "end": 113.689,
+      "start_frame": 3395,
+      "end_frame": 3411
+    },
+    {
+      "index": 363,
+      "segment": 49,
+      "word": "puddles",
+      "start": 113.689,
+      "end": 114.18,
+      "start_frame": 3411,
+      "end_frame": 3425
+    },
+    {
+      "index": 364,
+      "segment": 49,
+      "word": "lit",
+      "start": 114.18,
+      "end": 114.411,
+      "start_frame": 3425,
+      "end_frame": 3432
+    },
+    {
+      "index": 365,
+      "segment": 49,
+      "word": "up",
+      "start": 114.411,
+      "end": 114.615,
+      "start_frame": 3432,
+      "end_frame": 3438
+    },
+    {
+      "index": 366,
+      "segment": 49,
+      "word": "like",
+      "start": 114.615,
+      "end": 115.022,
+      "start_frame": 3438,
+      "end_frame": 3451
+    },
+    {
+      "index": 367,
+      "segment": 49,
+      "word": "golden",
+      "start": 115.022,
+      "end": 115.485,
+      "start_frame": 3451,
+      "end_frame": 3465
+    },
+    {
+      "index": 368,
+      "segment": 49,
+      "word": "stars,",
+      "start": 115.485,
+      "end": 115.821,
+      "start_frame": 3465,
+      "end_frame": 3475
+    },
+    {
+      "index": 369,
+      "segment": 49,
+      "word": "slicing",
+      "start": 115.821,
+      "end": 116.311,
+      "start_frame": 3475,
+      "end_frame": 3489
+    },
+    {
+      "index": 370,
+      "segment": 49,
+      "word": "the",
+      "start": 116.311,
+      "end": 116.543,
+      "start_frame": 3489,
+      "end_frame": 3496
+    },
+    {
+      "index": 371,
+      "segment": 49,
+      "word": "silver",
+      "start": 116.543,
+      "end": 117.005,
+      "start_frame": 3496,
+      "end_frame": 3510
+    },
+    {
+      "index": 372,
+      "segment": 49,
+      "word": "fog",
+      "start": 117.005,
+      "end": 117.237,
+      "start_frame": 3510,
+      "end_frame": 3517
+    },
+    {
+      "index": 373,
+      "segment": 49,
+      "word": "to",
+      "start": 117.237,
+      "end": 117.44,
+      "start_frame": 3517,
+      "end_frame": 3523
+    },
+    {
+      "index": 374,
+      "segment": 49,
+      "word": "pieces",
+      "start": 117.44,
+      "end": 117.903,
+      "start_frame": 3523,
+      "end_frame": 3537
+    },
+    {
+      "index": 375,
+      "segment": 49,
+      "word": "in",
+      "start": 117.903,
+      "end": 118.107,
+      "start_frame": 3537,
+      "end_frame": 3543
+    },
+    {
+      "index": 376,
+      "segment": 49,
+      "word": "one",
+      "start": 118.107,
+      "end": 118.486,
+      "start_frame": 3543,
+      "end_frame": 3555
+    },
+    {
+      "index": 377,
+      "segment": 49,
+      "word": "giant",
+      "start": 118.486,
+      "end": 118.773,
+      "start_frame": 3555,
+      "end_frame": 3563
+    },
+    {
+      "index": 378,
+      "segment": 49,
+      "word": "rainbow",
+      "start": 118.773,
+      "end": 119.263,
+      "start_frame": 3563,
+      "end_frame": 3578
+    },
+    {
+      "index": 379,
+      "segment": 49,
+      "word": "dome.",
+      "start": 119.263,
+      "end": 119.72,
+      "start_frame": 3578,
+      "end_frame": 3592
+    },
+    {
+      "index": 380,
+      "segment": 50,
+      "word": "The",
+      "start": 120.38,
+      "end": 120.574,
+      "start_frame": 3611,
+      "end_frame": 3617
+    },
+    {
+      "index": 381,
+      "segment": 50,
+      "word": "sky",
+      "start": 120.574,
+      "end": 120.768,
+      "start_frame": 3617,
+      "end_frame": 3623
+    },
+    {
+      "index": 382,
+      "segment": 50,
+      "word": "cleared.",
+      "start": 120.768,
+      "end": 121.22,
+      "start_frame": 3623,
+      "end_frame": 3637
+    },
+    {
+      "index": 383,
+      "segment": 51,
+      "word": "Everyone",
+      "start": 121.58,
+      "end": 121.965,
+      "start_frame": 3647,
+      "end_frame": 3659
+    },
+    {
+      "index": 384,
+      "segment": 51,
+      "word": "remembered.",
+      "start": 121.965,
+      "end": 122.4,
+      "start_frame": 3659,
+      "end_frame": 3672
+    },
+    {
+      "index": 385,
+      "segment": 52,
+      "word": "Even",
+      "start": 122.84,
+      "end": 123.151,
+      "start_frame": 3685,
+      "end_frame": 3695
+    },
+    {
+      "index": 386,
+      "segment": 52,
+      "word": "Mrs.",
+      "start": 123.151,
+      "end": 123.366,
+      "start_frame": 3695,
+      "end_frame": 3701
+    },
+    {
+      "index": 387,
+      "segment": 52,
+      "word": "Finch's",
+      "start": 123.366,
+      "end": 123.607,
+      "start_frame": 3701,
+      "end_frame": 3708
+    },
+    {
+      "index": 388,
+      "segment": 52,
+      "word": "orange",
+      "start": 123.607,
+      "end": 124.074,
+      "start_frame": 3708,
+      "end_frame": 3722
+    },
+    {
+      "index": 389,
+      "segment": 52,
+      "word": "cat",
+      "start": 124.074,
+      "end": 124.251,
+      "start_frame": 3722,
+      "end_frame": 3728
+    },
+    {
+      "index": 390,
+      "segment": 52,
+      "word": "blinked",
+      "start": 124.251,
+      "end": 124.626,
+      "start_frame": 3728,
+      "end_frame": 3739
+    },
+    {
+      "index": 391,
+      "segment": 52,
+      "word": "awake",
+      "start": 124.626,
+      "end": 125.072,
+      "start_frame": 3739,
+      "end_frame": 3752
+    },
+    {
+      "index": 392,
+      "segment": 52,
+      "word": "on",
+      "start": 125.072,
+      "end": 125.227,
+      "start_frame": 3752,
+      "end_frame": 3757
+    },
+    {
+      "index": 393,
+      "segment": 52,
+      "word": "his",
+      "start": 125.227,
+      "end": 125.404,
+      "start_frame": 3757,
+      "end_frame": 3762
+    },
+    {
+      "index": 394,
+      "segment": 52,
+      "word": "lamp.",
+      "start": 125.404,
+      "end": 125.64,
+      "start_frame": 3762,
+      "end_frame": 3769
+    },
+    {
+      "index": 395,
+      "segment": 53,
+      "word": "Now",
+      "start": 126.42,
+      "end": 126.621,
+      "start_frame": 3793,
+      "end_frame": 3799
+    },
+    {
+      "index": 396,
+      "segment": 53,
+      "word": "the",
+      "start": 126.621,
+      "end": 126.823,
+      "start_frame": 3799,
+      "end_frame": 3805
+    },
+    {
+      "index": 397,
+      "segment": 53,
+      "word": "stone",
+      "start": 126.823,
+      "end": 127.201,
+      "start_frame": 3805,
+      "end_frame": 3816
+    },
+    {
+      "index": 398,
+      "segment": 53,
+      "word": "archway",
+      "start": 127.201,
+      "end": 127.628,
+      "start_frame": 3816,
+      "end_frame": 3829
+    },
+    {
+      "index": 399,
+      "segment": 53,
+      "word": "reads:",
+      "start": 127.628,
+      "end": 127.92,
+      "start_frame": 3829,
+      "end_frame": 3838
+    },
+    {
+      "index": 400,
+      "segment": 54,
+      "word": "every",
+      "start": 128.32,
+      "end": 128.807,
+      "start_frame": 3850,
+      "end_frame": 3864
+    },
+    {
+      "index": 401,
+      "segment": 54,
+      "word": "puddle",
+      "start": 128.807,
+      "end": 129.193,
+      "start_frame": 3864,
+      "end_frame": 3876
+    },
+    {
+      "index": 402,
+      "segment": 54,
+      "word": "holds",
+      "start": 129.193,
+      "end": 129.432,
+      "start_frame": 3876,
+      "end_frame": 3883
+    },
+    {
+      "index": 403,
+      "segment": 54,
+      "word": "a",
+      "start": 129.432,
+      "end": 129.579,
+      "start_frame": 3883,
+      "end_frame": 3887
+    },
+    {
+      "index": 404,
+      "segment": 54,
+      "word": "light.",
+      "start": 129.579,
+      "end": 129.86,
+      "start_frame": 3887,
+      "end_frame": 3896
+    },
+    {
+      "index": 405,
+      "segment": 55,
+      "word": "And",
+      "start": 130.48,
+      "end": 130.674,
+      "start_frame": 3914,
+      "end_frame": 3920
+    },
+    {
+      "index": 406,
+      "segment": 55,
+      "word": "every",
+      "start": 130.674,
+      "end": 131.161,
+      "start_frame": 3920,
+      "end_frame": 3935
+    },
+    {
+      "index": 407,
+      "segment": 55,
+      "word": "time",
+      "start": 131.161,
+      "end": 131.502,
+      "start_frame": 3935,
+      "end_frame": 3945
+    },
+    {
+      "index": 408,
+      "segment": 55,
+      "word": "it",
+      "start": 131.502,
+      "end": 131.672,
+      "start_frame": 3945,
+      "end_frame": 3950
+    },
+    {
+      "index": 409,
+      "segment": 55,
+      "word": "rains,",
+      "start": 131.672,
+      "end": 131.954,
+      "start_frame": 3950,
+      "end_frame": 3959
+    },
+    {
+      "index": 410,
+      "segment": 55,
+      "word": "kids",
+      "start": 131.954,
+      "end": 132.17,
+      "start_frame": 3959,
+      "end_frame": 3965
+    },
+    {
+      "index": 411,
+      "segment": 55,
+      "word": "don't",
+      "start": 132.17,
+      "end": 132.387,
+      "start_frame": 3965,
+      "end_frame": 3972
+    },
+    {
+      "index": 412,
+      "segment": 55,
+      "word": "hide",
+      "start": 132.387,
+      "end": 132.728,
+      "start_frame": 3972,
+      "end_frame": 3982
+    },
+    {
+      "index": 413,
+      "segment": 55,
+      "word": "inside.",
+      "start": 132.728,
+      "end": 133.28,
+      "start_frame": 3982,
+      "end_frame": 3998
+    },
+    {
+      "index": 414,
+      "segment": 56,
+      "word": "They",
+      "start": 133.82,
+      "end": 134.007,
+      "start_frame": 4015,
+      "end_frame": 4020
+    },
+    {
+      "index": 415,
+      "segment": 56,
+      "word": "run",
+      "start": 134.007,
+      "end": 134.173,
+      "start_frame": 4020,
+      "end_frame": 4025
+    },
+    {
+      "index": 416,
+      "segment": 56,
+      "word": "out",
+      "start": 134.173,
+      "end": 134.34,
+      "start_frame": 4025,
+      "end_frame": 4030
+    },
+    {
+      "index": 417,
+      "segment": 57,
+      "word": "carrying",
+      "start": 134.64,
+      "end": 135.169,
+      "start_frame": 4039,
+      "end_frame": 4055
+    },
+    {
+      "index": 418,
+      "segment": 57,
+      "word": "prisms.",
+      "start": 135.169,
+      "end": 135.54,
+      "start_frame": 4055,
+      "end_frame": 4066
+    }
+  ]
+}

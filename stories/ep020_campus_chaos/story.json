@@ -12,9 +12,8 @@
  },
  "cast": {
   "Max": {
-   "voice": "ryan",
+   "voice": "am_puck",
    "gender": "m",
-   "style": "Teen boy, cocky, very fast rapid-fire talker.",
    "shirt": [
     0.9,
     0.35,
@@ -30,12 +29,13 @@
     0.74,
     0.52
    ],
-   "hair": "spiky"
+   "speed": 1.05,
+   "outfit": "017_Leo",
+   "hair_glb": "spiky_blonde"
   },
   "Juno": {
-   "voice": "serena",
+   "voice": "af_bella",
    "gender": "f",
-   "style": "Teen girl, calm, dry and deadpan.",
    "shirt": [
     0.3,
     0.7,
@@ -51,23 +51,12 @@
     0.58,
     0.42
    ],
-   "hair": "long"
+   "speed": 1.08,
+   "outfit": "017_Maya",
+   "hair_glb": "ponytail_black"
   }
  },
  "shots": [
-  {
-   "shot": "wide_establishing",
-   "speaker": null,
-   "hold_sec": 1.0,
-   "acting": [
-    "idle_living_base"
-   ],
-   "sfx": [
-    "rain_indoor_muffled"
-   ],
-   "location": "hub_school_campus",
-   "mark": "class_desk_a"
-  },
   {
    "shot": "medium",
    "speaker": "Max",
@@ -94,7 +83,7 @@
    "shot": "medium_ots",
    "speaker": "Max",
    "target": "Juno",
-   "line": "Speed run. Door to the gate. Zero drops.",
+   "line": "Speedrun. Door to the gate. Zero drops.",
    "emotion": "happy_excited",
    "acting": [
     "point_accuse"
@@ -192,7 +181,7 @@
    "shot": "medium",
    "speaker": "Max",
    "target": null,
-   "line": "Dodge, dodge, dodge, dodge!",
+   "line": "Left! Right! Dodge! Spin!",
    "emotion": "angry_tense",
    "acting": [
     "panic_run"
@@ -323,7 +312,8 @@
    ],
    "prop": "umbrella",
    "mark": "yard_bench",
-   "weather": "rain"
+   "weather": "rain",
+   "target": "Juno"
   },
   {
    "shot": "medium",
@@ -391,5 +381,6 @@
    "mark": "yard_center",
    "weather": "rain"
   }
- ]
+ ],
+ "pace_wpm": 205
 }

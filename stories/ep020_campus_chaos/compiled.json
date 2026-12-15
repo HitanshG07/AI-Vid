@@ -1,15 +1,14 @@
 {
  "episode_id": "ep020_campus_chaos",
  "fps": 30,
- "frames": 1404,
- "duration_sec": 46.8,
+ "frames": 941,
+ "duration_sec": 31.367,
  "format": "sprint",
  "series": "standalone",
  "cast": {
   "Max": {
-   "voice": "ryan",
+   "voice": "am_puck",
    "gender": "m",
-   "style": "Teen boy, cocky, very fast rapid-fire talker.",
    "shirt": [
     0.9,
     0.35,
@@ -25,12 +24,13 @@
     0.74,
     0.52
    ],
-   "hair": "spiky"
+   "speed": 1.05,
+   "outfit": "017_Leo",
+   "hair_glb": "spiky_blonde"
   },
   "Juno": {
-   "voice": "serena",
+   "voice": "af_bella",
    "gender": "f",
-   "style": "Teen girl, calm, dry and deadpan.",
    "shirt": [
     0.3,
     0.7,
@@ -46,7 +46,9 @@
     0.58,
     0.42
    ],
-   "hair": "long"
+   "speed": 1.08,
+   "outfit": "017_Maya",
+   "hair_glb": "ponytail_black"
   }
  },
  "defaults": {
@@ -71,38 +73,10 @@
  "shots": [
   {
    "index": 1,
-   "type": "wide_establishing",
-   "start": 0,
-   "end": 29,
-   "frames": 30,
-   "speaker": null,
-   "target": null,
-   "lip_sync_character_id": null,
-   "line": null,
-   "emotion": "neutral",
-   "acting": [
-    "idle_living_base"
-   ],
-   "prop": null,
-   "sfx": [
-    "rain_indoor_muffled"
-   ],
-   "location": "hub_school_campus",
-   "mark": "class_desk_a",
-   "weather": "rain",
-   "camera": {
-    "lens_mm": 24,
-    "yaw_deg": 0,
-    "side": 1,
-    "dof": false
-   }
-  },
-  {
-   "index": 2,
    "type": "medium",
-   "start": 30,
-   "end": 105,
-   "frames": 76,
+   "start": 0,
+   "end": 50,
+   "frames": 51,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -118,18 +92,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -30,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s02.wav",
-    "start": 27,
-    "sec": 2.4,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s01_27020517.wav",
+    "start": 0,
+    "sec": 1.676,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 72,
+     "frames": 51,
      "cues": [
       [
        0,
@@ -140,19 +114,19 @@
        "B"
       ],
       [
-       7,
+       5,
        "C"
       ],
       [
-       9,
+       7,
        "B"
       ],
       [
-       22,
+       15,
        "H"
       ],
       [
-       26,
+       19,
        "C"
       ],
       [
@@ -160,23 +134,15 @@
        "B"
       ],
       [
-       45,
+       40,
        "C"
       ],
       [
-       55,
+       44,
        "B"
       ],
       [
-       61,
-       "C"
-      ],
-      [
-       64,
-       "B"
-      ],
-      [
-       70,
+       49,
        "X"
       ]
      ]
@@ -184,11 +150,11 @@
    }
   },
   {
-   "index": 3,
+   "index": 2,
    "type": "close_up",
-   "start": 106,
-   "end": 165,
-   "frames": 60,
+   "start": 51,
+   "end": 91,
+   "frames": 41,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -204,18 +170,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s03.wav",
-    "start": 103,
-    "sec": 1.84,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s02_68301697.wav",
+    "start": 48,
+    "sec": 1.315,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.0,
-     "frames": 56,
+     "loud_x_frac": 0.042,
+     "frames": 40,
      "cues": [
       [
        0,
@@ -223,54 +189,50 @@
       ],
       [
        2,
+       "C"
+      ],
+      [
+       5,
        "B"
       ],
       [
-       11,
-       "D"
+       13,
+       "C"
       ],
       [
-       15,
+       17,
+       "E"
+      ],
+      [
+       19,
+       "B"
+      ],
+      [
+       21,
        "C"
       ],
       [
        23,
-       "E"
+       "B"
       ],
       [
        26,
-       "B"
+       "F"
       ],
       [
        28,
+       "E"
+      ],
+      [
+       32,
        "C"
       ],
       [
-       30,
+       36,
        "B"
       ],
       [
-       31,
-       "A"
-      ],
-      [
-       33,
-       "C"
-      ],
-      [
-       41,
-       "B"
-      ],
-      [
-       43,
-       "X"
-      ],
-      [
-       46,
-       "B"
-      ],
-      [
-       54,
+       38,
        "X"
       ]
      ]
@@ -278,15 +240,15 @@
    }
   },
   {
-   "index": 4,
+   "index": 3,
    "type": "medium_ots",
-   "start": 166,
-   "end": 249,
-   "frames": 84,
+   "start": 92,
+   "end": 156,
+   "frames": 65,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
-   "line": "Speed run. Door to the gate. Zero drops.",
+   "line": "Speedrun. Door to the gate. Zero drops.",
    "emotion": "happy_excited",
    "acting": [
     "point_accuse"
@@ -298,34 +260,46 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -34,
-    "side": -1,
+    "yaw_deg": 34,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s04.wav",
-    "start": 163,
-    "sec": 2.64,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s03_32699830.wav",
+    "start": 89,
+    "sec": 2.132,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 80,
+     "frames": 64,
      "cues": [
       [
        0,
-       "B"
+       "X"
       ],
       [
-       2,
+       1,
        "A"
       ],
       [
-       5,
+       3,
+       "B"
+      ],
+      [
+       13,
+       "C"
+      ],
+      [
+       15,
        "B"
       ],
       [
        17,
-       "C"
+       "E"
+      ],
+      [
+       21,
+       "F"
       ],
       [
        23,
@@ -333,50 +307,42 @@
       ],
       [
        25,
-       "E"
-      ],
-      [
-       30,
-       "F"
-      ],
-      [
-       34,
        "C"
       ],
       [
-       43,
+       32,
        "B"
       ],
       [
-       47,
+       34,
        "X"
       ],
       [
-       51,
+       37,
        "B"
       ],
       [
-       57,
+       44,
        "E"
       ],
       [
-       61,
+       46,
        "B"
       ],
       [
-       67,
+       52,
        "D"
       ],
       [
-       68,
+       53,
        "A"
       ],
       [
-       73,
+       58,
        "B"
       ],
       [
-       78,
+       63,
        "X"
       ]
      ]
@@ -384,11 +350,11 @@
    }
   },
   {
-   "index": 5,
+   "index": 4,
    "type": "close_up",
-   "start": 250,
-   "end": 294,
-   "frames": 45,
+   "start": 157,
+   "end": 187,
+   "frames": 31,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -404,18 +370,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s05.wav",
-    "start": 247,
-    "sec": 1.36,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s04_25725321.wav",
+    "start": 154,
+    "sec": 0.989,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 41,
+     "frames": 30,
      "cues": [
       [
        0,
@@ -423,10 +389,6 @@
       ],
       [
        2,
-       "C"
-      ],
-      [
-       4,
        "B"
       ],
       [
@@ -435,26 +397,22 @@
       ],
       [
        9,
-       "F"
-      ],
-      [
-       14,
        "C"
       ],
       [
-       19,
-       "A"
-      ],
-      [
-       21,
-       "C"
-      ],
-      [
-       31,
+       15,
        "B"
       ],
       [
-       39,
+       20,
+       "F"
+      ],
+      [
+       22,
+       "B"
+      ],
+      [
+       28,
        "X"
       ]
      ]
@@ -462,11 +420,11 @@
    }
   },
   {
-   "index": 6,
+   "index": 5,
    "type": "close_up",
-   "start": 295,
-   "end": 356,
-   "frames": 62,
+   "start": 188,
+   "end": 230,
+   "frames": 43,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -484,25 +442,25 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": -22,
-    "side": -1,
+    "yaw_deg": 22,
+    "side": 1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s06.wav",
-    "start": 292,
-    "sec": 1.92,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s05_82533881.wav",
+    "start": 185,
+    "sec": 1.391,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 58,
+     "frames": 42,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       1,
+       2,
        "B"
       ],
       [
@@ -510,35 +468,35 @@
        "C"
       ],
       [
-       14,
+       13,
        "B"
       ],
       [
-       19,
+       15,
        "F"
       ],
       [
-       20,
+       16,
        "A"
       ],
       [
-       22,
+       18,
        "C"
       ],
       [
-       30,
+       24,
        "E"
       ],
       [
-       40,
+       32,
        "F"
       ],
       [
-       45,
+       34,
        "B"
       ],
       [
-       55,
+       40,
        "X"
       ]
      ]
@@ -546,11 +504,11 @@
    }
   },
   {
-   "index": 7,
+   "index": 6,
    "type": "medium",
-   "start": 357,
-   "end": 425,
-   "frames": 69,
+   "start": 231,
+   "end": 276,
+   "frames": 46,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -566,18 +524,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 28,
-    "side": 1,
+    "yaw_deg": -28,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s07.wav",
-    "start": 354,
-    "sec": 2.16,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s06_85208412.wav",
+    "start": 228,
+    "sec": 1.488,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.0,
-     "frames": 65,
+     "loud_x_frac": 0.04,
+     "frames": 45,
      "cues": [
       [
        0,
@@ -588,35 +546,31 @@
        "B"
       ],
       [
-       17,
+       12,
        "X"
       ],
       [
-       25,
+       18,
        "B"
       ],
       [
-       33,
+       23,
        "G"
       ],
       [
-       35,
+       26,
        "B"
       ],
       [
-       37,
-       "H"
+       27,
+       "A"
       ],
       [
-       41,
-       "C"
-      ],
-      [
-       47,
+       29,
        "B"
       ],
       [
-       62,
+       43,
        "X"
       ]
      ]
@@ -624,10 +578,10 @@
    }
   },
   {
-   "index": 8,
+   "index": 7,
    "type": "wide_environmental",
-   "start": 426,
-   "end": 452,
+   "start": 277,
+   "end": 303,
    "frames": 27,
    "speaker": null,
    "target": null,
@@ -646,17 +600,17 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": -12,
-    "side": -1,
+    "yaw_deg": 12,
+    "side": 1,
     "dof": false
    }
   },
   {
-   "index": 9,
+   "index": 8,
    "type": "medium",
-   "start": 453,
-   "end": 514,
-   "frames": 62,
+   "start": 304,
+   "end": 342,
+   "frames": 39,
    "speaker": "Max",
    "target": null,
    "lip_sync_character_id": "Max",
@@ -672,65 +626,45 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 28,
-    "side": 1,
+    "yaw_deg": -28,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s09.wav",
-    "start": 450,
-    "sec": 1.92,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s08_84669200.wav",
+    "start": 301,
+    "sec": 1.249,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 58,
+     "frames": 38,
      "cues": [
       [
        0,
        "C"
       ],
       [
-       8,
+       4,
        "B"
       ],
       [
-       10,
-       "C"
-      ],
-      [
-       12,
-       "H"
-      ],
-      [
-       14,
-       "C"
-      ],
-      [
-       16,
-       "B"
-      ],
-      [
-       29,
-       "D"
-      ],
-      [
-       30,
+       18,
        "A"
       ],
       [
-       33,
+       20,
        "C"
       ],
       [
-       40,
+       27,
        "A"
       ],
       [
-       49,
+       31,
        "B"
       ],
       [
-       56,
+       36,
        "X"
       ]
      ]
@@ -738,11 +672,11 @@
    }
   },
   {
-   "index": 10,
+   "index": 9,
    "type": "medium",
-   "start": 515,
-   "end": 595,
-   "frames": 81,
+   "start": 343,
+   "end": 374,
+   "frames": 32,
    "speaker": "Max",
    "target": null,
    "lip_sync_character_id": "Max",
@@ -758,65 +692,45 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s10.wav",
-    "start": 512,
-    "sec": 2.56,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s09_85999260.wav",
+    "start": 340,
+    "sec": 1.031,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.033,
-     "frames": 77,
+     "loud_x_frac": 0.0,
+     "frames": 31,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       2,
+       1,
        "B"
       ],
       [
-       14,
-       "X"
-      ],
-      [
-       21,
-       "B"
-      ],
-      [
-       26,
+       7,
        "F"
       ],
       [
-       34,
-       "X"
-      ],
-      [
-       44,
-       "F"
-      ],
-      [
-       49,
+       15,
        "C"
       ],
       [
-       56,
-       "B"
-      ],
-      [
-       63,
+       19,
        "E"
       ],
       [
-       74,
+       28,
        "F"
       ],
       [
-       76,
+       30,
        "X"
       ]
      ]
@@ -824,10 +738,10 @@
    }
   },
   {
-   "index": 11,
+   "index": 10,
    "type": "wide_environmental",
-   "start": 596,
-   "end": 619,
+   "start": 375,
+   "end": 398,
    "frames": 24,
    "speaker": null,
    "target": null,
@@ -846,21 +760,21 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": 12,
-    "side": 1,
+    "yaw_deg": -12,
+    "side": -1,
     "dof": false
    }
   },
   {
-   "index": 12,
+   "index": 11,
    "type": "medium",
-   "start": 620,
-   "end": 674,
-   "frames": 55,
+   "start": 399,
+   "end": 435,
+   "frames": 37,
    "speaker": "Max",
    "target": null,
    "lip_sync_character_id": "Max",
-   "line": "Dodge, dodge, dodge, dodge!",
+   "line": "Left! Right! Dodge! Spin!",
    "emotion": "angry_tense",
    "acting": [
     "panic_run"
@@ -872,61 +786,53 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s12.wav",
-    "start": 617,
-    "sec": 1.68,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s11_10836409.wav",
+    "start": 396,
+    "sec": 1.207,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 51,
+     "frames": 37,
      "cues": [
       [
        0,
+       "X"
+      ],
+      [
+       2,
+       "H"
+      ],
+      [
+       4,
+       "C"
+      ],
+      [
+       6,
        "B"
       ],
       [
-       3,
+       14,
        "D"
       ],
       [
-       7,
+       20,
        "B"
       ],
       [
-       9,
-       "D"
-      ],
-      [
-       16,
-       "B"
-      ],
-      [
-       18,
-       "D"
+       21,
+       "A"
       ],
       [
        24,
        "B"
       ],
       [
-       26,
-       "D"
-      ],
-      [
-       42,
-       "C"
-      ],
-      [
-       44,
-       "B"
-      ],
-      [
-       49,
+       34,
        "X"
       ]
      ]
@@ -934,11 +840,11 @@
    }
   },
   {
-   "index": 13,
+   "index": 12,
    "type": "close_up",
-   "start": 675,
-   "end": 726,
-   "frames": 52,
+   "start": 436,
+   "end": 464,
+   "frames": 29,
    "speaker": "Max",
    "target": null,
    "lip_sync_character_id": "Max",
@@ -954,65 +860,49 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s13.wav",
-    "start": 672,
-    "sec": 1.6,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s12_93007717.wav",
+    "start": 433,
+    "sec": 0.927,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 48,
+     "frames": 28,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       1,
+       2,
        "F"
       ],
       [
        4,
-       "C"
-      ],
-      [
-       8,
        "B"
       ],
       [
-       10,
-       "D"
+       14,
+       "E"
+      ],
+      [
+       15,
+       "A"
       ],
       [
        17,
        "C"
       ],
       [
-       19,
+       20,
        "B"
       ],
       [
-       28,
-       "F"
-      ],
-      [
-       30,
-       "A"
-      ],
-      [
-       33,
-       "C"
-      ],
-      [
-       38,
-       "B"
-      ],
-      [
-       46,
+       26,
        "X"
       ]
      ]
@@ -1020,10 +910,10 @@
    }
   },
   {
-   "index": 14,
+   "index": 13,
    "type": "wide_environmental",
-   "start": 727,
-   "end": 744,
+   "start": 465,
+   "end": 482,
    "frames": 18,
    "speaker": null,
    "target": null,
@@ -1042,16 +932,16 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": -12,
-    "side": -1,
+    "yaw_deg": 12,
+    "side": 1,
     "dof": false
    }
   },
   {
-   "index": 15,
+   "index": 14,
    "type": "wide_environmental",
-   "start": 745,
-   "end": 774,
+   "start": 483,
+   "end": 512,
    "frames": 30,
    "speaker": null,
    "target": null,
@@ -1071,17 +961,17 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": 18,
-    "side": 1,
+    "yaw_deg": -18,
+    "side": -1,
     "dof": false
    }
   },
   {
-   "index": 16,
+   "index": 15,
    "type": "close_up",
-   "start": 775,
-   "end": 829,
-   "frames": 55,
+   "start": 513,
+   "end": 552,
+   "frames": 40,
    "speaker": "Max",
    "target": null,
    "lip_sync_character_id": "Max",
@@ -1097,18 +987,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": -22,
-    "side": -1,
+    "yaw_deg": 22,
+    "side": 1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s16.wav",
-    "start": 772,
-    "sec": 1.68,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s15_88145978.wav",
+    "start": 510,
+    "sec": 1.297,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 51,
+     "frames": 39,
      "cues": [
       [
        0,
@@ -1116,50 +1006,30 @@
       ],
       [
        2,
-       "E"
-      ],
-      [
-       5,
        "C"
       ],
       [
-       13,
+       10,
        "B"
       ],
       [
-       15,
-       "X"
+       20,
+       "F"
       ],
       [
-       19,
+       22,
        "B"
+      ],
+      [
+       28,
+       "D"
       ],
       [
        30,
-       "F"
-      ],
-      [
-       32,
-       "C"
-      ],
-      [
-       34,
-       "F"
-      ],
-      [
-       38,
-       "C"
-      ],
-      [
-       40,
-       "B"
-      ],
-      [
-       46,
        "A"
       ],
       [
-       48,
+       35,
        "X"
       ]
      ]
@@ -1167,11 +1037,11 @@
    }
   },
   {
-   "index": 17,
+   "index": 16,
    "type": "medium",
-   "start": 830,
-   "end": 881,
-   "frames": 52,
+   "start": 553,
+   "end": 585,
+   "frames": 33,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -1187,73 +1057,49 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 28,
-    "side": 1,
+    "yaw_deg": -28,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s17.wav",
-    "start": 827,
-    "sec": 1.6,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s16_23934556.wav",
+    "start": 550,
+    "sec": 1.058,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 48,
+     "frames": 32,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       1,
+       2,
        "B"
-      ],
-      [
-       7,
-       "C"
       ],
       [
        9,
-       "B"
-      ],
-      [
-       13,
-       "F"
-      ],
-      [
-       15,
-       "B"
-      ],
-      [
-       17,
        "C"
       ],
       [
-       20,
+       11,
        "E"
       ],
       [
-       24,
+       15,
        "F"
       ],
       [
-       25,
+       16,
        "A"
       ],
       [
-       27,
-       "C"
-      ],
-      [
-       37,
+       21,
        "B"
       ],
       [
-       39,
-       "H"
-      ],
-      [
-       45,
+       30,
        "X"
       ]
      ]
@@ -1261,11 +1107,11 @@
    }
   },
   {
-   "index": 18,
+   "index": 17,
    "type": "medium",
-   "start": 882,
-   "end": 924,
-   "frames": 43,
+   "start": 586,
+   "end": 616,
+   "frames": 31,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -1281,25 +1127,25 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18.wav",
-    "start": 879,
-    "sec": 1.28,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s17_16592654.wav",
+    "start": 583,
+    "sec": 0.988,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 39,
+     "frames": 30,
      "cues": [
       [
        0,
-       "B"
+       "X"
       ],
       [
-       2,
+       1,
        "A"
       ],
       [
@@ -1307,35 +1153,19 @@
        "B"
       ],
       [
-       8,
-       "C"
-      ],
-      [
-       14,
+       15,
        "H"
       ],
       [
-       16,
-       "F"
-      ],
-      [
-       18,
-       "B"
-      ],
-      [
-       22,
-       "H"
-      ],
-      [
-       24,
+       17,
        "C"
       ],
       [
-       26,
+       19,
        "B"
       ],
       [
-       37,
+       28,
        "X"
       ]
      ]
@@ -1343,11 +1173,11 @@
    }
   },
   {
-   "index": 19,
+   "index": 18,
    "type": "medium_ots",
-   "start": 925,
-   "end": 976,
-   "frames": 52,
+   "start": 617,
+   "end": 653,
+   "frames": 37,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -1363,18 +1193,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 34,
-    "side": 1,
+    "yaw_deg": -34,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s19.wav",
-    "start": 922,
-    "sec": 1.6,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s18_18039073.wav",
+    "start": 614,
+    "sec": 1.201,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.032,
-     "frames": 48,
+     "loud_x_frac": 0.0,
+     "frames": 37,
      "cues": [
       [
        0,
@@ -1382,18 +1212,22 @@
       ],
       [
        2,
-       "D"
-      ],
-      [
-       5,
        "F"
       ],
       [
-       11,
+       4,
        "B"
       ],
       [
-       17,
+       12,
+       "C"
+      ],
+      [
+       14,
+       "B"
+      ],
+      [
+       16,
        "C"
       ],
       [
@@ -1401,27 +1235,19 @@
        "B"
       ],
       [
+       21,
+       "A"
+      ],
+      [
        24,
-       "C"
+       "D"
       ],
       [
        28,
        "B"
       ],
       [
-       29,
-       "A"
-      ],
-      [
-       31,
-       "D"
-      ],
-      [
-       37,
-       "B"
-      ],
-      [
-       46,
+       35,
        "X"
       ]
      ]
@@ -1429,11 +1255,11 @@
    }
   },
   {
-   "index": 20,
+   "index": 19,
    "type": "close_up",
-   "start": 977,
-   "end": 1009,
-   "frames": 33,
+   "start": 654,
+   "end": 676,
+   "frames": 23,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -1449,49 +1275,45 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": -22,
-    "side": -1,
+    "yaw_deg": 22,
+    "side": 1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s20_58782944.wav",
-    "start": 974,
-    "sec": 0.96,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s19_8109123.wav",
+    "start": 651,
+    "sec": 0.72,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 29,
+     "frames": 22,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       2,
+       1,
        "B"
       ],
       [
-       4,
+       3,
        "A"
       ],
       [
-       7,
+       5,
        "B"
       ],
       [
-       16,
+       10,
        "E"
       ],
       [
-       21,
-       "C"
-      ],
-      [
-       23,
+       16,
        "B"
       ],
       [
-       27,
+       20,
        "X"
       ]
      ]
@@ -1499,11 +1321,11 @@
    }
   },
   {
-   "index": 21,
+   "index": 20,
    "type": "medium",
-   "start": 1010,
-   "end": 1088,
-   "frames": 79,
+   "start": 677,
+   "end": 711,
+   "frames": 35,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -1519,77 +1341,49 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 28,
-    "side": 1,
+    "yaw_deg": -28,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s21_7443161.wav",
-    "start": 1007,
-    "sec": 2.48,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s20_21125064.wav",
+    "start": 674,
+    "sec": 1.113,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 75,
+     "frames": 34,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       2,
-       "D"
-      ],
-      [
-       8,
+       1,
        "B"
       ],
       [
-       9,
+       3,
        "A"
       ],
       [
-       16,
-       "H"
+       5,
+       "B"
       ],
       [
-       29,
+       16,
+       "A"
+      ],
+      [
+       19,
+       "C"
+      ],
+      [
+       28,
        "B"
       ],
       [
        32,
-       "E"
-      ],
-      [
-       36,
-       "B"
-      ],
-      [
-       44,
-       "C"
-      ],
-      [
-       48,
-       "B"
-      ],
-      [
-       51,
-       "A"
-      ],
-      [
-       54,
-       "D"
-      ],
-      [
-       63,
-       "C"
-      ],
-      [
-       67,
-       "B"
-      ],
-      [
-       71,
        "X"
       ]
      ]
@@ -1597,13 +1391,13 @@
    }
   },
   {
-   "index": 22,
+   "index": 21,
    "type": "wide_environmental",
-   "start": 1089,
-   "end": 1118,
+   "start": 712,
+   "end": 741,
    "frames": 30,
    "speaker": null,
-   "target": null,
+   "target": "Juno",
    "lip_sync_character_id": null,
    "line": null,
    "emotion": "neutral",
@@ -1619,17 +1413,17 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 35,
-    "yaw_deg": -12,
-    "side": -1,
+    "yaw_deg": 12,
+    "side": 1,
     "dof": false
    }
   },
   {
-   "index": 23,
+   "index": 22,
    "type": "medium",
-   "start": 1119,
-   "end": 1194,
-   "frames": 76,
+   "start": 742,
+   "end": 796,
+   "frames": 55,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -1645,18 +1439,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": 28,
-    "side": 1,
+    "yaw_deg": -28,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s22.wav",
-    "start": 1116,
-    "sec": 2.4,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s22_67289368.wav",
+    "start": 739,
+    "sec": 1.796,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 72,
+     "frames": 54,
      "cues": [
       [
        0,
@@ -1664,66 +1458,62 @@
       ],
       [
        1,
-       "C"
-      ],
-      [
-       6,
-       "A"
-      ],
-      [
-       8,
-       "D"
-      ],
-      [
-       16,
        "B"
       ],
       [
-       29,
+       4,
+       "A"
+      ],
+      [
+       7,
+       "D"
+      ],
+      [
+       14,
+       "C"
+      ],
+      [
+       16,
+       "X"
+      ],
+      [
+       22,
+       "B"
+      ],
+      [
+       25,
+       "A"
+      ],
+      [
+       28,
+       "B"
+      ],
+      [
+       31,
        "C"
       ],
       [
        33,
-       "A"
-      ],
-      [
-       37,
        "B"
       ],
       [
-       39,
-       "C"
+       34,
+       "A"
       ],
       [
-       42,
-       "H"
+       36,
+       "B"
       ],
       [
        44,
        "C"
       ],
       [
-       48,
-       "A"
-      ],
-      [
        50,
-       "B"
-      ],
-      [
-       58,
-       "D"
-      ],
-      [
-       64,
-       "C"
-      ],
-      [
-       67,
        "G"
       ],
       [
-       71,
+       52,
        "X"
       ]
      ]
@@ -1731,11 +1521,11 @@
    }
   },
   {
-   "index": 24,
+   "index": 23,
    "type": "medium",
-   "start": 1195,
-   "end": 1249,
-   "frames": 55,
+   "start": 797,
+   "end": 835,
+   "frames": 39,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -1751,22 +1541,22 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -28,
-    "side": -1,
+    "yaw_deg": 28,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s23.wav",
-    "start": 1192,
-    "sec": 1.68,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s23_8291454.wav",
+    "start": 794,
+    "sec": 1.257,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 51,
+     "frames": 38,
      "cues": [
       [
        0,
-       "F"
+       "B"
       ],
       [
        2,
@@ -1777,39 +1567,39 @@
        "E"
       ],
       [
-       10,
+       7,
        "B"
       ],
       [
-       20,
+       16,
        "C"
       ],
       [
-       22,
+       18,
        "E"
       ],
       [
-       28,
+       20,
        "F"
       ],
       [
+       22,
+       "B"
+      ],
+      [
+       24,
+       "C"
+      ],
+      [
+       30,
+       "B"
+      ],
+      [
        31,
-       "B"
-      ],
-      [
-       33,
-       "D"
-      ],
-      [
-       43,
-       "B"
-      ],
-      [
-       44,
        "A"
       ],
       [
-       47,
+       35,
        "X"
       ]
      ]
@@ -1817,11 +1607,11 @@
    }
   },
   {
-   "index": 25,
+   "index": 24,
    "type": "close_up",
-   "start": 1250,
-   "end": 1301,
-   "frames": 52,
+   "start": 836,
+   "end": 864,
+   "frames": 29,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -1837,57 +1627,45 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 85,
-    "yaw_deg": 22,
-    "side": 1,
+    "yaw_deg": -22,
+    "side": -1,
     "dof": true
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s24.wav",
-    "start": 1247,
-    "sec": 1.6,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s24_11381692.wav",
+    "start": 833,
+    "sec": 0.924,
     "lipsync": {
      "tier": 1,
      "loud_x_frac": 0.0,
-     "frames": 48,
+     "frames": 28,
      "cues": [
       [
        0,
        "X"
       ],
       [
-       1,
+       3,
        "B"
       ],
       [
-       7,
-       "C"
-      ],
-      [
-       10,
+       4,
        "A"
       ],
       [
-       13,
-       "D"
-      ],
-      [
-       16,
+       6,
        "B"
       ],
       [
-       25,
+       12,
        "C"
       ],
       [
-       31,
-       "B"
-      ],
-      [
-       33,
+       16,
        "F"
       ],
       [
-       46,
+       26,
        "X"
       ]
      ]
@@ -1895,11 +1673,11 @@
    }
   },
   {
-   "index": 26,
+   "index": 25,
    "type": "medium_ots",
-   "start": 1302,
-   "end": 1353,
-   "frames": 52,
+   "start": 865,
+   "end": 905,
+   "frames": 41,
    "speaker": "Max",
    "target": "Juno",
    "lip_sync_character_id": "Max",
@@ -1915,18 +1693,18 @@
    "weather": "rain",
    "camera": {
     "lens_mm": 50,
-    "yaw_deg": -34,
-    "side": -1,
+    "yaw_deg": 34,
+    "side": 1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s25.wav",
-    "start": 1299,
-    "sec": 1.6,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s25_17608136.wav",
+    "start": 862,
+    "sec": 1.331,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.031,
-     "frames": 48,
+     "loud_x_frac": 0.0,
+     "frames": 40,
      "cues": [
       [
        0,
@@ -1937,27 +1715,27 @@
        "B"
       ],
       [
-       10,
+       7,
        "C"
       ],
       [
-       16,
+       13,
        "B"
       ],
       [
-       21,
+       17,
        "F"
       ],
       [
-       22,
+       19,
        "A"
       ],
       [
-       24,
+       21,
        "C"
       ],
       [
-       45,
+       38,
        "X"
       ]
      ]
@@ -1965,11 +1743,11 @@
    }
   },
   {
-   "index": 27,
+   "index": 26,
    "type": "wide_establishing",
-   "start": 1354,
-   "end": 1403,
-   "frames": 50,
+   "start": 906,
+   "end": 940,
+   "frames": 35,
    "speaker": "Juno",
    "target": "Max",
    "lip_sync_character_id": "Juno",
@@ -1988,17 +1766,17 @@
    "camera": {
     "lens_mm": 24,
     "yaw_deg": 0,
-    "side": 1,
+    "side": -1,
     "dof": false
    },
    "audio": {
-    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s26.wav",
-    "start": 1351,
-    "sec": 1.52,
+    "wav": "stories\\ep020_campus_chaos\\audio\\lines\\s26_73410743.wav",
+    "start": 903,
+    "sec": 1.117,
     "lipsync": {
      "tier": 1,
-     "loud_x_frac": 0.0,
-     "frames": 46,
+     "loud_x_frac": 0.062,
+     "frames": 34,
      "cues": [
       [
        0,
@@ -2009,35 +1787,31 @@
        "E"
       ],
       [
-       4,
-       "H"
-      ],
-      [
-       12,
+       8,
        "F"
       ],
       [
-       14,
+       10,
        "B"
       ],
       [
-       19,
+       15,
        "A"
       ],
       [
-       22,
+       18,
        "B"
       ],
       [
-       32,
+       26,
        "C"
       ],
       [
-       36,
+       28,
        "E"
       ],
       [
-       43,
+       32,
        "X"
       ]
      ]
