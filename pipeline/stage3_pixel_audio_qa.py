@@ -3,7 +3,11 @@
     python pipeline/stage3_pixel_audio_qa.py --fixtures            -> builds + runs the 4 synthetic fail fixtures
 
 Inputs: <dir>/output/final.mp4, <dir>/output/thumbnail.jpg, <dir>/compiled.json, <dir>/qa/stage2_rois.json
-(per shot: face box [u0,v0,u1,v1] in NDC of the lead, mouth box, indoor flag, speaking flag).
+(per shot: face / mouth / eyeL / eyeR boxes [u0,v0,u1,v1] in NDC of the lead, indoor flag, speaking flag),
+<dir>/output/voice_stem.wav + bgm_stem.wav (isolated buses from finish_video).
+V10.1: bilateral eye pair (both eye boxes show a dark pupil), motion + lip-sync on EVERY speaking shot against the
+isolated voice stem, per-shot luminance stability (max-min mean Y <= 18), cut-frame ghost (blend alpha < 0.10),
+voice-to-BGM separation >= 14 dB, voice stem silence <= 0.35 s.
 """
 import json
 import re
@@ -23,6 +27,8 @@ T = {  # thresholds (blueprint V10)
     "bloom_outdoor": 18.0, "face_meanY": 235, "entropy": 4.2, "wall_canny": 1.5, "empty_cells": 6,
     "mad": (0.35, 3.8), "mouth_r": 0.25, "silent_p95": 2.5, "lufs": (-15.0, -13.0), "tp": -1.0, "lra": 9.0,
     "silence": 0.35, "wer": 0.10, "av": 0.15,
+    # V10.1 loophole closers
+    "eye_dark": 0.02, "lum_range": 18.0, "ghost_alpha": 0.10, "vo_bgm_db": 14.0, "vo_silence": 0.35,
 }
 
 
@@ -183,9 +189,26 @@ def durations(mp4):
 
 
 # ---------------------------------------------------------------- runner
-def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixel", "audio", "thumb")):
+def ghost_alpha(prev, cut, nxt):
+    """Least-squares blend weight of the previous shot inside the cut frame (0 = clean cut, 0.5 = cross-fade)."""
+    p, c, n = (cv2.cvtColor(x, cv2.COLOR_BGR2GRAY).astype(np.float32) for x in (prev, cut, nxt))
+    d = (p - n).ravel()
+    den = float(d @ d)
+    return 0.0 if den < 1e-3 * d.size else float(np.clip(((c - n).ravel() @ d) / den, 0, 1))
+
+
+def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixel", "audio", "thumb"), stems=None):
     fails, report = [], {"shots": []}
     fps = compiled["fps"]
+    voice = Path(stems) / "voice_stem.wav" if stems else None
+    if "pixel" in checks:
+        for a, b in zip(compiled["shots"], compiled["shots"][1:]):
+            fr = read_frames(mp4, [b["start"] - 1, b["start"], b["start"] + 1])
+            if len(fr) == 3:
+                al = ghost_alpha(fr[b["start"] - 1], fr[b["start"]], fr[b["start"] + 1])
+                report.setdefault("ghost", []).append(round(al, 3))
+                if al >= T["ghost_alpha"]:
+                    fails.append(f"cut {a['index']}->{b['index']}: ghosted cut frame (alpha {al:.2f} >= {T['ghost_alpha']})")
     if "pixel" in checks:
         for s in compiled["shots"]:
             r = rois.get(str(s["index"]), {})
@@ -215,9 +238,21 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
                                  f"{fm['nonskin_pct']:.1f}%, canny {fm['canny_pct']:.1f}%)")
                 if fm["mean_Y"] > T["face_meanY"]:
                     fails.append(f"shot {s['index']}: face blown out (mean Y {fm['mean_Y']:.0f})")
-            if s["type"] == "close_up" and s["frames"] >= 6:
-                seq = read_frames(mp4, range(s["start"] + 1, s["end"]))
-                frames = [seq[k] for k in sorted(seq)]
+            if r.get("eyeL") and r.get("eyeR") and s["type"] in ("close_up", "medium", "medium_ots"):
+                dk = [float((cv2.cvtColor(crop(im, r[k]), cv2.COLOR_BGR2GRAY) < 60).mean()) if crop(im, r[k]).size else 0.0
+                      for k in ("eyeL", "eyeR")]
+                row["eye_dark"] = dk
+                if min(dk) < T["eye_dark"]:
+                    fails.append(f"shot {s['index']}: eye pair not both visible (dark {dk[0]:.3f}/{dk[1]:.3f})")
+            seq = read_frames(mp4, range(s["start"] + 1, s["end"]))
+            frames = [seq[k] for k in sorted(seq)]
+            if frames:
+                ys = [float(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).mean()) for f in frames]
+                row["lum_range"] = max(ys) - min(ys)
+                if row["lum_range"] > T["lum_range"]:
+                    fails.append(f"shot {s['index']}: luminance flicker (mean Y range {row['lum_range']:.1f} > {T['lum_range']})")
+            speaking = bool(s.get("audio")) and s.get("lip_sync_character_id") == r.get("lead")
+            if (s["type"] == "close_up" or speaking) and s["frames"] >= 6:
                 mads = mad_series(frames)
                 med = float(np.median(mads)) if mads else 0
                 row["mad_median"] = med
@@ -225,8 +260,8 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
                     fails.append(f"shot {s['index']}: close-up motion MAD {med:.2f} outside {T['mad']}")
                 if r.get("face") and r.get("mouth") and len(frames) > 8:
                     act = mouth_activity(frames, r["face"], r["mouth"])
-                    if s.get("audio") and s.get("lip_sync_character_id") == r.get("lead"):
-                        env = audio_envelope(mp4, fps, len(frames), s["start"] + 1)
+                    if speaking:
+                        env = audio_envelope(voice or mp4, fps, len(frames), s["start"] + 1)
                         op = mouth_openness(frames, r["mouth"])
                         rr = best_lag_corr(op, env, MOUTH_LAG)
                         row["mouth_r"] = rr
@@ -264,6 +299,18 @@ def check_video(mp4, compiled, rois, thumb=None, script_text=None, checks=("pixe
             w = wer(script_text, hyp); report["wer"] = round(w, 3)
             if w > T["wer"]:
                 fails.append(f"audio: WER {w:.3f} > {T['wer']}")
+    if stems:
+        vstem, bstem = Path(stems) / "voice_stem.wav", Path(stems) / "bgm_stem.wav"
+        if not (vstem.exists() and bstem.exists()):
+            fails.append("stems: voice_stem.wav / bgm_stem.wav missing (run finish_video)")
+        else:
+            vi, bi = ebur128(vstem)["I"], ebur128(bstem)["I"]
+            report["vo_bgm_db"] = round(vi - bi, 1)
+            if vi - bi < T["vo_bgm_db"]:
+                fails.append(f"stems: voice only {vi - bi:.1f} dB over BGM/beds (< {T['vo_bgm_db']})")
+            vs = max_silence(vstem); report["vo_max_silence"] = vs
+            if vs > T["vo_silence"]:
+                fails.append(f"stems: voice stem silence {vs:.2f}s > {T['vo_silence']}s (dead air)")
     if "thumb" in checks:
         if not thumb or not Path(thumb).exists() or Path(thumb).stat().st_size < 10_000:
             fails.append("thumbnail.jpg missing or empty")
@@ -284,7 +331,11 @@ def run_story(story_dir):
     compiled = json.loads((d / "compiled.json").read_text(encoding="utf-8"))
     rois = json.loads((d / "qa" / "stage2_rois.json").read_text(encoding="utf-8"))
     text = " ".join(s["line"] for s in compiled["shots"] if s.get("line"))
-    rep = check_video(d / "output" / "final.mp4", compiled, rois, d / "output" / "thumbnail.jpg", text)
+    rep = check_video(d / "output" / "final.mp4", compiled, rois, d / "output" / "thumbnail.jpg", text, stems=d / "output")
+    for k in [k for k, r in rois.items() if r.get("type") in ("close_up", "medium", "medium_ots")]:
+        if not (rois[k].get("eyeL") and rois[k].get("eyeR")):
+            rep["fails"].append(f"shot {k}: stage2 exported no eye boxes (bilateral eye check cannot run)")
+    rep["pass"] = not rep["fails"]
     (d / "qa").mkdir(exist_ok=True)
     (d / "qa" / "stage3.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     for f in rep["fails"]:

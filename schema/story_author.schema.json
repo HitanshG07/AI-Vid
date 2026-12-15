@@ -11,6 +11,7 @@
     "format": {"enum": ["micro_punch", "sprint", "epic"]},
     "series": {"enum": ["standalone", "stillpoint"]},
     "teaser": {"type": "string", "maxLength": 40},
+    "pace_wpm": {"type": "number", "minimum": 175, "maximum": 240, "$comment": "target dialogue pace; audio fails closed below 175"},
     "defaults": {
       "type": "object", "required": ["location", "lighting"], "additionalProperties": false,
       "properties": {
@@ -24,7 +25,12 @@
       "additionalProperties": {
         "type": "object", "required": ["voice", "gender"], "additionalProperties": false,
         "properties": {
-          "voice": {"enum": ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]},
+          "voice": {"enum": ["af_bella", "af_heart", "af_nicole", "af_sarah", "am_michael", "am_fenrir", "am_puck", "am_adam",
+                             "ryan", "aiden"], "$comment": "native English only: Kokoro af_/am_ or Qwen3 English speakers; Mandarin/JP/KR CustomVoice speakers are banned for English scripts"},
+          "speed": {"type": "number", "minimum": 0.9, "maximum": 1.3},
+          "outfit": {"type": "string", "pattern": "^[0-9]{3}_[A-Za-z0-9_]+$", "$comment": "assets/outfits/<outfit>_shirt.png + _pants.png (585x559)"},
+          "hair_glb": {"enum": ["girl_long", "messy_brown", "short_wavy_brown", "vintage_50s_brown", "beanie_hat", "blonde_a",
+                                "brown_bun", "curly_hair_a", "spiky_blonde", "ponytail_black"], "$comment": "assets/hair, >= 300 verts"},
           "gender": {"enum": ["m", "f"]},
           "style": {"type": "string"},
           "shirt": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},

@@ -30,6 +30,10 @@ def main():
     ap.add_argument("--shots", default=""); ap.add_argument("--range", default="")
     a = ap.parse_args()
     d = Path(a.story).resolve()
+    if not a.range:                                         # benchmarks may run; real frames need the look-dev approval
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        from gate05_preview import require_approved
+        require_approved(d)
     comp = json.loads((d / "compiled.json").read_text(encoding="utf-8"))
     frames = d / "output" / "frames"
     if a.range:
@@ -52,7 +56,8 @@ def main():
                      f"sc.render.resolution_percentage = {a.pct}\nsc.eevee.taa_render_samples = {a.samples}\n"
                      "sc.render.image_settings.file_format = 'PNG'\nsc.render.image_settings.color_mode = 'RGB'\n"
                      "sc.render.image_settings.compression = 1\n"          # lossless; 15 cost ~0.3 s/frame in zlib
-                     "sc.render.use_overwrite = False\nsc.render.use_placeholder = False\n", encoding="utf-8")
+                     "sc.render.use_overwrite = False\nsc.render.use_placeholder = False\n"
+                     "sc.render.use_motion_blur = False\n", encoding="utf-8")       # never ghost across cuts
     base, peak, t0, log = vram(), 0, time.perf_counter(), []
     with wake_lock():
         for c0, c1 in [c for s0, s1 in spans for c in chunks(s0, s1, CHUNK_FRAMES)]:

@@ -27,7 +27,7 @@ CLIPS = {
                                  "osc": {"upperarm.R": ((-25, 0, 10), 0), "forearm.R": ((-20, 0, 0), .15),
                                          "upperarm.L": ((-15, 0, -8), .5), "head": ((4, 6, 0), .3)}},
     "drink_prop":        {"pose": {"upperarm.R": (-70, 0, 10), "forearm.R": (-125, 0, 0), "head": (-15, 0, 0)}, "hold": 24},
-    "fall_flat":         {"pose": {"hips": (-85, 0, 0), "upperarm.R": (-160, 0, 0), "upperarm.L": (-160, 0, 0)},
+    "fall_flat":         {"pose": {"hips": (-90, 0, 0), "upperarm.R": (-160, 0, 0), "upperarm.L": (-160, 0, 0)},
                           "root": (0, 0, -1.6), "hold": 30},
     "stumble_back":      {"pose": {"chest": (-25, 0, 0), "upperarm.R": (-60, 0, -40), "upperarm.L": (-60, 0, 40),
                                    "thigh.R": (-30, 0, 0)}, "root": (0, 1.2, 0), "hold": 8},

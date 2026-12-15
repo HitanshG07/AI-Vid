@@ -136,3 +136,40 @@ Target: stop at Gate-0.5 look-dev preview (qa/gate05_*), no full render until ow
   camera-motion required, SAT OBB 5 frames/shot incl. furniture + prop-vs-head.
 - [ ] Step 4 audio (kokoro worker, 5-bus mix, 96pt subs)
 - [ ] Step 5 QA loopholes + gate05_preview.py
+
+## V11 Hybrid upgrade - ep021 (owner brief 2026-12-15) - STOP at Gate 0.5 for owner visual sign-off, NO --mode full
+- [x] Step 1: V11 pack installed from V11/studverse_v11_hybrid_upgrade_pack.zip (engine/anim_library_v11.py,
+  engine/hero_props_v11.py, tools/fetch_v11_assets.py, tools/export_v11_glb.py, tools/render_gate05_animatic.py,
+  v11_renderer/, upgraded studverse-r6-cinema skill x3). NOT installed: the pack's pipeline/stage3_pixel_audio_qa.py
+  (relaxes Stage 3 checks = gate weakening). fetch_v11_assets.py user-agent changed from a spoofed Google crawler to
+  "StudVerse-asset-fetch/1.0". `npm run setup` OK; 25/25 Poly Haven CC0 assets fetched.
+- [~] Step 2: ep021 builder patched (build_world.py + animate_shots.py): V11 cat / bike (+PH lantern ember jar) /
+  train car + station canopy (rail bed sunk 1.6 so deck top = z 0) / faceted prisms / organic bonfire; POSE_V11 kneel
+  (drop 0.32 measured, lib 0.65 sinks 0.33), cup_chest, give_prop, wave_3q (upperarm -146), anticipation on verbs,
+  r6_locomotion_cycle (shot 29 split: flat run-in + tread-locked climb), living idle on held stretches, shot 16
+  snap_expression_beats (no narrator mouth flap), Cam29 build_spline_camera + check_camera_los, shot 28 cut 2904->2899
+  (start of "every", builder-only override; story.json verbatim), camera cut keys LINEAR (Stage 1).
+  Stage 1 remaining = 9 pre-existing V10 asset fails (torch/streak roughness > 0.45, Town5/Town12 hair < 300 verts).
+  Stage 2 PASS (152 -> 0). Gate-driven values: kneel drop 0.32, wave upperarm -170 no twist, arms_up +-165, shot 36
+  prisms held high (165) w/o torso twist, stair lift 1.5 (steps 0.83 rise / 1.15 deep; real fix = shallower stair),
+  Cam29 17-sample spline + Stage 2 face-LOS rays in the pick (check_camera_los clear).
+- [x] Step 3 export_v11_glb: v11_export/scene_v11.glb (101 MB, ~30 min bake) + v11_manifest.json (36 cuts, cut 28 = 2899,
+  Mom shot-16 face track = 2 CONSTANT snaps).
+- [~] Step 4 BLOCKED on the pack's Three.js renderer (not ep021): (1) three-csm 3.x vs three 0.170 GeometricContext shader
+  error -> geometry invisible [FIXED: built-in CSM first]; (2) glTF candela (x683) lights [FIXED: /683 on point/spot];
+  (3) manifest exposure EV used as linear [FIXED: 2^EV]; (4) STILL OPEN: frames blown to white + characters seen from
+  behind in shot 25 (bloom/emissive/env/CSM key-light balance or facing) -> qa/gate05_animatic.mp4 + gate05_lookdev_quad.jpg
+  are NOT sign-off quality. Note: render_v11 caption flag is --subs (the brief's --ass is silently ignored).
+  Faithful substitute: qa/gate05_blender/ (8 Eevee frames from the gated blend) + qa/gate05_blender_lookdev_sheet.jpg.
+  Blender fallback animatic (tools/render_gate05_animatic.py --backend blender) renders 2055 frames in ONE process ->
+  needs 300-frame chunking first (VRAM rule). --mode full NOT run (owner sign-off required).
+
+### V11 Route-1 pass (2026-12-15) - Three.js DIVERGES, recommend chunked Blender
+- Blender fixes DONE: cat -0.25 on hood; Cam17 reframed (Kova left third, carriage centre-right, lens 22); Cam29 dz 3.4/2.2/4.6 (above parapet);
+  Stage 1 cleanup (streak/torch roughness 0.45, Town5/12 linked hair made local + 1-level subdivide 244->910); rain streak 0.025 wide; puddle rough 0.04.
+- Gates: Stage 1 PASS (0 fails), Stage 2 PASS. GLB re-exported as ONE scene clip (was 331 per-action clips).
+- cinema_engine.js: GLB sun owns key (CSM/fallback off), point/spot /683*0.15 cap 18, emissive<=2.5, bloom 0.10/0.30/2.0,
+  hdri_path + bg_strength*0.45, skip lantern_ring VFX when LanternRing in GLB.
+- Result qa/dbg/compare.jpg (top Three.js, bottom Blender @ 0/1356/2712/3780): still blown out, no decal faces, broken hair shading,
+  rain in act 1, Shot 25 still from behind. Per owner rule: stop Three.js, animatic NOT rendered. Awaiting owner OK for 300-frame chunked Blender animatic.
+- 2026-12-15 Blender Gate-0.5 animatic (render_chunks.py animatic): PAUSED by owner at 929/2055 frames in qa/gate05_anim_frames. Resume = rerun same command; existing frames are skipped.

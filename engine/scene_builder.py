@@ -147,12 +147,11 @@ def add_prop(kind, arm):
     if kind == "phone":
         bpy.ops.mesh.primitive_cube_add(size=1); p = bpy.context.object; p.scale = (0.25, 0.05, 0.5)
         col = (0.05, 0.05, 0.08)
-    elif kind == "umbrella":                                # origin = handle bottom (z = 0), canopy on top
-        bpy.ops.mesh.primitive_cone_add(radius1=2.0, depth=1.0, vertices=16, location=(0, 0, 3.6)); p = bpy.context.object
-        bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=3.6, location=(0, 0, 1.8)); stick = bpy.context.object
-        bpy.ops.object.select_all(action="DESELECT"); p.select_set(True); stick.select_set(True)
-        bpy.context.view_layer.objects.active = p; bpy.ops.object.join(); p = bpy.context.object
+    elif kind == "umbrella":                                # handle (origin = bottom, z 0) + canopy child: 2 tight boxes
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.07, depth=3.6, location=(0, 0, 1.8)); p = bpy.context.object
         bpy.context.scene.cursor.location = (0, 0, 0); bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+        bpy.ops.mesh.primitive_cone_add(radius1=2.0, depth=1.0, vertices=16, location=(0, 0, 3.6)); canopy = bpy.context.object
+        canopy.name = f"Prop_umbrella_canopy_{arm.name}"; canopy.parent = p
         col = (0.95, 0.75, 0.1)
     else:
         return None
@@ -160,18 +159,21 @@ def add_prop(kind, arm):
     m = bpy.data.materials.new(p.name)
     b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     b.inputs["Base Color"].default_value = (*rig.srgb_to_linear(col), 1); rig.toy_plastic(b)
-    p.data.materials.append(m)
+    for o in [p, *p.children]:
+        o.data.materials.append(m)
     c = p.constraints.new("CHILD_OF"); c.target, c.subtarget = arm, "Hand.R"
     c.set_inverse_pending = False
     p.location = (0, 0, 0)
     if kind == "umbrella":
         p.location = (0, 0.5, 0)                            # handle bottom in the fist (bone Y runs out of the hand)
         p.rotation_euler = (math.radians(-90), 0, 0)        # prop +Z (handle -> canopy) onto bone +Y
-        for col_ in list(p.users_collection):
-            col_.objects.unlink(p)
-        vfx.collection(vfx.OCCLUDERS).objects.link(p)       # umbrella blocks rain on its holder
-        p.visible_shadow = False
-    p.hide_render = True; p.keyframe_insert("hide_render", frame=0)
+        for o in [p, *p.children]:
+            for col_ in list(o.users_collection):
+                col_.objects.unlink(o)
+            vfx.collection(vfx.OCCLUDERS).objects.link(o)   # umbrella blocks rain on its holder
+            o.visible_shadow = False
+    for o in [p, *p.children]:
+        o.hide_render = True; o.keyframe_insert("hide_render", frame=0)
     return p
 
 
@@ -234,10 +236,10 @@ def _low_z(arm):
 
 def ground_pass(actors, shots):
     """Keep the lowest body point on Z=0 inside every shot where a clip lifts or sinks it (runs, falls, crouches):
-    root Z keyed every 2 frames, LINEAR. Shots already on the ground get no keys."""
+    root Z keyed every frame, LINEAR. Shots already on the ground get no keys."""
     sc = bpy.context.scene
     for s in shots:
-        frames = list(range(s["start"], s["end"] + 1, 2)) + ([s["end"]] if (s["end"] - s["start"]) % 2 else [])
+        frames = list(range(s["start"], s["end"] + 1))
         for arm in actors.values():
             off = []
             for f in frames:
@@ -396,15 +398,20 @@ def move_camera(cam, s, walk_delta):
     d = (cam.matrix_world.translation - Vector(cam.get("aim", (0, 0, 0)))).length or 10.0
     right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
     typ = s["type"]
+    view = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+    dolly = False
     if walk_delta is not None and walk_delta.length > 0.5:
-        ch.add_track(cam, f0, f1, delta_xy=(walk_delta.x * 0.85, walk_delta.y * 0.85))
-    elif typ in ("close_up", "insert"):
-        ch.add_dolly(cam, f0, f1, delta_dist=0.06 * d, mode="in")
-    elif typ.startswith("wide"):
-        ch.add_dolly(cam, f0, f1, delta_dist=0.05 * d, mode="in")
+        move = Vector((walk_delta.x, walk_delta.y, 0))           # follow the walker 1:1 (solved at mid-walk)
+    elif typ in ("close_up", "insert") or typ.startswith("wide"):
+        move, dolly = view * (0.06 if typ in ("close_up", "insert") else 0.05) * d, True     # slow push-in
     else:
-        sgn = 1 if s["index"] % 2 else -1
-        ch.add_track(cam, f0, f1, delta_xy=(right.x * 0.05 * d * sgn, right.y * 0.05 * d * sgn))
+        move = right * 0.05 * d * (1 if s["index"] % 2 else -1)   # lateral drift
+        move.z = 0
+    cam.location = cam.location - move / 2                       # centred on the solved framing at mid-shot
+    if dolly:
+        ch.add_dolly(cam, f0, f1, delta_dist=move.length, mode="in")
+    else:
+        ch.add_track(cam, f0, f1, delta_xy=(move.x, move.y))
     for clip in s["acting"]:
         spec = al.CLIPS.get(clip, {})
         if spec.get("impact") or clip == "slam_table":
@@ -479,8 +486,9 @@ def build(compiled_path, out_blend):
             if p:
                 if s["prop"] == "umbrella":
                     push_trimmed(who, "hold_umbrella", f0, f1)
-                p.hide_render = False; p.keyframe_insert("hide_render", frame=f0)
-                p.hide_render = True; p.keyframe_insert("hide_render", frame=f1 + 1)
+                for o in [p, *p.children]:
+                    o.hide_render = False; o.keyframe_insert("hide_render", frame=f0)
+                    o.hide_render = True; o.keyframe_insert("hide_render", frame=f1 + 1)
         s["_lead"] = lead
     for arm in actors.values():
         st = al.push_clip(arm, "idle_living_base", 0)

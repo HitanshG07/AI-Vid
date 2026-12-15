@@ -3,8 +3,11 @@
 
 Checks: author schema (bans time_range_sec / lip_sync_character_id), estimated duration vs format + 56.1-99.9 s
 deadzone, max hold per shot (close-up 2.2 s, others 2.8 s; estimated from words at 3.4 w/s), multi-voice (>= 2
-speakers, distinct voices per speaker), STILLPOINT/standalone separation, Jaccard <= 0.42 vs the last 30 stories.
+speakers, distinct voices per speaker), STILLPOINT/standalone separation, Jaccard <= 0.42 vs the last 30 stories,
+cold open (shot 1 is a spoken line: voice at 0.00 s, no silent opener), pace_wpm >= 175.
+Writes qa/stage0.json (pass/errors + story.json sha256) - the receipt hashes it.
 """
+import hashlib
 import json
 import re
 import sys
@@ -53,6 +56,10 @@ def lint(story_dir, history_root=None):
             errs.append(f"shot {i}: ~{est_sec(s):.1f}s exceeds {s['shot']} max hold {lim}s - split the line")
         if s.get("speaker") and s["speaker"] not in story["cast"]:
             errs.append(f"shot {i}: speaker {s['speaker']} not in cast")
+    if not (story["shots"][0].get("speaker") and story["shots"][0].get("line")):
+        errs.append("cold open: shot 1 must be a spoken line (voice at 0.00 s, no silent opening shot)")
+    if story.get("pace_wpm", 0) < 175:
+        errs.append(f"pace_wpm {story.get('pace_wpm')} < 175 (viral pacing target missing)")
     speakers = {s["speaker"] for s in story["shots"] if s.get("speaker")}
     if len(speakers) < 2:
         errs.append("multi-voice: need >= 2 speakers")
@@ -77,6 +84,11 @@ def lint(story_dir, history_root=None):
 
 def main(story_dir):
     errs = lint(story_dir)
+    d = Path(story_dir)
+    (d / "qa").mkdir(exist_ok=True)
+    (d / "qa" / "stage0.json").write_text(json.dumps({
+        "pass": not errs, "errors": errs,
+        "story_sha256": hashlib.sha256((d / "story.json").read_bytes()).hexdigest()}, indent=1), encoding="utf-8")
     for e in errs:
         print("STAGE0_FAIL", e)
     if errs:
@@ -100,7 +112,10 @@ if __name__ == "__main__":
             s = json.loads(src.read_text()); s["shots"][1]["time_range_sec"] = [0, 1]
             (d / "story.json").write_text(json.dumps(s))
             assert any("schema" in e for e in lint(d, Path(td) / "stories"))
-            s = json.loads(src.read_text()); s["cast"]["Juno"]["voice"] = "ryan"
+            s = json.loads(src.read_text()); s["shots"].insert(0, {"shot": "wide_establishing", "hold_sec": 1.0})
+            (d / "story.json").write_text(json.dumps(s))
+            assert any("cold open" in e for e in lint(d, Path(td) / "stories"))
+            s = json.loads(src.read_text()); s["cast"]["Juno"]["voice"] = s["cast"]["Max"]["voice"]
             (d / "story.json").write_text(json.dumps(s)); shutil.rmtree(dup)
             assert any("share a voice" in e for e in lint(d, Path(td) / "stories"))
         print("STAGE0_SELFTEST_OK")

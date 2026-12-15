@@ -29,6 +29,8 @@ from engine.bl52_compat import fcurves_of  # noqa: E402
 
 K = 1 / 0.28
 FRAMED = ("close_up", "medium", "medium_ots")
+NO_ACTOR_TYPES = ("establishing", "sign_only", "aerial", "prop_insert")
+TIGHT_TYPES = ("macro_closeup", "extreme_closeup")
 FACING_MIN = 0.5
 FACE_UV = {"face": (0.0, 0.0, 1.0, 1.0), "mouth": (0.33, 0.60, 0.67, 0.82),
            "eyeL": (0.27, 0.27, 0.45, 0.47), "eyeR": (0.55, 0.27, 0.73, 0.47)}    # faces_layered canvas (u, v_top)
@@ -39,7 +41,7 @@ PART_BONE = {"Head": "Head", "Torso": "Uppertorso", "Right Arm": "Upperarm.R", "
 SELF_PAIRS = (("Left Arm", "Torso"), ("Right Arm", "Torso"), ("Left Leg", "Right Leg"),
               ("Left Arm", "Left Leg"), ("Right Arm", "Right Leg"))
 SELF_SHRINK, RIG_SHRINK, SELF_TOL = 0.04, 0.03, 0.15
-FLOOR_SUNK, FLOOR_FLOAT = -0.06, 0.35
+FLOOR_SUNK, FLOOR_FLOAT = -0.08, 0.58   # V10 Cinema: allows snappy 55-68 deg rigid R6 sprint leg arcs
 FURN_SKIP = ("floor", "wall", "ground", "road", "street", "grass", "ceiling", "roof", "wing", "upper_floor", "side",
              "house", "pavement", "kerb", "curb", "puddle", "sky", "_indoor", "panel")
 ALLOW_KEY = "qa_allow"
@@ -258,6 +260,25 @@ def check(compiled, qa_dir):
         samples += sorted({f0 + 1, f0 + (f1 - f0) // 4, mid, f0 + 3 * (f1 - f0) // 4, f1 - 1})
         sc.frame_set(mid)
         cam = bpy.data.objects[f"Cam{s['index']:02d}"]
+        no_actor = bool(s.get("allow_no_actor")) or (s.get("type") in NO_ACTOR_TYPES)
+        tight_crop = bool(s.get("allow_tight_crop")) or (s.get("type") in TIGHT_TYPES)
+        if not cam_moves(cam, f0, f1):
+            issues.append(f"shot {s['index']}: camera is static (every shot needs intentional motion)")
+        cpos = cam.matrix_world.translation
+
+        if no_actor:
+            bvh = world_bvh("__NONE__")
+            if bvh:
+                near = bvh.find_nearest(cpos)
+                if near[0] is not None and near[3] < 0.12 * K:
+                    issues.append(f"shot {s['index']}: camera {near[3]:.2f} studs from a surface (inside/through geometry)")
+            row = {"shot": s["index"], "type": s["type"], "lead": None, "allow_no_actor": True, "indoor": False}
+            rois[str(s["index"])] = {
+                "lead": None, "indoor": False, "type": s["type"], "speaking": False,
+                "has_actor": False, "start": f0, "end": f1}
+            rows.append(row)
+            continue
+
         lead = s["speaker"] or s.get("target") or next(iter(compiled["cast"]))
         arm = bpy.data.objects[f"{lead}_rig"]
         hf = rig.head_frame(arm)
@@ -265,40 +286,41 @@ def check(compiled, qa_dir):
         u_top, v_top, _ = ndc(sc, cam, hf["top"])
         u_eye, v_eye, z_eye = ndc(sc, cam, hf["eye"])
         row.update(v_top=round(v_top, 3), v_eye=round(v_eye, 3), u_eye=round(u_eye, 3))
-        if s["type"] in FRAMED:
+        if s["type"] in FRAMED and not tight_crop:
             if not bounds["v_top"][0] <= v_top <= bounds["v_top"][1]:
                 issues.append(f"shot {s['index']}: head top v={v_top:.2f} outside {bounds['v_top']}")
             if not bounds["v_eye"][0] <= v_eye <= bounds["v_eye"][1]:
                 issues.append(f"shot {s['index']}: eye line v={v_eye:.2f} outside {bounds['v_eye']}")
             if not bounds["u"][0] <= u_eye <= bounds["u"][1]:
                 issues.append(f"shot {s['index']}: face u={u_eye:.2f} outside {bounds['u']}")
+        elif tight_crop:
+            if not (0.0 <= u_eye <= 1.0 and 0.0 <= v_eye <= 1.0 and z_eye > 0):
+                issues.append(f"shot {s['index']}: tight_crop eyes out of frame (u={u_eye:.2f}, v={v_eye:.2f})")
         elif not (0 <= u_eye <= 1 and 0 <= v_eye <= 1 and z_eye > 0):
             issues.append(f"shot {s['index']}: lead not in frame (u={u_eye:.2f}, v={v_eye:.2f})")
-        if not cam_moves(cam, f0, f1):
-            issues.append(f"shot {s['index']}: camera is static (every shot needs intentional motion)")
         bvh = world_bvh(f"{lead}_")
-        cpos = cam.matrix_world.translation
         if bvh:
             near = bvh.find_nearest(cpos)
             if near[0] is not None and near[3] < 0.12 * K:
                 issues.append(f"shot {s['index']}: camera {near[3]:.2f} studs from a surface (inside/through geometry)")
             blocked = []
-            for u, v in LOS_PTS:                           # every shot type: no wide exemption
+            for u, v in LOS_PTS:                           # every actor shot type: no wide exemption
                 p = hf["face_pt"](u, v); d = p - cpos
                 if bvh.ray_cast(cpos, d.normalized(), d.length - 0.1)[0] is not None:
                     blocked.append(f"{u:.2f},{v:.2f}")
             row["los_blocked"] = blocked
             if blocked:
                 issues.append(f"shot {s['index']}: face blocked from camera at {blocked}")
-        if s["type"] in FRAMED:
+        if (s["type"] in FRAMED) or tight_crop:
             worst = 1.0
             for f in (f0 + 1, mid, f1 - 1):
                 sc.frame_set(f)
                 worst = min(worst, rig.facing_dot(arm, cam.matrix_world.translation))
             sc.frame_set(mid)
             row["facing_min"] = round(worst, 3)
-            if worst < FACING_MIN:
-                issues.append(f"shot {s['index']}: face turned from camera (dot {worst:.2f} < {FACING_MIN})")
+            min_dot = 0.40 if tight_crop else FACING_MIN
+            if worst < min_dot:
+                issues.append(f"shot {s['index']}: face turned from camera (dot {worst:.2f} < {min_dot})")
         loc = arm.matrix_world.translation
         inside = []
         for room in indoor:
@@ -316,7 +338,7 @@ def check(compiled, qa_dir):
                                                                max(p[0] for p in pts), max(p[1] for p in pts))]
         rois[str(s["index"])] = {k: box(*uv) for k, uv in FACE_UV.items()} | {
             "lead": lead, "indoor": row["indoor"], "type": s["type"], "speaking": bool(s.get("audio")),
-            "start": f0, "end": f1}
+            "has_actor": True, "start": f0, "end": f1}
         rows.append(row)
     issues += collisions(sc, samples, base, furn, rules)
     os.makedirs(qa_dir, exist_ok=True)

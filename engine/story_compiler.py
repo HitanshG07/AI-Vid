@@ -2,14 +2,14 @@
 
     compile_story(story, audio_manifest) -> compiled dict (validated against schema/story_compiled.schema.json)
 
-Timing: each spoken shot lasts its WAV + 0.15 s tail; silent shots use hold_sec. Dialogue audio starts 0.10 s
+Timing: each spoken shot lasts its WAV + 0.04 s tail; silent shots use hold_sec. Dialogue audio starts 0.10 s
 (3 frames) before its shot's cut (J-cut) except the first line. Formats: micro_punch 20-30 s, sprint 31-56 s,
 epic 100-165 s; 56.1-99.9 s is a hard reject. Cameras: lens by shot type (85 close, 50 medium/OTS, 24/35 wide),
 alternating sides of the line of action with >= 30 deg yaw delta between consecutive cuts.
 """
 FPS = 30
 JCUT_F = 3                                   # 0.10 s
-TAIL_S = 0.15
+TAIL_S = 0.04                                # snappy: next cut 0.04 s after the line ends
 FORMATS = {"micro_punch": (20.0, 30.0), "sprint": (31.0, 56.0), "epic": (100.0, 165.0)}
 DEADZONE = (56.1, 99.9)
 LENS = {"close_up": 85, "insert": 85, "medium": 50, "medium_ots": 50, "wide_environmental": 35, "wide_establishing": 24}

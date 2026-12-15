@@ -13,7 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY = ROOT / "secrets" / "qa_receipt.key"
-FILES = ("output/final.mp4", "output/thumbnail.jpg", "compiled.json", "qa/stage1.json", "qa/stage2.json", "qa/stage3.json")
+FILES = ("output/final.mp4", "output/thumbnail.jpg", "story.json", "compiled.json", "qa/stage0.json", "qa/stage1.json",
+         "qa/stage2.json", "qa/stage2_rois.json", "qa/stage3.json", "qa/finish.json", "qa/gate05_approved.json")
 
 
 class ReceiptError(RuntimeError):
@@ -40,10 +41,13 @@ def _canon(body):
 
 
 def stage_results(d):
+    s0 = json.loads((d / "qa" / "stage0.json").read_text())
     s1 = json.loads((d / "qa" / "stage1.json").read_text())
     s2 = json.loads((d / "qa" / "stage2.json").read_text())
     s3 = json.loads((d / "qa" / "stage3.json").read_text())
-    return {"stage0": True, "stage1": not s1["issues"], "stage2": not s2["issues"], "stage3": bool(s3["pass"])}
+    g = json.loads((d / "qa" / "gate05_approved.json").read_text())
+    return {"stage0": bool(s0["pass"]), "stage1": not s1["issues"], "stage2": not s2["issues"], "stage3": bool(s3["pass"]),
+            "gate05": bool(g.get("approved"))}
 
 
 def sign(story_dir):
