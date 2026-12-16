@@ -4,14 +4,14 @@
 
 Timing: each spoken shot lasts its WAV + 0.04 s tail; silent shots use hold_sec. Dialogue audio starts 0.10 s
 (3 frames) before its shot's cut (J-cut) except the first line. Formats: micro_punch 20-30 s, sprint 31-56 s,
-epic 100-165 s; 56.1-99.9 s is a hard reject. Cameras: lens by shot type (85 close, 50 medium/OTS, 24/35 wide),
+feature 56.1-80 s (owner-approved 2026-12-16), epic 100-165 s; 80.1-99.9 s is a hard reject. Cameras: lens by shot type (85 close, 50 medium/OTS, 24/35 wide),
 alternating sides of the line of action with >= 30 deg yaw delta between consecutive cuts.
 """
 FPS = 30
 JCUT_F = 3                                   # 0.10 s
 TAIL_S = 0.04                                # snappy: next cut 0.04 s after the line ends
-FORMATS = {"micro_punch": (20.0, 30.0), "sprint": (31.0, 56.0), "epic": (100.0, 165.0)}
-DEADZONE = (56.1, 99.9)
+FORMATS = {"micro_punch": (20.0, 30.0), "sprint": (31.0, 56.0), "feature": (56.1, 80.0), "epic": (100.0, 165.0)}   # feature: owner-approved 2026-12-16 (V11.1)
+DEADZONE = (80.1, 99.9)
 LENS = {"close_up": 85, "insert": 85, "medium": 50, "medium_ots": 50, "wide_environmental": 35, "wide_establishing": 24}
 SIDE_YAW = {"close_up": 22, "insert": 10, "medium": 28, "medium_ots": 34, "wide_environmental": 12, "wide_establishing": 0}
 NDC = {"v_top": (0.16, 0.28), "v_eye": (0.30, 0.42), "u": (0.08, 0.84)}
@@ -61,7 +61,7 @@ def compile_story(story, audio):
     total = t / FPS
     lo, hi = FORMATS[story["format"]]
     if DEADZONE[0] <= total <= DEADZONE[1]:
-        raise CompileError(f"duration {total:.1f}s is in the banned 56.1-99.9 s deadzone")
+        raise CompileError(f"duration {total:.1f}s is in the banned {DEADZONE[0]}-{DEADZONE[1]} s deadzone")
     if not lo <= total <= hi:
         raise CompileError(f"duration {total:.1f}s outside {story['format']} [{lo}, {hi}]")
     for a, b in zip(shots, shots[1:]):

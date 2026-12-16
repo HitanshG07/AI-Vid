@@ -1,9 +1,9 @@
 {
   "name": "studverse-v11-renderer",
-  "version": "11.0.0",
+  "version": "11.1.0",
   "private": true,
   "type": "module",
-  "description": "Self-contained Headless RTX 4060 Three.js WebGL2 Cinema Renderer for the StudVerse V11 Hybrid Upgrade Pack",
+  "description": "Self-contained Headless RTX 4060 Three.js WebGL2 Cinema Renderer for StudVerse V11.1 glTF-Native Hybrid",
   "scripts": {
     "setup": "npm install && npx playwright install chromium",
     "render": "node render_v11.mjs",
@@ -14,8 +14,7 @@
   "dependencies": {
     "n8ao": "^1.9.3",
     "playwright": "^1.49.0",
-    "three": "^0.170.0",
-    "three-csm": "^3.1.7"
+    "three": "^0.170.0"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -1,0 +1,1276 @@
+{
+  "episode": "ep021_the_yellow_umbrella",
+  "version": "v2_tight_kid_friendly",
+  "voice": "Puck",
+  "language": "en-US",
+  "duration_sec": 75.24,
+  "alignment_method": "rms_pause_aligned_exact_transcript",
+  "words": [
+    {
+      "word": "It",
+      "start": 0.0,
+      "end": 0.223,
+      "shot_id": 1
+    },
+    {
+      "word": "was",
+      "start": 0.223,
+      "end": 0.481,
+      "shot_id": 1
+    },
+    {
+      "word": "raining",
+      "start": 0.481,
+      "end": 1.083,
+      "shot_id": 1
+    },
+    {
+      "word": "super",
+      "start": 1.083,
+      "end": 1.513,
+      "shot_id": 1
+    },
+    {
+      "word": "hard.",
+      "start": 1.513,
+      "end": 2.11,
+      "shot_id": 1
+    },
+    {
+      "word": "A",
+      "start": 2.23,
+      "end": 2.408,
+      "shot_id": 1
+    },
+    {
+      "word": "man",
+      "start": 2.408,
+      "end": 2.614,
+      "shot_id": 1
+    },
+    {
+      "word": "in",
+      "start": 2.614,
+      "end": 2.791,
+      "shot_id": 1
+    },
+    {
+      "word": "a",
+      "start": 2.791,
+      "end": 2.969,
+      "shot_id": 1
+    },
+    {
+      "word": "fancy",
+      "start": 2.969,
+      "end": 3.312,
+      "shot_id": 1
+    },
+    {
+      "word": "suit",
+      "start": 3.312,
+      "end": 3.587,
+      "shot_id": 1
+    },
+    {
+      "word": "was",
+      "start": 3.587,
+      "end": 3.793,
+      "shot_id": 1
+    },
+    {
+      "word": "running",
+      "start": 3.793,
+      "end": 4.273,
+      "shot_id": 1
+    },
+    {
+      "word": "late.",
+      "start": 4.273,
+      "end": 4.75,
+      "shot_id": 1
+    },
+    {
+      "word": "Bump!",
+      "start": 4.87,
+      "end": 5.46,
+      "shot_id": 2
+    },
+    {
+      "word": "He",
+      "start": 5.58,
+      "end": 5.798,
+      "shot_id": 2
+    },
+    {
+      "word": "hit",
+      "start": 5.798,
+      "end": 6.051,
+      "shot_id": 2
+    },
+    {
+      "word": "a",
+      "start": 6.051,
+      "end": 6.27,
+      "shot_id": 2
+    },
+    {
+      "word": "sweet",
+      "start": 6.27,
+      "end": 6.691,
+      "shot_id": 2
+    },
+    {
+      "word": "old",
+      "start": 6.691,
+      "end": 6.945,
+      "shot_id": 2
+    },
+    {
+      "word": "lady.",
+      "start": 6.945,
+      "end": 7.53,
+      "shot_id": 2
+    },
+    {
+      "word": "Her",
+      "start": 7.65,
+      "end": 7.877,
+      "shot_id": 2
+    },
+    {
+      "word": "little",
+      "start": 7.877,
+      "end": 8.331,
+      "shot_id": 2
+    },
+    {
+      "word": "black",
+      "start": 8.331,
+      "end": 8.71,
+      "shot_id": 2
+    },
+    {
+      "word": "umbrella",
+      "start": 8.71,
+      "end": 9.315,
+      "shot_id": 2
+    },
+    {
+      "word": "broke",
+      "start": 9.315,
+      "end": 9.694,
+      "shot_id": 2
+    },
+    {
+      "word": "in",
+      "start": 9.694,
+      "end": 9.89,
+      "shot_id": 2
+    },
+    {
+      "word": "half.",
+      "start": 9.89,
+      "end": 10.415,
+      "shot_id": 2
+    },
+    {
+      "word": "He",
+      "start": 10.535,
+      "end": 10.761,
+      "shot_id": 3
+    },
+    {
+      "word": "did",
+      "start": 10.761,
+      "end": 11.023,
+      "shot_id": 3
+    },
+    {
+      "word": "not",
+      "start": 11.023,
+      "end": 11.285,
+      "shot_id": 3
+    },
+    {
+      "word": "even",
+      "start": 11.285,
+      "end": 11.634,
+      "shot_id": 3
+    },
+    {
+      "word": "say",
+      "start": 11.634,
+      "end": 11.896,
+      "shot_id": 3
+    },
+    {
+      "word": "sorry.",
+      "start": 11.896,
+      "end": 12.59,
+      "shot_id": 3
+    },
+    {
+      "word": "He",
+      "start": 12.71,
+      "end": 12.927,
+      "shot_id": 3
+    },
+    {
+      "word": "just",
+      "start": 12.927,
+      "end": 13.262,
+      "shot_id": 3
+    },
+    {
+      "word": "walked",
+      "start": 13.262,
+      "end": 13.764,
+      "shot_id": 3
+    },
+    {
+      "word": "away.",
+      "start": 13.764,
+      "end": 14.345,
+      "shot_id": 3
+    },
+    {
+      "word": "A",
+      "start": 14.465,
+      "end": 14.664,
+      "shot_id": 4
+    },
+    {
+      "word": "boy",
+      "start": 14.664,
+      "end": 14.894,
+      "shot_id": 4
+    },
+    {
+      "word": "named",
+      "start": 14.894,
+      "end": 15.278,
+      "shot_id": 4
+    },
+    {
+      "word": "Leo",
+      "start": 15.278,
+      "end": 15.509,
+      "shot_id": 4
+    },
+    {
+      "word": "saw",
+      "start": 15.509,
+      "end": 15.739,
+      "shot_id": 4
+    },
+    {
+      "word": "her",
+      "start": 15.739,
+      "end": 15.97,
+      "shot_id": 4
+    },
+    {
+      "word": "shaking",
+      "start": 15.97,
+      "end": 16.507,
+      "shot_id": 4
+    },
+    {
+      "word": "in",
+      "start": 16.507,
+      "end": 16.706,
+      "shot_id": 4
+    },
+    {
+      "word": "the",
+      "start": 16.706,
+      "end": 16.937,
+      "shot_id": 4
+    },
+    {
+      "word": "rain.",
+      "start": 16.937,
+      "end": 17.47,
+      "shot_id": 4
+    },
+    {
+      "word": "He",
+      "start": 17.59,
+      "end": 17.765,
+      "shot_id": 4
+    },
+    {
+      "word": "gave",
+      "start": 17.765,
+      "end": 18.036,
+      "shot_id": 4
+    },
+    {
+      "word": "her",
+      "start": 18.036,
+      "end": 18.239,
+      "shot_id": 4
+    },
+    {
+      "word": "his",
+      "start": 18.239,
+      "end": 18.441,
+      "shot_id": 4
+    },
+    {
+      "word": "bright",
+      "start": 18.441,
+      "end": 18.847,
+      "shot_id": 4
+    },
+    {
+      "word": "yellow",
+      "start": 18.847,
+      "end": 19.253,
+      "shot_id": 4
+    },
+    {
+      "word": "umbrella",
+      "start": 19.253,
+      "end": 19.794,
+      "shot_id": 4
+    },
+    {
+      "word": "with",
+      "start": 19.794,
+      "end": 20.065,
+      "shot_id": 4
+    },
+    {
+      "word": "a",
+      "start": 20.065,
+      "end": 20.24,
+      "shot_id": 4
+    },
+    {
+      "word": "big",
+      "start": 20.24,
+      "end": 20.443,
+      "shot_id": 4
+    },
+    {
+      "word": "smile.",
+      "start": 20.443,
+      "end": 20.98,
+      "shot_id": 4
+    },
+    {
+      "word": "Then",
+      "start": 21.1,
+      "end": 21.442,
+      "shot_id": 5
+    },
+    {
+      "word": "Leo",
+      "start": 21.442,
+      "end": 21.698,
+      "shot_id": 5
+    },
+    {
+      "word": "ran",
+      "start": 21.698,
+      "end": 21.954,
+      "shot_id": 5
+    },
+    {
+      "word": "home",
+      "start": 21.954,
+      "end": 22.296,
+      "shot_id": 5
+    },
+    {
+      "word": "in",
+      "start": 22.296,
+      "end": 22.517,
+      "shot_id": 5
+    },
+    {
+      "word": "the",
+      "start": 22.517,
+      "end": 22.773,
+      "shot_id": 5
+    },
+    {
+      "word": "storm",
+      "start": 22.773,
+      "end": 23.201,
+      "shot_id": 5
+    },
+    {
+      "word": "and",
+      "start": 23.201,
+      "end": 23.457,
+      "shot_id": 5
+    },
+    {
+      "word": "got",
+      "start": 23.457,
+      "end": 23.713,
+      "shot_id": 5
+    },
+    {
+      "word": "totally",
+      "start": 23.713,
+      "end": 24.311,
+      "shot_id": 5
+    },
+    {
+      "word": "soaked.",
+      "start": 24.311,
+      "end": 25.075,
+      "shot_id": 5
+    },
+    {
+      "word": "The",
+      "start": 25.195,
+      "end": 25.444,
+      "shot_id": 6
+    },
+    {
+      "word": "next",
+      "start": 25.444,
+      "end": 25.777,
+      "shot_id": 6
+    },
+    {
+      "word": "morning,",
+      "start": 25.777,
+      "end": 26.477,
+      "shot_id": 6
+    },
+    {
+      "word": "Leo",
+      "start": 26.477,
+      "end": 26.726,
+      "shot_id": 6
+    },
+    {
+      "word": "sat",
+      "start": 26.726,
+      "end": 26.975,
+      "shot_id": 6
+    },
+    {
+      "word": "in",
+      "start": 26.975,
+      "end": 27.191,
+      "shot_id": 6
+    },
+    {
+      "word": "a",
+      "start": 27.191,
+      "end": 27.406,
+      "shot_id": 6
+    },
+    {
+      "word": "big",
+      "start": 27.406,
+      "end": 27.655,
+      "shot_id": 6
+    },
+    {
+      "word": "office",
+      "start": 27.655,
+      "end": 28.154,
+      "shot_id": 6
+    },
+    {
+      "word": "waiting",
+      "start": 28.154,
+      "end": 28.736,
+      "shot_id": 6
+    },
+    {
+      "word": "for",
+      "start": 28.736,
+      "end": 28.986,
+      "shot_id": 6
+    },
+    {
+      "word": "his",
+      "start": 28.986,
+      "end": 29.235,
+      "shot_id": 6
+    },
+    {
+      "word": "dream",
+      "start": 29.235,
+      "end": 29.651,
+      "shot_id": 6
+    },
+    {
+      "word": "job.",
+      "start": 29.651,
+      "end": 30.145,
+      "shot_id": 6
+    },
+    {
+      "word": "His",
+      "start": 30.265,
+      "end": 30.522,
+      "shot_id": 6
+    },
+    {
+      "word": "shirt",
+      "start": 30.522,
+      "end": 30.95,
+      "shot_id": 6
+    },
+    {
+      "word": "and",
+      "start": 30.95,
+      "end": 31.207,
+      "shot_id": 6
+    },
+    {
+      "word": "shoes",
+      "start": 31.207,
+      "end": 31.635,
+      "shot_id": 6
+    },
+    {
+      "word": "were",
+      "start": 31.635,
+      "end": 31.978,
+      "shot_id": 6
+    },
+    {
+      "word": "still",
+      "start": 31.978,
+      "end": 32.406,
+      "shot_id": 6
+    },
+    {
+      "word": "wet.",
+      "start": 32.406,
+      "end": 32.915,
+      "shot_id": 6
+    },
+    {
+      "word": "The",
+      "start": 33.035,
+      "end": 33.277,
+      "shot_id": 7
+    },
+    {
+      "word": "man",
+      "start": 33.277,
+      "end": 33.52,
+      "shot_id": 7
+    },
+    {
+      "word": "in",
+      "start": 33.52,
+      "end": 33.729,
+      "shot_id": 7
+    },
+    {
+      "word": "the",
+      "start": 33.729,
+      "end": 33.972,
+      "shot_id": 7
+    },
+    {
+      "word": "fancy",
+      "start": 33.972,
+      "end": 34.376,
+      "shot_id": 7
+    },
+    {
+      "word": "suit",
+      "start": 34.376,
+      "end": 34.699,
+      "shot_id": 7
+    },
+    {
+      "word": "walked",
+      "start": 34.699,
+      "end": 35.184,
+      "shot_id": 7
+    },
+    {
+      "word": "in",
+      "start": 35.184,
+      "end": 35.393,
+      "shot_id": 7
+    },
+    {
+      "word": "dry",
+      "start": 35.393,
+      "end": 35.636,
+      "shot_id": 7
+    },
+    {
+      "word": "and",
+      "start": 35.636,
+      "end": 35.878,
+      "shot_id": 7
+    },
+    {
+      "word": "clean.",
+      "start": 35.878,
+      "end": 36.52,
+      "shot_id": 7
+    },
+    {
+      "word": "He",
+      "start": 36.64,
+      "end": 36.833,
+      "shot_id": 7
+    },
+    {
+      "word": "saw",
+      "start": 36.833,
+      "end": 37.057,
+      "shot_id": 7
+    },
+    {
+      "word": "Leo's",
+      "start": 37.057,
+      "end": 37.431,
+      "shot_id": 7
+    },
+    {
+      "word": "wet",
+      "start": 37.431,
+      "end": 37.655,
+      "shot_id": 7
+    },
+    {
+      "word": "shoes",
+      "start": 37.655,
+      "end": 38.028,
+      "shot_id": 7
+    },
+    {
+      "word": "and",
+      "start": 38.028,
+      "end": 38.252,
+      "shot_id": 7
+    },
+    {
+      "word": "laughed.",
+      "start": 38.252,
+      "end": 38.995,
+      "shot_id": 7
+    },
+    {
+      "word": "You",
+      "start": 39.115,
+      "end": 39.347,
+      "shot_id": 7
+    },
+    {
+      "word": "came",
+      "start": 39.347,
+      "end": 39.656,
+      "shot_id": 7
+    },
+    {
+      "word": "to",
+      "start": 39.656,
+      "end": 39.855,
+      "shot_id": 7
+    },
+    {
+      "word": "meet",
+      "start": 39.855,
+      "end": 40.164,
+      "shot_id": 7
+    },
+    {
+      "word": "the",
+      "start": 40.164,
+      "end": 40.396,
+      "shot_id": 7
+    },
+    {
+      "word": "boss",
+      "start": 40.396,
+      "end": 40.705,
+      "shot_id": 7
+    },
+    {
+      "word": "like",
+      "start": 40.705,
+      "end": 41.014,
+      "shot_id": 7
+    },
+    {
+      "word": "that?",
+      "start": 41.014,
+      "end": 41.55,
+      "shot_id": 7
+    },
+    {
+      "word": "Go",
+      "start": 41.67,
+      "end": 41.908,
+      "shot_id": 7
+    },
+    {
+      "word": "home,",
+      "start": 41.908,
+      "end": 42.405,
+      "shot_id": 7
+    },
+    {
+      "word": "kid.",
+      "start": 42.405,
+      "end": 42.95,
+      "shot_id": 7
+    },
+    {
+      "word": "Leo",
+      "start": 43.07,
+      "end": 43.316,
+      "shot_id": 8
+    },
+    {
+      "word": "stayed",
+      "start": 43.316,
+      "end": 43.808,
+      "shot_id": 8
+    },
+    {
+      "word": "quiet",
+      "start": 43.808,
+      "end": 44.218,
+      "shot_id": 8
+    },
+    {
+      "word": "and",
+      "start": 44.218,
+      "end": 44.464,
+      "shot_id": 8
+    },
+    {
+      "word": "looked",
+      "start": 44.464,
+      "end": 44.956,
+      "shot_id": 8
+    },
+    {
+      "word": "at",
+      "start": 44.956,
+      "end": 45.168,
+      "shot_id": 8
+    },
+    {
+      "word": "the",
+      "start": 45.168,
+      "end": 45.414,
+      "shot_id": 8
+    },
+    {
+      "word": "floor.",
+      "start": 45.414,
+      "end": 46.065,
+      "shot_id": 8
+    },
+    {
+      "word": "Then",
+      "start": 46.185,
+      "end": 46.608,
+      "shot_id": 9
+    },
+    {
+      "word": "the",
+      "start": 46.608,
+      "end": 46.926,
+      "shot_id": 9
+    },
+    {
+      "word": "big",
+      "start": 46.926,
+      "end": 47.243,
+      "shot_id": 9
+    },
+    {
+      "word": "boss",
+      "start": 47.243,
+      "end": 47.666,
+      "shot_id": 9
+    },
+    {
+      "word": "door",
+      "start": 47.666,
+      "end": 48.089,
+      "shot_id": 9
+    },
+    {
+      "word": "opened.",
+      "start": 48.089,
+      "end": 49.035,
+      "shot_id": 9
+    },
+    {
+      "word": "The",
+      "start": 49.155,
+      "end": 49.313,
+      "shot_id": 9
+    },
+    {
+      "word": "man",
+      "start": 49.313,
+      "end": 49.471,
+      "shot_id": 9
+    },
+    {
+      "word": "jumped",
+      "start": 49.471,
+      "end": 49.786,
+      "shot_id": 9
+    },
+    {
+      "word": "up",
+      "start": 49.786,
+      "end": 49.923,
+      "shot_id": 9
+    },
+    {
+      "word": "to",
+      "start": 49.923,
+      "end": 50.059,
+      "shot_id": 9
+    },
+    {
+      "word": "shake",
+      "start": 50.059,
+      "end": 50.322,
+      "shot_id": 9
+    },
+    {
+      "word": "hands,",
+      "start": 50.322,
+      "end": 50.659,
+      "shot_id": 9
+    },
+    {
+      "word": "and",
+      "start": 50.659,
+      "end": 50.817,
+      "shot_id": 9
+    },
+    {
+      "word": "froze.",
+      "start": 50.817,
+      "end": 51.235,
+      "shot_id": 9
+    },
+    {
+      "word": "The",
+      "start": 51.355,
+      "end": 51.693,
+      "shot_id": 10
+    },
+    {
+      "word": "boss",
+      "start": 51.693,
+      "end": 52.144,
+      "shot_id": 10
+    },
+    {
+      "word": "was",
+      "start": 52.144,
+      "end": 52.482,
+      "shot_id": 10
+    },
+    {
+      "word": "the",
+      "start": 52.482,
+      "end": 52.82,
+      "shot_id": 10
+    },
+    {
+      "word": "old",
+      "start": 52.82,
+      "end": 53.158,
+      "shot_id": 10
+    },
+    {
+      "word": "lady",
+      "start": 53.158,
+      "end": 53.609,
+      "shot_id": 10
+    },
+    {
+      "word": "from",
+      "start": 53.609,
+      "end": 54.06,
+      "shot_id": 10
+    },
+    {
+      "word": "the",
+      "start": 54.06,
+      "end": 54.398,
+      "shot_id": 10
+    },
+    {
+      "word": "rain.",
+      "start": 54.398,
+      "end": 55.18,
+      "shot_id": 10
+    },
+    {
+      "word": "And",
+      "start": 55.3,
+      "end": 55.51,
+      "shot_id": 10
+    },
+    {
+      "word": "she",
+      "start": 55.51,
+      "end": 55.719,
+      "shot_id": 10
+    },
+    {
+      "word": "was",
+      "start": 55.719,
+      "end": 55.929,
+      "shot_id": 10
+    },
+    {
+      "word": "holding",
+      "start": 55.929,
+      "end": 56.418,
+      "shot_id": 10
+    },
+    {
+      "word": "Leo's",
+      "start": 56.418,
+      "end": 56.767,
+      "shot_id": 10
+    },
+    {
+      "word": "yellow",
+      "start": 56.767,
+      "end": 57.186,
+      "shot_id": 10
+    },
+    {
+      "word": "umbrella.",
+      "start": 57.186,
+      "end": 57.95,
+      "shot_id": 10
+    },
+    {
+      "word": "She",
+      "start": 58.07,
+      "end": 58.311,
+      "shot_id": 11
+    },
+    {
+      "word": "walked",
+      "start": 58.311,
+      "end": 58.792,
+      "shot_id": 11
+    },
+    {
+      "word": "right",
+      "start": 58.792,
+      "end": 59.193,
+      "shot_id": 11
+    },
+    {
+      "word": "past",
+      "start": 59.193,
+      "end": 59.513,
+      "shot_id": 11
+    },
+    {
+      "word": "the",
+      "start": 59.513,
+      "end": 59.754,
+      "shot_id": 11
+    },
+    {
+      "word": "mean",
+      "start": 59.754,
+      "end": 60.075,
+      "shot_id": 11
+    },
+    {
+      "word": "man,",
+      "start": 60.075,
+      "end": 60.428,
+      "shot_id": 11
+    },
+    {
+      "word": "smiled",
+      "start": 60.428,
+      "end": 60.909,
+      "shot_id": 11
+    },
+    {
+      "word": "at",
+      "start": 60.909,
+      "end": 61.117,
+      "shot_id": 11
+    },
+    {
+      "word": "Leo,",
+      "start": 61.117,
+      "end": 61.471,
+      "shot_id": 11
+    },
+    {
+      "word": "and",
+      "start": 61.471,
+      "end": 61.711,
+      "shot_id": 11
+    },
+    {
+      "word": "said,",
+      "start": 61.711,
+      "end": 62.145,
+      "shot_id": 11
+    },
+    {
+      "word": "You",
+      "start": 62.145,
+      "end": 62.386,
+      "shot_id": 11
+    },
+    {
+      "word": "forgot",
+      "start": 62.386,
+      "end": 62.867,
+      "shot_id": 11
+    },
+    {
+      "word": "this",
+      "start": 62.867,
+      "end": 63.188,
+      "shot_id": 11
+    },
+    {
+      "word": "last",
+      "start": 63.188,
+      "end": 63.508,
+      "shot_id": 11
+    },
+    {
+      "word": "night.",
+      "start": 63.508,
+      "end": 64.145,
+      "shot_id": 11
+    },
+    {
+      "word": "Then",
+      "start": 64.265,
+      "end": 64.526,
+      "shot_id": 11
+    },
+    {
+      "word": "she",
+      "start": 64.526,
+      "end": 64.723,
+      "shot_id": 11
+    },
+    {
+      "word": "looked",
+      "start": 64.723,
+      "end": 65.115,
+      "shot_id": 11
+    },
+    {
+      "word": "at",
+      "start": 65.115,
+      "end": 65.284,
+      "shot_id": 11
+    },
+    {
+      "word": "the",
+      "start": 65.284,
+      "end": 65.48,
+      "shot_id": 11
+    },
+    {
+      "word": "man",
+      "start": 65.48,
+      "end": 65.676,
+      "shot_id": 11
+    },
+    {
+      "word": "in",
+      "start": 65.676,
+      "end": 65.845,
+      "shot_id": 11
+    },
+    {
+      "word": "the",
+      "start": 65.845,
+      "end": 66.041,
+      "shot_id": 11
+    },
+    {
+      "word": "suit.",
+      "start": 66.041,
+      "end": 66.495,
+      "shot_id": 11
+    },
+    {
+      "word": "You",
+      "start": 66.615,
+      "end": 66.86,
+      "shot_id": 11
+    },
+    {
+      "word": "can",
+      "start": 66.86,
+      "end": 67.106,
+      "shot_id": 11
+    },
+    {
+      "word": "go",
+      "start": 67.106,
+      "end": 67.317,
+      "shot_id": 11
+    },
+    {
+      "word": "home.",
+      "start": 67.317,
+      "end": 67.885,
+      "shot_id": 11
+    },
+    {
+      "word": "The",
+      "start": 68.005,
+      "end": 68.239,
+      "shot_id": 11
+    },
+    {
+      "word": "real",
+      "start": 68.239,
+      "end": 68.551,
+      "shot_id": 11
+    },
+    {
+      "word": "test",
+      "start": 68.551,
+      "end": 68.863,
+      "shot_id": 11
+    },
+    {
+      "word": "was",
+      "start": 68.863,
+      "end": 69.097,
+      "shot_id": 11
+    },
+    {
+      "word": "in",
+      "start": 69.097,
+      "end": 69.299,
+      "shot_id": 11
+    },
+    {
+      "word": "the",
+      "start": 69.299,
+      "end": 69.533,
+      "shot_id": 11
+    },
+    {
+      "word": "rain.",
+      "start": 69.533,
+      "end": 70.075,
+      "shot_id": 11
+    },
+    {
+      "word": "Big",
+      "start": 70.195,
+      "end": 70.444,
+      "shot_id": 12
+    },
+    {
+      "word": "doors",
+      "start": 70.444,
+      "end": 70.858,
+      "shot_id": 12
+    },
+    {
+      "word": "do",
+      "start": 70.858,
+      "end": 71.072,
+      "shot_id": 12
+    },
+    {
+      "word": "not",
+      "start": 71.072,
+      "end": 71.321,
+      "shot_id": 12
+    },
+    {
+      "word": "open",
+      "start": 71.321,
+      "end": 71.652,
+      "shot_id": 12
+    },
+    {
+      "word": "for",
+      "start": 71.652,
+      "end": 71.901,
+      "shot_id": 12
+    },
+    {
+      "word": "a",
+      "start": 71.901,
+      "end": 72.116,
+      "shot_id": 12
+    },
+    {
+      "word": "fancy",
+      "start": 72.116,
+      "end": 72.53,
+      "shot_id": 12
+    },
+    {
+      "word": "suit.",
+      "start": 72.53,
+      "end": 73.105,
+      "shot_id": 12
+    },
+    {
+      "word": "They",
+      "start": 73.225,
+      "end": 73.509,
+      "shot_id": 12
+    },
+    {
+      "word": "open",
+      "start": 73.509,
+      "end": 73.792,
+      "shot_id": 12
+    },
+    {
+      "word": "for",
+      "start": 73.792,
+      "end": 74.005,
+      "shot_id": 12
+    },
+    {
+      "word": "a",
+      "start": 74.005,
+      "end": 74.188,
+      "shot_id": 12
+    },
+    {
+      "word": "kind",
+      "start": 74.188,
+      "end": 74.472,
+      "shot_id": 12
+    },
+    {
+      "word": "heart.",
+      "start": 74.472,
+      "end": 75.035,
+      "shot_id": 12
+    }
+  ]
+}

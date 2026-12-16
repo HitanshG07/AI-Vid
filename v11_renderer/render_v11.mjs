@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * StudVerse V11 Headless RTX 4060 Three.js Cinema Renderer CLI
+ * StudVerse V11.1 Headless RTX 4060 Three.js Cinema Renderer CLI
  *
  * Zero-dependency local HTTP server + Playwright Chromium GPU orchestration +
  * direct FFmpeg image2pipe streaming (zero 10 GB temp PNG folders!).
@@ -54,7 +54,7 @@ const MIME_TYPES = {
 
 function printHelp() {
   console.log(`
-StudVerse V11 Cinema Renderer (render_v11.mjs)
+StudVerse V11.1 Cinema Renderer (render_v11.mjs)
 
 Usage:
   node render_v11.mjs --export_dir <path> [options]
@@ -63,7 +63,8 @@ Options:
   --export_dir <dir>   Episode v11_export directory (contains scene_v11.glb & v11_manifest.json)
   --assets_dir <dir>   Repo assets directory (default: <repo_root>/assets)
   --audio <file>       Mixed audio track (.wav / .mp3 / .m4a) to mux into video
-  --subs <file>        ASS subtitle file (.ass) to burn into video
+  --subs <file>        ASS subtitle file (.ass) to burn into video (alias: --ass)
+  --ass <file>         Alias for --subs
   --fonts_dir <dir>    Fonts directory for libass (default: <assets_dir>/fonts)
   --out <file>         Output video or quad image path override
   --mode <mode>        animatic | gate05 | full | preview (default: full)
@@ -96,6 +97,10 @@ function parseArgs(argv) {
         args[key] = true;
       }
     }
+  }
+  // Alias --ass -> --subs so neither flag is ever silently dropped
+  if (!args.subs && args.ass) {
+    args.subs = args.ass;
   }
   return args;
 }
@@ -178,18 +183,21 @@ async function startLocalServer({ exportDir, assetsDir }) {
   const server = http.createServer((req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
 
-    // Dynamic ESM package bridge for optional packages (three-csm, n8ao)
-    if (urlPath === '/pkg/three-csm' || urlPath === '/pkg/n8ao') {
-      const pkgName = urlPath.slice('/pkg/'.length);
-      const entry = resolvePackageEsmEntry(nodeModulesDir, pkgName);
+    // Dynamic ESM package bridge for optional n8ao (three-csm removed in V11.1; built-in CSM used)
+    if (urlPath === '/pkg/n8ao') {
+      const entry = resolvePackageEsmEntry(nodeModulesDir, 'n8ao');
       if (entry) {
         res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
         fs.createReadStream(entry).pipe(res);
       } else {
-        // Return clean empty ESM module so dynamic import() falls back without HTTP 404 noise
         res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
         res.end('export default null;\n');
       }
+      return;
+    }
+    if (urlPath === '/pkg/three-csm') {
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+      res.end('export default null;\n');
       return;
     }
 
@@ -313,7 +321,7 @@ async function run() {
 
   const mode = String(args.mode || 'full').toLowerCase();
   if (!['animatic', 'gate05', 'full', 'preview'].includes(mode)) {
-    console.error(`[V11] Invalid --mode "${mode}". Expected: animatic | gate05 | full | preview`);
+    console.error(`[V11.1] Invalid --mode "${mode}". Expected: animatic | gate05 | full | preview`);
     process.exit(1);
   }
 
@@ -324,7 +332,7 @@ async function run() {
   const episodeName = path.basename(episodeRoot) || 'episode';
 
   if (!fs.existsSync(exportDir)) {
-    console.error(`[V11] Export directory not found: ${exportDir}`);
+    console.error(`[V11.1] Export directory not found: ${exportDir}`);
     process.exit(1);
   }
 
@@ -343,7 +351,7 @@ async function run() {
       ? [...WINDOWS_RTX4060_GPU_FLAGS]
       : ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist', '--disable-gpu-sandbox'];
 
-  console.log(`[V11] Starting ${mode.toUpperCase()} render | Server: ${baseUrl}`);
+  console.log(`[V11.1] Starting ${mode.toUpperCase()} render | Server: ${baseUrl}`);
 
   const browser = await chromium.launch({
     headless: !isPreview,
@@ -377,11 +385,10 @@ async function run() {
     await page.goto(`${baseUrl}/renderer.html?${query.toString()}`, { waitUntil: 'networkidle' });
 
     if (isPreview) {
-      // Wait for interactive preview to initialize, log GPU, and stay open until closed
       await page.waitForFunction(() => Boolean(window.__V11), { timeout: 30000 });
       const gpuInfo = await page.evaluate(() => window.__V11.getGpuInfo());
       logGpuStatus(gpuInfo);
-      console.log('[V11] Interactive preview running. Close the browser window or press Ctrl+C to exit.');
+      console.log('[V11.1] Interactive preview running. Close the browser window or press Ctrl+C to exit.');
       await new Promise((resolve) => {
         browser.on('disconnected', resolve);
         process.once('SIGINT', resolve);
@@ -395,7 +402,7 @@ async function run() {
 
     logGpuStatus(meta.gpuInfo);
     console.log(
-      `[V11] Scene ready | ${meta.width}x${meta.height} @ ${meta.fps}fps | ${meta.totalFrames} frames | CSM=${meta.hasCSM} N8AO=${meta.hasN8AO} VFX=${meta.vfxCount}`
+      `[V11.1] Scene ready | ${meta.width}x${meta.height} @ ${meta.fps}fps | ${meta.totalFrames} frames | CSM=${meta.hasCSM} N8AO=${meta.hasN8AO} VFX=${meta.vfxCount}`
     );
 
     const manifestFps = Number(args.fps || meta.fps || 30);
@@ -434,13 +441,13 @@ async function run() {
         const frameFile = path.join(qaDir, `gate05_frame_${String(clamped).padStart(4, '0')}.jpg`);
         fs.writeFileSync(frameFile, Buffer.from(b64, 'base64'));
         savedPaths.push(frameFile);
-        console.log(`[V11 Gate-0.5] Captured frame ${clamped} -> ${frameFile}`);
+        console.log(`[V11.1 Gate-0.5] Captured frame ${clamped} -> ${frameFile}`);
       }
 
       const quadPath = path.resolve(args.out || path.join(qaDir, 'gate05_lookdev_quad.jpg'));
       await buildLookdevQuad(savedPaths, quadPath);
       const elapsedSec = ((performance.now() - t0) / 1000).toFixed(2);
-      console.log(`[V11 Gate-0.5] Look-dev quad ready in ${elapsedSec}s -> ${quadPath}`);
+      console.log(`[V11.1 Gate-0.5] Look-dev quad ready in ${elapsedSec}s -> ${quadPath}`);
       return;
     }
 
@@ -493,7 +500,7 @@ async function run() {
         const remaining = (totalRenderCount - rendered) / Math.max(0.001, curFps);
         const pct = ((rendered / totalRenderCount) * 100).toFixed(1);
         console.log(
-          `[V11 ${mode.toUpperCase()}] ${rendered}/${totalRenderCount} (${pct}%) | ${curFps.toFixed(1)} fps | Elapsed ${formatDuration(elapsed)} | ETA ${formatDuration(remaining)}`
+          `[V11.1 ${mode.toUpperCase()}] ${rendered}/${totalRenderCount} (${pct}%) | ${curFps.toFixed(1)} fps | Elapsed ${formatDuration(elapsed)} | ETA ${formatDuration(remaining)}`
         );
       }
     }
@@ -505,7 +512,7 @@ async function run() {
     }
 
     const totalElapsed = ((performance.now() - tStart) / 1000).toFixed(1);
-    console.log(`[V11] Completed ${mode.toUpperCase()} render in ${totalElapsed}s -> ${outPath}`);
+    console.log(`[V11.1] Completed ${mode.toUpperCase()} render in ${totalElapsed}s -> ${outPath}`);
   } finally {
     await browser.close().catch(() => {});
     await closeServer().catch(() => {});
@@ -513,11 +520,11 @@ async function run() {
 }
 
 function logGpuStatus(gpuInfo) {
-  console.log(`[V11 GPU] Vendor: ${gpuInfo.vendor}`);
-  console.log(`[V11 GPU] Renderer: ${gpuInfo.renderer} (${gpuInfo.webglVersion}, maxTex=${gpuInfo.maxTextureSize})`);
+  console.log(`[V11.1 GPU] Vendor: ${gpuInfo.vendor}`);
+  console.log(`[V11.1 GPU] Renderer: ${gpuInfo.renderer} (${gpuInfo.webglVersion}, maxTex=${gpuInfo.maxTextureSize})`);
   if (gpuInfo.isSwiftShader) {
     console.warn('========================================================================');
-    console.warn('[V11 WARNING] Software/CPU WebGL fallback detected (SwiftShader/llvmpipe)!');
+    console.warn('[V11.1 WARNING] Software/CPU WebGL fallback detected (SwiftShader/llvmpipe)!');
     console.warn('Hardware RTX 4060 GPU acceleration is NOT active. Renders will be slow.');
     console.warn('Verify NVIDIA drivers & Windows Graphics Settings for Chromium.');
     console.warn('========================================================================');
@@ -525,6 +532,6 @@ function logGpuStatus(gpuInfo) {
 }
 
 run().catch((err) => {
-  console.error('[V11 Fatal Error]', err);
+  console.error('[V11.1 Fatal Error]', err);
   process.exit(1);
 });

@@ -1,0 +1,428 @@
+{
+  "episode_id": "ep021_the_yellow_umbrella",
+  "version": "v2_tight_kid_friendly",
+  "title": "The Yellow Umbrella",
+  "pipeline_version": "V11.1-glTF-Native-Hybrid",
+  "channel": "@studversetales",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration_sec": 75.24,
+  "total_frames": 2257,
+  "audience_standard": "5-year-old clarity with 20-to-40 emotional karma depth",
+  "audio": {
+    "vo": "audio/ep021_vo.wav",
+    "bgm": "audio/ep021_bgm_score.mp3",
+    "master_mix": "audio/ep021_master_mix.mp3",
+    "bgm_dropout_sec": [
+      46.04,
+      49.24
+    ],
+    "target_lufs": -14.0
+  },
+  "captions": "captions/ep021_subs.ass",
+  "cast": {
+    "leo": {
+      "rig": "starter_blocky_r6",
+      "hair": "short_wavy_brown",
+      "outfit": "017_Chloe_v2",
+      "skin_baked": true,
+      "face_atlas": "assets/r6_decal_faces_v1/r6_decal_atlas_8x6.png"
+    },
+    "victor": {
+      "rig": "starter_blocky_r6",
+      "hair": "brown_bun",
+      "outfit": "018_Vance",
+      "skin_baked": true,
+      "face_atlas": "assets/r6_decal_faces_v1/r6_decal_atlas_8x6.png"
+    },
+    "mrs_clara": {
+      "rig": "starter_blocky_r6",
+      "hair": "vintage_50s_brown",
+      "hair_tint": "#B8BDC4",
+      "outfit_set_01": "cardigan_rain_set",
+      "outfit_set_02": "navy_boss_blazer",
+      "skin_baked": true,
+      "face_atlas": "assets/r6_decal_faces_v1/r6_decal_atlas_8x6.png"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": 1,
+      "slug": "rainy_crosswalk_hook",
+      "start_sec": 0.0,
+      "end_sec": 4.87,
+      "duration_sec": 4.87,
+      "start_frame": 0,
+      "end_frame": 146,
+      "set": "set_01_rainy_crosswalk",
+      "hdri": "overcast_soil_puresky_2k.exr",
+      "rain_visible": true,
+      "lookdev_reference": "lookdev_references/scene01_rainy_crosswalk_hook.jpg",
+      "camera": "Medium tracking push-in on Victor in a fancy charcoal suit striding fast through glowing rainy dusk crosswalk.",
+      "cast_actions": {
+        "victor": {
+          "anim": "walk_fast_brisk",
+          "face": "annoyed_frown",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        },
+        "mrs_clara": {
+          "anim": "walk_slow_umbrella",
+          "face": "gentle_warm_smile",
+          "props": [
+            "black_umbrella_intact"
+          ]
+        }
+      },
+      "narration": "It was raining super hard. A man in a fancy suit was running late."
+    },
+    {
+      "shot_id": 2,
+      "slug": "umbrella_bump_broke",
+      "start_sec": 4.87,
+      "end_sec": 10.535,
+      "duration_sec": 5.665,
+      "start_frame": 146,
+      "end_frame": 316,
+      "set": "set_01_rainy_crosswalk",
+      "hdri": "overcast_soil_puresky_2k.exr",
+      "rain_visible": true,
+      "lookdev_reference": "lookdev_references/scene02_umbrella_snap_impact.jpg",
+      "camera": "Low dynamic three-quarter impact shot: Victor bumps Mrs. Clara; her little black umbrella snaps in half in a glowing puddle.",
+      "cast_actions": {
+        "victor": {
+          "anim": "shoulder_shove_pass",
+          "face": "angry_open_mid",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        },
+        "mrs_clara": {
+          "anim": "stumble_back_drop",
+          "face": "shocked_round_o",
+          "props": [
+            "black_umbrella_snapped"
+          ]
+        }
+      },
+      "narration": "Bump! He hit a sweet old lady. Her little black umbrella broke in half."
+    },
+    {
+      "shot_id": 3,
+      "slug": "walked_away_no_sorry",
+      "start_sec": 10.535,
+      "end_sec": 14.465,
+      "duration_sec": 3.93,
+      "start_frame": 316,
+      "end_frame": 434,
+      "set": "set_01_rainy_crosswalk",
+      "hdri": "overcast_soil_puresky_2k.exr",
+      "rain_visible": true,
+      "lookdev_reference": "lookdev_references/scene02_umbrella_snap_impact.jpg",
+      "camera": "Medium shot as Victor turns coldly away and strides off without looking back while Mrs. Clara shivers in the rain.",
+      "cast_actions": {
+        "victor": {
+          "anim": "walk_off_cold",
+          "face": "smug_smirk",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        },
+        "mrs_clara": {
+          "anim": "shiver_arms_crossed",
+          "face": "sad_teary_eyes",
+          "props": [
+            "black_umbrella_snapped"
+          ]
+        }
+      },
+      "narration": "He did not even say sorry. He just walked away."
+    },
+    {
+      "shot_id": 4,
+      "slug": "leo_gives_yellow_umbrella",
+      "start_sec": 14.465,
+      "end_sec": 21.1,
+      "duration_sec": 6.635,
+      "start_frame": 434,
+      "end_frame": 633,
+      "set": "set_01_rainy_crosswalk",
+      "hdri": "overcast_soil_puresky_2k.exr",
+      "rain_visible": true,
+      "lookdev_reference": "lookdev_references/scene05_leo_hands_yellow_umbrella.jpg",
+      "camera": "Warm hero two-shot: Leo steps up and places the curved wooden J-handle of his bright yellow umbrella into Mrs. Clara's hands with a big smile.",
+      "cast_actions": {
+        "leo": {
+          "anim": "hand_over_umbrella_warm",
+          "face": "happy_wide_smile",
+          "props": [
+            "yellow_umbrella_open"
+          ]
+        },
+        "mrs_clara": {
+          "anim": "receive_umbrella_grateful",
+          "face": "touched_grateful_smile",
+          "props": [
+            "yellow_umbrella_open"
+          ]
+        }
+      },
+      "narration": "A boy named Leo saw her shaking in the rain. He gave her his bright yellow umbrella with a big smile."
+    },
+    {
+      "shot_id": 5,
+      "slug": "leo_runs_home_soaked",
+      "start_sec": 21.1,
+      "end_sec": 25.195,
+      "duration_sec": 4.095,
+      "start_frame": 633,
+      "end_frame": 756,
+      "set": "set_01_rainy_crosswalk",
+      "hdri": "overcast_soil_puresky_2k.exr",
+      "rain_visible": true,
+      "lookdev_reference": "lookdev_references/thumbnail_9x16_yellow_umbrella.jpg",
+      "camera": "Wide street shot from behind Mrs. Clara under the glowing yellow umbrella as Leo waves and runs home through the storm.",
+      "cast_actions": {
+        "leo": {
+          "anim": "jog_away_wave_rain",
+          "face": "happy_wide_smile",
+          "props": []
+        },
+        "mrs_clara": {
+          "anim": "hold_umbrella_watch_after",
+          "face": "touched_grateful_smile",
+          "props": [
+            "yellow_umbrella_open"
+          ]
+        }
+      },
+      "narration": "Then Leo ran home in the storm and got totally soaked."
+    },
+    {
+      "shot_id": 6,
+      "slug": "next_morning_waiting_room",
+      "start_sec": 25.195,
+      "end_sec": 33.035,
+      "duration_sec": 7.84,
+      "start_frame": 756,
+      "end_frame": 991,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene07_waiting_room_leo.jpg",
+      "camera": "Bright sunlit morning transition into corporate lobby waiting room; slow push-in on Leo sitting nervously on wooden bench in damp shirt and sneakers.",
+      "cast_actions": {
+        "leo": {
+          "anim": "sit_nervous_damp",
+          "face": "nervous_hopeful",
+          "props": [
+            "crumpled_paper_folder"
+          ]
+        }
+      },
+      "narration": "The next morning, Leo sat in a big office waiting for his dream job. His shirt and shoes were still wet."
+    },
+    {
+      "shot_id": 7,
+      "slug": "victor_mocks_wet_shoes",
+      "start_sec": 33.035,
+      "end_sec": 43.07,
+      "duration_sec": 10.035,
+      "start_frame": 991,
+      "end_frame": 1292,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene09_victor_mocks_leo.jpg",
+      "camera": "Two-shot on wooden bench: spotless Victor walks in, sits beside Leo, points at Leo's wet shoes, and laughs smugly.",
+      "cast_actions": {
+        "victor": {
+          "anim": "sit_point_laugh_mock",
+          "face": "laughing_mock_open",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        },
+        "leo": {
+          "anim": "sit_hunch_tuck_feet",
+          "face": "hurt_embarrassed",
+          "props": [
+            "crumpled_paper_folder"
+          ]
+        }
+      },
+      "narration": "The man in the fancy suit walked in dry and clean. He saw Leo's wet shoes and laughed. You came to meet the boss like that? Go home, kid."
+    },
+    {
+      "shot_id": 8,
+      "slug": "leo_stays_quiet",
+      "start_sec": 43.07,
+      "end_sec": 46.185,
+      "duration_sec": 3.115,
+      "start_frame": 1292,
+      "end_frame": 1386,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene07_waiting_room_leo.jpg",
+      "camera": "Tight empathetic close-up on Leo staying quiet and looking down at the floor while holding his paper.",
+      "cast_actions": {
+        "leo": {
+          "anim": "sit_look_down_quiet",
+          "face": "sad_determined",
+          "props": [
+            "crumpled_paper_folder"
+          ]
+        },
+        "victor": {
+          "anim": "sit_smug_lean",
+          "face": "smug_smirk",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        }
+      },
+      "narration": "Leo stayed quiet and looked at the floor."
+    },
+    {
+      "shot_id": 9,
+      "slug": "boss_door_opens_freeze",
+      "start_sec": 46.185,
+      "end_sec": 51.355,
+      "duration_sec": 5.17,
+      "start_frame": 1386,
+      "end_frame": 1541,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene13_boss_doors_reveal.jpg",
+      "camera": "BGM DROPS TO DEAD SILENCE! Frosted glass double doors labeled THE BOSS swing open; Victor jumps up to shake hands and freezes in shock.",
+      "cast_actions": {
+        "victor": {
+          "anim": "jump_up_handshake_freeze",
+          "face": "shocked_round_o",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        },
+        "mrs_clara": {
+          "anim": "step_out_boss_poised",
+          "face": "calm_authority_smile",
+          "props": [
+            "yellow_umbrella_closed"
+          ]
+        },
+        "leo": {
+          "anim": "stand_up_surprised",
+          "face": "surprised_happy",
+          "props": [
+            "crumpled_paper_folder"
+          ]
+        }
+      },
+      "narration": "Then the big boss door opened. The man jumped up to shake hands, and froze."
+    },
+    {
+      "shot_id": 10,
+      "slug": "boss_is_old_lady_umbrella",
+      "start_sec": 51.355,
+      "end_sec": 58.07,
+      "duration_sec": 6.715,
+      "start_frame": 1541,
+      "end_frame": 1742,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene13_boss_doors_reveal.jpg",
+      "camera": "Hero reveal push-in on Mrs. Clara in a sharp navy blazer holding up Leo's bright yellow umbrella with curved wooden J-handle.",
+      "cast_actions": {
+        "mrs_clara": {
+          "anim": "hold_up_yellow_umbrella",
+          "face": "warm_proud_smile",
+          "props": [
+            "yellow_umbrella_closed"
+          ]
+        },
+        "victor": {
+          "anim": "freeze_pale_shock",
+          "face": "shocked_round_o",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        }
+      },
+      "narration": "The boss was the old lady from the rain. And she was holding Leo's yellow umbrella."
+    },
+    {
+      "shot_id": 11,
+      "slug": "walks_past_returns_umbrella",
+      "start_sec": 58.07,
+      "end_sec": 70.195,
+      "duration_sec": 12.125,
+      "start_frame": 1742,
+      "end_frame": 2106,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene15_yellow_umbrella_return.jpg",
+      "camera": "Tracking shot as Mrs. Clara walks right past Victor, hands the yellow umbrella back to smiling Leo, then calmly gestures defeated Victor toward the exit.",
+      "cast_actions": {
+        "mrs_clara": {
+          "anim": "hand_umbrella_leo_dismiss_victor",
+          "face": "happy_wide_smile",
+          "props": [
+            "yellow_umbrella_closed"
+          ]
+        },
+        "leo": {
+          "anim": "accept_umbrella_beam",
+          "face": "happy_wide_smile",
+          "props": [
+            "yellow_umbrella_closed"
+          ]
+        },
+        "victor": {
+          "anim": "slump_head_down_walk_off",
+          "face": "defeated_frown",
+          "props": [
+            "gold_watch_wrist"
+          ]
+        }
+      },
+      "narration": "She walked right past the mean man, smiled at Leo, and said, You forgot this last night. Then she looked at the man in the suit. You can go home. The real test was in the rain."
+    },
+    {
+      "shot_id": 12,
+      "slug": "ending_kind_heart",
+      "start_sec": 70.195,
+      "end_sec": 75.24,
+      "duration_sec": 5.045,
+      "start_frame": 2106,
+      "end_frame": 2257,
+      "set": "set_02_office_waiting_room",
+      "hdri": "spruit_sunrise_2k.exr",
+      "rain_visible": false,
+      "lookdev_reference": "lookdev_references/scene15_yellow_umbrella_return.jpg",
+      "camera": "Warm sunlit pullback as Mrs. Clara welcomes beaming Leo through the glowing THE BOSS double doors, yellow umbrella catching golden rim light.",
+      "cast_actions": {
+        "mrs_clara": {
+          "anim": "welcome_gesture_into_office",
+          "face": "happy_wide_smile",
+          "props": []
+        },
+        "leo": {
+          "anim": "walk_into_office_smiling",
+          "face": "happy_wide_smile",
+          "props": [
+            "yellow_umbrella_closed"
+          ]
+        }
+      },
+      "narration": "Big doors do not open for a fancy suit. They open for a kind heart."
+    }
+  ]
+}

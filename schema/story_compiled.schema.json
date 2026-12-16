@@ -6,7 +6,7 @@
   "properties": {
     "fps": {"const": 30},
     "frames": {"type": "integer", "minimum": 600},
-    "duration_sec": {"type": "number", "not": {"minimum": 56.1, "maximum": 99.9}},
+    "duration_sec": {"type": "number", "not": {"minimum": 80.1, "maximum": 99.9}},
     "shots": {
       "type": "array", "minItems": 3,
       "items": {

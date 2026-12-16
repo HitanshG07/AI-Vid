@@ -1,0 +1,584 @@
+{
+  "schema": "studverse_v11_1_manifest",
+  "fps": 30,
+  "frame_start": 0,
+  "frame_end": 2256,
+  "width": 1080,
+  "height": 1920,
+  "glb_file": "ep021_v11.glb",
+  "lights_stripped": true,
+  "hdri_path": "assets/hdri/storm_overcast.exr",
+  "env_intensity": 0.32,
+  "exposure_ev": 0.0,
+  "key_light": {
+    "color": "#c7d6ff",
+    "intensity": 0.8,
+    "direction": [
+      0.394,
+      -0.6157,
+      -0.6824
+    ]
+  },
+  "uv_fix": {
+    "fixed_mesh_objects": 0,
+    "converted_materials": 0,
+    "converted_image_nodes": 0
+  },
+  "camera_cuts": [
+    {
+      "start_frame": 0,
+      "end_frame": 145,
+      "camera_name": "Cam01",
+      "lens_mm": 30.0
+    },
+    {
+      "start_frame": 146,
+      "end_frame": 315,
+      "camera_name": "Cam02",
+      "lens_mm": 26.0
+    },
+    {
+      "start_frame": 316,
+      "end_frame": 433,
+      "camera_name": "Cam03",
+      "lens_mm": 22.0
+    },
+    {
+      "start_frame": 434,
+      "end_frame": 632,
+      "camera_name": "Cam04",
+      "lens_mm": 28.0
+    },
+    {
+      "start_frame": 633,
+      "end_frame": 755,
+      "camera_name": "Cam05",
+      "lens_mm": 24.0
+    },
+    {
+      "start_frame": 756,
+      "end_frame": 990,
+      "camera_name": "Cam06",
+      "lens_mm": 30.0
+    },
+    {
+      "start_frame": 991,
+      "end_frame": 1291,
+      "camera_name": "Cam07",
+      "lens_mm": 26.0
+    },
+    {
+      "start_frame": 1292,
+      "end_frame": 1385,
+      "camera_name": "Cam08",
+      "lens_mm": 38.0
+    },
+    {
+      "start_frame": 1386,
+      "end_frame": 1540,
+      "camera_name": "Cam09",
+      "lens_mm": 24.0
+    },
+    {
+      "start_frame": 1541,
+      "end_frame": 1741,
+      "camera_name": "Cam10",
+      "lens_mm": 26.0
+    },
+    {
+      "start_frame": 1742,
+      "end_frame": 2105,
+      "camera_name": "Cam11",
+      "lens_mm": 28.0
+    },
+    {
+      "start_frame": 2106,
+      "end_frame": 2256,
+      "camera_name": "Cam12",
+      "lens_mm": 28.0
+    }
+  ],
+  "face_tracks": [
+    {
+      "character": "Leo",
+      "material_name": "FaceDecalMat_Leo",
+      "mesh_name": "FaceDecal_Leo",
+      "mode": "decal_offset",
+      "cols": 6,
+      "rows": 8,
+      "keyframes": [
+        {
+          "frame": 0,
+          "col": 0,
+          "row": 0,
+          "u_offset": 0.0,
+          "v_offset": 0.0
+        },
+        {
+          "frame": 434,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 633,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 756,
+          "col": 1,
+          "row": 3,
+          "u_offset": 0.166667,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 991,
+          "col": 1,
+          "row": 3,
+          "u_offset": 0.166667,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 1096,
+          "col": 0,
+          "row": 3,
+          "u_offset": 0.0,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 1292,
+          "col": 0,
+          "row": 3,
+          "u_offset": 0.0,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 1386,
+          "col": 1,
+          "row": 0,
+          "u_offset": 0.166667,
+          "v_offset": 0.0
+        },
+        {
+          "frame": 1444,
+          "col": 3,
+          "row": 4,
+          "u_offset": 0.5,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1541,
+          "col": 3,
+          "row": 4,
+          "u_offset": 0.5,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1742,
+          "col": 3,
+          "row": 4,
+          "u_offset": 0.5,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1872,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 2106,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        }
+      ]
+    },
+    {
+      "character": "Victor",
+      "material_name": "FaceDecalMat_Victor",
+      "mesh_name": "FaceDecal_Victor",
+      "mode": "decal_offset",
+      "cols": 6,
+      "rows": 8,
+      "keyframes": [
+        {
+          "frame": 0,
+          "col": 1,
+          "row": 2,
+          "u_offset": 0.166667,
+          "v_offset": 0.25
+        },
+        {
+          "frame": 146,
+          "col": 1,
+          "row": 2,
+          "u_offset": 0.166667,
+          "v_offset": 0.25
+        },
+        {
+          "frame": 196,
+          "col": 2,
+          "row": 2,
+          "u_offset": 0.333333,
+          "v_offset": 0.25
+        },
+        {
+          "frame": 316,
+          "col": 1,
+          "row": 7,
+          "u_offset": 0.166667,
+          "v_offset": 0.875
+        },
+        {
+          "frame": 991,
+          "col": 1,
+          "row": 7,
+          "u_offset": 0.166667,
+          "v_offset": 0.875
+        },
+        {
+          "frame": 1086,
+          "col": 5,
+          "row": 7,
+          "u_offset": 0.833333,
+          "v_offset": 0.875
+        },
+        {
+          "frame": 1292,
+          "col": 1,
+          "row": 7,
+          "u_offset": 0.166667,
+          "v_offset": 0.875
+        },
+        {
+          "frame": 1386,
+          "col": 1,
+          "row": 7,
+          "u_offset": 0.166667,
+          "v_offset": 0.875
+        },
+        {
+          "frame": 1444,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1541,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1742,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1928,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 1958,
+          "col": 0,
+          "row": 3,
+          "u_offset": 0.0,
+          "v_offset": 0.375
+        }
+      ]
+    },
+    {
+      "character": "Clara",
+      "material_name": "FaceDecalMat_Clara",
+      "mesh_name": "FaceDecal_Clara",
+      "mode": "decal_offset",
+      "cols": 6,
+      "rows": 8,
+      "keyframes": [
+        {
+          "frame": 0,
+          "col": 1,
+          "row": 1,
+          "u_offset": 0.166667,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 146,
+          "col": 1,
+          "row": 1,
+          "u_offset": 0.166667,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 196,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 316,
+          "col": 0,
+          "row": 3,
+          "u_offset": 0.0,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 434,
+          "col": 0,
+          "row": 3,
+          "u_offset": 0.0,
+          "v_offset": 0.375
+        },
+        {
+          "frame": 554,
+          "col": 0,
+          "row": 1,
+          "u_offset": 0.0,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 633,
+          "col": 0,
+          "row": 1,
+          "u_offset": 0.0,
+          "v_offset": 0.125
+        }
+      ]
+    },
+    {
+      "character": "ClaraBoss",
+      "material_name": "FaceDecalMat_ClaraBoss",
+      "mesh_name": "FaceDecal_ClaraBoss",
+      "mode": "decal_offset",
+      "cols": 6,
+      "rows": 8,
+      "keyframes": [
+        {
+          "frame": 0,
+          "col": 0,
+          "row": 0,
+          "u_offset": 0.0,
+          "v_offset": 0.0
+        },
+        {
+          "frame": 1404,
+          "col": 1,
+          "row": 1,
+          "u_offset": 0.166667,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 1541,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 1742,
+          "col": 1,
+          "row": 1,
+          "u_offset": 0.166667,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 1813,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 1928,
+          "col": 1,
+          "row": 0,
+          "u_offset": 0.166667,
+          "v_offset": 0.0
+        },
+        {
+          "frame": 2106,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        }
+      ]
+    }
+  ],
+  "world_tracks": [
+    {
+      "frame": 377,
+      "hdri_path": "assets/hdri/storm_overcast.exr",
+      "tint_hex": "#ffffff",
+      "exposure_ev": 0.0,
+      "exposure": 0.0,
+      "env_intensity": 0.32,
+      "bg_strength": 0.32,
+      "key_light": {
+        "color": "#c7d6ff",
+        "intensity": 0.8,
+        "direction": [
+          0.394,
+          -0.6157,
+          -0.6824
+        ]
+      },
+      "fog_color": "#8090a0",
+      "fog_density": 0.0,
+      "sky_gradient": [
+        "#ffffff",
+        "#8090a0"
+      ],
+      "act": "set_01_rainy_crosswalk",
+      "start_frame": 0,
+      "end_frame": 755
+    },
+    {
+      "frame": 1506,
+      "hdri_path": "assets/hdri/morning_sunrise.exr",
+      "tint_hex": "#ffffff",
+      "exposure_ev": 0.0,
+      "exposure": 0.0,
+      "env_intensity": 1.2,
+      "bg_strength": 1.2,
+      "key_light": {
+        "color": "#ffe0b2",
+        "intensity": 1.98,
+        "direction": [
+          -0.7488,
+          -0.5299,
+          -0.3981
+        ]
+      },
+      "fog_color": "#8090a0",
+      "fog_density": 0.0,
+      "sky_gradient": [
+        "#ffffff",
+        "#8090a0"
+      ],
+      "act": "set_02_office_waiting_room",
+      "start_frame": 756,
+      "end_frame": 2256
+    }
+  ],
+  "vfx_tracks": {
+    "lantern_ring": {
+      "enabled": false,
+      "count": 0,
+      "instances": [],
+      "douse_frame_window": []
+    },
+    "rain": {
+      "active_frame_window": [
+        -8,
+        756
+      ]
+    },
+    "fog_banks": [],
+    "rainbow_shafts": {
+      "targets": [],
+      "climax_frame_window": []
+    },
+    "hero_puddles": [
+      {
+        "name": "Puddle0",
+        "position": [
+          -1.2,
+          0.6,
+          0.018
+        ],
+        "radius": 2.6,
+        "dimensions": [
+          5.2,
+          3.2,
+          0.0
+        ]
+      },
+      {
+        "name": "Puddle1",
+        "position": [
+          2.8,
+          -3.4,
+          0.018
+        ],
+        "radius": 1.8,
+        "dimensions": [
+          3.6,
+          2.2,
+          0.0
+        ]
+      },
+      {
+        "name": "Puddle2",
+        "position": [
+          -4.5,
+          -2.5,
+          0.018
+        ],
+        "radius": 2.2,
+        "dimensions": [
+          4.4,
+          2.8,
+          0.0
+        ]
+      },
+      {
+        "name": "Puddle3",
+        "position": [
+          5.5,
+          3.0,
+          0.018
+        ],
+        "radius": 2.4,
+        "dimensions": [
+          4.8,
+          2.4,
+          0.0
+        ]
+      },
+      {
+        "name": "Puddle4",
+        "position": [
+          0.8,
+          -6.2,
+          0.018
+        ],
+        "radius": 1.6,
+        "dimensions": [
+          3.2,
+          2.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Puddle5",
+        "position": [
+          -3.0,
+          4.2,
+          0.018
+        ],
+        "radius": 1.8,
+        "dimensions": [
+          3.6,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

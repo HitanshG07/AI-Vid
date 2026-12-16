@@ -1,0 +1,14 @@
+{
+ "acts": [
+  {
+   "name": "set_01_rainy_crosswalk",
+   "start_frame": 0,
+   "end_frame": 755
+  },
+  {
+   "name": "set_02_office_waiting_room",
+   "start_frame": 756,
+   "end_frame": 2256
+  }
+ ]
+}

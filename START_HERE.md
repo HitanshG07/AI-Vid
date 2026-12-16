@@ -1,22 +1,22 @@
-# AI-Vid V8 — 60-Second Quickstart
+# StudVerse V11.1 — Quickstart
 
-## One-Time Setup (Windows 11, NVIDIA GPU + Chrome)
-1. `powershell -ExecutionPolicy Bypass -File setup.ps1`
-2. `cd three_v8; npm install`
-3. Put the asset cache at `assets/v8_cache/` (must contain `faces_layered/eyes-anime_normal.png` and `v38_pack/kits/`).
+Rules: `.claude/skills/studverse-r6-cinema/SKILL.md` (single source of truth) + `PROJECT_RULES.md`. Progress: `BUILD_STATE.md`.
 
-## The Loop
+## One-time setup (Windows 11, NVIDIA GPU)
 ```powershell
-cd three_v8
-node render_episode.mjs ../stories/<dir>/story.json --dry-run   # 0 schema / lint / collision / framing errors
-node render_episode.mjs ../stories/<dir>/story.json --quick     # stills -> stories/<dir>/output/quick_sheet.png
-node render_episode.mjs ../stories/<dir>/story.json             # final_60fps.mp4 + thumbnail.jpg + contact_sheet.png
+powershell -ExecutionPolicy Bypass -File setup.ps1
+cd v11_renderer; npm install; npx playwright install chromium; cd ..
+python tools/fetch_v11_assets.py --verify
 ```
-- `--aspect 16:9` (or `meta.aspect`) renders a 2560x1440 movie cut; default is 1440x2560 Shorts.
-- `node render_episode.mjs --render-marks` writes the labelled stage-mark maps for every set.
 
-## Publish (owner says "approve" first)
+## Calibration gate (5 s; run after any renderer/exporter change)
 ```powershell
-python three_v8/scripts/publish_episode.py stories/<dir> [--date YYYY-MM-DD] [--now]
+tools/blender-5.2.5/blender.exe --gpu-backend opengl -b --factory-startup --python tools/test_v11_1_calibration.py -- --out_dir calib_out
+cd v11_renderer; node render_v11.mjs --export_dir ../calib_out/v11_export --mode gate05; node render_v11.mjs --export_dir ../calib_out/v11_export --mode animatic; cd ..
+python tools/test_v11_1_calibration.py --compare_with calib_out/qa --out_dir calib_out   # compare to reference/V11_1_CALIBRATION_BENCHMARK.jpg
 ```
-Default: private upload, scheduled 7:00 PM IST, Made for Kids = No. `--now` goes public immediately.
+
+## Episode loop
+Blender build (`stories/<dir>/blender/`) -> Stage 1 + Stage 2 -> `tools/export_v11_glb.py` ->
+`node v11_renderer/render_v11.mjs --export_dir stories/<dir>/v11_export --mode gate05|animatic|full` -> owner sign-off at Gate 0.5 ->
+Stage 3 QA -> owner "approve" -> scheduled upload (7:00 PM IST, Made for Kids = No).

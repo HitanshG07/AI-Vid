@@ -173,3 +173,57 @@ Target: stop at Gate-0.5 look-dev preview (qa/gate05_*), no full render until ow
 - Result qa/dbg/compare.jpg (top Three.js, bottom Blender @ 0/1356/2712/3780): still blown out, no decal faces, broken hair shading,
   rain in act 1, Shot 25 still from behind. Per owner rule: stop Three.js, animatic NOT rendered. Awaiting owner OK for 300-frame chunked Blender animatic.
 - 2026-12-15 Blender Gate-0.5 animatic (render_chunks.py animatic): PAUSED by owner at 929/2055 frames in qa/gate05_anim_frames. Resume = rerun same command; existing frames are skipped.
+
+## 2026-12-15 Workspace cleanup (owner option A) -> clean StudVerse V11.1 glTF-Native Hybrid workspace
+- Permanently deleted (~11.0 GB): V8/, V10/, V11/ep021_v11_audit_2026-12-15/, V11/studverse_v11_hybrid_upgrade_pack.zip,
+  V10_CINEMA_UPGRADE_PROMPT.md, V10_DROPIN_INSTALL.md, assets/v8_cache/, stories/018_kindness_zero_gold/, stories/019_100_hearts_infinite/,
+  stories/ep020_campus_chaos/, stories/ep021_never_let_the_ring_go_dark/ (incl. paused Blender animatic - abandoned), tools/blender_4x_config_backup/,
+  tools/smoke2/, tools/fetch_cinema_assets.py, engine/smoke2_*.py, audio/smoke/, audio/smoke1.py, audits/, packages/, audio-sample/.
+- All PROTECTED paths verified present. Remaining stories: stillpoint_ep01_pier9, _inbox. V11/ holds only studverse_v11_1_hybrid_pack.zip.
+- Earlier V11 (ep021) notes above are historical. NEXT: extract studverse_v11_1_hybrid_pack.zip -> Prompt 2 (npm install, asset verify,
+  tools/test_v11_1_calibration.py 5-second calibration gate) -> HARD STOP for owner sign-off before any new episode.
+
+## 2026-12-15 V11.1 pack installed + 5-second calibration run
+- tools/ clutter removed (clips/, 22 debug PNG/JPG). Pack extracted over repo (pre-V11.1 copies backed up in session scratchpad).
+- npm install + playwright chromium OK; fetch_v11_assets --verify: 25/25 OK.
+- Fix: tools/export_v11_glb.py dropped `export_merge_animation: True` (enum in Blender 5.2 -> TypeError). Export now OK (1 merged clip).
+- calib_out/: bl_*.jpg, v11_export/calib_v11.glb, qa/gate05_frame_*.jpg, qa/gate05_animatic.mp4 (360x640 15 fps 5.0 s, 0.7 s render), calib_compare.jpg.
+- Result: exposure/rain/hair OK; character seen from BEHIND in both Blender and Three.js (no face decal visible) -> facing + FaceDecal FAIL. HARD STOP for owner.
+- Calibration re-run (owner fixes): root causes fixed in tools/test_v11_1_calibration.py (bone-parented R6 parts pinned via matrix_world ->
+  body assembled + head frame world-aligned so FaceDecal faces -Y; hair cap cleared off the face; camera pulled back lens 35) and
+  cinema_engine.js (HDRI backdrop applied at init + per track, backgroundBlurriness 0.05, sky dome hidden). tools/clips_sheet.png deleted.
+  calib_compare.jpg: all 5 checks PASS (4 face snaps match at 0/38/75/112). 5 s animatic 2.5 s. HARD STOP for owner sign-off.
+
+## 2026-12-15 V11.1 real-rig calibration + docs sync
+- tools/test_v11_1_calibration.py now uses a REAL Starter Blocky rig (facing -Y), outfit 018_extra04 jacket_open, UGC messy_brown.glb hair
+  (local copy + fix_ugc_hair_normals: 1342 verts), real atlas assets/r6_decal_faces_v1 (6 cols x 8 rows): neutral_idle / happy_wide_smile /
+  shocked_round_o / angry_open_mid at f0/38/75/112 (decal built on a world-aligned head proxy, re-parented to the bone-rotated head).
+  Rain: alpha 0.25, thinner streaks, no shadows (Blender visible_shadow False; Three.js castShadow off for names matching /rain/).
+- calib_compare.jpg: faces, hair, rain, facing, exposure match. OPEN: in Three.js hands + shoe soles render black and clothes look glossier
+  (Blender mixes skin under transparent outfit-template pixels; that mix does not survive glTF export).
+- Root docs (CLAUDE, AGENTS, CORE, GEMINI, PROJECT_RULES, START_HERE, README) rewritten for V11.1 with SKILL.md as single source of truth;
+  Three.js/Playwright removed from PROJECT_RULES hard bans (owner-directed V11.1). reference/V11_1_CALIBRATION_BENCHMARK.jpg added.
+- HARD STOP: owner sign-off on real-rig calib_compare.jpg before the new Ep021.
+- 2026-12-15 outfit parity fix (owner option 2): engine/gltf_r6_rig_v11.py + bake_outfit_with_skin() (Pillow alpha_composite, numpy fallback - Pillow
+  not installed in Blender/system Python) + apply_gltf_outfit() (opaque skin-baked template on ONE Principled BSDF, Roughness 0.55,
+  Specular IOR Level 0.25, no Mix nodes, single RobloxTemplate UV layer, plain skin head). attach_gltf_face_decal(): defaults cols=6 rows=8,
+  front-aware world-aligned quad (Starter rotated heads handled inside). tools/export_v11_glb.py: export_apply=True (Starter parts carry
+  Subdivision + WeightedNormal; without it Three.js got the raw cage -> streaky shading, lumpy cuffs). cinema_engine.js: CSM normalBias 0.04.
+- calib_compare.jpg: all 6 checks PASS; reference/V11_1_CALIBRATION_BENCHMARK.jpg updated. HARD STOP for owner sign-off before new Ep021.
+- 2026-12-15 polish: cinema_engine.js keeps raw 2K EXR (sharp background, blurriness 0) + PMREM (environment) per HDRI.
+  Calibration hero -> short_wavy_brown.glb hair (3169 verts) + 018_Eli navy hoodie / olive pants. Benchmark updated. Awaiting owner hero lock.
+- 2026-12-16 OWNER SIGN-OFF: V11.1 calibration LOCKED (6/6 parity, benchmark reference/V11_1_CALIBRATION_BENCHMARK.jpg, 3.4 s 5-s animatic).
+  Cast looks NOT locked yet (finalize with the new Ep021 story). HOLD: waiting for the new Ep021 production pack.
+
+## 2026-12-16 New Ep021 "The Yellow Umbrella" pack received
+- Extracted to stories/ep021_the_yellow_umbrella/ (story.json 12 shots / 2257 f / 75.24 s, words.json, VO, BGM, master mix, ASS, 8 lookdev refs, build prompt).
+- Blocked on owner decisions before build (duration band, HDRIs, missing outfits, face-name mapping, originality). See session report.
+- 2026-12-16 Ep021 decisions (owner): feature band 56.1-80 s added (engine/story_compiler.py FORMATS/DEADZONE 80.1-99.9, schemas, PROJECT_RULES);
+  HDRIs = existing assets/hdri/storm_overcast.exr (overcast_soil_puresky) + morning_sunrise.exr (spruit_sunrise); 7 new painted templates
+  assets/outfits/021_* (Victor suit, Clara raincoat + blazer, Leo navy pants) via stories/.../blender/paint_outfits.py; ledger row (owner-supplied, no web check).
+- Built stories/ep021_the_yellow_umbrella/blender/build_ep021_v11.py -> renders/ep021.blend, v11_export/ep021_v11.glb (21 MB) + v11_manifest.json
+  (12 cuts, 4 face tracks, 2 world acts). Renderer fix: per-material face texture clone (shared atlas made characters overwrite each other).
+- Gate 0.5: qa/gate05_animatic.mp4 (360x640 15 fps 75.24 s, mix + ASS, 45.6 s render), qa/gate05_contact_sheet.jpg, qa/blender_sheet.jpg,
+  qa/gate05_compare_threejs_vs_blender.jpg, qa/gate05_lookdev_quad.jpg. HARD STOP: owner sign-off before --mode full.
+- Gates NOT runnable as-is for V11.1 stories: Stage 0 (V10 author schema + jsonschema missing in system Python), Stage 1 (needs V10 'head_lo'
+  lead tag + head-material face keys; V11.1 faces are decals). Need owner-approved V11.1 adaptations (not loosened).

@@ -8,7 +8,7 @@
     "episode_id": {"type": "string", "pattern": "^ep[0-9]{3}_[a-z0-9_]+$"},
     "title": {"type": "string", "minLength": 3, "maxLength": 90},
     "logline": {"type": "string"},
-    "format": {"enum": ["micro_punch", "sprint", "epic"]},
+    "format": {"enum": ["micro_punch", "sprint", "feature", "epic"]},
     "series": {"enum": ["standalone", "stillpoint"]},
     "teaser": {"type": "string", "maxLength": 40},
     "pace_wpm": {"type": "number", "minimum": 175, "maximum": 240, "$comment": "target dialogue pace; audio fails closed below 175"},

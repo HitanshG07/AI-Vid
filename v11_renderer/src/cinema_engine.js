@@ -1,16 +1,17 @@
 /**
- * StudVerse V11 Three.js WebGL2 Cinema Engine
+ * StudVerse V11.1 glTF-Native Three.js WebGL2 Cinema Engine
  *
- * Matches Blender 5.2 Eevee Next visual quality at 30–60 FPS on RTX 4060:
- * - AgX Tone Mapping + sRGB output + HalfFloat HDR EffectComposer
- * - Cascaded Shadow Maps (three-csm) with 2048px DirectionalLight soft-shadow fallback
- * - Optional N8AO ambient occlusion + UnrealBloomPass + OutputPass
- * - 2K EXR HDRI environment maps via EXRLoader + PMREMGenerator + warm dusk gradient sky dome
- * - Deterministic frame stepping (AnimationMixer.setTime, zero rAF drift)
- * - Manifest-driven camera cuts, CONSTANT FaceAtlas UV snaps, Act 1/2/3 world tracks
- * - Native Three.js VFX presets: InstancedMesh lantern ring (3,200 w/ domino wave),
- *   InstancedMesh rain streaks, soft-alpha billowing cloud bank, feathered additive
- *   rainbow prism light shafts, and planar Reflector mirror puddles.
+ * Matches Blender 5.2.5 LTS Eevee Next 1:1 from frame 0 at 30–60 FPS on RTX 4060:
+ * - Three.js-owned calibrated lighting rig: built-in `three/addons/csm/CSM.js`
+ *   (or 2048px DirectionalLight fallback) @ 1.65 + HemisphereLight('#ffe2c2','#34415a',0.40)
+ *   + PMREM EXR HDRI with capped environmentIntensity <= 0.75.
+ * - Any residual GLB DirectionalLights are disabled (zero double-sun), and
+ *   Point/Spot lights are radiometrically capped at min(intensity/683 * 0.12, 12.0).
+ * - AgX Tone Mapping with 2^exposure_ev clamped to [0.5, 1.6] + safe HDR bloom
+ *   (strength 0.08, radius 0.25, threshold 1.9, GLB emissiveIntensity <= 2.2).
+ * - glTF-Native FaceDecalMat_* UV-offset driver (SRGBColorSpace, flipY=false,
+ *   transparent, depthWrite=false, polygonOffset=true, CONSTANT col/cols, row/rows snaps).
+ * - Deterministic AnimationMixer.setTime stepping, manifest camera cuts, and VFX presets.
  */
 
 import * as THREE from 'three';
@@ -59,8 +60,10 @@ function resolveAssetUrl(rawPath, defaultPrefix = '/assets/') {
     return rawPath;
   }
   const normalized = rawPath.replace(/\\/g, '/').replace(/^\.\//, '');
-  const ai = normalized.lastIndexOf('/assets/');               // absolute Blender path (C:/.../assets/hdri/x.exr)
-  if (ai >= 0) return normalized.slice(ai);
+  const assetsIdx = normalized.lastIndexOf('/assets/');
+  if (assetsIdx >= 0) {
+    return normalized.slice(assetsIdx);
+  }
   if (normalized.startsWith('assets/')) {
     return `/${normalized}`;
   }
@@ -72,8 +75,7 @@ function resolveAssetUrl(rawPath, defaultPrefix = '/assets/') {
 
 /**
  * Convert Blender focal length (mm) & sensor dimensions to Three.js vertical FOV (degrees).
- * Handles portrait 9:16 (1080x1920) where Blender's AUTO sensor fit fits the larger dimension
- * (height in portrait) or HORIZONTAL/VERTICAL explicitly.
+ * Handles portrait 9:16 (1080x1920) where Blender's AUTO sensor fit fits the larger dimension.
  */
 function blenderLensToVerticalFov(lensMm, aspect, sensorWidth = 36, sensorHeight = 24, sensorFit = 'AUTO') {
   const lens = Number(lensMm) || 35;
@@ -81,26 +83,21 @@ function blenderLensToVerticalFov(lensMm, aspect, sensorWidth = 36, sensorHeight
   if (sensorFit === 'HORIZONTAL' || (sensorFit === 'AUTO' && aspect >= 1)) {
     effectiveHeight = sensorWidth / aspect;
   } else if (sensorFit === 'AUTO' && aspect < 1) {
-    // Blender AUTO on portrait fits sensor_width along the vertical (larger) axis
     effectiveHeight = sensorWidth;
   }
   return 2 * Math.atan(effectiveHeight / (2 * lens)) * RAD2DEG;
 }
 
 /**
- * Load CSM: Three.js built-in addon first (matches the installed three r170 shader chunks); the standalone
- * `three-csm` 3.x patches chunks with the removed `GeometricContext` struct, so every CSM material failed to
- * compile and rendered invisible (ep021 Gate-0.5: sky only). It stays as a last resort for older three builds.
+ * Load Three.js built-in CSM (`three/addons/csm/CSM.js`) directly.
+ * Never loads the external `three-csm` package (incompatible with three r170 GeometricContext).
  */
 async function loadCSMClass() {
-  for (const spec of ['three/addons/csm/CSM.js', 'three-csm']) {
-    try {
-      const mod = await import(spec);
-      const CSM = mod.CSM || mod.default?.CSM || mod.default;
-      if (typeof CSM === 'function') return CSM;
-    } catch {
-      // try the next source, then the DirectionalLight fallback
-    }
+  try {
+    const mod = await import('three/addons/csm/CSM.js');
+    if (typeof mod.CSM === 'function') return mod.CSM;
+  } catch (err) {
+    console.warn('[V11.1 Engine] Built-in CSM unavailable, using DirectionalLight fallback:', err?.message || err);
   }
   return null;
 }
@@ -165,16 +162,13 @@ function createSkyDome() {
         vec3 dir = normalize(vWorldDir);
         float h = dir.y;
 
-        // Smooth upper sky gradient: horizon -> mid amber -> zenith
         float upperT = clamp(h, 0.0, 1.0);
         vec3 sky = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.28, upperT));
         sky = mix(sky, uZenithColor, smoothstep(0.22, 0.88, upperT));
 
-        // Soft below-horizon ground bounce to prevent hard black horizon cuts
         float lowerT = smoothstep(0.0, -uHorizonBlend, h);
         vec3 col = mix(sky, uNadirColor, lowerT);
 
-        // Warm atmospheric solar glow near horizon
         float sunDot = max(dot(dir, normalize(uSunDirection)), 0.0);
         float halo = pow(sunDot, 6.0) * 0.45 + pow(sunDot, 48.0) * 0.85;
         col += uSunGlowColor * halo * uSunGlowStrength * smoothstep(-0.12, 0.15, h);
@@ -246,7 +240,7 @@ function buildLanternRingVFX(cfg = {}) {
   const scale = Number(cfg.scale ?? 0.42);
   const warmColor = new THREE.Color(cfg.color || '#ffb347');
   const darkColor = new THREE.Color(cfg.extinguished_color || '#1a1512');
-  const hdrBoost = Number(cfg.hdr_boost ?? 2.4);
+  const hdrBoost = Math.min(Number(cfg.hdr_boost ?? 2.0), 2.2);
 
   const geo = new THREE.BoxGeometry(0.48 * scale, 0.72 * scale, 0.48 * scale);
   const mat = new THREE.MeshBasicMaterial({
@@ -279,7 +273,7 @@ function buildLanternRingVFX(cfg = {}) {
     basePositions[i * 3 + 0] = x;
     basePositions[i * 3 + 1] = center.y + y;
     basePositions[i * 3 + 2] = z;
-    angles[i] = normAngle / (Math.PI * 2); // [0..1] around ring
+    angles[i] = normAngle / (Math.PI * 2);
     phases[i] = hash11(i * 7.73) * Math.PI * 2;
 
     dummy.position.set(x, center.y + y, z);
@@ -323,13 +317,11 @@ function buildLanternRingVFX(cfg = {}) {
         const pz = basePositions[i * 3 + 2];
         const phase = phases[i];
 
-        // Gentle deterministic lantern sway & bob
         const bob = Math.sin(timeSec * 1.4 + phase) * 0.12;
         const sway = Math.sin(timeSec * 0.9 + phase * 1.3) * 0.08;
         dummy.position.set(px, py + bob, pz);
         dummy.rotation.set(sway, phase, sway * 0.6);
 
-        // Domino extinction wave propagating smoothly around the ring
         let lit = 1.0;
         if (waveStart >= 0 && frameIdx >= waveStart) {
           const order = angles[i];
@@ -402,7 +394,7 @@ function buildRainStreaksVFX(cfg = {}) {
     seeds[i * 4 + 0] = (hash11(i * 1.13 + 1) - 0.5) * area;
     seeds[i * 4 + 1] = hash11(i * 2.71 + 3) * height;
     seeds[i * 4 + 2] = (hash11(i * 3.97 + 7) - 0.5) * area;
-    seeds[i * 4 + 3] = 0.8 + hash11(i * 5.23 + 11) * 0.45; // speed multiplier
+    seeds[i * 4 + 3] = 0.8 + hash11(i * 5.23 + 11) * 0.45;
   }
 
   const dummy = new THREE.Object3D();
@@ -455,7 +447,7 @@ function buildRainStreaksVFX(cfg = {}) {
 
 /**
  * Native Three.js VFX Preset 3:
- * Multi-layered soft-alpha billowing cloud bank (storm fog wall without flat brick edges).
+ * Multi-layered soft-alpha billowing cloud bank.
  */
 function buildCloudBankVFX(cfg = {}) {
   const group = new THREE.Group();
@@ -542,8 +534,7 @@ function buildCloudBankVFX(cfg = {}) {
 
 /**
  * Native Three.js VFX Preset 4:
- * Feathered additive rainbow prism light shafts (open-ended, fading smoothly to transparent
- * at both ends and edges so there are zero hard cone/cylinder caps).
+ * Feathered additive rainbow prism light shafts.
  */
 function buildRainbowPrismShaftsVFX(cfg = {}) {
   const group = new THREE.Group();
@@ -605,11 +596,8 @@ function buildRainbowPrismShaftsVFX(cfg = {}) {
         }
 
         void main() {
-          // Smooth feathering to 0.0 at both top and bottom ends
           float endFade = smoothstep(0.0, 0.24, vUv.y) * smoothstep(1.0, 0.72, vUv.y);
-          // Soft edge fresnel attenuation so cylinder silhouette never looks hard
           float edgeSoft = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.65);
-          // Subtle longitudinal prism shimmer
           float bands = 0.75 + 0.25 * sin(vUv.x * 18.8495 + uTime * 1.2 + uHueOffset * 6.2831);
           vec3 prism = spectralColor(fract(vUv.x * 1.2 + vUv.y * 0.35 + uHueOffset + uTime * 0.05));
           vec3 col = mix(vec3(1.0, 0.96, 0.88), prism, 0.68);
@@ -661,7 +649,7 @@ function buildRainbowPrismShaftsVFX(cfg = {}) {
 
 /**
  * Native Three.js VFX Preset 5:
- * Planar Reflector on hero mirror puddles so characters reflect crisply in water.
+ * Planar Reflector on hero mirror puddles.
  */
 function buildMirrorPuddlesVFX(puddlesCfg, sceneRoot, renderWidth, renderHeight) {
   const group = new THREE.Group();
@@ -732,7 +720,6 @@ function buildMirrorPuddlesVFX(puddlesCfg, sceneRoot, renderWidth, renderHeight)
     );
   }
 
-  // Also auto-upgrade any GLB mesh explicitly named *MirrorPuddle* if no manifest puddles were listed
   if (reflectors.length === 0 && sceneRoot) {
     sceneRoot.traverse((obj) => {
       if (obj.isMesh && /mirror.?puddle/i.test(obj.name)) {
@@ -770,7 +757,7 @@ function buildMirrorPuddlesVFX(puddlesCfg, sceneRoot, renderWidth, renderHeight)
 }
 
 /**
- * Factory creating the StudVerse V11 Cinema Engine instance.
+ * Factory creating the StudVerse V11.1 Cinema Engine instance.
  */
 export function createCinemaEngine({
   canvas,
@@ -789,7 +776,7 @@ export function createCinemaEngine({
   renderer.setPixelRatio(1);
   renderer.setSize(width, height, false);
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -797,6 +784,9 @@ export function createCinemaEngine({
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#141720');
   scene.fog = new THREE.FogExp2('#c9875a', 0.0045);
+  if ('environmentIntensity' in scene) {
+    scene.environmentIntensity = Math.min(0.55 * 0.45, 0.75);
+  }
 
   const defaultCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 600);
   defaultCamera.position.set(0, 4.5, 14);
@@ -807,12 +797,12 @@ export function createCinemaEngine({
   const skyDome = createSkyDome();
   scene.add(skyDome.mesh);
 
-  // Subtle hemisphere fill light so shadowed R6 faces remain readable
-  const hemiLight = new THREE.HemisphereLight('#ffd8b0', '#2b3448', 0.45);
+  // V11.1 calibrated hemisphere fill light
+  const hemiLight = new THREE.HemisphereLight('#ffe2c2', '#34415a', 0.40);
   scene.add(hemiLight);
 
-  // Fallback directional light (replaced or augmented by CSM during init)
-  const fallbackSun = new THREE.DirectionalLight('#ffd59e', 2.6);
+  // V11.1 calibrated fallback directional key light (replaced by built-in CSM during init)
+  const fallbackSun = new THREE.DirectionalLight('#ffd59e', 1.65);
   fallbackSun.position.set(-40, 52, -30);
   fallbackSun.castShadow = true;
   fallbackSun.shadow.mapSize.set(2048, 2048);
@@ -833,7 +823,7 @@ export function createCinemaEngine({
   const gltfLoader = new GLTFLoader();
   const exrLoader = new EXRLoader();
 
-  // HDR HalfFloat EffectComposer -> RenderPass -> [N8AOPass] -> UnrealBloomPass -> OutputPass
+  // HDR HalfFloat EffectComposer -> RenderPass -> [N8AOPass] -> Safe UnrealBloomPass -> OutputPass
   const renderTarget = new THREE.WebGLRenderTarget(width, height, {
     type: THREE.HalfFloatType,
     samples: 4,
@@ -842,11 +832,12 @@ export function createCinemaEngine({
   const renderPass = new RenderPass(scene, activeCamera);
   composer.addPass(renderPass);
 
+  // V11.1 calibrated subtle bloom (never blows frames to white)
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(width, height),
-    0.10, // strength (Gate-0.5: 0.38 bloomed ep021 to white)
-    0.30, // radius
-    2.0   // threshold
+    0.08, // strength
+    0.25, // radius
+    1.9   // threshold
   );
   const outputPass = new OutputPass();
 
@@ -856,8 +847,8 @@ export function createCinemaEngine({
   let gltfScene = null;
   let mixer = null;
   let glbCameras = new Map();
-  let faceMaterials = new Map(); // character/material key -> { material, texture, cols, rows }
-  let hdriCache = new Map();     // url -> THREE.Texture (PMREM)
+  let faceMaterials = new Map(); // material/mesh/char key -> { material, texture, mesh, isFaceDecal }
+  let hdriCache = new Map();     // url -> { env: PMREM texture (lighting), bg: raw 2K equirect EXR (sharp backdrop) }
   let vfxSystems = [];
 
   let fps = 30;
@@ -891,11 +882,11 @@ export function createCinemaEngine({
       const rawTex = await exrLoader.loadAsync(url);
       rawTex.mapping = THREE.EquirectangularReflectionMapping;
       const pmremRT = pmremGenerator.fromEquirectangular(rawTex);
-      rawTex.dispose();
-      hdriCache.set(url, pmremRT.texture);
-      return pmremRT.texture;
+      const entry = { env: pmremRT.texture, bg: rawTex };      // raw EXR kept for a razor-sharp background
+      hdriCache.set(url, entry);
+      return entry;
     } catch (err) {
-      console.warn(`[V11 Engine] Failed to load EXR HDRI (${url}):`, err?.message || err);
+      console.warn(`[V11.1 Engine] Failed to load EXR HDRI (${url}):`, err?.message || err);
       hdriCache.set(url, null);
       return null;
     }
@@ -909,15 +900,20 @@ export function createCinemaEngine({
       if (obj.isCamera) {
         glbCameras.set(obj.name, obj);
       }
-      // Blender's glTF "Standard" export writes point/spot lights as candela = W / 4pi * 683 lm/W. This pipeline is
-      // radiometric (Blender-matching scene-linear, AgX), so undo the 683 or every lamp renders ~683x too hot
-      // (ep021 Gate-0.5: whole frame blown to white). Sun (lux = W/m2 strength) has no 683 factor.
-      if ((obj.isPointLight || obj.isSpotLight) && !obj.userData.v11Radiometric) {
-        obj.intensity = Math.min((obj.intensity / 683) * 0.15, 18.0);   // Blender 900-4000 W studio fills clip otherwise
+
+      // V11.1 Three.js-owned lighting rig safety:
+      // Disable any residual GLB DirectionalLights (never double-sun),
+      // and radiometrically cap residual PointLight / SpotLight candela.
+      if (obj.isDirectionalLight) {
+        obj.visible = false;
+        obj.intensity = 0;
+      } else if ((obj.isPointLight || obj.isSpotLight) && !obj.userData.v11Radiometric) {
+        obj.intensity = Math.min((obj.intensity / 683) * 0.12, 12.0);
         obj.userData.v11Radiometric = true;
       }
+
       if (obj.isMesh) {
-        const isSkyOrVfx = /sky|vfx|fog|cloud|prism|beam/i.test(obj.name);
+        const isSkyOrVfx = /sky|vfx|fog|cloud|prism|beam|facedecal|rain/i.test(obj.name);   // rain never casts shadows
         if (!isSkyOrVfx) {
           obj.castShadow = true;
           obj.receiveShadow = true;
@@ -925,6 +921,12 @@ export function createCinemaEngine({
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const mat of mats) {
           if (!mat) continue;
+
+          // Safe HDR emissive clamp so bloom never blows out
+          if (mat.emissiveIntensity != null) {
+            mat.emissiveIntensity = Math.min(Number(mat.emissiveIntensity), 2.2);
+          }
+
           if (csm && typeof csm.setupMaterial === 'function') {
             try {
               csm.setupMaterial(mat);
@@ -932,13 +934,23 @@ export function createCinemaEngine({
               // Ignore custom shaders not compatible with CSM
             }
           }
-          if (mat.emissiveIntensity != null) mat.emissiveIntensity = Math.min(mat.emissiveIntensity, 2.5);
+
+          const isV11FaceDecal = /^FaceDecalMat_/i.test(mat.name || '') || /^FaceDecal_/i.test(obj.name || '');
           const isFaceMat =
+            isV11FaceDecal ||
             /face.?atlas|face.?decal|roblox.?face/i.test(mat.name || '') ||
             /face.?atlas|face.?plate|head.?face/i.test(obj.name || '');
 
           if (isFaceMat && mat.map) {
-            // Enforce crisp 2D decal clarity with zero mipmap bleed
+            // GLTFLoader dedupes the shared atlas into ONE Texture; per-character UV offsets would overwrite each other.
+            // Clone per material (image source stays shared) so every character snaps independently.
+            if (!mat.userData.v11OwnFaceMap) {
+              mat.map = mat.map.clone();
+              mat.userData.v11OwnFaceMap = true;
+            }
+            // V11.1 glTF-native FaceDecal material & texture configuration
+            mat.map.colorSpace = THREE.SRGBColorSpace;
+            mat.map.flipY = false;
             mat.map.magFilter = THREE.NearestFilter;
             mat.map.minFilter = THREE.LinearFilter;
             mat.map.generateMipmaps = false;
@@ -946,10 +958,39 @@ export function createCinemaEngine({
             mat.map.wrapT = THREE.ClampToEdgeWrapping;
             mat.map.needsUpdate = true;
 
-            const entry = { material: mat, texture: mat.map, mesh: obj };
-            if (mat.name) faceMaterials.set(mat.name, entry);
-            if (obj.name) faceMaterials.set(obj.name, entry);
-            if (obj.parent?.name) faceMaterials.set(obj.parent.name, entry);
+            if (isV11FaceDecal) {
+              mat.transparent = true;
+              mat.depthWrite = false;
+              mat.polygonOffset = true;
+              mat.polygonOffsetFactor = -1;
+              mat.polygonOffsetUnits = -1;
+              mat.needsUpdate = true;
+              obj.castShadow = false;
+            }
+
+            const entry = {
+              material: mat,
+              texture: mat.map,
+              mesh: obj,
+              isFaceDecal: isV11FaceDecal,
+            };
+            if (mat.name) {
+              faceMaterials.set(mat.name, entry);
+              const strippedMat = mat.name.replace(/^FaceDecalMat_/i, '');
+              if (strippedMat && !faceMaterials.has(strippedMat)) {
+                faceMaterials.set(strippedMat, entry);
+              }
+            }
+            if (obj.name) {
+              faceMaterials.set(obj.name, entry);
+              const strippedObj = obj.name.replace(/^FaceDecal_/i, '');
+              if (strippedObj && !faceMaterials.has(strippedObj)) {
+                faceMaterials.set(strippedObj, entry);
+              }
+            }
+            if (obj.parent?.name && !faceMaterials.has(obj.parent.name)) {
+              faceMaterials.set(obj.parent.name, entry);
+            }
           }
         }
       }
@@ -960,6 +1001,7 @@ export function createCinemaEngine({
     const candidates = [
       track.material_name,
       track.mesh_name,
+      track.character ? `FaceDecalMat_${track.character}` : null,
       track.character,
       track.character_id,
       track.target,
@@ -967,7 +1009,6 @@ export function createCinemaEngine({
 
     for (const key of candidates) {
       if (faceMaterials.has(key)) return faceMaterials.get(key);
-      // Case-insensitive substring match as fallback
       const lower = String(key).toLowerCase();
       for (const [k, v] of faceMaterials.entries()) {
         if (k.toLowerCase() === lower || k.toLowerCase().includes(lower)) {
@@ -1074,7 +1115,9 @@ export function createCinemaEngine({
   }
 
   /**
-   * CONSTANT UV offset snapping for Roblox 2D FaceAtlas decals (zero interpolation blur).
+   * CONSTANT UV offset snapping for V11.1 `FaceDecalMat_*` and legacy FaceAtlas decals.
+   * For glTF-native `FaceDecalMat_*` (mesh UVs pre-mapped to cell (0,0) with flipY=false),
+   * `map.offset.set(col / cols, row / rows)` lands cleanly on the exact atlas cell.
    */
   function applyFaceTracks(frameIdx) {
     const tracks = manifest?.face_tracks;
@@ -1102,19 +1145,24 @@ export function createCinemaEngine({
         }
       }
 
-      const cols = Number(activeKey.cols ?? track.cols ?? 8);
-      const rows = Number(activeKey.rows ?? track.rows ?? 6);
+      const cols = Math.max(1, Number(activeKey.cols ?? track.cols ?? 8));
+      const rows = Math.max(1, Number(activeKey.rows ?? track.rows ?? 6));
       const tex = entry.texture;
 
-      if (activeKey.u != null && activeKey.v != null) {
+      if (entry.isFaceDecal || track.mode === 'decal_offset') {
+        tex.repeat.set(1, 1);
+        if (activeKey.col != null && activeKey.row != null) {
+          tex.offset.set(Number(activeKey.col) / cols, Number(activeKey.row) / rows);
+        } else if (activeKey.u_offset != null && activeKey.v_offset != null) {
+          tex.offset.set(Number(activeKey.u_offset), Number(activeKey.v_offset));
+        }
+      } else if (activeKey.u != null && activeKey.v != null) {
         tex.offset.set(Number(activeKey.u), Number(activeKey.v));
       } else if (activeKey.uv && Array.isArray(activeKey.uv)) {
         tex.offset.set(Number(activeKey.uv[0]), Number(activeKey.uv[1]));
       } else if (activeKey.col != null && activeKey.row != null) {
-        const u = Number(activeKey.col) / cols;
-        const v = 1 - (Number(activeKey.row) + 1) / rows;
         tex.repeat.set(1 / cols, 1 / rows);
-        tex.offset.set(u, v);
+        tex.offset.set(Number(activeKey.col) / cols, Number(activeKey.row) / rows);
       }
 
       if (activeKey.repeat && Array.isArray(activeKey.repeat)) {
@@ -1125,7 +1173,8 @@ export function createCinemaEngine({
   }
 
   /**
-   * Apply Act 1/2/3 HDRI swap, FogExp2 color/density, key light warmth, and sky dome palette.
+   * Apply Act 1/2/3 HDRI swap, calibrated environmentIntensity, AgX exposure,
+   * FogExp2, key_light, and sky dome palette.
    */
   function applyWorldTracks(frameIdx) {
     const tracks = manifest?.world_tracks || manifest?.acts || [];
@@ -1142,26 +1191,27 @@ export function createCinemaEngine({
     const actId = activeTrack.act ?? activeTrack.name ?? 1;
     const hdriUrl = resolveAssetUrl(activeTrack.hdri_path || activeTrack.hdri || activeTrack.exr || '');
     if (hdriUrl && hdriUrl !== activeHdriUrl && hdriCache.has(hdriUrl)) {
-      const envTex = hdriCache.get(hdriUrl);
-      if (envTex) {
-        scene.environment = envTex;
-        if (activeTrack.use_hdri_background) {
-          scene.background = envTex;
+      const hdri = hdriCache.get(hdriUrl);
+      if (hdri) {
+        scene.environment = hdri.env;
+        if (activeTrack.use_hdri_background !== false) {   // match Blender's HDRI backdrop by default
+          scene.background = hdri.bg;
+          scene.backgroundBlurriness = 0.0;
+          skyDome.mesh.visible = false;
         }
       }
       activeHdriUrl = hdriUrl;
     }
 
-    if (activeTrack.env_intensity != null && 'environmentIntensity' in scene) {
-      scene.environmentIntensity = Number(activeTrack.env_intensity);
-    } else if (activeTrack.bg_strength != null && 'environmentIntensity' in scene) {
-      scene.environmentIntensity = Number(activeTrack.bg_strength) * 0.45;   // Blender world strength -> env
+    // V11.1 calibrated PMREM environmentIntensity cap
+    if ('environmentIntensity' in scene) {
+      const rawEnv = Number(activeTrack.env_intensity ?? activeTrack.bg_strength ?? 0.55);
+      scene.environmentIntensity = Math.min(rawEnv * 0.45, 0.75);
     }
 
-    if (activeTrack.exposure != null) {
-      // manifest exposure = Blender view_settings.exposure, in stops (EV): linear multiplier is 2^EV
-      renderer.toneMappingExposure = Math.pow(2, Number(activeTrack.exposure));
-    }
+    // V11.1 calibrated AgX exposure: 2^exposure_ev clamped to [0.5, 1.6]
+    const exposureEv = Number(activeTrack.exposure_ev ?? activeTrack.exposure ?? 0.0);
+    renderer.toneMappingExposure = clamp(Math.pow(2, exposureEv), 0.5, 1.6);
 
     // FogExp2 updates
     if (activeTrack.fog_color || activeTrack.fog_density != null) {
@@ -1182,10 +1232,15 @@ export function createCinemaEngine({
       skyDome.uniforms.uSunGlowStrength.value = Number(activeTrack.sun_glow_strength);
     }
 
-    // Key light warmth & direction (applies to both CSM lights and fallback DirectionalLight)
-    const keyColor = activeTrack.key_light_color ? new THREE.Color(activeTrack.key_light_color) : null;
-    const keyIntensity = activeTrack.key_light_intensity != null ? Number(activeTrack.key_light_intensity) : null;
-    const keyDir = activeTrack.key_light_direction ? toVec3(activeTrack.key_light_direction).normalize() : null;
+    // Key light warmth & direction (supports V11.1 `key_light` object or flat fields)
+    const kl = activeTrack.key_light || {};
+    const keyColorRaw = kl.color ?? activeTrack.key_light_color;
+    const keyIntensityRaw = kl.intensity ?? activeTrack.key_light_intensity;
+    const keyDirRaw = kl.direction ?? activeTrack.key_light_direction;
+
+    const keyColor = keyColorRaw ? new THREE.Color(keyColorRaw) : null;
+    const keyIntensity = keyIntensityRaw != null ? clamp(Number(keyIntensityRaw), 0.4, 2.4) : null;
+    const keyDir = keyDirRaw ? toVec3(keyDirRaw).normalize() : null;
 
     if (csm && Array.isArray(csm.lights)) {
       if (keyDir) csm.lightDirection.copy(keyDir);
@@ -1203,9 +1258,15 @@ export function createCinemaEngine({
       skyDome.uniforms.uSunDirection.value.copy(keyDir).negate().normalize();
     }
 
-    if (activeTrack.bloom_strength != null) bloomPass.strength = Number(activeTrack.bloom_strength);
-    if (activeTrack.bloom_threshold != null) bloomPass.threshold = Number(activeTrack.bloom_threshold);
-    if (activeTrack.bloom_radius != null) bloomPass.radius = Number(activeTrack.bloom_radius);
+    if (activeTrack.bloom_strength != null) {
+      bloomPass.strength = clamp(Number(activeTrack.bloom_strength), 0.0, 0.25);
+    }
+    if (activeTrack.bloom_threshold != null) {
+      bloomPass.threshold = Math.max(1.2, Number(activeTrack.bloom_threshold));
+    }
+    if (activeTrack.bloom_radius != null) {
+      bloomPass.radius = clamp(Number(activeTrack.bloom_radius), 0.05, 0.6);
+    }
 
     currentActId = actId;
     return actId;
@@ -1219,8 +1280,8 @@ export function createCinemaEngine({
     vfxSystems = [];
 
     const vfxCfg = manifest?.vfx_tracks || manifest?.vfx || {};
-    const glbHasRing = Boolean(gltfScene && gltfScene.getObjectByName('LanternRing'));   // baked in Blender already
-    if (vfxCfg.lantern_ring && vfxCfg.lantern_ring.enabled !== false && !glbHasRing) {
+    const glbHasRing = Boolean(gltfScene && gltfScene.getObjectByName('LanternRing'));
+    if (vfxCfg.lantern_ring && vfxCfg.lantern_ring.enabled === true && !glbHasRing) {
       const sys = buildLanternRingVFX(vfxCfg.lantern_ring);
       scene.add(sys.object);
       vfxSystems.push(sys);
@@ -1254,17 +1315,17 @@ export function createCinemaEngine({
   }
 
   async function init({ manifestUrl = '/export/v11_manifest.json', glbUrl } = {}) {
-    // 1. Load v11_manifest.json (with graceful synthetic fallback if absent during smoke tests)
+    // 1. Load v11_manifest.json
     try {
       const res = await fetch(manifestUrl);
       if (res.ok) {
         manifest = await res.json();
       } else {
-        console.warn(`[V11 Engine] Manifest ${manifestUrl} returned ${res.status}; using defaults.`);
+        console.warn(`[V11.1 Engine] Manifest ${manifestUrl} returned ${res.status}; using defaults.`);
         manifest = {};
       }
     } catch (err) {
-      console.warn(`[V11 Engine] Could not fetch manifest (${manifestUrl}):`, err?.message || err);
+      console.warn(`[V11.1 Engine] Could not fetch manifest (${manifestUrl}):`, err?.message || err);
       manifest = {};
     }
 
@@ -1277,32 +1338,38 @@ export function createCinemaEngine({
       (frameEnd > frameStart ? frameEnd - frameStart + 1 : 300)
     );
 
-    // 2. Setup Cascaded Shadow Maps (three-csm) with fallback to 2048px DirectionalLight
+    // 2. Setup built-in Three.js CSM (`three/addons/csm/CSM.js`) calibrated at intensity 1.65
     const CSMClass = await loadCSMClass();
     if (CSMClass) {
       try {
+        const keyLight = manifest.key_light || {};
         csm = new CSMClass({
           maxFar: Number(manifest.csm?.max_far ?? 180),
           cascades: Number(manifest.csm?.cascades ?? 3),
           mode: manifest.csm?.mode || 'practical',
           parent: scene,
           shadowMapSize: Number(manifest.csm?.shadow_map_size ?? 2048),
-          lightDirection: toVec3(manifest.csm?.light_direction, [-0.55, -0.78, -0.35]).normalize(),
-          lightIntensity: Number(manifest.csm?.light_intensity ?? 2.4),
-          lightColor: new THREE.Color(manifest.csm?.light_color || '#ffd59e'),
+          lightDirection: toVec3(
+            manifest.csm?.light_direction ?? keyLight.direction,
+            [-0.55, -0.78, -0.35]
+          ).normalize(),
+          lightIntensity: Number(manifest.csm?.light_intensity ?? keyLight.intensity ?? 1.65),
+          lightColor: new THREE.Color(manifest.csm?.light_color || keyLight.color || '#ffd59e'),
           camera: activeCamera,
           shadowBias: -0.0004,
         });
         csm.fade = true;
+        // normal-offset bias: stops self-shadow acne bands on bevelled R6 parts (Blender showed none)
+        for (const l of csm.lights) l.shadow.normalBias = 0.04;
         fallbackSun.visible = false;
       } catch (err) {
-        console.warn('[V11 Engine] CSM init failed, falling back to 2048px DirectionalLight:', err?.message || err);
+        console.warn('[V11.1 Engine] Built-in CSM init failed, using 2048px DirectionalLight:', err?.message || err);
         csm = null;
         fallbackSun.visible = true;
       }
     }
 
-    // 3. Finalize Post-Processing stack: RenderPass -> [optional N8AO] -> UnrealBloomPass -> OutputPass
+    // 3. Post-Processing stack: RenderPass -> [optional N8AO] -> Subtle UnrealBloomPass -> OutputPass
     if (enableAO && manifest.post?.enable_ao !== false) {
       const N8AOClass = await loadN8AOClass();
       if (N8AOClass) {
@@ -1316,7 +1383,7 @@ export function createCinemaEngine({
           }
           composer.addPass(n8aoPass);
         } catch (err) {
-          console.warn('[V11 Engine] N8AO pass skipped:', err?.message || err);
+          console.warn('[V11.1 Engine] N8AO pass skipped:', err?.message || err);
           n8aoPass = null;
         }
       }
@@ -1324,10 +1391,12 @@ export function createCinemaEngine({
     composer.addPass(bloomPass);
     composer.addPass(outputPass);
 
-    // 4. Preload all 2K EXR HDRIs referenced by world_tracks
+    // 4. Preload all 2K EXR HDRIs referenced by manifest / world_tracks
     const worldTracks = manifest.world_tracks || manifest.acts || [];
     const hdriUrls = new Set();
-    if (manifest.hdri) hdriUrls.add(resolveAssetUrl(manifest.hdri));
+    if (manifest.hdri_path || manifest.hdri) {
+      hdriUrls.add(resolveAssetUrl(manifest.hdri_path || manifest.hdri));
+    }
     for (const wt of worldTracks) {
       const u = resolveAssetUrl(wt.hdri_path || wt.hdri || wt.exr || '');
       if (u) hdriUrls.add(u);
@@ -1335,31 +1404,23 @@ export function createCinemaEngine({
     await Promise.all([...hdriUrls].map((u) => loadHdriTexture(u)));
     if (hdriUrls.size > 0) {
       const firstUrl = [...hdriUrls][0];
-      const firstEnv = hdriCache.get(firstUrl);
-      if (firstEnv) {
-        scene.environment = firstEnv;
+      const firstHdri = hdriCache.get(firstUrl);
+      if (firstHdri) {
+        scene.environment = firstHdri.env;
         activeHdriUrl = firstUrl;
+        // per-frame track code skips an already-active HDRI, so the Blender-matching backdrop must be set here too
+        scene.background = firstHdri.bg;
+        scene.backgroundBlurriness = 0.0;
+        skyDome.mesh.visible = false;
       }
     }
 
-    // 5. Load scene_v11.glb
-    const targetGlb = glbUrl || resolveAssetUrl(manifest.glb || 'scene_v11.glb', '/export/');
+    // 5. Load GLB (honors `manifest.glb_file` or `manifest.glb`)
+    const targetGlb = glbUrl || resolveAssetUrl(manifest.glb_file || manifest.glb || 'scene_v11.glb', '/export/');
     try {
       const gltf = await gltfLoader.loadAsync(targetGlb);
       gltfScene = gltf.scene;
       scene.add(gltfScene);
-      // Blender's Sun is exported: it owns the key light, so drop CSM / fallbackSun instead of lighting twice
-      let glbSun = null;
-      gltfScene.traverse((o) => { if (o.isDirectionalLight && !glbSun) glbSun = o; });
-      if (glbSun) {
-        if (csm) { csm.remove?.(); csm.dispose?.(); csm = null; }
-        fallbackSun.visible = false;
-        glbSun.castShadow = true;
-        glbSun.shadow.mapSize.set(2048, 2048);
-        Object.assign(glbSun.shadow.camera, { near: 1, far: 400, left: -90, right: 90, top: 90, bottom: -90 });
-        glbSun.shadow.camera.updateProjectionMatrix();
-        glbSun.shadow.bias = -0.00045; glbSun.shadow.normalBias = 0.03;
-      }
       indexSceneObjects(gltfScene);
 
       if (gltf.animations && gltf.animations.length > 0) {
@@ -1371,7 +1432,7 @@ export function createCinemaEngine({
         }
       }
     } catch (err) {
-      console.warn(`[V11 Engine] Could not load GLB (${targetGlb}):`, err?.message || err);
+      console.warn(`[V11.1 Engine] Could not load GLB (${targetGlb}):`, err?.message || err);
     }
 
     // 6. Build native Three.js VFX presets
@@ -1425,10 +1486,10 @@ export function createCinemaEngine({
     // 2. Camera cuts + FOV
     const camName = applyCameraCut(idx);
 
-    // 3. CONSTANT FaceAtlas UV snaps
+    // 3. CONSTANT FaceDecal / FaceAtlas UV snaps
     applyFaceTracks(idx);
 
-    // 4. Act 1/2/3 world tracks (HDRI, FogExp2, key light warmth, sky dome)
+    // 4. Act 1/2/3 world tracks (HDRI, env_intensity, exposure_ev, FogExp2, key_light, sky dome)
     const actId = applyWorldTracks(idx);
 
     // Keep sky dome centered on active camera so horizon never clips

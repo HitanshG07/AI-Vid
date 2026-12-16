@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StudVerse V11.1 glTF-Native story.json",
+  "type": "object",
+  "required": ["episode_id", "title", "pipeline_version", "resolution", "fps", "duration_sec", "total_frames", "audio",
+               "captions", "cast", "shots"],
+  "properties": {
+    "episode_id": {"type": "string", "pattern": "^ep[0-9]{3}_[a-z0-9_]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "pipeline_version": {"type": "string", "pattern": "^V11\\."},
+    "resolution": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+    "fps": {"type": "integer", "enum": [30]},
+    "duration_sec": {"type": "number", "minimum": 20},
+    "total_frames": {"type": "integer", "minimum": 1},
+    "audio": {
+      "type": "object",
+      "required": ["vo", "master_mix"],
+      "properties": {"vo": {"type": "string"}, "master_mix": {"type": "string"}, "bgm": {"type": "string"},
+                     "target_lufs": {"type": "number"}}
+    },
+    "captions": {"type": "string", "pattern": "\\.ass$"},
+    "cast": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["rig", "hair", "face_atlas"],
+        "properties": {"rig": {"type": "string"}, "hair": {"type": "string"}, "face_atlas": {"type": "string"}}
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "start_frame", "end_frame", "set", "cast_actions", "narration"],
+        "properties": {
+          "shot_id": {"type": "integer"},
+          "start_frame": {"type": "integer", "minimum": 0},
+          "end_frame": {"type": "integer", "minimum": 1},
+          "set": {"type": "string"},
+          "hdri": {"type": "string"},
+          "rain_visible": {"type": "boolean"},
+          "cast_actions": {"type": "object"},
+          "narration": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

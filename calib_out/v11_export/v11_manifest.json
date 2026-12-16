@@ -1,0 +1,184 @@
+{
+  "schema": "studverse_v11_1_manifest",
+  "fps": 30,
+  "frame_start": 0,
+  "frame_end": 149,
+  "width": 1080,
+  "height": 1920,
+  "glb_file": "calib_v11.glb",
+  "lights_stripped": true,
+  "hdri_path": "assets/hdri/golden_sunset.exr",
+  "env_intensity": 0.55,
+  "exposure_ev": 0.0,
+  "key_light": {
+    "color": "#ffd69e",
+    "intensity": 1.65,
+    "direction": [
+      -0.2562,
+      -0.5855,
+      -0.7691
+    ]
+  },
+  "uv_fix": {
+    "fixed_mesh_objects": 0,
+    "converted_materials": 0,
+    "converted_image_nodes": 0
+  },
+  "camera_cuts": [
+    {
+      "start_frame": 0,
+      "end_frame": 149,
+      "camera_name": "Cam01",
+      "lens_mm": 35.0
+    }
+  ],
+  "face_tracks": [
+    {
+      "character": "Kova_Calib",
+      "material_name": "FaceDecalMat_Kova_Calib",
+      "mesh_name": "FaceDecal_Kova_Calib",
+      "mode": "decal_offset",
+      "cols": 6,
+      "rows": 8,
+      "keyframes": [
+        {
+          "frame": 0,
+          "col": 0,
+          "row": 0,
+          "u_offset": 0.0,
+          "v_offset": 0.0
+        },
+        {
+          "frame": 38,
+          "col": 3,
+          "row": 1,
+          "u_offset": 0.5,
+          "v_offset": 0.125
+        },
+        {
+          "frame": 75,
+          "col": 4,
+          "row": 4,
+          "u_offset": 0.666667,
+          "v_offset": 0.5
+        },
+        {
+          "frame": 112,
+          "col": 2,
+          "row": 2,
+          "u_offset": 0.333333,
+          "v_offset": 0.25
+        }
+      ]
+    }
+  ],
+  "world_tracks": [
+    {
+      "frame": 24,
+      "hdri_path": "assets/hdri/golden_sunset.exr",
+      "tint_hex": "#ffffff",
+      "exposure_ev": 0.0,
+      "exposure": 0.0,
+      "env_intensity": 0.55,
+      "bg_strength": 0.55,
+      "key_light": {
+        "color": "#ffd69e",
+        "intensity": 1.65,
+        "direction": [
+          -0.2562,
+          -0.5855,
+          -0.7691
+        ]
+      },
+      "fog_color": "#8090a0",
+      "fog_density": 0.0,
+      "sky_gradient": [
+        "#ffffff",
+        "#8090a0"
+      ],
+      "act": "act_1",
+      "start_frame": 0,
+      "end_frame": 48
+    },
+    {
+      "frame": 73,
+      "hdri_path": "assets/hdri/golden_sunset.exr",
+      "tint_hex": "#ffffff",
+      "exposure_ev": 0.0,
+      "exposure": 0.0,
+      "env_intensity": 0.55,
+      "bg_strength": 0.55,
+      "key_light": {
+        "color": "#ffd69e",
+        "intensity": 1.65,
+        "direction": [
+          -0.2562,
+          -0.5855,
+          -0.7691
+        ]
+      },
+      "fog_color": "#8090a0",
+      "fog_density": 0.0,
+      "sky_gradient": [
+        "#ffffff",
+        "#8090a0"
+      ],
+      "act": "act_2",
+      "start_frame": 49,
+      "end_frame": 98
+    },
+    {
+      "frame": 124,
+      "hdri_path": "assets/hdri/golden_sunset.exr",
+      "tint_hex": "#ffffff",
+      "exposure_ev": 0.0,
+      "exposure": 0.0,
+      "env_intensity": 0.55,
+      "bg_strength": 0.55,
+      "key_light": {
+        "color": "#ffd69e",
+        "intensity": 1.65,
+        "direction": [
+          -0.2562,
+          -0.5855,
+          -0.7691
+        ]
+      },
+      "fog_color": "#8090a0",
+      "fog_density": 0.0,
+      "sky_gradient": [
+        "#ffffff",
+        "#8090a0"
+      ],
+      "act": "act_3",
+      "start_frame": 99,
+      "end_frame": 149
+    }
+  ],
+  "vfx_tracks": {
+    "lantern_ring": {
+      "enabled": false,
+      "count": 0,
+      "instances": [],
+      "douse_frame_window": []
+    },
+    "rain": {
+      "active_frame_window": [
+        0,
+        151
+      ]
+    },
+    "fog_banks": [],
+    "rainbow_shafts": {
+      "targets": [],
+      "climax_frame_window": []
+    },
+    "hero_puddles": []
+  },
+  "qa_frames": [
+    0,
+    38,
+    75,
+    112
+  ]
+}
