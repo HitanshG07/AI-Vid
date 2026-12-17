@@ -1,0 +1,164 @@
+{
+ "id": "BYXLtwaE-kw",
+ "title": "Midnight Radio Tower",
+ "channel": "SensBloxx",
+ "views": 11300867,
+ "duration_s": 118.8,
+ "premise_type": "odd-world-rule / mystery + lost parent",
+ "hook": {
+  "first_sentence": "In this world, every night at midnight, every zombie in the city starts walking toward the old radio tower.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 22
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 15,
+   "type": "setup",
+   "desc": "nightly mass migration of monsters to a landmark; nobody knows why"
+  },
+  {
+   "t_start": 15,
+   "t_end": 24,
+   "type": "setup",
+   "desc": "survival routine; those who went out are gone"
+  },
+  {
+   "t_start": 24,
+   "t_end": 33,
+   "type": "setup",
+   "desc": "hero's skill taught by vanished parent"
+  },
+  {
+   "t_start": 33,
+   "t_end": 44,
+   "type": "inciting",
+   "desc": "sees parent's distinctive clothing among the monsters; elder saying"
+  },
+  {
+   "t_start": 44,
+   "t_end": 59,
+   "type": "escalation",
+   "desc": "infiltrates the horde by mimicry; near-detection"
+  },
+  {
+   "t_start": 59,
+   "t_end": 71,
+   "type": "twist",
+   "desc": "landmark broadcasts parent's voice: the goal is a cure"
+  },
+  {
+   "t_start": 71,
+   "t_end": 76,
+   "type": "twist",
+   "desc": "reframe: monsters aren't attacking, they can't climb; hero can"
+  },
+  {
+   "t_start": 76,
+   "t_end": 95,
+   "type": "climax",
+   "desc": "climb with grab/near-fall beats; parent's note"
+  },
+  {
+   "t_start": 95,
+   "t_end": 110,
+   "type": "climax",
+   "desc": "activates cure; crowd restored; parent recognized"
+  },
+  {
+   "t_start": 110,
+   "t_end": 119,
+   "type": "resolution",
+   "desc": "landmark repurposed; shared ritual"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.589,
+ "n_escalations": 3,
+ "climax_at_pct": 0.8,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "n",
+  "named_characters": 0,
+  "protagonist_intro": "\"And me?\" self-question + skill"
+ },
+ "language": {
+  "median_sentence_words": 6,
+  "wpm": 202.4,
+  "reading_level_fk_grade": 2.6,
+  "repetition_callback_devices": [
+   "\"Nobody knows why\"",
+   "elder saying",
+   "\"Up, up, up\"",
+   "single-word sentences"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.13,
+   -1,
+   2
+  ],
+  [
+   0.2,
+   -1,
+   1
+  ],
+  [
+   0.28,
+   -2,
+   2
+  ],
+  [
+   0.37,
+   -1,
+   3
+  ],
+  [
+   0.5,
+   0,
+   2
+  ],
+  [
+   0.6,
+   1,
+   2
+  ],
+  [
+   0.64,
+   0,
+   3
+  ],
+  [
+   0.8,
+   2,
+   3
+  ],
+  [
+   0.93,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "\"Except me and X\" + shared ritual"
+ },
+ "title_relation": "names the location (object)",
+ "retention_devices": [
+  "unanswered why from line 1",
+  "personal clue in crowd",
+  "reframe of villain motive"
+ ],
+ "shots": {
+  "n": 42,
+  "cuts_per_min": 21.2
+ }
+}

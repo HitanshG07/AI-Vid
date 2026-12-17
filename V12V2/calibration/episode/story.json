@@ -1,0 +1,69 @@
+{
+ "episode_id": "v12v2_calibration",
+ "title": "Calibration",
+ "fps": 30,
+ "tail_sec": 0.7,
+ "narration": "Mia waits in the rain with her umbrella.",
+ "audio": {},
+ "set": {
+  "kit": "bus_stop_street",
+  "hdri": "storm_overcast",
+  "hdri_strength": 0.2,
+  "hdri_rotation": 140,
+  "rain": true,
+  "rim_energy": 1100,
+  "rim_color": [
+   0.7,
+   0.8,
+   1.0
+  ]
+ },
+ "cast": {
+  "mia": {
+   "gender": "female",
+   "hair": "ponytail_black",
+   "skin": [
+    0.96,
+    0.8,
+    0.69
+   ],
+   "shirt": "021_Clara_shirt_raincoat.png",
+   "pants": "021_Clara_pants_raincoat.png"
+  }
+ },
+ "props": {
+  "umb_yellow": {
+   "asset": "umbrella_yellow_open",
+   "holder": "mia",
+   "hand": "R"
+  }
+ },
+ "shots": [
+  {
+   "id": 1,
+   "words": [
+    0,
+    7
+   ],
+   "preset": "three_quarter_50",
+   "subject": "mia",
+   "side": 1,
+   "move": "static",
+   "actors": {
+    "mia": {
+     "mark": "mia_spot",
+     "pose": "hold_umbrella_R",
+     "face": "calm",
+     "gaze": "forward"
+    }
+   },
+   "events": [
+    {
+     "word": 4,
+     "actor": "mia",
+     "face": "gentle_smile"
+    }
+   ]
+  }
+ ]
+}

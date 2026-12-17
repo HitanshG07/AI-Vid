@@ -1,0 +1,163 @@
+{
+ "id": "gKybXeqRjaM",
+ "title": "13th Floor 😨",
+ "channel": "GreenBroRants",
+ "views": 2153074,
+ "duration_s": 172.7,
+ "premise_type": "odd-world-rule / conformity horror-lite",
+ "hook": {
+  "first_sentence": "In this world, everyone lives in one giant tower.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 32
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 24,
+   "type": "setup",
+   "desc": "age = floor; young loud, older uniform"
+  },
+  {
+   "t_start": 24,
+   "t_end": 51,
+   "type": "rule",
+   "desc": "missing floor; year-long gap; adults come out obedient"
+  },
+  {
+   "t_start": 51,
+   "t_end": 67,
+   "type": "setup",
+   "desc": "older sibling changed; lost secret signal"
+  },
+  {
+   "t_start": 67,
+   "t_end": 82,
+   "type": "setup",
+   "desc": "legend of exceptions; physical clue found"
+  },
+  {
+   "t_start": 82,
+   "t_end": 95,
+   "type": "inciting",
+   "desc": "night before; sibling intercepts; hero forces entry"
+  },
+  {
+   "t_start": 95,
+   "t_end": 107,
+   "type": "escalation",
+   "desc": "discovers the control device"
+  },
+  {
+   "t_start": 107,
+   "t_end": 126,
+   "type": "twist",
+   "desc": "device controls all adults every night; exceptions explained"
+  },
+  {
+   "t_start": 126,
+   "t_end": 140,
+   "type": "climax",
+   "desc": "minute countdown; sibling blocks; hero rips wires"
+  },
+  {
+   "t_start": 140,
+   "t_end": 162,
+   "type": "resolution",
+   "desc": "tower comes alive; sibling's secret signal returns"
+  },
+  {
+   "t_start": 162,
+   "t_end": 173,
+   "type": "stinger",
+   "desc": "parent's dismissive line inverted"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.643,
+ "n_escalations": 3,
+ "climax_at_pct": 0.799,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past -> present end",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "via older sibling relationship"
+ },
+ "language": {
+  "median_sentence_words": 6,
+  "wpm": 248.8,
+  "reading_level_fk_grade": 1.9,
+  "repetition_callback_devices": [
+   "secret hand-squeeze signal callback",
+   "\"Left foot, right foot\" refrain",
+   "parent line inverted"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.14,
+   -1,
+   2
+  ],
+  [
+   0.3,
+   -2,
+   2
+  ],
+  [
+   0.39,
+   0,
+   1
+  ],
+  [
+   0.47,
+   -1,
+   2
+  ],
+  [
+   0.55,
+   -1,
+   2
+  ],
+  [
+   0.62,
+   -2,
+   3
+  ],
+  [
+   0.73,
+   -1,
+   3
+  ],
+  [
+   0.81,
+   2,
+   3
+  ],
+  [
+   0.94,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "parent's opening quote repeated then inverted"
+ },
+ "title_relation": "names the forbidden place",
+ "retention_devices": [
+  "missing floor mystery",
+  "lost-sibling emotional plant",
+  "clock countdown"
+ ],
+ "shots": {
+  "n": 111,
+  "cuts_per_min": 38.6
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "id": "nu8q49iw58w",
+ "channel": "VoidCast",
+ "title": "I Can't Finish a SENTENCE 💬😭",
+ "views": 818899,
+ "duration_s": 130.2,
+ "premise_type": [
+  "odd-world-rule",
+  "survival",
+  "underdog"
+ ],
+ "hook": {
+  "first_sentence": "In this town, everybody is born a punctuation mark, and that's the only way you can ever talk.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 4
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 19,
+   "type": "rule",
+   "desc": "world rule + per-friend gag demonstrations; protagonist flags looming disaster in sentence 2"
+  },
+  {
+   "t_start": 19,
+   "t_end": 40,
+   "type": "setup",
+   "desc": "narrator's rule makes him never finish; mocked; one kind friend waits"
+  },
+  {
+   "t_start": 40,
+   "t_end": 48,
+   "type": "inciting",
+   "desc": "disaster builds (roof bending over everyone)"
+  },
+  {
+   "t_start": 49,
+   "t_end": 63,
+   "type": "escalation",
+   "desc": "attempts to warn fail on his rule; a misleading sign steals the meaning"
+  },
+  {
+   "t_start": 64,
+   "t_end": 84,
+   "type": "complication",
+   "desc": "friends with other rules try and are dismissed by a contrarian"
+  },
+  {
+   "t_start": 84,
+   "t_end": 98,
+   "type": "twist",
+   "desc": "discovers unfinished sentences pull people toward him"
+  },
+  {
+   "t_start": 99,
+   "t_end": 116,
+   "type": "climax",
+   "desc": "uses a gossip cliffhanger to lure everyone out just before collapse"
+  },
+  {
+   "t_start": 116,
+   "t_end": 122,
+   "type": "resolution",
+   "desc": "hero; authority reverses her old sign"
+  },
+  {
+   "t_start": 123,
+   "t_end": 130,
+   "type": "stinger",
+   "desc": "crowd demands he finish the gossip; he can only say half (cliffhanger)"
+  }
+ ],
+ "twist_at_pct": 0.73,
+ "n_escalations": 2,
+ "climax_at_pct": 0.76,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present",
+  "viewer_address": "no",
+  "named_characters": 6,
+  "protagonist_intro": "\"I'm a [rule type], and I'm the only one who knows [danger]\" (4s)"
+ },
+ "language": {
+  "reading_level": "grade 2-3",
+  "repetition_devices": [
+   "trailing \"...\" line recurring",
+   "\"Is what?\" crowd echo",
+   "sign gag reversed",
+   "each character speaks in their rule"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 5.0,
+  "wpm": 304.2
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.15,
+   -1,
+   1
+  ],
+  [
+   0.31,
+   -2,
+   2
+  ],
+  [
+   0.38,
+   -2,
+   2
+  ],
+  [
+   0.49,
+   -2,
+   3
+  ],
+  [
+   0.65,
+   0,
+   2
+  ],
+  [
+   0.76,
+   2,
+   3
+  ],
+  [
+   0.89,
+   2,
+   2
+  ],
+  [
+   0.94,
+   1,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "cliffhanger",
+  "final_line_pattern": "narrator starts a sentence and the video cuts mid-word"
+ },
+ "title_relation": "rule (title states protagonist's rule-flaw)",
+ "retention_devices": [
+  "rule + danger tease in first 2 sentences",
+  "per-character rule gags",
+  "failed warnings",
+  "flaw-becomes-power",
+  "literal cliffhanger final word"
+ ]
+}

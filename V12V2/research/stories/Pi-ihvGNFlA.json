@@ -1,0 +1,177 @@
+{
+ "id": "Pi-ihvGNFlA",
+ "channel": "Unlucky Guy",
+ "title": "The Babysitter 🎀",
+ "views": 1528530,
+ "duration_s": 150.9,
+ "premise_type": [
+  "horror mystery",
+  "town ritual",
+  "family loss"
+ ],
+ "hook": {
+  "first_sentence": "In our town, every Friday night, all the parents go to the town meeting, and the same babysitter comes to every house.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 26
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 16,
+   "type": "rule",
+   "desc": "weekly town ritual + uncanny caretaker description"
+  },
+  {
+   "t_start": 16,
+   "t_end": 26,
+   "type": "setup",
+   "desc": "caretaker is everywhere at once; kids love her"
+  },
+  {
+   "t_start": 26,
+   "t_end": 31,
+   "type": "rule",
+   "desc": "sinister rule: one kid vanishes per week; parents erase them calmly"
+  },
+  {
+   "t_start": 32,
+   "t_end": 49,
+   "type": "inciting",
+   "desc": "flashback: narrator's sibling taken; family silence"
+  },
+  {
+   "t_start": 49,
+   "t_end": 66,
+   "type": "escalation",
+   "desc": "caretaker repeats lullaby catchphrase; narrator's defences gently neutralised"
+  },
+  {
+   "t_start": 67,
+   "t_end": 81,
+   "type": "escalation",
+   "desc": "spies on caretaker's house; finds sibling's belonging"
+  },
+  {
+   "t_start": 81,
+   "t_end": 97,
+   "type": "complication",
+   "desc": "sneaks into the meeting; lottery draws his name"
+  },
+  {
+   "t_start": 98,
+   "t_end": 111,
+   "type": "twist",
+   "desc": "parents applaud; sacrifice to a creature -- the parents are the threat"
+  },
+  {
+   "t_start": 112,
+   "t_end": 130,
+   "type": "climax",
+   "desc": "caretaker takes him the other way; hidden refuge with all lost kids, sibling alive"
+  },
+  {
+   "t_start": 131,
+   "t_end": 146,
+   "type": "resolution",
+   "desc": "caretaker is the rescuer; parents' sweetness now sinister; catchphrase reframed"
+  },
+  {
+   "t_start": 146,
+   "t_end": 151,
+   "type": "stinger",
+   "desc": "like-CTA phrased as in-world threat"
+  }
+ ],
+ "twist_at_pct": 0.7,
+ "n_escalations": 3,
+ "climax_at_pct": 0.74,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for rules, past for events",
+  "viewer_address": "yes (CTA)",
+  "named_characters": 3,
+  "protagonist_intro": "through a friend and lost sibling, then \"my name\" drawn in lottery"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "lullaby catchphrase x5, reframed at end",
+   "\"Nobody cries / Nobody gasped\" calm-horror motif",
+   "sweet vs too sweet"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 11.0,
+  "wpm": 256.2
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.11,
+   0,
+   1
+  ],
+  [
+   0.17,
+   -2,
+   2
+  ],
+  [
+   0.21,
+   -2,
+   2
+  ],
+  [
+   0.32,
+   -2,
+   2
+  ],
+  [
+   0.44,
+   -2,
+   3
+  ],
+  [
+   0.54,
+   -2,
+   3
+  ],
+  [
+   0.65,
+   -2,
+   3
+  ],
+  [
+   0.74,
+   1,
+   3
+  ],
+  [
+   0.87,
+   1,
+   2
+  ],
+  [
+   0.97,
+   0,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "catchphrase now comforting + \"for the first time, not afraid\" + in-world like-CTA"
+ },
+ "title_relation": "object/character (title names the apparent villain, who is the twist hero)",
+ "retention_devices": [
+  "ritual rule first sentence",
+  "uncanny catchphrase",
+  "lost-sibling wound",
+  "spy discovery (belonging)",
+  "lottery draws hero",
+  "double twist (villain swap)",
+  "in-world CTA"
+ ]
+}

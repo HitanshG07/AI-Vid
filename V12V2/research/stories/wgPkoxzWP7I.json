@@ -1,0 +1,165 @@
+{
+ "id": "wgPkoxzWP7I",
+ "title": "Naughty Or Nice",
+ "channel": "Gneef",
+ "views": 15515092,
+ "duration_s": 173.1,
+ "premise_type": "odd-world-rule / injustice (swapped labels)",
+ "hook": {
+  "first_sentence": "In this world, every person is born either naughty or nice.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 18
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 21,
+   "type": "setup",
+   "desc": "birth labels by a mythic figure; segregated town"
+  },
+  {
+   "t_start": 21,
+   "t_end": 41,
+   "type": "rule",
+   "desc": "hero good despite bad label; good-label lie-detector rule; liar never flickers (plant)"
+  },
+  {
+   "t_start": 41,
+   "t_end": 52,
+   "type": "inciting",
+   "desc": "framed by rival; believed due to label"
+  },
+  {
+   "t_start": 52,
+   "t_end": 68,
+   "type": "escalation",
+   "desc": "flight; mysterious hermit"
+  },
+  {
+   "t_start": 68,
+   "t_end": 84,
+   "type": "twist",
+   "desc": "hermit is the mythic figure"
+  },
+  {
+   "t_start": 84,
+   "t_end": 107,
+   "type": "twist",
+   "desc": "labels were swapped at birth"
+  },
+  {
+   "t_start": 107,
+   "t_end": 127,
+   "type": "complication",
+   "desc": "figure knew, chose cover-up, refuses help"
+  },
+  {
+   "t_start": 127,
+   "t_end": 140,
+   "type": "escalation",
+   "desc": "long walk back with no proof"
+  },
+  {
+   "t_start": 140,
+   "t_end": 158,
+   "type": "climax",
+   "desc": "hero exploits lie-detector rule to expose rival"
+  },
+  {
+   "t_start": 158,
+   "t_end": 173,
+   "type": "twist",
+   "desc": "authority sides with lie; hero expelled"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.606,
+ "n_escalations": 4,
+ "climax_at_pct": 0.866,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "\"I have [bad label]\" + tries to be good anyway"
+ },
+ "language": {
+  "median_sentence_words": 6.0,
+  "wpm": 257.2,
+  "reading_level_fk_grade": 1.9,
+  "repetition_callback_devices": [
+   "rule used as weapon at climax",
+   "SFX",
+   "\"Funny thing is\""
+  ],
+  "sfx_words": {
+   "crash": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.12,
+   -1,
+   1
+  ],
+  [
+   0.24,
+   -2,
+   2
+  ],
+  [
+   0.3,
+   -1,
+   1
+  ],
+  [
+   0.39,
+   0,
+   2
+  ],
+  [
+   0.49,
+   -1,
+   3
+  ],
+  [
+   0.62,
+   -2,
+   3
+  ],
+  [
+   0.73,
+   -1,
+   1
+  ],
+  [
+   0.81,
+   1,
+   3
+  ],
+  [
+   0.91,
+   -2,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "institutional injustice wins; flat declarative end"
+ },
+ "title_relation": "names the binary label",
+ "retention_devices": [
+  "plant (never flickers)",
+  "three stacked reveals",
+  "subversion of feel-good"
+ ],
+ "shots": {
+  "n": 154,
+  "cuts_per_min": 53.4
+ }
+}

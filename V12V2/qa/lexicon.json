@@ -1,0 +1,11 @@
+{
+  "_doc": "Narration cue -> requirement on the shot SUBJECT at some point in the shot (shot start or an event). Stage 0.",
+  "cues": [
+    {"words": ["floor", "ground", "feet", "down"], "need": {"gaze": "down"}},
+    {"words": ["sky", "up"], "need": {"gaze": "up"}},
+    {"words": ["smiled", "smile", "laughed", "happy", "grinned"], "need": {"face_family": "happy"}},
+    {"words": ["stern", "angry", "yelled", "shouted", "glared"], "need": {"face_family": "angry"}},
+    {"words": ["sad", "cried", "crying", "wet", "soaking", "alone", "tears"], "need": {"face_family_not": "happy"}},
+    {"words": ["shocked", "gasped", "snapped", "froze"], "need": {"face_family_any": ["shocked", "sad", "angry"]}}
+  ]
+}

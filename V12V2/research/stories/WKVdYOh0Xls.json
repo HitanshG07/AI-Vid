@@ -1,0 +1,155 @@
+{
+ "id": "WKVdYOh0Xls",
+ "title": "The Stone Gives You Animal Powers",
+ "channel": "SensBloxx",
+ "views": 22786708,
+ "duration_s": 105.6,
+ "premise_type": "odd-world-rule / underdog power",
+ "hook": {
+  "first_sentence": "In this world, on your first day of school, you get one animal power.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 16
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 16,
+   "type": "setup",
+   "desc": "coming-of-age ritual assigns powers; fun examples of good ones"
+  },
+  {
+   "t_start": 16,
+   "t_end": 30,
+   "type": "setup",
+   "desc": "hero gets the lamest power; one hidden upside named"
+  },
+  {
+   "t_start": 30,
+   "t_end": 41,
+   "type": "complication",
+   "desc": "bully with strong power humiliates; nickname spreads"
+  },
+  {
+   "t_start": 41,
+   "t_end": 53,
+   "type": "inciting",
+   "desc": "outing; weather turns; bully's hubris"
+  },
+  {
+   "t_start": 53,
+   "t_end": 58,
+   "type": "escalation",
+   "desc": "bully falls and clings to a ledge"
+  },
+  {
+   "t_start": 58,
+   "t_end": 69,
+   "type": "escalation",
+   "desc": "strong-power kids each fail in turn"
+  },
+  {
+   "t_start": 69,
+   "t_end": 72,
+   "type": "twist",
+   "desc": "conditions match the lame power's upside (\"anyone except me\")"
+  },
+  {
+   "t_start": 72,
+   "t_end": 95,
+   "type": "climax",
+   "desc": "slow rescue; hero holds, bully climbs over hero; mutual strengths"
+  },
+  {
+   "t_start": 95,
+   "t_end": 106,
+   "type": "resolution",
+   "desc": "nickname dies; former bully protects hero (callback tag)"
+  }
+ ],
+ "n_beats": 9,
+ "twist_at_pct": 0.654,
+ "n_escalations": 3,
+ "climax_at_pct": 0.815,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "identity = assigned weak power, no name line"
+ },
+ "language": {
+  "median_sentence_words": 6,
+  "wpm": 224.4,
+  "reading_level_fk_grade": 1.6,
+  "repetition_callback_devices": [
+   "\"X can do one thing\" setup/payoff",
+   "\"the thing X does best\" parallel",
+   "nickname",
+   "one-word tag ending"
+  ],
+  "sfx_words": {
+   "crack": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   1,
+   1
+  ],
+  [
+   0.15,
+   -1,
+   1
+  ],
+  [
+   0.28,
+   -2,
+   2
+  ],
+  [
+   0.39,
+   -1,
+   2
+  ],
+  [
+   0.5,
+   -2,
+   3
+  ],
+  [
+   0.55,
+   -2,
+   3
+  ],
+  [
+   0.65,
+   1,
+   2
+  ],
+  [
+   0.68,
+   1,
+   3
+  ],
+  [
+   0.9,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "role reversal with a one-word comedic tag tied to the weak trait"
+ },
+ "title_relation": "states premise rule",
+ "retention_devices": [
+  "roll-call of failures",
+  "weak-trait payoff",
+  "bully hubris"
+ ],
+ "shots": {
+  "n": 25,
+  "cuts_per_min": 14.2
+ }
+}

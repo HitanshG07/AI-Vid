@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "failures": [],
+ "stats": {
+  "occlusion": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0
+  },
+  "min_arm_gap": 0.327,
+  "max_root_step": 0.185,
+  "max_rest_flare_deg": 7.6,
+  "grip_authored": 0.0,
+  "grip_exported": 4.887944301026084e-07,
+  "glb_mb": 18.54
+ }
+}

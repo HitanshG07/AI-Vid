@@ -1,0 +1,1 @@
+{"size": 65, "min_ev": -12.47393, "max_ev": 12.5260688, "mid_grey": 0.18, "layout": "uint8 RGBA, index ((b*N+g)*N+r)", "blender": "5.2.5 LTS", "view": "AgX", "look": "None"}

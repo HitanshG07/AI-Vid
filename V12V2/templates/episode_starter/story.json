@@ -1,0 +1,55 @@
+{
+  "_doc": "Minimal valid V12V2 episode (3 shots, bus_stop_street kit). Shots use WORD INDEXES into narration.split(). Keys starting with _ are notes (ignored). See V12V2/AGENT_MASTER_PLAYBOOK.md section 1.",
+  "episode_id": "ep000_starter_shared_umbrella",
+  "title": "The Shared Umbrella",
+  "fps": 30,
+  "tail_sec": 0.7,
+  "meaning": "Small kindness turns a bad moment into a shared one.",
+  "narration": "Rain fell on the quiet street. Leo stood at the bus stop with an old black umbrella. The wind pulled hard, and his umbrella snapped. He looked down at the floor, sad and soaking wet. Mia walked over and smiled. She held her yellow umbrella over both of them, and the rain felt smaller.",
+  "_word_index": "0 Rain .. 5 street. | 6 Leo .. 16 umbrella. | 17 The .. 24 snapped. | 25 He .. 34 wet. | 35 Mia .. 39 smiled. | 40 She .. 53 smaller.",
+  "audio": {
+    "voice": "am_michael", "speed": 0.95, "lead_in": 0.35, "sentence_gap": 0.3,
+    "bgm": "roblox-story-bg.mp3", "bgm_db": -22, "rain_db": -25,
+    "bgm_drops": [{"word": 24, "sec": 3.0}],
+    "sfx": [{"word": 24, "file": "railing_snap.wav", "db": -6},
+            {"word": 36, "file": "footsteps_wood.wav", "db": -16},
+            {"word": 41, "file": "whoosh.wav", "db": -14}],
+    "master": "audio/master.wav"
+  },
+  "caption_emphasis": [15, 24, 30, 46, 53],
+  "set": {"kit": "bus_stop_street", "hdri": "storm_overcast", "hdri_strength": 0.2, "hdri_rotation": 140,
+          "rain": true, "rim_energy": 1100, "rim_color": [0.7, 0.8, 1.0],
+          "fog": {"color": [0.34, 0.39, 0.48], "density": 0.012}},
+  "cast": {
+    "leo": {"gender": "male", "hair": "short_wavy_brown", "skin": [0.87, 0.68, 0.55],
+            "shirt": "018_extra05_shirt_striped_hoodie.png", "pants": "018_extra05_pants_striped_hoodie.png"},
+    "mia": {"gender": "female", "hair": "ponytail_black", "skin": [0.96, 0.8, 0.69],
+            "shirt": "021_Clara_shirt_raincoat.png", "pants": "021_Clara_pants_raincoat.png"}
+  },
+  "props": {
+    "umb_black": {"asset": "umbrella_black_intact", "holder": "leo", "hand": "R", "to_word": 24},
+    "umb_black_snapped": {"asset": "umbrella_black_snapped", "holder": "leo", "hand": "R", "from_word": 24},
+    "umb_yellow": {"asset": "umbrella_yellow_open", "holder": "mia", "hand": "R"}
+  },
+  "shots": [
+    {"id": 1, "words": [0, 16], "preset": "establish_35", "subject": "leo", "camera_yaw": 180,
+     "move": "push_in", "move_amount": 0.14,
+     "_note": "mia is not listed before shot 3, so she is hidden (scale 0) until that cut",
+     "actors": {"leo": {"mark": "leo_spot", "pose": "hold_umbrella_R", "face": "neutral", "gaze": "forward"}}},
+    {"id": 2, "words": [17, 34], "preset": "three_quarter_50", "subject": "leo", "side": -1, "move": "push_in",
+     "move_amount": 0.08, "shake_words": [24],
+     "_note": "lexicon: 'snapped' needs shocked/sad/angry, 'down'/'floor' need gaze down, 'sad'/'wet' forbid happy-only",
+     "actors": {"leo": {"pose": "hold_umbrella_R", "face": "worried", "gaze": "up"}},
+     "events": [{"word": 24, "actor": "leo", "pose": "recoil", "face": "shocked", "style": "back"},
+                {"word": 26, "actor": "leo", "pose": "sad_hold_low_R", "face": "sad", "gaze": "down", "style": "smooth"}]},
+    {"id": 3, "words": [35, 53], "preset": "two_shot_50", "subject": "mia", "subject2": "leo", "camera_yaw": 180,
+     "move": "push_in", "move_amount": 0.1,
+     "_note": "'smiled' needs a happy-family face on the subject (mia)",
+     "actors": {"mia": {"mark": "mia_spot", "pose": "hold_umbrella_R", "face": "gentle_smile", "gaze": "actor:leo"},
+                "leo": {"pose": "sad_hold_low_R", "face": "sad", "gaze": "down"}},
+     "events": [{"word": 36, "actor": "mia", "walk_to": "mia_share"},
+                {"word": 40, "actor": "mia", "pose": "share_umbrella_R", "style": "back"},
+                {"word": 44, "actor": "leo", "gaze": "actor:mia", "face": "shocked"},
+                {"word": 47, "actor": "leo", "face": "grateful"}]}
+  ]
+}

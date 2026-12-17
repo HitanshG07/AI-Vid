@@ -1,0 +1,154 @@
+{
+ "thresholds": {
+  "mae_max": 0.04,
+  "ssim_min": 0.9,
+  "timing_target_s": 4.0
+ },
+ "frames": [
+  {
+   "frame": 0,
+   "mae": 0.0379,
+   "ssim": 0.9217,
+   "sky_mae": 0.0209,
+   "mean_ref": 0.2743,
+   "mean_three": 0.2839,
+   "pass": true
+  },
+  {
+   "frame": 30,
+   "mae": 0.0369,
+   "ssim": 0.9258,
+   "sky_mae": 0.0202,
+   "mean_ref": 0.2757,
+   "mean_three": 0.2862,
+   "pass": true
+  },
+  {
+   "frame": 60,
+   "mae": 0.037,
+   "ssim": 0.926,
+   "sky_mae": 0.0192,
+   "mean_ref": 0.2705,
+   "mean_three": 0.2812,
+   "pass": true
+  },
+  {
+   "frame": 90,
+   "mae": 0.0372,
+   "ssim": 0.9259,
+   "sky_mae": 0.02,
+   "mean_ref": 0.2746,
+   "mean_three": 0.2853,
+   "pass": true
+  },
+  {
+   "frame": 120,
+   "mae": 0.0376,
+   "ssim": 0.9221,
+   "sky_mae": 0.0205,
+   "mean_ref": 0.2748,
+   "mean_three": 0.2842,
+   "pass": true
+  },
+  {
+   "frame": 149,
+   "mae": 0.037,
+   "ssim": 0.9226,
+   "sky_mae": 0.0202,
+   "mean_ref": 0.2742,
+   "mean_three": 0.2838,
+   "pass": true
+  }
+ ],
+ "env_sign": -1,
+ "env_sign_compare": {
+  "-1": {
+   "sky_mae": 0.0202,
+   "mae": 0.0373
+  },
+  "1": {
+   "sky_mae": 0.0202,
+   "mae": 0.0373
+  }
+ },
+ "no_ao_frames": [
+  {
+   "frame": 0,
+   "mae": 0.0379,
+   "ssim": 0.9217,
+   "sky_mae": 0.0209,
+   "mean_ref": 0.2743,
+   "mean_three": 0.2839,
+   "pass": true
+  },
+  {
+   "frame": 30,
+   "mae": 0.0369,
+   "ssim": 0.9258,
+   "sky_mae": 0.0202,
+   "mean_ref": 0.2757,
+   "mean_three": 0.2862,
+   "pass": true
+  },
+  {
+   "frame": 60,
+   "mae": 0.037,
+   "ssim": 0.926,
+   "sky_mae": 0.0192,
+   "mean_ref": 0.2705,
+   "mean_three": 0.2812,
+   "pass": true
+  },
+  {
+   "frame": 90,
+   "mae": 0.0372,
+   "ssim": 0.9259,
+   "sky_mae": 0.02,
+   "mean_ref": 0.2746,
+   "mean_three": 0.2853,
+   "pass": true
+  },
+  {
+   "frame": 120,
+   "mae": 0.0376,
+   "ssim": 0.9221,
+   "sky_mae": 0.0205,
+   "mean_ref": 0.2748,
+   "mean_three": 0.2842,
+   "pass": true
+  },
+  {
+   "frame": 149,
+   "mae": 0.037,
+   "ssim": 0.9226,
+   "sky_mae": 0.0202,
+   "mean_ref": 0.2742,
+   "mean_three": 0.2838,
+   "pass": true
+  }
+ ],
+ "cycles_samples": 256,
+ "checks": {
+  "parity": true,
+  "rain_falls": true,
+  "zero_occlusion": true
+ },
+ "rain": {
+  "rain_near": true,
+  "rain_mid": true,
+  "rain_far": true
+ },
+ "occlusion": {
+  "1": 0.0
+ },
+ "timing": {
+  "frames": 150,
+  "render_s": 3.55,
+  "fps": 42.3,
+  "meets_target": true,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "wall_s": 71.4,
+ "timing_wall_s": 9.2,
+ "pass": true
+}

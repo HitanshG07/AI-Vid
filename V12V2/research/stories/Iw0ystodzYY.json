@@ -1,0 +1,183 @@
+{
+ "id": "Iw0ystodzYY",
+ "channel": "Ashyyy",
+ "title": "Hitbox 📦",
+ "views": 465019,
+ "duration_s": 146.8,
+ "premise_type": [
+  "odd-world-rule",
+  "flaw-becomes-power",
+  "belonging"
+ ],
+ "hook": {
+  "first_sentence": "In this world, everybody has a hitbox.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 33
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 9,
+   "type": "rule",
+   "desc": "world rule (game term made physical) + baby gag"
+  },
+  {
+   "t_start": 9,
+   "t_end": 33,
+   "type": "setup",
+   "desc": "named narrator with oversized version of the rule; gag montage of daily inconvenience"
+  },
+  {
+   "t_start": 33,
+   "t_end": 52,
+   "type": "setup",
+   "desc": "emotional wound: never hugged, never picked for a team; parent hugs the empty air nightly"
+  },
+  {
+   "t_start": 52,
+   "t_end": 63,
+   "type": "inciting",
+   "desc": "uncatchable thief introduced with hyperbole"
+  },
+  {
+   "t_start": 63,
+   "t_end": 76,
+   "type": "escalation",
+   "desc": "thief steals town treasure at public event; mass police fail"
+  },
+  {
+   "t_start": 76,
+   "t_end": 92,
+   "type": "complication",
+   "desc": "only exit is a narrow alley where narrator stands; crowd begs him to move"
+  },
+  {
+   "t_start": 93,
+   "t_end": 112,
+   "type": "climax",
+   "desc": "he chooses to face the thief; the flaw becomes a wall; onomatopoeia; thief trapped"
+  },
+  {
+   "t_start": 113,
+   "t_end": 121,
+   "type": "twist",
+   "desc": "classmate declares \"I pick [him]\"; passes through the box -- hidden rule"
+  },
+  {
+   "t_start": 122,
+   "t_end": 136,
+   "type": "resolution",
+   "desc": "rule explained; parent says it and hugs him; whole town echoes"
+  },
+  {
+   "t_start": 137,
+   "t_end": 141,
+   "type": "resolution",
+   "desc": "\"For N years I wished X. Turns out Y.\" moral"
+  },
+  {
+   "t_start": 142,
+   "t_end": 147,
+   "type": "stinger",
+   "desc": "hugs nightly, on many teams, still the goalpost joke"
+  }
+ ],
+ "twist_at_pct": 0.77,
+ "n_escalations": 2,
+ "climax_at_pct": 0.63,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "no",
+  "named_characters": 3,
+  "protagonist_intro": "\"My name's X. My [rule item] is [extreme]\" (~9s)"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "\"I pick X!\" chant",
+   "\"Ding!\" repeated",
+   "\"There isn't a left / under\" parallelism",
+   "goalpost gag callback",
+   "parent hug-the-air image paid off"
+  ],
+  "sfx_words": [
+   "Bonk!",
+   "Ding!"
+  ],
+  "median_sentence_words": 6.5,
+  "wpm": 265.0
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.06,
+   -1,
+   1
+  ],
+  [
+   0.22,
+   -2,
+   2
+  ],
+  [
+   0.35,
+   -1,
+   1
+  ],
+  [
+   0.43,
+   -1,
+   2
+  ],
+  [
+   0.52,
+   -1,
+   2
+  ],
+  [
+   0.63,
+   2,
+   3
+  ],
+  [
+   0.77,
+   2,
+   3
+  ],
+  [
+   0.83,
+   2,
+   3
+  ],
+  [
+   0.93,
+   2,
+   1
+  ],
+  [
+   0.97,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "moral",
+  "final_line_pattern": "\"For N years I wished X. Turns out Y.\" then present-tense comic tag"
+ },
+ "title_relation": "rule (title names the world mechanic)",
+ "retention_devices": [
+  "rule in first sentence",
+  "gag montage",
+  "emotional wound with parent",
+  "thief hyperbole",
+  "choice moment (\"I could have... I turned instead\")",
+  "hidden-rule twist",
+  "crowd chant",
+  "\"Turns out\" moral"
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "id": "XgHrK-zRj2k",
+ "title": "Water And Fire Don't Mix",
+ "channel": "SensBloxx",
+ "views": 32483963,
+ "duration_s": 126.9,
+ "premise_type": "odd-world-rule / underdog power (mixed heritage)",
+ "hook": {
+  "first_sentence": "In this world, there are two kingdoms.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 16
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 16,
+   "type": "setup",
+   "desc": "two opposed factions with powers; playful examples"
+  },
+  {
+   "t_start": 16,
+   "t_end": 21,
+   "type": "rule",
+   "desc": "taboo: never mix"
+  },
+  {
+   "t_start": 21,
+   "t_end": 29,
+   "type": "complication",
+   "desc": "\"weird part\": a looming natural threat both sides ignore"
+  },
+  {
+   "t_start": 29,
+   "t_end": 40,
+   "type": "setup",
+   "desc": "hero is product of the taboo; worst blended power; mocking nickname"
+  },
+  {
+   "t_start": 40,
+   "t_end": 49,
+   "type": "setup",
+   "desc": "parent mantra planted"
+  },
+  {
+   "t_start": 49,
+   "t_end": 59,
+   "type": "inciting",
+   "desc": "big battle spectacle with SFX words"
+  },
+  {
+   "t_start": 59,
+   "t_end": 74,
+   "type": "escalation",
+   "desc": "threat erupts; both factions' powers fail"
+  },
+  {
+   "t_start": 74,
+   "t_end": 81,
+   "type": "twist",
+   "desc": "realization: the conflict itself created the threat"
+  },
+  {
+   "t_start": 81,
+   "t_end": 95,
+   "type": "climax",
+   "desc": "hero steps into path; mantra repeated; first attempt is tiny"
+  },
+  {
+   "t_start": 95,
+   "t_end": 108,
+   "type": "climax",
+   "desc": "second harder try; despised power is the only answer"
+  },
+  {
+   "t_start": 108,
+   "t_end": 127,
+   "type": "resolution",
+   "desc": "factions unite; nickname becomes aspiration"
+  }
+ ],
+ "n_beats": 11,
+ "twist_at_pct": 0.583,
+ "n_escalations": 3,
+ "climax_at_pct": 0.796,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "\"My name is X\" at 23%, parents broke the rule, worst power + nickname"
+ },
+ "language": {
+  "median_sentence_words": 5,
+  "wpm": 190.0,
+  "reading_level_fk_grade": 2.0,
+  "repetition_callback_devices": [
+   "mantra repeated 2x (3-line)",
+   "SFX interjections",
+   "nickname flip at end",
+   "\"Nothing could stop it\""
+  ],
+  "sfx_words": {
+   "splat": 2,
+   "whoosh": 2,
+   "crash": 1,
+   "yeesh": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   1,
+   1
+  ],
+  [
+   0.13,
+   0,
+   1
+  ],
+  [
+   0.17,
+   -1,
+   1
+  ],
+  [
+   0.23,
+   -1,
+   1
+  ],
+  [
+   0.32,
+   1,
+   1
+  ],
+  [
+   0.39,
+   -1,
+   2
+  ],
+  [
+   0.46,
+   -2,
+   3
+  ],
+  [
+   0.58,
+   -1,
+   2
+  ],
+  [
+   0.64,
+   -1,
+   3
+  ],
+  [
+   0.75,
+   2,
+   3
+  ],
+  [
+   0.85,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "mocked trait becomes what everyone wants (nickname inversion)"
+ },
+ "title_relation": "states the taboo (rule/warning)",
+ "retention_devices": [
+  "rule then \"weird part\"",
+  "planted mantra",
+  "failed first attempt",
+  "visible threat"
+ ],
+ "shots": {
+  "n": 44,
+  "cuts_per_min": 20.8
+ }
+}

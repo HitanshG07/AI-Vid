@@ -1,0 +1,381 @@
+{
+ "episode_id": "v12v2_showcase_one_umbrella",
+ "title": "One Umbrella",
+ "fps": 30,
+ "tail_sec": 0.7,
+ "meaning": "Kindness does not need words; sharing makes a hard moment smaller.",
+ "narration": "Rain hit the bus stop hard. Mia had one yellow umbrella. Then Leo's black umbrella snapped in half. He looked at the floor, soaking wet. Mia did not say a word. She just held her umbrella over both of them. Sharing it made the rain feel smaller.",
+ "audio": {
+  "voice": "am_michael",
+  "speed": 0.98,
+  "lead_in": 0.35,
+  "sentence_gap": 0.3,
+  "bgm": "roblox-story-bg.mp3",
+  "bgm_db": -22,
+  "rain_db": -25,
+  "bgm_drops": [
+   {
+    "word": 15,
+    "sec": 3.0,
+    "db": 12
+   }
+  ],
+  "sfx": [
+   {
+    "word": 15,
+    "file": "railing_snap.wav",
+    "db": -6
+   },
+   {
+    "word": 33,
+    "file": "whoosh.wav",
+    "db": -14
+   },
+   {
+    "word": 40,
+    "file": "chime_soft.wav",
+    "db": -12
+   }
+  ],
+  "master": "audio/master.wav"
+ },
+ "caption_emphasis": [
+  9,
+  15,
+  22,
+  37,
+  46
+ ],
+ "set": {
+  "kit": "bus_stop_street",
+  "hdri": "storm_overcast",
+  "hdri_strength": 0.2,
+  "hdri_rotation": 140,
+  "rain": true,
+  "rim_energy": 2750,
+  "rim_color": [
+   0.7,
+   0.8,
+   1.0
+  ],
+  "fog": {
+   "color": [
+    0.34,
+    0.39,
+    0.48
+   ],
+   "density": 0.012
+  }
+ },
+ "cast": {
+  "mia": {
+   "gender": "female",
+   "hair": "ponytail_black",
+   "skin": [
+    0.96,
+    0.8,
+    0.69
+   ],
+   "shirt": "021_Clara_shirt_raincoat.png",
+   "pants": "021_Clara_pants_raincoat.png"
+  },
+  "leo": {
+   "gender": "male",
+   "hair": "short_wavy_brown",
+   "skin": [
+    0.87,
+    0.68,
+    0.55
+   ],
+   "shirt": "018_extra05_shirt_striped_hoodie.png",
+   "pants": "018_extra05_pants_striped_hoodie.png"
+  }
+ },
+ "props": {
+  "umb_yellow": {
+   "asset": "umbrella_yellow_open",
+   "holder": "mia",
+   "hand": "R"
+  },
+  "umb_black": {
+   "asset": "umbrella_black_intact",
+   "holder": "leo",
+   "hand": "R",
+   "to_word": 15
+  },
+  "umb_black_snapped": {
+   "asset": "umbrella_black_snapped",
+   "holder": "leo",
+   "hand": "R",
+   "from_word": 15
+  },
+  "shelter_sign": {
+   "asset": "sign",
+   "text": "SHELTER CLOSED|ROOF REPAIR",
+   "width": 3.6,
+   "at": [
+    -5.2,
+    1.9,
+    0.25,
+    0
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": 1,
+   "words": [
+    0,
+    2
+   ],
+   "subject": "world",
+   "move": "pan_right",
+   "move_amount": 0.08,
+   "pos": [
+    -1.6,
+    -5.5,
+    3.4
+   ],
+   "aim": [
+    -5.2,
+    1.9,
+    4.3
+   ],
+   "focal": 50
+  },
+  {
+   "id": 2,
+   "words": [
+    3,
+    5
+   ],
+   "preset": "establish_35",
+   "subject": "leo",
+   "subject2": "mia",
+   "camera_yaw": 180,
+   "move": "push_in",
+   "move_amount": 0.14,
+   "actors": {
+    "mia": {
+     "mark": "mia_spot",
+     "pose": "hold_umbrella_R",
+     "face": "calm",
+     "gaze": "forward"
+    },
+    "leo": {
+     "mark": "leo_spot",
+     "pose": "hold_umbrella_R",
+     "face": "neutral",
+     "gaze": "forward"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "words": [
+    6,
+    10
+   ],
+   "preset": "three_quarter_50",
+   "subject": "mia",
+   "side": 1,
+   "move": "push_in",
+   "actors": {
+    "mia": {
+     "pose": "hold_umbrella_R",
+     "face": "gentle_smile",
+     "gaze": "up"
+    }
+   },
+   "events": [
+    {
+     "word": 9,
+     "actor": "mia",
+     "gaze": "forward"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "words": [
+    11,
+    17
+   ],
+   "preset": "three_quarter_50",
+   "subject": "leo",
+   "side": -1,
+   "move": "handheld",
+   "shake_words": [
+    15
+   ],
+   "actors": {
+    "leo": {
+     "pose": "hold_umbrella_R",
+     "face": "worried",
+     "gaze": "up"
+    }
+   },
+   "events": [
+    {
+     "word": 15,
+     "actor": "leo",
+     "pose": "recoil",
+     "face": "shocked",
+     "style": "back"
+    },
+    {
+     "word": 17,
+     "actor": "leo",
+     "pose": "hold_low_R",
+     "face": "sad",
+     "gaze": "down",
+     "style": "smooth"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "words": [
+    18,
+    24
+   ],
+   "preset": "close_85",
+   "subject": "leo",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.14,
+   "actors": {
+    "leo": {
+     "pose": "sad_hold_low_R",
+     "face": "sad",
+     "gaze": "down"
+    }
+   },
+   "grade": "desat",
+   "fog": 0.018,
+   "transition_in": {
+    "type": "flash_white",
+    "frames": 2
+   }
+  },
+  {
+   "id": 6,
+   "words": [
+    25,
+    30
+   ],
+   "preset": "three_quarter_50",
+   "subject": "mia",
+   "side": -1,
+   "move": "dolly_left",
+   "follow": true,
+   "actors": {
+    "mia": {
+     "pose": "hold_umbrella_R",
+     "face": "worried",
+     "gaze": "actor:leo"
+    },
+    "leo": {
+     "pose": "hold_low_R",
+     "face": "sad",
+     "gaze": "down"
+    }
+   },
+   "events": [
+    {
+     "word": 27,
+     "actor": "mia",
+     "walk_to": "mia_share"
+    }
+   ],
+   "move_amount": 0.08
+  },
+  {
+   "id": 7,
+   "words": [
+    31,
+    39
+   ],
+   "preset": "two_shot_50",
+   "subject": "mia",
+   "subject2": "leo",
+   "camera_yaw": 180,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "actors": {
+    "mia": {
+     "mark": "mia_share",
+     "pose": "share_umbrella_R",
+     "face": "gentle_smile",
+     "gaze": "actor:leo"
+    },
+    "leo": {
+     "pose": "hold_low_R",
+     "face": "sad",
+     "gaze": "down"
+    }
+   },
+   "events": [
+    {
+     "word": 34,
+     "actor": "leo",
+     "gaze": "actor:mia",
+     "face": "shocked"
+    },
+    {
+     "word": 37,
+     "actor": "leo",
+     "face": "grateful"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "words": [
+    40,
+    46
+   ],
+   "preset": "wide_35",
+   "subject": "mia",
+   "subject2": "leo",
+   "camera_yaw": 180,
+   "move": "crane_up",
+   "move_amount": 0.1,
+   "actors": {
+    "mia": {
+     "pose": "share_umbrella_R",
+     "face": "big_smile",
+     "gaze": "actor:leo"
+    },
+    "leo": {
+     "pose": "hold_low_R",
+     "face": "happy",
+     "gaze": "actor:mia"
+    }
+   },
+   "fog": 0.007
+  }
+ ],
+ "crowd": {
+  "seed": 11,
+  "standers": 5,
+  "walkers": 2,
+  "area": [
+   -26,
+   24,
+   3.2,
+   3.7
+  ],
+  "keep_clear": [
+   [
+    -9,
+    4,
+    6.0
+   ]
+  ],
+  "umbrella_share": 0.6,
+  "walk_lane_y": [
+   7.3
+  ]
+ }
+}

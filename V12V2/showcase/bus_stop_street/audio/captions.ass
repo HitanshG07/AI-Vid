@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Montserrat,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.00,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}RAIN
+Dialogue: 0,0:00:01.00,0:00:01.26,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HIT
+Dialogue: 0,0:00:01.26,0:00:01.42,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}THE
+Dialogue: 0,0:00:01.42,0:00:01.60,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}BUS
+Dialogue: 0,0:00:01.60,0:00:01.90,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}STOP
+Dialogue: 0,0:00:01.90,0:00:03.82,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HARD.
+Dialogue: 0,0:00:03.82,0:00:03.94,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}MIA
+Dialogue: 0,0:00:03.82,0:00:04.04,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HAD
+Dialogue: 0,0:00:04.04,0:00:04.32,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}ONE
+Dialogue: 0,0:00:04.32,0:00:04.74,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}{\c&H00D7FF&}YELLOW
+Dialogue: 0,0:00:04.74,0:00:06.74,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}UMBRELLA.
+Dialogue: 0,0:00:06.74,0:00:06.90,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}THEN
+Dialogue: 0,0:00:06.90,0:00:07.32,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}LEO'S
+Dialogue: 0,0:00:07.32,0:00:07.58,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}BLACK
+Dialogue: 0,0:00:07.58,0:00:08.16,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}UMBRELLA
+Dialogue: 0,0:00:08.16,0:00:08.52,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}{\c&H00D7FF&}SNAPPED
+Dialogue: 0,0:00:08.52,0:00:08.76,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}IN
+Dialogue: 0,0:00:08.76,0:00:10.34,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HALF.
+Dialogue: 0,0:00:10.34,0:00:10.52,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HE
+Dialogue: 0,0:00:10.52,0:00:10.68,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}LOOKED
+Dialogue: 0,0:00:10.68,0:00:10.82,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}AT
+Dialogue: 0,0:00:10.82,0:00:10.96,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}THE
+Dialogue: 0,0:00:10.96,0:00:11.32,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}{\c&H00D7FF&}FLOOR,
+Dialogue: 0,0:00:11.32,0:00:11.74,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}SOAKING
+Dialogue: 0,0:00:11.74,0:00:13.44,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}WET.
+Dialogue: 0,0:00:13.44,0:00:13.70,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}MIA
+Dialogue: 0,0:00:13.70,0:00:13.90,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}DID
+Dialogue: 0,0:00:13.90,0:00:14.08,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}NOT
+Dialogue: 0,0:00:14.08,0:00:14.34,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}SAY
+Dialogue: 0,0:00:14.34,0:00:14.52,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}A
+Dialogue: 0,0:00:14.52,0:00:16.12,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}WORD.
+Dialogue: 0,0:00:16.12,0:00:16.32,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}SHE
+Dialogue: 0,0:00:16.32,0:00:16.52,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}JUST
+Dialogue: 0,0:00:16.52,0:00:16.80,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HELD
+Dialogue: 0,0:00:16.80,0:00:16.98,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}HER
+Dialogue: 0,0:00:16.98,0:00:17.54,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}UMBRELLA
+Dialogue: 0,0:00:17.54,0:00:18.00,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}OVER
+Dialogue: 0,0:00:18.00,0:00:18.30,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}{\c&H00D7FF&}BOTH
+Dialogue: 0,0:00:18.30,0:00:18.50,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}OF
+Dialogue: 0,0:00:18.50,0:00:20.28,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}THEM.
+Dialogue: 0,0:00:20.28,0:00:20.40,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}SHARING
+Dialogue: 0,0:00:20.32,0:00:20.56,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}IT
+Dialogue: 0,0:00:20.56,0:00:20.68,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}MADE
+Dialogue: 0,0:00:20.68,0:00:20.86,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}THE
+Dialogue: 0,0:00:20.86,0:00:21.10,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}RAIN
+Dialogue: 0,0:00:21.10,0:00:21.42,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}FEEL
+Dialogue: 0,0:00:21.42,0:00:22.66,W,,0,0,0,,{\fad(0,0)\t(0,80,\fscx108\fscy108)\t(80,160,\fscx100\fscy100)}{\c&H00D7FF&}SMALLER.

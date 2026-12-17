@@ -1,0 +1,179 @@
+{
+ "id": "NMN-ODRoP2o",
+ "channel": "Ashyyy",
+ "title": "Low Graphics 🖼️",
+ "views": 465481,
+ "duration_s": 155.9,
+ "premise_type": [
+  "odd-world-rule",
+  "flaw-becomes-power",
+  "prejudice/underdog"
+ ],
+ "hook": {
+  "first_sentence": "In this world, everybody runs on graphic settings.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 34
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 14,
+   "type": "rule",
+   "desc": "world rule as inherited class tiers with comic per-tier detail"
+  },
+  {
+   "t_start": 14,
+   "t_end": 39,
+   "type": "setup",
+   "desc": "named narrator on lowest tier; gag montage; mocking nickname from everyone, even family"
+  },
+  {
+   "t_start": 39,
+   "t_end": 54,
+   "type": "setup",
+   "desc": "top-tier villain introduced with hyperbole gags"
+  },
+  {
+   "t_start": 54,
+   "t_end": 65,
+   "type": "inciting",
+   "desc": "villain moves to exile the low tier; crowd applauds"
+  },
+  {
+   "t_start": 65,
+   "t_end": 73,
+   "type": "complication",
+   "desc": "rich grandparent refuses to switch tiers -- unexplained (planted mystery)"
+  },
+  {
+   "t_start": 73,
+   "t_end": 92,
+   "type": "escalation",
+   "desc": "beautiful disaster that only high tiers can perceive blinds the town; children trapped"
+  },
+  {
+   "t_start": 93,
+   "t_end": 102,
+   "type": "twist",
+   "desc": "low tier cannot render the hazard: the flaw is immunity"
+  },
+  {
+   "t_start": 103,
+   "t_end": 122,
+   "type": "climax",
+   "desc": "narrator chooses to save the people who voted against him, one by one, villain last; uses mocked nickname proudly"
+  },
+  {
+   "t_start": 123,
+   "t_end": 138,
+   "type": "twist",
+   "desc": "grandparent backstory: same disaster long ago, chose low tier on purpose"
+  },
+  {
+   "t_start": 139,
+   "t_end": 146,
+   "type": "resolution",
+   "desc": "\"Turns out\" moral; town ritual flips (they now ring for him)"
+  },
+  {
+   "t_start": 147,
+   "t_end": 156,
+   "type": "stinger",
+   "desc": "villain tries the low tier; comic reaction; recurring gag (lasagna)"
+  }
+ ],
+ "twist_at_pct": 0.6,
+ "n_escalations": 2,
+ "climax_at_pct": 0.66,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "no",
+  "named_characters": 2,
+  "protagonist_intro": "\"My name's X. I'm [age], and I'm [flaw]\" (~15s)"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "nickname reused at climax",
+   "lasagna cube callback",
+   "rule of three (kids/teachers/grandma call me X)",
+   "\"Then, they couldn't see ...\" anaphora"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 7.0,
+  "wpm": 248.2
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.09,
+   -1,
+   1
+  ],
+  [
+   0.25,
+   -1,
+   1
+  ],
+  [
+   0.35,
+   -2,
+   2
+  ],
+  [
+   0.42,
+   0,
+   1
+  ],
+  [
+   0.47,
+   -2,
+   3
+  ],
+  [
+   0.6,
+   1,
+   2
+  ],
+  [
+   0.66,
+   2,
+   3
+  ],
+  [
+   0.79,
+   2,
+   2
+  ],
+  [
+   0.89,
+   2,
+   1
+  ],
+  [
+   0.94,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "moral",
+  "final_line_pattern": "\"All my life I wished X. Turns out Y.\" + villain-converted comic stinger"
+ },
+ "title_relation": "rule (title names the protagonist's tier/flaw)",
+ "retention_devices": [
+  "rule in first sentence",
+  "mocking nickname",
+  "planted mystery (grandma)",
+  "beautiful-danger setpiece",
+  "count (206 trips)",
+  "second twist in resolution",
+  "\"Turns out\" moral",
+  "villain humbled stinger"
+ ]
+}

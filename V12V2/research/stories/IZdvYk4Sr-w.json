@@ -1,0 +1,145 @@
+{
+ "id": "IZdvYk4Sr-w",
+ "channel": "Unlucky Guy",
+ "title": "The Gnome 🍄",
+ "views": 46940,
+ "duration_s": 168.6,
+ "premise_type": [
+  "odd-world-rule",
+  "horror",
+  "countdown"
+ ],
+ "hook": {
+  "first_sentence": "Every garden gnome on our street faces the road.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 5
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 5,
+   "type": "inciting",
+   "desc": "rule stated, then broken in the third sentence: all markers point at narrator"
+  },
+  {
+   "t_start": 5,
+   "t_end": 35,
+   "type": "rule",
+   "desc": "full rule (find the stranger before the house wakes) + comic past cases"
+  },
+  {
+   "t_start": 36,
+   "t_end": 62,
+   "type": "escalation",
+   "desc": "clocked countdown: narrator tests each family member with a secret only the real one knows"
+  },
+  {
+   "t_start": 63,
+   "t_end": 93,
+   "type": "twist",
+   "desc": "realises the stranger is the creature he rescued and grew attached to"
+  },
+  {
+   "t_start": 101,
+   "t_end": 118,
+   "type": "climax",
+   "desc": "time-stamped struggle to drag it out; it gets heavier; alarm rings"
+  },
+  {
+   "t_start": 119,
+   "t_end": 150,
+   "type": "twist",
+   "desc": "house wakes: the creature becomes family, history rewritten (photos)"
+  },
+  {
+   "t_start": 151,
+   "t_end": 165,
+   "type": "resolution",
+   "desc": "rule restated with ironic acceptance"
+  },
+  {
+   "t_start": 165,
+   "t_end": 169,
+   "type": "stinger",
+   "desc": "like-CTA + warning advice to the viewer"
+  }
+ ],
+ "twist_at_pct": 0.56,
+ "n_escalations": 1,
+ "climax_at_pct": 0.6,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present opening, past events",
+  "viewer_address": "yes (closing warning + CTA)",
+  "named_characters": 3,
+  "protagonist_intro": "\"my window\" -- narrator is the target from sentence 3"
+ },
+ "language": {
+  "reading_level": "grade 3",
+  "repetition_devices": [
+   "clock timestamps as countdown",
+   "\"That's my dad / That's Tater\" verification refrain",
+   "opening line echoed at end"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 5.0,
+  "wpm": 242.9
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -2,
+   2
+  ],
+  [
+   0.03,
+   0,
+   1
+  ],
+  [
+   0.21,
+   -1,
+   2
+  ],
+  [
+   0.37,
+   -2,
+   3
+  ],
+  [
+   0.6,
+   -2,
+   3
+  ],
+  [
+   0.71,
+   -2,
+   3
+  ],
+  [
+   0.9,
+   -1,
+   2
+  ],
+  [
+   0.98,
+   0,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "open",
+  "final_line_pattern": "opening line echoed with a chilling exception (\"Even him\") + advice to viewer"
+ },
+ "title_relation": "object (title names the uncanny object)",
+ "retention_devices": [
+  "rule broken in sentence 3",
+  "one-hour deadline",
+  "timestamp countdown",
+  "secret-test verification",
+  "kindness-backfires twist",
+  "reality-rewrite twist",
+  "bookend line",
+  "warning CTA"
+ ]
+}

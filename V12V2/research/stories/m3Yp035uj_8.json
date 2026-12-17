@@ -1,0 +1,167 @@
+{
+ "id": "m3Yp035uj_8",
+ "title": "The Alphabet Is Alive",
+ "channel": "GreenBroRants",
+ "views": 24934419,
+ "duration_s": 142.9,
+ "premise_type": "odd-world-rule / absurd world",
+ "hook": {
+  "first_sentence": "In this world, the alphabet is alive, and the government keeps it locked in cages.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 4
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 21,
+   "type": "setup",
+   "desc": "abstract thing made living and caged; escape erases things"
+  },
+  {
+   "t_start": 21,
+   "t_end": 31,
+   "type": "complication",
+   "desc": "\"weird part\": empty extra cage; forgotten loss"
+  },
+  {
+   "t_start": 31,
+   "t_end": 36,
+   "type": "setup",
+   "desc": "hero's small kindness to weakest one"
+  },
+  {
+   "t_start": 36,
+   "t_end": 45,
+   "type": "inciting",
+   "desc": "wake to missing things incl. sibling"
+  },
+  {
+   "t_start": 45,
+   "t_end": 58,
+   "type": "complication",
+   "desc": "escapee hiding with hero; refuses to return"
+  },
+  {
+   "t_start": 58,
+   "t_end": 72,
+   "type": "twist",
+   "desc": "true threat is a caged predator; cages make prey"
+  },
+  {
+   "t_start": 72,
+   "t_end": 87,
+   "type": "escalation",
+   "desc": "frees all; predator grown huge"
+  },
+  {
+   "t_start": 87,
+   "t_end": 104,
+   "type": "climax",
+   "desc": "old lore callback: link together"
+  },
+  {
+   "t_start": 104,
+   "t_end": 125,
+   "type": "twist",
+   "desc": "predator is lonely; included; lost one restored"
+  },
+  {
+   "t_start": 125,
+   "t_end": 143,
+   "type": "resolution",
+   "desc": "all restored; cages repurposed"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.427,
+ "n_escalations": 3,
+ "climax_at_pct": 0.707,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 2,
+  "protagonist_intro": "via daily kindness ritual"
+ },
+ "language": {
+  "median_sentence_words": 5,
+  "wpm": 242.2,
+  "reading_level_fk_grade": 2.2,
+  "repetition_callback_devices": [
+   "\"But here's the weird part\"",
+   "list of vanished things",
+   "\"Click! A...\"",
+   "word examples list"
+  ],
+  "sfx_words": {
+   "click": 3,
+   "crunch": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.15,
+   -1,
+   1
+  ],
+  [
+   0.22,
+   1,
+   1
+  ],
+  [
+   0.25,
+   -2,
+   3
+  ],
+  [
+   0.31,
+   -1,
+   2
+  ],
+  [
+   0.41,
+   -1,
+   2
+  ],
+  [
+   0.5,
+   -1,
+   3
+  ],
+  [
+   0.61,
+   1,
+   3
+  ],
+  [
+   0.73,
+   2,
+   2
+  ],
+  [
+   0.87,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "moral",
+  "final_line_pattern": "inclusion symbol + CTA"
+ },
+ "title_relation": "states premise",
+ "retention_devices": [
+  "missing extra slot mystery",
+  "sibling erased",
+  "villain humanized"
+ ],
+ "shots": {
+  "n": 84,
+  "cuts_per_min": 35.3
+ }
+}

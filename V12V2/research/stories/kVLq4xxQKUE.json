@@ -1,0 +1,153 @@
+{
+ "id": "kVLq4xxQKUE",
+ "title": "Don't Cross The Blue Line",
+ "channel": "SensBloxx",
+ "views": 27573170,
+ "duration_s": 119.1,
+ "premise_type": "odd-world-rule / hidden identity",
+ "hook": {
+  "first_sentence": "In this world, there's a kingdom under the sea, and there's one rule.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 10
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 16,
+   "type": "setup",
+   "desc": "two worlds + taboo boundary; crossing = disappearance"
+  },
+  {
+   "t_start": 16,
+   "t_end": 37,
+   "type": "setup",
+   "desc": "hero has odd physical habits (clues) and a lost parent's keepsake"
+  },
+  {
+   "t_start": 37,
+   "t_end": 46,
+   "type": "inciting",
+   "desc": "dare; best friend gets hurt and sinks"
+  },
+  {
+   "t_start": 46,
+   "t_end": 53,
+   "type": "escalation",
+   "desc": "friend drifts past the forbidden line; no adult will go"
+  },
+  {
+   "t_start": 53,
+   "t_end": 67,
+   "type": "twist",
+   "desc": "hero crosses and discovers the hidden ability (clues pay off)"
+  },
+  {
+   "t_start": 67,
+   "t_end": 77,
+   "type": "escalation",
+   "desc": "enters forbidden realm; friend being taken"
+  },
+  {
+   "t_start": 77,
+   "t_end": 90,
+   "type": "climax",
+   "desc": "confronts ruler who claims the friend"
+  },
+  {
+   "t_start": 90,
+   "t_end": 101,
+   "type": "twist",
+   "desc": "keepsake recognized: ruler is the lost parent"
+  },
+  {
+   "t_start": 101,
+   "t_end": 119,
+   "type": "resolution",
+   "desc": "friend freed; hero stops hiding; recurring family ritual"
+  }
+ ],
+ "n_beats": 9,
+ "twist_at_pct": 0.756,
+ "n_escalations": 2,
+ "climax_at_pct": 0.705,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "no name line; intro via secretive habit + friend teasing"
+ },
+ "language": {
+  "median_sentence_words": 7,
+  "wpm": 213.4,
+  "reading_level_fk_grade": 2.1,
+  "repetition_callback_devices": [
+   "clue stacking (3 oddities)",
+   "\"down, down, down\"",
+   "keepsake as key",
+   "minimal quoted dialogue"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.13,
+   0,
+   1
+  ],
+  [
+   0.31,
+   -2,
+   2
+  ],
+  [
+   0.39,
+   -2,
+   3
+  ],
+  [
+   0.45,
+   1,
+   3
+  ],
+  [
+   0.56,
+   -1,
+   2
+  ],
+  [
+   0.65,
+   -1,
+   3
+  ],
+  [
+   0.76,
+   2,
+   3
+  ],
+  [
+   0.85,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "concealment dropped + weekly ritual with found parent"
+ },
+ "title_relation": "warning (Don't ...)",
+ "retention_devices": [
+  "planted clues viewer can solve",
+  "forbidden boundary",
+  "double twist (ability, then parent)"
+ ],
+ "shots": {
+  "n": 33,
+  "cuts_per_min": 16.6
+ }
+}

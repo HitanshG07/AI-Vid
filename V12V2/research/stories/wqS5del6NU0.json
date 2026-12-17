@@ -1,0 +1,167 @@
+{
+ "id": "wqS5del6NU0",
+ "title": "Zombies Chase Sounds",
+ "channel": "SensBloxx",
+ "views": 8825863,
+ "duration_s": 128.4,
+ "premise_type": "survival / odd-world-rule + mentor sacrifice",
+ "hook": {
+  "first_sentence": "In this world, zombies took over and the only bridge out of our city has a 30 -foot gap in the middle.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 5
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 18,
+   "type": "setup",
+   "desc": "trapped community; impossible gap; days-since counter"
+  },
+  {
+   "t_start": 18,
+   "t_end": 22,
+   "type": "rule",
+   "desc": "monsters chase loudest sound"
+  },
+  {
+   "t_start": 22,
+   "t_end": 32,
+   "type": "complication",
+   "desc": "\"weird part\": mentor's secret project, nobody knows why"
+  },
+  {
+   "t_start": 32,
+   "t_end": 51,
+   "type": "setup",
+   "desc": "hero's mocked hobby; mentor alone believes; motto"
+  },
+  {
+   "t_start": 51,
+   "t_end": 60,
+   "type": "inciting",
+   "desc": "breach; mass escape begins"
+  },
+  {
+   "t_start": 60,
+   "t_end": 71,
+   "type": "escalation",
+   "desc": "vehicle aims at hero's mocked creation"
+  },
+  {
+   "t_start": 71,
+   "t_end": 88,
+   "type": "climax",
+   "desc": "leap; near-fall; group shifts weight"
+  },
+  {
+   "t_start": 88,
+   "t_end": 98,
+   "type": "twist",
+   "desc": "mentor's hidden wound; plan was only for them"
+  },
+  {
+   "t_start": 98,
+   "t_end": 119,
+   "type": "climax",
+   "desc": "mentor uses the rule (sound) to lure and sacrifice himself"
+  },
+  {
+   "t_start": 119,
+   "t_end": 128,
+   "type": "resolution",
+   "desc": "relic recovered; daily ritual"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.716,
+ "n_escalations": 4,
+ "climax_at_pct": 0.826,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "y",
+  "named_characters": 2,
+  "protagonist_intro": "\"My name is X. I'm 11.\" + mocked hobby"
+ },
+ "language": {
+  "median_sentence_words": 5,
+  "wpm": 204.6,
+  "reading_level_fk_grade": 1.4,
+  "repetition_callback_devices": [
+   "motto repeated",
+   "rule reused for climax",
+   "SFX words",
+   "counter detail"
+  ],
+  "sfx_words": {
+   "crunch": 1,
+   "honk": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.14,
+   -1,
+   1
+  ],
+  [
+   0.17,
+   0,
+   1
+  ],
+  [
+   0.25,
+   0,
+   1
+  ],
+  [
+   0.4,
+   -2,
+   3
+  ],
+  [
+   0.47,
+   -1,
+   3
+  ],
+  [
+   0.55,
+   0,
+   3
+  ],
+  [
+   0.69,
+   -2,
+   2
+  ],
+  [
+   0.76,
+   -2,
+   3
+  ],
+  [
+   0.93,
+   1,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "relic hung + daily ritual honoring mentor"
+ },
+ "title_relation": "states the rule",
+ "retention_devices": [
+  "mystery project",
+  "mocked hobby pays off",
+  "sacrifice twist"
+ ],
+ "shots": {
+  "n": 43,
+  "cuts_per_min": 20.1
+ }
+}

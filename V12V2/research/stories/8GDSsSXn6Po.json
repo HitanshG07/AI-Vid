@@ -1,0 +1,170 @@
+{
+ "id": "8GDSsSXn6Po",
+ "channel": "W4llyRants",
+ "title": "In This Town, The Rain Melts You",
+ "views": 28966,
+ "duration_s": 178.7,
+ "premise_type": [
+  "odd-world-rule",
+  "friendship",
+  "betrayal-redemption"
+ ],
+ "hook": {
+  "first_sentence": "In this town, it never stops raining, and if a single drop touches your skin, you melt.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 47
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 23,
+   "type": "rule",
+   "desc": "lethal environment rule; one-object-per-life custom; parent catchphrase"
+  },
+  {
+   "t_start": 24,
+   "t_end": 41,
+   "type": "rule",
+   "desc": "annual event where the object can be legally taken; narrator is possessive"
+  },
+  {
+   "t_start": 42,
+   "t_end": 60,
+   "type": "inciting",
+   "desc": "narrator's object broken by an unseen attacker; new kid shares"
+  },
+  {
+   "t_start": 61,
+   "t_end": 83,
+   "type": "escalation",
+   "desc": "forced closeness becomes friendship; sibling's failing object planted; countdown"
+  },
+  {
+   "t_start": 84,
+   "t_end": 101,
+   "type": "complication",
+   "desc": "narrator secretly repairs his object; friend hears it"
+  },
+  {
+   "t_start": 102,
+   "t_end": 117,
+   "type": "escalation",
+   "desc": "friend sacrifices for him; confesses fear of being left"
+  },
+  {
+   "t_start": 118,
+   "t_end": 127,
+   "type": "midpoint",
+   "desc": "narrator chooses to keep his object broken so he stays needed"
+  },
+  {
+   "t_start": 128,
+   "t_end": 138,
+   "type": "escalation",
+   "desc": "countdown; everyone knows one of them dies; catchphrase cracks"
+  },
+  {
+   "t_start": 139,
+   "t_end": 168,
+   "type": "twist",
+   "desc": "friend took the repaired object for his sibling -- and was the original attacker; mutual confession"
+  },
+  {
+   "t_start": 169,
+   "t_end": 179,
+   "type": "climax",
+   "desc": "disaster arrives early; friend shields his sibling with the catchphrase -- cut"
+  }
+ ],
+ "twist_at_pct": 0.78,
+ "n_escalations": 4,
+ "climax_at_pct": 0.95,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "no",
+  "named_characters": 4,
+  "protagonist_intro": "possession-defined (\"I never let anybody near my [object]\")"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "parent catchphrase x3, last line in friend's mouth",
+   "\"N days left\" countdown",
+   "\"I never saw who hit me\" planted and paid off",
+   "tapping sound clue"
+  ],
+  "sfx_words": [
+   "hiss"
+  ],
+  "median_sentence_words": 8.0,
+  "wpm": 236.0
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.13,
+   -1,
+   2
+  ],
+  [
+   0.24,
+   -2,
+   3
+  ],
+  [
+   0.34,
+   1,
+   1
+  ],
+  [
+   0.47,
+   0,
+   2
+  ],
+  [
+   0.57,
+   1,
+   2
+  ],
+  [
+   0.66,
+   1,
+   2
+  ],
+  [
+   0.72,
+   -2,
+   2
+  ],
+  [
+   0.78,
+   -1,
+   3
+  ],
+  [
+   0.95,
+   0,
+   3
+  ]
+ ],
+ "ending": {
+  "type": "cliffhanger",
+  "final_line_pattern": "catchphrase delivered by an unexpected speaker at the moment of danger; fate left open"
+ },
+ "title_relation": "rule (title states the world rule)",
+ "retention_devices": [
+  "lethal rule in first sentence",
+  "annual legal-theft night",
+  "days-left countdown",
+  "secret repair",
+  "double confession twist",
+  "planted line payoff",
+  "ends on peak"
+ ],
+ "notes": "lethality demonstrated at 5s; protagonist stakes at 47s"
+}

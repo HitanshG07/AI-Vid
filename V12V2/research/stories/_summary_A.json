@@ -1,0 +1,297 @@
+{
+ "set": "A",
+ "n": 21,
+ "pooled_all": {
+  "n": 21,
+  "median_views": 14284066,
+  "median_duration_s": 134.9,
+  "hook_types_pct": {
+   "rule statement": 86,
+   "rule statement -> shock event": 10,
+   "mid-action": 5
+  },
+  "opens_in_this_world_pct": 95,
+  "seconds_to_stakes_median": 14,
+  "beats_median": 10,
+  "twist_at_pct_median": 0.6,
+  "twist_at_pct_range": [
+   0.43,
+   0.9
+  ],
+  "climax_at_pct_median": 0.8,
+  "escalations_median": 3,
+  "ending_types_pct": {
+   "happy": 48,
+   "bittersweet": 19,
+   "cliffhanger": 10,
+   "moral": 10,
+   "karma": 10,
+   "loop_to_start": 5
+  },
+  "pov_pct": {
+   "1st": 100
+  },
+  "address_viewer_pct": {
+   "y": 81,
+   "n": 19
+  },
+  "named_characters_median": 2,
+  "sentence_words_median": 6,
+  "wpm_median": 224.4,
+  "fk_grade_median": 2.1,
+  "cuts_per_min_median": 21.2
+ },
+ "pooled_sensbloxx": {
+  "n": 12,
+  "median_views": 10063365.0,
+  "median_duration_s": 123.5,
+  "hook_types_pct": {
+   "rule statement": 83,
+   "rule statement -> shock event": 8,
+   "mid-action": 8
+  },
+  "opens_in_this_world_pct": 92,
+  "seconds_to_stakes_median": 12.0,
+  "beats_median": 10.0,
+  "twist_at_pct_median": 0.59,
+  "twist_at_pct_range": [
+   0.48,
+   0.9
+  ],
+  "climax_at_pct_median": 0.8,
+  "escalations_median": 3.0,
+  "ending_types_pct": {
+   "happy": 58,
+   "cliffhanger": 17,
+   "bittersweet": 8,
+   "moral": 8,
+   "karma": 8
+  },
+  "pov_pct": {
+   "1st": 100
+  },
+  "address_viewer_pct": {
+   "y": 67,
+   "n": 33
+  },
+  "named_characters_median": 1.5,
+  "sentence_words_median": 5.25,
+  "wpm_median": 205.25,
+  "fk_grade_median": 1.9,
+  "cuts_per_min_median": 17.75
+ },
+ "pooled_sensbloxx_excl_legacy": {
+  "n": 11,
+  "median_views": 11300867,
+  "median_duration_s": 124.1,
+  "hook_types_pct": {
+   "rule statement": 91,
+   "rule statement -> shock event": 9
+  },
+  "opens_in_this_world_pct": 100,
+  "seconds_to_stakes_median": 14,
+  "beats_median": 10,
+  "twist_at_pct_median": 0.59,
+  "twist_at_pct_range": [
+   0.48,
+   0.9
+  ],
+  "climax_at_pct_median": 0.8,
+  "escalations_median": 3,
+  "ending_types_pct": {
+   "happy": 64,
+   "cliffhanger": 18,
+   "bittersweet": 9,
+   "moral": 9
+  },
+  "pov_pct": {
+   "1st": 100
+  },
+  "address_viewer_pct": {
+   "y": 73,
+   "n": 27
+  },
+  "named_characters_median": 2,
+  "sentence_words_median": 5,
+  "wpm_median": 204.6,
+  "fk_grade_median": 1.8,
+  "cuts_per_min_median": 16.8
+ },
+ "pooled_others_gneef_greenbro": {
+  "n": 9,
+  "median_views": 18444691,
+  "median_duration_s": 171.9,
+  "hook_types_pct": {
+   "rule statement": 89,
+   "rule statement -> shock event": 11
+  },
+  "opens_in_this_world_pct": 100,
+  "seconds_to_stakes_median": 16,
+  "beats_median": 10,
+  "twist_at_pct_median": 0.61,
+  "twist_at_pct_range": [
+   0.43,
+   0.88
+  ],
+  "climax_at_pct_median": 0.84,
+  "escalations_median": 3,
+  "ending_types_pct": {
+   "bittersweet": 33,
+   "happy": 33,
+   "loop_to_start": 11,
+   "karma": 11,
+   "moral": 11
+  },
+  "pov_pct": {
+   "1st": 100
+  },
+  "address_viewer_pct": {
+   "y": 100
+  },
+  "named_characters_median": 2,
+  "sentence_words_median": 7.0,
+  "wpm_median": 257.2,
+  "fk_grade_median": 2.2,
+  "cuts_per_min_median": 43.2
+ },
+ "beat_templates": [
+  {
+   "name": "Underdog Trait Rescue",
+   "ids": [
+    "WKVdYOh0Xls",
+    "50yE_fuZ5yo",
+    "XgHrK-zRj2k"
+   ],
+   "beats": [
+    "0-14% world assigns traits; fun examples of the good ones",
+    "14-25% hero gets the lamest trait (name ONE hidden upside or limitation clause)",
+    "25-38% bully with strong trait + nickname; one quiet ally",
+    "38-47% outing; hubris; disaster",
+    "47-60% failure roll-call: each strong trait fails for a stated reason",
+    "60-63% \"nobody could... except me\" (conditions match the weak trait)",
+    "63-85% slow tense rescue (countdown / hold on)",
+    "85-100% nickname dies; role-reversal comic tag"
+   ]
+  },
+  {
+   "name": "Rule + Weird-Part Omen + Planted Heirloom",
+   "ids": [
+    "YC7kiScw35Q",
+    "wqS5del6NU0",
+    "XgHrK-zRj2k",
+    "UnG4zUR9p9s"
+   ],
+   "beats": [
+    "0-15% \"In this world\" wonder rule + playful examples",
+    "15-22% \"there's only one rule\"",
+    "20-25% \"But here's the weird part\" omen/mystery",
+    "24-38% \"My name is X\" + mocked hobby + elder saying/heirloom",
+    "38-50% the event day",
+    "50-60% reframe twist: phenomenon/threat means something else",
+    "60-90% climax solved with the planted saying/object/hobby",
+    "90-100% object becomes town ritual; understated tag"
+   ]
+  },
+  {
+   "name": "Villain Reframe (threat is scared / needs help)",
+   "ids": [
+    "UnG4zUR9p9s",
+    "BYXLtwaE-kw",
+    "m3Yp035uj_8"
+   ],
+   "beats": [
+    "0-20% fearsome rule + odd clue (nobody actually hurt / nobody knows why)",
+    "20-30% hero shares a trait with the threat",
+    "30-45% close encounter",
+    "45-58% twist: threat behaviour is fear/need, not malice",
+    "58-85% hero helps instead of fights",
+    "85-100% new ritual of coexistence"
+   ]
+  },
+  {
+   "name": "Hidden Real Rule / Rescue the Vanished",
+   "ids": [
+    "2kPDRdjkY2M",
+    "kVLq4xxQKUE",
+    "gKybXeqRjaM"
+   ],
+   "beats": [
+    "0-20% institution/boundary rule",
+    "20-25% planted clue or loved one changed",
+    "25-35% someone vanishes; adults cover it up",
+    "35-45% hero enters forbidden space on purpose",
+    "45-60% discovery of the hidden \"real rule\"",
+    "60-80% hero applies the real rule (mass payoff)",
+    "80-100% institution reformed; emotional signal callback"
+   ]
+  },
+  {
+   "name": "Stacked-Reveal Dark Turn",
+   "ids": [
+    "c6WMDv-vQ2c",
+    "wgPkoxzWP7I",
+    "uhjYl95nK3M",
+    "-Ws8fE6Nxi8"
+   ],
+   "beats": [
+    "0-25% dense rule stack incl. one exception/loophole",
+    "25-40% loved figure + plant (accuser, lie-detector, forbidden move)",
+    "40-50% inciting at a ritual age/date",
+    "55-62% twist 1 (identity or betrayal)",
+    "70-80% twist 2 (the trusted figure is worse)",
+    "85-92% hero weaponises a planted rule",
+    "95-100% gut-punch line inverting the opening"
+   ]
+  },
+  {
+   "name": "Sacrifice Choice",
+   "ids": [
+    "XP_I6hRnWRM",
+    "wqS5del6NU0",
+    "-Ws8fE6Nxi8"
+   ],
+   "beats": [
+    "0-22% rule with world-scale consequence",
+    "22-30% hero displaced",
+    "30-45% mentor who chose to stay (reason hidden)",
+    "45-50% mentor reason revealed",
+    "50-65% clock advances; mentor lost",
+    "70-85% hero offered home at world cost",
+    "85-90% hero takes mentor's place",
+    "90-100% time jump; small recurring ritual"
+   ]
+  },
+  {
+   "name": "Scale-Reveal Coda",
+   "ids": [
+    "8l1zj0TW8QQ",
+    "Wb65YXFMrXE"
+   ],
+   "beats": [
+    "0-8% stakes in present tense",
+    "8-40% customs shaped by a hazard; forbidden object",
+    "40-55% elder saying + past loss",
+    "55-75% countdown race; helper joins",
+    "75-87% hazard defeated",
+    "88-100% pull-out: world is a toy/game; motto echo or game-rule shout"
+   ]
+  },
+  {
+   "name": "Forced Bond Countdown Romance",
+   "ids": [
+    "2U7jPU0kw6Q",
+    "uhjYl95nK3M"
+   ],
+   "beats": [
+    "0-20% binding rule with lethal deadline",
+    "20-30% paired with rival / guarded hero",
+    "30-45% betrayal or accident",
+    "45-55% countdown (bell strokes) + choice to jump in",
+    "55-75% isolation forces talk; confessions",
+    "75-85% bond formed by choice",
+    "85-100% reveal (time/loophole) + banter or dark inversion"
+   ]
+  }
+ ],
+ "notes": "GFCJH8zKq6U is a 39s legacy absurd-chain format (no twist); stakes/twist/climax hand-timed from whisper word timestamps; FK grade is a syllable heuristic."
+}

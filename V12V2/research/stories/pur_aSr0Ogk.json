@@ -1,0 +1,168 @@
+{
+ "id": "pur_aSr0Ogk",
+ "channel": "VoidCast",
+ "title": "What Parents Do After BEDTIME 🤫🍿",
+ "views": 1935914,
+ "duration_s": 128.3,
+ "premise_type": [
+  "mystery",
+  "family comedy",
+  "sleepover heist"
+ ],
+ "hook": {
+  "first_sentence": "Kids in our house go to bed at eight, and nobody has ever seen what happens downstairs after that.",
+  "hook_type": "rule statement + mystery",
+  "seconds_to_first_concrete_stakes": 9
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 15,
+   "type": "setup",
+   "desc": "household rule + forbidden mystery; sensory clues; parent dare; scary rumour from a cousin"
+  },
+  {
+   "t_start": 15,
+   "t_end": 22,
+   "type": "setup",
+   "desc": "crew assembles; each friend offers a theory"
+  },
+  {
+   "t_start": 22,
+   "t_end": 37,
+   "type": "escalation",
+   "desc": "stealth plan (map of squeaky steps); friend fails; frozen"
+  },
+  {
+   "t_start": 38,
+   "t_end": 51,
+   "type": "escalation",
+   "desc": "improvised shortcut (mattress sled) crashes loudly"
+  },
+  {
+   "t_start": 51,
+   "t_end": 66,
+   "type": "complication",
+   "desc": "parents strangely do not come; noisy toy gag"
+  },
+  {
+   "t_start": 66,
+   "t_end": 80,
+   "type": "escalation",
+   "desc": "scary shadows with open mouths; rumour line repeated; monster theory"
+  },
+  {
+   "t_start": 81,
+   "t_end": 89,
+   "type": "climax",
+   "desc": "narrator chooses to protect his parents and leaps out"
+  },
+  {
+   "t_start": 89,
+   "t_end": 110,
+   "type": "twist",
+   "desc": "mundane reveal: parents asleep minutes after kids; whole street the same"
+  },
+  {
+   "t_start": 111,
+   "t_end": 117,
+   "type": "resolution",
+   "desc": "kids care for parents and claim the night"
+  },
+  {
+   "t_start": 117,
+   "t_end": 128,
+   "type": "stinger",
+   "desc": "morning: they only lasted minutes too -- callback to parent dare"
+  }
+ ],
+ "twist_at_pct": 0.76,
+ "n_escalations": 4,
+ "climax_at_pct": 0.67,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present opening, past events",
+  "viewer_address": "no",
+  "named_characters": 3,
+  "protagonist_intro": "\"Kids in our house\" -- narrator as the kid shut out of the mystery"
+ },
+ "language": {
+  "reading_level": "grade 2-3",
+  "repetition_devices": [
+   "\"So many teeth\" rumour line repeated",
+   "\"nobody came\" x3",
+   "parent dare \"five minutes\" paid off as \"four minutes\""
+  ],
+  "sfx_words": [
+   "Squeak!"
+  ],
+  "median_sentence_words": 6.0,
+  "wpm": 287.1
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.12,
+   1,
+   1
+  ],
+  [
+   0.17,
+   0,
+   2
+  ],
+  [
+   0.3,
+   1,
+   3
+  ],
+  [
+   0.4,
+   -1,
+   2
+  ],
+  [
+   0.51,
+   -2,
+   3
+  ],
+  [
+   0.63,
+   -1,
+   3
+  ],
+  [
+   0.69,
+   1,
+   2
+  ],
+  [
+   0.87,
+   2,
+   2
+  ],
+  [
+   0.91,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "joke",
+  "final_line_pattern": "morning-after callback that turns the parents' dare back on the kids"
+ },
+ "title_relation": "twist-hint (title promises a hidden secret)",
+ "retention_devices": [
+  "forbidden mystery in first sentence",
+  "rumour from a victim",
+  "friend theories",
+  "stealth plan + failure",
+  "scary misread",
+  "mundane twist",
+  "dare callback"
+ ]
+}

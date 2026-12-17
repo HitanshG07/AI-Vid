@@ -1,0 +1,166 @@
+{
+ "id": "2U7jPU0kw6Q",
+ "title": "Love Chains",
+ "channel": "Gneef",
+ "views": 11668674,
+ "duration_s": 169.5,
+ "premise_type": "odd-world-rule / enemies-to-lovers",
+ "hook": {
+  "first_sentence": "In this town, nobody is allowed to be single.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 20
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 31,
+   "type": "setup",
+   "desc": "forced-match rule; lethal penalty for being alone at deadline"
+  },
+  {
+   "t_start": 31,
+   "t_end": 45,
+   "type": "setup",
+   "desc": "matched with lifelong rival; mutual refusal"
+  },
+  {
+   "t_start": 45,
+   "t_end": 58,
+   "type": "inciting",
+   "desc": "rival locks hero away to pursue another"
+  },
+  {
+   "t_start": 58,
+   "t_end": 72,
+   "type": "complication",
+   "desc": "rival dumped for a true match"
+  },
+  {
+   "t_start": 72,
+   "t_end": 91,
+   "type": "climax",
+   "desc": "bell countdown; rival alone; hero chooses to jump after"
+  },
+  {
+   "t_start": 91,
+   "t_end": 104,
+   "type": "midpoint",
+   "desc": "limbo realm with one seat"
+  },
+  {
+   "t_start": 104,
+   "t_end": 128,
+   "type": "escalation",
+   "desc": "fighting -> talking -> confessions over endless time"
+  },
+  {
+   "t_start": 128,
+   "t_end": 140,
+   "type": "twist",
+   "desc": "bond forms by choice; limbo ejects them"
+  },
+  {
+   "t_start": 140,
+   "t_end": 147,
+   "type": "twist",
+   "desc": "time dilation: it was one second"
+  },
+  {
+   "t_start": 147,
+   "t_end": 170,
+   "type": "resolution",
+   "desc": "families embrace; banter tag"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.832,
+ "n_escalations": 4,
+ "climax_at_pct": 0.531,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 3,
+  "protagonist_intro": "via match assignment"
+ },
+ "language": {
+  "median_sentence_words": 8,
+  "wpm": 264.0,
+  "reading_level_fk_grade": 2.5,
+  "repetition_callback_devices": [
+   "DONG countdown x7",
+   "banter callbacks",
+   "\"A chain nobody picked\""
+  ],
+  "sfx_words": {
+   "dong": 6,
+   "crack": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.18,
+   -1,
+   1
+  ],
+  [
+   0.27,
+   -1,
+   2
+  ],
+  [
+   0.34,
+   -1,
+   2
+  ],
+  [
+   0.42,
+   -2,
+   3
+  ],
+  [
+   0.54,
+   -1,
+   2
+  ],
+  [
+   0.61,
+   1,
+   2
+  ],
+  [
+   0.76,
+   2,
+   3
+  ],
+  [
+   0.83,
+   1,
+   2
+  ],
+  [
+   0.87,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "banter + gesture echoing old rivalry, now affectionate"
+ },
+ "title_relation": "names the magic object",
+ "retention_devices": [
+  "bell countdown",
+  "rival betrayal",
+  "limbo mystery"
+ ],
+ "shots": {
+  "n": 122,
+  "cuts_per_min": 43.2
+ }
+}

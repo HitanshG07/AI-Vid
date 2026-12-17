@@ -1,0 +1,146 @@
+{
+ "id": "CzgiP18Rqwo",
+ "channel": "Xenost",
+ "title": "A Karen stole my baby SISTER's floatie!",
+ "views": 3933122,
+ "duration_s": 56.2,
+ "premise_type": [
+  "karma",
+  "family comedy"
+ ],
+ "hook": {
+  "first_sentence": "We went to the pool.",
+  "hook_type": "mid-action (scene set)",
+  "seconds_to_first_concrete_stakes": 3
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 3,
+   "type": "setup",
+   "desc": "sibling and beloved small object at a public place"
+  },
+  {
+   "t_start": 3,
+   "t_end": 8,
+   "type": "inciting",
+   "desc": "entitled adult takes the object from a baby"
+  },
+  {
+   "t_start": 8,
+   "t_end": 16,
+   "type": "escalation",
+   "desc": "adult misuses it absurdly; animal onlookers judge; narrator roasts"
+  },
+  {
+   "t_start": 16,
+   "t_end": 21,
+   "type": "complication",
+   "desc": "adult appeals to authority; authority silently backs away"
+  },
+  {
+   "t_start": 22,
+   "t_end": 30,
+   "type": "escalation",
+   "desc": "dad gag; baby crawls to a drain and grabs the plug (gibberish + translation)"
+  },
+  {
+   "t_start": 30,
+   "t_end": 42,
+   "type": "climax",
+   "desc": "pool drains in a vortex, adult spins, ends stranded at the bottom"
+  },
+  {
+   "t_start": 43,
+   "t_end": 50,
+   "type": "resolution",
+   "desc": "baby retrieves object; authority deadpans the logical consequence"
+  },
+  {
+   "t_start": 51,
+   "t_end": 56,
+   "type": "stinger",
+   "desc": "adult still stuck; animals answer her complaints; comment CTA"
+  }
+ ],
+ "twist_at_pct": 0.46,
+ "n_escalations": 3,
+ "climax_at_pct": 0.53,
+ "narrator": {
+  "pov": "1st (plural \"we\")",
+  "tense": "past, present in stinger",
+  "viewer_address": "yes (comment CTA)",
+  "named_characters": 0,
+  "protagonist_intro": "\"we\" family outing; baby sister is the true hero"
+ },
+ "language": {
+  "reading_level": "grade 1-2",
+  "repetition_devices": [
+   "ducks as chorus (watch / shake heads / quack)",
+   "\"Still ...\" triplet",
+   "baby gibberish + \"That means\""
+  ],
+  "sfx_words": [
+   "Goo goo gaga",
+   "quack"
+  ],
+  "median_sentence_words": 10.0,
+  "wpm": 297.2
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   1,
+   1
+  ],
+  [
+   0.05,
+   -1,
+   2
+  ],
+  [
+   0.14,
+   -1,
+   2
+  ],
+  [
+   0.28,
+   0,
+   1
+  ],
+  [
+   0.39,
+   1,
+   2
+  ],
+  [
+   0.53,
+   2,
+   3
+  ],
+  [
+   0.77,
+   2,
+   1
+  ],
+  [
+   0.91,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "karma",
+  "final_line_pattern": "villain left in an ongoing humiliating state + \"comment X so she knows\" CTA"
+ },
+ "title_relation": "event recap with villain label (Karen) and victim (baby sister)",
+ "retention_devices": [
+  "villain in 3s",
+  "animal chorus",
+  "authority refusal",
+  "baby power-move",
+  "absurd scale-up",
+  "ongoing-punishment stinger",
+  "comment-word CTA"
+ ]
+}

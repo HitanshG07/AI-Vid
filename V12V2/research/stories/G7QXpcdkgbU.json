@@ -1,0 +1,143 @@
+{
+ "id": "G7QXpcdkgbU",
+ "channel": "Xenost",
+ "title": "Never let Dad pick you up from SCHOOL!",
+ "views": 2895534,
+ "duration_s": 56.7,
+ "premise_type": [
+  "family comedy",
+  "literal-minded parent"
+ ],
+ "hook": {
+  "first_sentence": "Mom always picks me up from school.",
+  "hook_type": "status-quo statement (routine about to break)",
+  "seconds_to_first_concrete_stakes": 4
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 3,
+   "type": "setup",
+   "desc": "routine stated, then disrupted by handing a task to the other parent"
+  },
+  {
+   "t_start": 3,
+   "t_end": 8,
+   "type": "inciting",
+   "desc": "parent misreads the instruction and arrives absurdly early with signs"
+  },
+  {
+   "t_start": 9,
+   "t_end": 17,
+   "type": "escalation",
+   "desc": "parent helps on a test and gets the whole class failed (wrong-subject gag)"
+  },
+  {
+   "t_start": 18,
+   "t_end": 23,
+   "type": "escalation",
+   "desc": "authority blocks him; he obeys too literally"
+  },
+  {
+   "t_start": 24,
+   "t_end": 30,
+   "type": "escalation",
+   "desc": "superhuman helpfulness becomes a crowd favourite"
+  },
+  {
+   "t_start": 31,
+   "t_end": 43,
+   "type": "complication",
+   "desc": "top authority confronts; kid flips the authority's own complaint back (roast)"
+  },
+  {
+   "t_start": 43,
+   "t_end": 48,
+   "type": "climax",
+   "desc": "word-play payoff: literal \"pick up\" -- carries kid and authority out"
+  },
+  {
+   "t_start": 49,
+   "t_end": 57,
+   "type": "stinger",
+   "desc": "absent parent checks in; photo reveal of absurd calm aftermath; viewer question"
+  }
+ ],
+ "twist_at_pct": 0.79,
+ "n_escalations": 4,
+ "climax_at_pct": 0.76,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "viewer_address": "yes (closing question)",
+  "named_characters": 0,
+  "protagonist_intro": "implicit \"me\" kid via routine statement"
+ },
+ "language": {
+  "reading_level": "grade 1-2",
+  "repetition_devices": [
+   "recurring sign gag (rule of 3+)",
+   "\"Then a new sign\"",
+   "pun on instruction wording",
+   "banana prop gag"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 9.0,
+  "wpm": 299.3
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.05,
+   0,
+   2
+  ],
+  [
+   0.16,
+   -1,
+   2
+  ],
+  [
+   0.32,
+   1,
+   2
+  ],
+  [
+   0.42,
+   1,
+   2
+  ],
+  [
+   0.55,
+   1,
+   2
+  ],
+  [
+   0.76,
+   2,
+   3
+  ],
+  [
+   0.86,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "joke",
+  "final_line_pattern": "absent-parent check-in answered by a visual punchline + viewer question"
+ },
+ "title_relation": "warning (title is an imperative warning)",
+ "retention_devices": [
+  "broken routine in 2s",
+  "recurring sign gag",
+  "literal-instruction pun payoff",
+  "kid roasts authority",
+  "visual punchline photo",
+  "question CTA"
+ ]
+}

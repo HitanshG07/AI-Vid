@@ -1,0 +1,109 @@
+{
+ "id": "GFCJH8zKq6U",
+ "title": "I ESCAPED MY CRAZY MOM!",
+ "channel": "SensBloxx",
+ "views": 284256,
+ "duration_s": 39.1,
+ "premise_type": "karma / absurd family comedy",
+ "hook": {
+  "first_sentence": "My mom smashed my PS5 with a baseball bat and said, Go wash the dishes, you useless child!",
+  "hook_type": "mid-action",
+  "seconds_to_stakes": 0
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 4,
+   "type": "inciting",
+   "desc": "parent destroys prized item with insult line"
+  },
+  {
+   "t_start": 4,
+   "t_end": 13,
+   "type": "escalation",
+   "desc": "abuse escalates; flee; kidnapped"
+  },
+  {
+   "t_start": 13,
+   "t_end": 19,
+   "type": "escalation",
+   "desc": "about to be executed; random rescue"
+  },
+  {
+   "t_start": 19,
+   "t_end": 30,
+   "type": "escalation",
+   "desc": "random chain of locations and rescuers"
+  },
+  {
+   "t_start": 30,
+   "t_end": 39,
+   "type": "climax",
+   "desc": "revenge mirrors the opening line verbatim"
+  }
+ ],
+ "n_beats": 5,
+ "twist_at_pct": null,
+ "n_escalations": 4,
+ "climax_at_pct": 0.894,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "n",
+  "named_characters": 0,
+  "protagonist_intro": "none; starts mid-conflict"
+ },
+ "language": {
+  "median_sentence_words": 18.0,
+  "wpm": 320.6,
+  "reading_level_fk_grade": 6.9,
+  "repetition_callback_devices": [
+   "\"until all of a sudden\"",
+   "\"But then\"",
+   "\"So I\"",
+   "opening line repeated as punchline"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -2,
+   2
+  ],
+  [
+   0.1,
+   -2,
+   3
+  ],
+  [
+   0.33,
+   -1,
+   3
+  ],
+  [
+   0.49,
+   0,
+   2
+  ],
+  [
+   0.77,
+   1,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "karma",
+  "final_line_pattern": "hero repeats villain's opening line back"
+ },
+ "title_relation": "clickbait caps claim",
+ "retention_devices": [
+  "chain of \"all of a sudden\"",
+  "absurd non sequiturs",
+  "loop line"
+ ],
+ "shots": {
+  "n": 13,
+  "cuts_per_min": 19.9
+ }
+}

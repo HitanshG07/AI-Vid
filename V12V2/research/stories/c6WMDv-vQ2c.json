@@ -1,0 +1,165 @@
+{
+ "id": "c6WMDv-vQ2c",
+ "title": "Old Souls 🪐",
+ "channel": "Gneef",
+ "views": 18444691,
+ "duration_s": 171.9,
+ "premise_type": "reincarnation mystery / thriller",
+ "hook": {
+  "first_sentence": "In this world, every kid is born either a new soul or an old soul.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 16
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 21,
+   "type": "setup",
+   "desc": "birth-category rule; memories unlock at an age"
+  },
+  {
+   "t_start": 21,
+   "t_end": 43,
+   "type": "setup",
+   "desc": "celebrated parent + lost partner legend"
+  },
+  {
+   "t_start": 43,
+   "t_end": 61,
+   "type": "complication",
+   "desc": "warm parent; hated accuser (plant)"
+  },
+  {
+   "t_start": 61,
+   "t_end": 71,
+   "type": "inciting",
+   "desc": "unlock moment approaches, alone"
+  },
+  {
+   "t_start": 71,
+   "t_end": 100,
+   "type": "twist",
+   "desc": "flashback: parent killed the partner; hero IS the partner"
+  },
+  {
+   "t_start": 100,
+   "t_end": 125,
+   "type": "midpoint",
+   "desc": "confrontation; parent's justification"
+  },
+  {
+   "t_start": 125,
+   "t_end": 139,
+   "type": "twist",
+   "desc": "parent traps hero to kill again"
+  },
+  {
+   "t_start": 139,
+   "t_end": 157,
+   "type": "climax",
+   "desc": "past-life knowledge saves hero"
+  },
+  {
+   "t_start": 157,
+   "t_end": 167,
+   "type": "resolution",
+   "desc": "accuser vindicated"
+  },
+  {
+   "t_start": 167,
+   "t_end": 172,
+   "type": "stinger",
+   "desc": "ironic line about the choice"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.558,
+ "n_escalations": 3,
+ "climax_at_pct": 0.884,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 3,
+  "protagonist_intro": "hope about own category + famous parent"
+ },
+ "language": {
+  "median_sentence_words": 7.0,
+  "wpm": 268.5,
+  "reading_level_fk_grade": 2.9,
+  "repetition_callback_devices": [
+   "repeated parent apology line",
+   "time stamp repeat (birth minute)",
+   "dad-joke humanizing beat"
+  ],
+  "sfx_words": {
+   "clunk": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.12,
+   1,
+   1
+  ],
+  [
+   0.25,
+   0,
+   1
+  ],
+  [
+   0.35,
+   0,
+   2
+  ],
+  [
+   0.41,
+   -2,
+   3
+  ],
+  [
+   0.58,
+   -1,
+   2
+  ],
+  [
+   0.73,
+   -2,
+   3
+  ],
+  [
+   0.81,
+   1,
+   3
+  ],
+  [
+   0.91,
+   1,
+   2
+  ],
+  [
+   0.97,
+   -1,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "karma",
+  "final_line_pattern": "paradox one-liner reframing the choice"
+ },
+ "title_relation": "names the world category (twist-hint)",
+ "retention_devices": [
+  "plant of accuser",
+  "timestamp coincidence",
+  "second twist after first"
+ ],
+ "shots": {
+  "n": 147,
+  "cuts_per_min": 51.3
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "id": "50yE_fuZ5yo",
+ "title": "Your Pets Turn Into Ghosts",
+ "channel": "SensBloxx",
+ "views": 14284066,
+ "duration_s": 111.8,
+ "premise_type": "odd-world-rule / underdog power",
+ "hook": {
+  "first_sentence": "In this world, when your pet dies, it comes back as a ghost and guards you forever.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 14
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 14,
+   "type": "rule",
+   "desc": "world rule + limitation clause (only where it could go alive)"
+  },
+  {
+   "t_start": 14,
+   "t_end": 26,
+   "type": "setup",
+   "desc": "hero has the most useless version"
+  },
+  {
+   "t_start": 26,
+   "t_end": 41,
+   "type": "complication",
+   "desc": "bully with big version; nickname; one quiet ally"
+  },
+  {
+   "t_start": 41,
+   "t_end": 50,
+   "type": "inciting",
+   "desc": "outing; bully ignores warning; disaster"
+  },
+  {
+   "t_start": 50,
+   "t_end": 65,
+   "type": "escalation",
+   "desc": "every strong option fails, each for a stated reason"
+  },
+  {
+   "t_start": 65,
+   "t_end": 68,
+   "type": "twist",
+   "desc": "\"no way for anyone except\" the useless one"
+  },
+  {
+   "t_start": 68,
+   "t_end": 92,
+   "type": "climax",
+   "desc": "tense rescue with spoken seconds countdown"
+  },
+  {
+   "t_start": 92,
+   "t_end": 102,
+   "type": "resolution",
+   "desc": "crowd stares, ally starts applause"
+  },
+  {
+   "t_start": 102,
+   "t_end": 112,
+   "type": "stinger",
+   "desc": "nickname gone; bully now uses the trait affectionately (joke tag)"
+  }
+ ],
+ "n_beats": 9,
+ "twist_at_pct": 0.581,
+ "n_escalations": 3,
+ "climax_at_pct": 0.787,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "y",
+  "named_characters": 4,
+  "protagonist_intro": "weak companion first, then self via nickname"
+ },
+ "language": {
+  "median_sentence_words": 6,
+  "wpm": 217.9,
+  "reading_level_fk_grade": 1.7,
+  "repetition_callback_devices": [
+   "limitation clause pays off",
+   "countdown 10s/20s",
+   "\"Nobody called me X again\" (recurring channel line)",
+   "question-answer tag (\"And X? ...\")"
+  ],
+  "sfx_words": {
+   "crack": 1
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   1,
+   1
+  ],
+  [
+   0.13,
+   -1,
+   1
+  ],
+  [
+   0.23,
+   -2,
+   2
+  ],
+  [
+   0.37,
+   -2,
+   3
+  ],
+  [
+   0.45,
+   -2,
+   3
+  ],
+  [
+   0.58,
+   1,
+   2
+  ],
+  [
+   0.61,
+   1,
+   3
+  ],
+  [
+   0.82,
+   2,
+   2
+  ],
+  [
+   0.91,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "happy",
+  "final_line_pattern": "\"And [bully]?\" Q + comedic inversion"
+ },
+ "title_relation": "states premise rule",
+ "retention_devices": [
+  "limitation rule as Chekhov gun",
+  "failure roll-call",
+  "countdown"
+ ],
+ "shots": {
+  "n": 28,
+  "cuts_per_min": 15.0
+ }
+}

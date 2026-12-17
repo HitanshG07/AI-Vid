@@ -1,0 +1,165 @@
+{
+ "id": "XP_I6hRnWRM",
+ "title": "We Live On A Rubik's Cube",
+ "channel": "GreenBroRants",
+ "views": 20810764,
+ "duration_s": 139.7,
+ "premise_type": "odd-world-rule / sacrifice",
+ "hook": {
+  "first_sentence": "In this world, we live on a Rubik's Cube.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 22
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 31,
+   "type": "rule",
+   "desc": "world is a puzzle; giant hand turns it; stay on your square; prophecy of reset"
+  },
+  {
+   "t_start": 31,
+   "t_end": 41,
+   "type": "inciting",
+   "desc": "hero stranded in wrong zone"
+  },
+  {
+   "t_start": 41,
+   "t_end": 56,
+   "type": "setup",
+   "desc": "mentor stranger also stranded for decades"
+  },
+  {
+   "t_start": 56,
+   "t_end": 68,
+   "type": "twist",
+   "desc": "mentor stays on purpose to keep world from resetting"
+  },
+  {
+   "t_start": 68,
+   "t_end": 83,
+   "type": "escalation",
+   "desc": "learning the pattern; zones solving; public cheering ignorantly"
+  },
+  {
+   "t_start": 83,
+   "t_end": 87,
+   "type": "complication",
+   "desc": "mentor dies"
+  },
+  {
+   "t_start": 87,
+   "t_end": 99,
+   "type": "escalation",
+   "desc": "rapid solving; hero is last wrong piece"
+  },
+  {
+   "t_start": 99,
+   "t_end": 116,
+   "type": "climax",
+   "desc": "home and parent one step away"
+  },
+  {
+   "t_start": 116,
+   "t_end": 126,
+   "type": "climax",
+   "desc": "hero sits on mentor's bench; world continues"
+  },
+  {
+   "t_start": 126,
+   "t_end": 140,
+   "type": "resolution",
+   "desc": "years later; daily wave to parent"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.437,
+ "n_escalations": 3,
+ "climax_at_pct": 0.837,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "color identity list"
+ },
+ "language": {
+  "median_sentence_words": 7.0,
+  "wpm": 253.9,
+  "reading_level_fk_grade": 1.9,
+  "repetition_callback_devices": [
+   "\"Click\" refrain",
+   "\"X Town, solved.\" cadence",
+   "old saying repeated"
+  ],
+  "sfx_words": {
+   "click": 8
+  }
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.22,
+   -1,
+   2
+  ],
+  [
+   0.29,
+   0,
+   1
+  ],
+  [
+   0.4,
+   0,
+   2
+  ],
+  [
+   0.49,
+   -1,
+   2
+  ],
+  [
+   0.59,
+   -2,
+   2
+  ],
+  [
+   0.62,
+   -2,
+   3
+  ],
+  [
+   0.71,
+   -2,
+   3
+  ],
+  [
+   0.83,
+   -1,
+   3
+  ],
+  [
+   0.9,
+   0,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "time jump + recurring wave ritual"
+ },
+ "title_relation": "states premise",
+ "retention_devices": [
+  "prophecy",
+  "mentor reveal",
+  "cadenced countdown of solved towns"
+ ],
+ "shots": {
+  "n": 142,
+  "cuts_per_min": 61.0
+ }
+}

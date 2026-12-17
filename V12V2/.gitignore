@@ -1,0 +1,19 @@
+# regenerable / heavy outputs (rebuilt by verify_all.py); analysis-only research media
+v12_renderer/node_modules/
+_cache/
+**/build/
+**/__pycache__/
+.pytest_cache/
+research/_raw/
+research_package_*/
+audit_*/
+*.blend
+*.blend1
+*.mp4
+*.glb
+research/measure/*/sheet.jpg
+research/packaging/thumbs/
+research/run_all.log
+**/audio/mix_pre.wav
+**/audio/master.wav
+_kits_test/

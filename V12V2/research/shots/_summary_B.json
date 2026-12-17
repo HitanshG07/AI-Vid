@@ -1,0 +1,2308 @@
+{
+ "set": "B",
+ "videos": {
+  "_wan_yJrDDc": {
+   "channel": "GreenBroRants",
+   "n_shots": 97,
+   "scale_mix_pct": {
+    "medium": 43.3,
+    "full": 27.8,
+    "wide": 13.4,
+    "insert": 6.2,
+    "close": 4.1,
+    "medium_close": 4.1,
+    "establishing": 1.0
+   },
+   "angle_mix_pct": {
+    "eye": 94.8,
+    "high": 5.2
+   },
+   "framing_mix_pct": {
+    "single": 42.3,
+    "two_shot": 32.0,
+    "group": 18.6,
+    "empty": 7.2
+   },
+   "two_shot_pct": 32.0,
+   "at_camera_gaze_pct": 34.0,
+   "reaction_shot_pct": 11.3,
+   "purpose_mix_pct": {
+    "setup": 50.5,
+    "reaction": 11.3,
+    "reveal": 9.3,
+    "transition": 8.2,
+    "payoff": 7.2,
+    "ending": 6.2,
+    "action": 5.2,
+    "hook": 2.1
+   },
+   "acting_mix_pct": {
+    "talk_gesture": 33.0,
+    "react": 14.4,
+    "hold_prop": 13.4,
+    "idle": 11.3,
+    "walk": 11.3,
+    "sit": 7.2,
+    "other": 6.2,
+    "fight": 3.1
+   },
+   "face_change_pct": 9.3,
+   "prop_in_hand_pct": 13.4,
+   "avg_planes": 2.59,
+   "fg_element_pct": 16.5,
+   "practicals_pct": 42.3,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_warm": 52.6,
+    "night": 24.7,
+    "day": 19.6,
+    "dusk": 3.1
+   },
+   "vfx_shot_pct": 11.3,
+   "vfx_frequency": {
+    "word graphic": 8,
+    "water splash": 1,
+    "water": 1,
+    "glow": 1
+   },
+   "text_extras_pct": 18.6,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.55
+  },
+  "esPBdTFecFQ": {
+   "channel": "Xenost",
+   "n_shots": 49,
+   "scale_mix_pct": {
+    "medium": 57.1,
+    "wide": 18.4,
+    "insert": 10.2,
+    "close": 8.2,
+    "full": 6.1
+   },
+   "angle_mix_pct": {
+    "eye": 87.8,
+    "high": 10.2,
+    "low": 2.0
+   },
+   "framing_mix_pct": {
+    "single": 57.1,
+    "two_shot": 28.6,
+    "empty": 10.2,
+    "ots": 4.1
+   },
+   "two_shot_pct": 28.6,
+   "at_camera_gaze_pct": 49.0,
+   "reaction_shot_pct": 16.3,
+   "purpose_mix_pct": {
+    "setup": 38.8,
+    "reaction": 16.3,
+    "reveal": 14.3,
+    "action": 14.3,
+    "transition": 6.1,
+    "hook": 4.1,
+    "payoff": 4.1,
+    "ending": 2.0
+   },
+   "acting_mix_pct": {
+    "hold_prop": 32.7,
+    "react": 24.5,
+    "sit": 10.2,
+    "other": 10.2,
+    "big_gesture": 8.2,
+    "idle": 6.1,
+    "walk": 6.1,
+    "fall": 2.0
+   },
+   "face_change_pct": 20.4,
+   "prop_in_hand_pct": 46.9,
+   "avg_planes": 2.57,
+   "fg_element_pct": 32.7,
+   "practicals_pct": 2.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_warm": 100.0
+   },
+   "vfx_shot_pct": 32.7,
+   "vfx_frequency": {
+    "phone ring": 7,
+    "hearts": 6,
+    "halo": 1,
+    "lightbulb idea": 1,
+    "explosion meme": 1,
+    "smoke": 1
+   },
+   "text_extras_pct": 6.1,
+   "transition_pct": {
+    "cut": 98.0,
+    "smash_cut": 2.0
+   },
+   "avg_shot_dur": 1.14
+  },
+  "CzgiP18Rqwo": {
+   "channel": "Xenost",
+   "n_shots": 46,
+   "scale_mix_pct": {
+    "medium": 43.5,
+    "full": 23.9,
+    "wide": 23.9,
+    "close": 6.5,
+    "insert": 2.2
+   },
+   "angle_mix_pct": {
+    "eye": 52.2,
+    "high": 32.6,
+    "low": 10.9,
+    "overhead": 4.3
+   },
+   "framing_mix_pct": {
+    "single": 54.3,
+    "two_shot": 32.6,
+    "empty": 13.0
+   },
+   "two_shot_pct": 32.6,
+   "at_camera_gaze_pct": 56.5,
+   "reaction_shot_pct": 17.4,
+   "purpose_mix_pct": {
+    "setup": 39.1,
+    "action": 23.9,
+    "reaction": 17.4,
+    "payoff": 8.7,
+    "reveal": 4.3,
+    "ending": 4.3,
+    "hook": 2.2
+   },
+   "acting_mix_pct": {
+    "sit": 23.9,
+    "react": 19.6,
+    "other": 17.4,
+    "talk_gesture": 13.0,
+    "fall": 8.7,
+    "fight": 6.5,
+    "hold_prop": 4.3,
+    "walk": 2.2,
+    "big_gesture": 2.2,
+    "idle": 2.2
+   },
+   "face_change_pct": 15.2,
+   "prop_in_hand_pct": 13.0,
+   "avg_planes": 2.61,
+   "fg_element_pct": 13.0,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 95.7,
+    "dusk": 4.3
+   },
+   "vfx_shot_pct": 15.2,
+   "vfx_frequency": {
+    "ripples": 2,
+    "sepia flashback": 1,
+    "sound waves": 1,
+    "splash": 1,
+    "x eyes": 1,
+    "speech bubbles": 1,
+    "explosion meme": 1,
+    "smoke": 1
+   },
+   "text_extras_pct": 2.2,
+   "transition_pct": {
+    "cut": 97.8,
+    "smash_cut": 2.2
+   },
+   "avg_shot_dur": 1.22
+  },
+  "MdNljQ9Ijqw": {
+   "channel": "Xenost",
+   "n_shots": 57,
+   "scale_mix_pct": {
+    "medium": 43.9,
+    "full": 33.3,
+    "wide": 10.5,
+    "medium_close": 5.3,
+    "insert": 3.5,
+    "close": 1.8,
+    "establishing": 1.8
+   },
+   "angle_mix_pct": {
+    "eye": 91.2,
+    "low": 7.0,
+    "high": 1.8
+   },
+   "framing_mix_pct": {
+    "single": 56.1,
+    "two_shot": 28.1,
+    "ots": 7.0,
+    "group": 5.3,
+    "empty": 3.5
+   },
+   "two_shot_pct": 28.1,
+   "at_camera_gaze_pct": 54.4,
+   "reaction_shot_pct": 8.8,
+   "purpose_mix_pct": {
+    "setup": 61.4,
+    "action": 12.3,
+    "reaction": 8.8,
+    "payoff": 7.0,
+    "reveal": 3.5,
+    "ending": 3.5,
+    "hook": 1.8,
+    "transition": 1.8
+   },
+   "acting_mix_pct": {
+    "walk": 28.1,
+    "talk_gesture": 24.6,
+    "sit": 15.8,
+    "react": 8.8,
+    "big_gesture": 7.0,
+    "idle": 3.5,
+    "run": 3.5,
+    "hold_prop": 3.5,
+    "other": 3.5,
+    "fall": 1.8
+   },
+   "face_change_pct": 8.8,
+   "prop_in_hand_pct": 3.5,
+   "avg_planes": 2.63,
+   "fg_element_pct": 17.5,
+   "practicals_pct": 1.8,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 73.7,
+    "interior_warm": 26.3
+   },
+   "vfx_shot_pct": 40.4,
+   "vfx_frequency": {
+    "speech bubble": 8,
+    "sweat drop": 4,
+    "soundwave": 3,
+    "confetti": 2,
+    "smoke": 2,
+    "question mark": 1,
+    "glow": 1,
+    "dust": 1,
+    "sparkle": 1,
+    "explosion meme": 1
+   },
+   "text_extras_pct": 21.1,
+   "transition_pct": {
+    "cut": 98.2,
+    "smash_cut": 1.8
+   },
+   "avg_shot_dur": 1.04
+  },
+  "G7QXpcdkgbU": {
+   "channel": "Xenost",
+   "n_shots": 42,
+   "scale_mix_pct": {
+    "medium": 45.2,
+    "full": 23.8,
+    "insert": 9.5,
+    "wide": 9.5,
+    "close": 7.1,
+    "establishing": 2.4,
+    "medium_close": 2.4
+   },
+   "angle_mix_pct": {
+    "eye": 88.1,
+    "high": 4.8,
+    "low": 4.8,
+    "dutch": 2.4
+   },
+   "framing_mix_pct": {
+    "single": 54.8,
+    "two_shot": 19.0,
+    "group": 14.3,
+    "ots": 9.5,
+    "empty": 2.4
+   },
+   "two_shot_pct": 19.0,
+   "at_camera_gaze_pct": 45.2,
+   "reaction_shot_pct": 11.9,
+   "purpose_mix_pct": {
+    "setup": 38.1,
+    "payoff": 16.7,
+    "action": 16.7,
+    "reaction": 11.9,
+    "reveal": 9.5,
+    "hook": 2.4,
+    "transition": 2.4,
+    "ending": 2.4
+   },
+   "acting_mix_pct": {
+    "hold_prop": 28.6,
+    "walk": 14.3,
+    "talk_gesture": 14.3,
+    "idle": 11.9,
+    "big_gesture": 11.9,
+    "sit": 7.1,
+    "react": 4.8,
+    "other": 4.8,
+    "run": 2.4
+   },
+   "face_change_pct": 7.1,
+   "prop_in_hand_pct": 31.0,
+   "avg_planes": 2.64,
+   "fg_element_pct": 28.6,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 52.4,
+    "interior_warm": 47.6
+   },
+   "vfx_shot_pct": 4.8,
+   "vfx_frequency": {
+    "shake": 1,
+    "debris": 1,
+    "explosion meme": 1,
+    "smoke": 1
+   },
+   "text_extras_pct": 33.3,
+   "transition_pct": {
+    "cut": 95.2,
+    "smash_cut": 4.8
+   },
+   "avg_shot_dur": 1.35
+  },
+  "U4GDrwYhqw4": {
+   "channel": "Ashyyy",
+   "n_shots": 113,
+   "scale_mix_pct": {
+    "medium": 45.1,
+    "full": 20.4,
+    "insert": 10.6,
+    "wide": 10.6,
+    "close": 9.7,
+    "medium_close": 2.7,
+    "extreme_close": 0.9
+   },
+   "angle_mix_pct": {
+    "eye": 94.7,
+    "low": 4.4,
+    "high": 0.9
+   },
+   "framing_mix_pct": {
+    "single": 69.0,
+    "two_shot": 19.5,
+    "empty": 8.0,
+    "group": 3.5
+   },
+   "two_shot_pct": 19.5,
+   "at_camera_gaze_pct": 50.4,
+   "reaction_shot_pct": 14.2,
+   "purpose_mix_pct": {
+    "setup": 45.1,
+    "reveal": 16.8,
+    "reaction": 14.2,
+    "action": 8.8,
+    "payoff": 7.1,
+    "ending": 3.5,
+    "transition": 2.7,
+    "hook": 1.8
+   },
+   "acting_mix_pct": {
+    "walk": 21.2,
+    "react": 20.4,
+    "other": 16.8,
+    "talk_gesture": 11.5,
+    "idle": 10.6,
+    "sit": 7.1,
+    "big_gesture": 5.3,
+    "hold_prop": 3.5,
+    "fight": 1.8,
+    "run": 0.9,
+    "fall": 0.9
+   },
+   "face_change_pct": 8.0,
+   "prop_in_hand_pct": 0.9,
+   "avg_planes": 2.53,
+   "fg_element_pct": 23.0,
+   "practicals_pct": 8.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "night": 54.0,
+    "day": 23.9,
+    "interior_warm": 18.6,
+    "interior_cool": 3.5
+   },
+   "vfx_shot_pct": 25.7,
+   "vfx_frequency": {
+    "blur cloud": 12,
+    "glow cloud": 10,
+    "smiley emoji": 6,
+    "sfx word": 5,
+    "snow": 2
+   },
+   "text_extras_pct": 18.6,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.24
+  },
+  "NMN-ODRoP2o": {
+   "channel": "Ashyyy",
+   "n_shots": 119,
+   "scale_mix_pct": {
+    "medium": 35.3,
+    "wide": 21.0,
+    "close": 19.3,
+    "full": 7.6,
+    "medium_close": 7.6,
+    "insert": 7.6,
+    "extreme_close": 1.7
+   },
+   "angle_mix_pct": {
+    "eye": 94.1,
+    "low": 3.4,
+    "high": 2.5
+   },
+   "framing_mix_pct": {
+    "single": 52.9,
+    "two_shot": 21.8,
+    "group": 14.3,
+    "empty": 10.9
+   },
+   "two_shot_pct": 21.8,
+   "at_camera_gaze_pct": 71.4,
+   "reaction_shot_pct": 14.3,
+   "purpose_mix_pct": {
+    "setup": 54.6,
+    "reaction": 14.3,
+    "payoff": 12.6,
+    "reveal": 9.2,
+    "transition": 4.2,
+    "ending": 2.5,
+    "hook": 1.7,
+    "action": 0.8
+   },
+   "acting_mix_pct": {
+    "idle": 26.9,
+    "react": 21.8,
+    "walk": 12.6,
+    "other": 11.8,
+    "big_gesture": 9.2,
+    "talk_gesture": 8.4,
+    "sit": 7.6,
+    "hold_prop": 1.7
+   },
+   "face_change_pct": 8.4,
+   "prop_in_hand_pct": 0.8,
+   "avg_planes": 2.44,
+   "fg_element_pct": 16.8,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 15.1,
+   "lighting_mix_pct": {
+    "day": 61.3,
+    "interior_warm": 22.7,
+    "dusk": 16.0
+   },
+   "vfx_shot_pct": 0.8,
+   "vfx_frequency": {
+    "reflection": 1
+   },
+   "text_extras_pct": 85.7,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.31
+  },
+  "Iw0ystodzYY": {
+   "channel": "Ashyyy",
+   "n_shots": 117,
+   "scale_mix_pct": {
+    "medium": 33.3,
+    "full": 29.9,
+    "wide": 29.1,
+    "close": 5.1,
+    "insert": 1.7,
+    "medium_close": 0.9
+   },
+   "angle_mix_pct": {
+    "eye": 88.0,
+    "high": 9.4,
+    "low": 2.6
+   },
+   "framing_mix_pct": {
+    "single": 55.6,
+    "two_shot": 22.2,
+    "group": 12.0,
+    "empty": 6.8,
+    "ots": 3.4
+   },
+   "two_shot_pct": 22.2,
+   "at_camera_gaze_pct": 67.5,
+   "reaction_shot_pct": 18.8,
+   "purpose_mix_pct": {
+    "setup": 31.6,
+    "action": 21.4,
+    "reaction": 18.8,
+    "payoff": 16.2,
+    "reveal": 5.1,
+    "transition": 2.6,
+    "ending": 2.6,
+    "hook": 1.7
+   },
+   "acting_mix_pct": {
+    "big_gesture": 21.4,
+    "idle": 17.9,
+    "walk": 16.2,
+    "react": 15.4,
+    "other": 10.3,
+    "run": 6.0,
+    "fight": 3.4,
+    "sit": 3.4,
+    "hold_prop": 2.6,
+    "talk_gesture": 2.6,
+    "fall": 0.9
+   },
+   "face_change_pct": 0.9,
+   "prop_in_hand_pct": 2.6,
+   "avg_planes": 2.81,
+   "fg_element_pct": 22.2,
+   "practicals_pct": 1.7,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 53.8,
+    "dusk": 32.5,
+    "interior_warm": 8.5,
+    "interior_cool": 5.1
+   },
+   "vfx_shot_pct": 53.0,
+   "vfx_frequency": {
+    "hitbox box": 58,
+    "door glow": 5,
+    "sfx word": 2,
+    "smoke": 1
+   },
+   "text_extras_pct": 17.1,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.25
+  },
+  "XlYqBBiBhnA": {
+   "channel": "Ashyyy",
+   "n_shots": 109,
+   "scale_mix_pct": {
+    "medium": 56.9,
+    "wide": 14.7,
+    "medium_close": 12.8,
+    "full": 10.1,
+    "insert": 5.5
+   },
+   "angle_mix_pct": {
+    "eye": 100.0
+   },
+   "framing_mix_pct": {
+    "single": 65.1,
+    "two_shot": 17.4,
+    "group": 11.9,
+    "empty": 5.5
+   },
+   "two_shot_pct": 17.4,
+   "at_camera_gaze_pct": 67.0,
+   "reaction_shot_pct": 13.8,
+   "purpose_mix_pct": {
+    "setup": 48.6,
+    "payoff": 21.1,
+    "reaction": 13.8,
+    "ending": 6.4,
+    "reveal": 5.5,
+    "hook": 1.8,
+    "transition": 1.8,
+    "action": 0.9
+   },
+   "acting_mix_pct": {
+    "hold_prop": 25.7,
+    "idle": 22.9,
+    "react": 20.2,
+    "sit": 9.2,
+    "walk": 7.3,
+    "talk_gesture": 6.4,
+    "other": 5.5,
+    "big_gesture": 2.8
+   },
+   "face_change_pct": 8.3,
+   "prop_in_hand_pct": 17.4,
+   "avg_planes": 2.26,
+   "fg_element_pct": 0.9,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 63.3,
+    "interior_warm": 36.7
+   },
+   "vfx_shot_pct": 83.5,
+   "vfx_frequency": {
+    "wish bubble": 89,
+    "x4 sign": 2
+   },
+   "text_extras_pct": 94.5,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.31
+  },
+  "ir-NFIcVdHU": {
+   "channel": "VoidCast",
+   "n_shots": 127,
+   "scale_mix_pct": {
+    "medium": 48.8,
+    "full": 18.1,
+    "medium_close": 17.3,
+    "wide": 7.9,
+    "insert": 7.1,
+    "close": 0.8
+   },
+   "angle_mix_pct": {
+    "eye": 96.1,
+    "low": 3.9
+   },
+   "framing_mix_pct": {
+    "single": 69.3,
+    "two_shot": 13.4,
+    "empty": 8.7,
+    "group": 8.7
+   },
+   "two_shot_pct": 13.4,
+   "at_camera_gaze_pct": 85.8,
+   "reaction_shot_pct": 18.1,
+   "purpose_mix_pct": {
+    "setup": 37.8,
+    "reaction": 18.1,
+    "reveal": 13.4,
+    "payoff": 11.8,
+    "ending": 7.9,
+    "transition": 4.7,
+    "action": 4.7,
+    "hook": 1.6
+   },
+   "acting_mix_pct": {
+    "react": 38.6,
+    "idle": 20.5,
+    "other": 8.7,
+    "talk_gesture": 7.9,
+    "big_gesture": 6.3,
+    "walk": 5.5,
+    "hold_prop": 4.7,
+    "sit": 3.9,
+    "fall": 2.4,
+    "run": 1.6
+   },
+   "face_change_pct": 11.8,
+   "prop_in_hand_pct": 4.7,
+   "avg_planes": 2.26,
+   "fg_element_pct": 0.0,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "flat": 98.4,
+    "night": 0.8,
+    "day": 0.8
+   },
+   "vfx_shot_pct": 32.3,
+   "vfx_frequency": {
+    "drool": 30,
+    "sound rings": 5,
+    "dust": 4,
+    "spill": 1,
+    "confetti": 1
+   },
+   "text_extras_pct": 7.1,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.01
+  },
+  "pur_aSr0Ogk": {
+   "channel": "VoidCast",
+   "n_shots": 124,
+   "scale_mix_pct": {
+    "medium": 56.5,
+    "wide": 24.2,
+    "full": 8.1,
+    "insert": 5.6,
+    "medium_close": 4.0,
+    "establishing": 0.8,
+    "close": 0.8
+   },
+   "angle_mix_pct": {
+    "eye": 89.5,
+    "high": 6.5,
+    "low": 3.2,
+    "dutch": 0.8
+   },
+   "framing_mix_pct": {
+    "single": 47.6,
+    "group": 25.0,
+    "two_shot": 16.1,
+    "empty": 11.3
+   },
+   "two_shot_pct": 16.1,
+   "at_camera_gaze_pct": 75.8,
+   "reaction_shot_pct": 17.7,
+   "purpose_mix_pct": {
+    "setup": 41.1,
+    "reaction": 17.7,
+    "action": 12.9,
+    "reveal": 12.9,
+    "ending": 8.1,
+    "payoff": 3.2,
+    "transition": 2.4,
+    "hook": 1.6
+   },
+   "acting_mix_pct": {
+    "react": 29.8,
+    "idle": 15.3,
+    "other": 12.9,
+    "sit": 12.9,
+    "walk": 6.5,
+    "hold_prop": 5.6,
+    "run": 4.8,
+    "big_gesture": 4.8,
+    "fall": 4.0,
+    "talk_gesture": 2.4,
+    "fight": 0.8
+   },
+   "face_change_pct": 8.1,
+   "prop_in_hand_pct": 6.5,
+   "avg_planes": 2.35,
+   "fg_element_pct": 2.4,
+   "practicals_pct": 1.6,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_cool": 96.0,
+    "interior_warm": 1.6,
+    "night": 1.6,
+    "day": 0.8
+   },
+   "vfx_shot_pct": 28.2,
+   "vfx_frequency": {
+    "poof": 23,
+    "shadow silhouette": 10,
+    "moon": 1,
+    "blanket ghost": 1,
+    "confetti": 1
+   },
+   "text_extras_pct": 10.5,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.03
+  },
+  "nu8q49iw58w": {
+   "channel": "VoidCast",
+   "n_shots": 133,
+   "scale_mix_pct": {
+    "medium": 54.1,
+    "wide": 24.1,
+    "full": 12.8,
+    "establishing": 3.0,
+    "insert": 2.3,
+    "medium_close": 2.3,
+    "close": 1.5
+   },
+   "angle_mix_pct": {
+    "eye": 100.0
+   },
+   "framing_mix_pct": {
+    "single": 54.9,
+    "group": 30.1,
+    "two_shot": 9.0,
+    "empty": 6.0
+   },
+   "two_shot_pct": 9.0,
+   "at_camera_gaze_pct": 89.5,
+   "reaction_shot_pct": 18.8,
+   "purpose_mix_pct": {
+    "setup": 51.1,
+    "reaction": 18.8,
+    "action": 9.8,
+    "payoff": 6.0,
+    "ending": 5.3,
+    "transition": 4.5,
+    "reveal": 3.0,
+    "hook": 1.5
+   },
+   "acting_mix_pct": {
+    "react": 33.8,
+    "sit": 12.8,
+    "big_gesture": 12.0,
+    "hold_prop": 10.5,
+    "idle": 9.8,
+    "other": 9.0,
+    "run": 5.3,
+    "talk_gesture": 3.8,
+    "walk": 2.3,
+    "fall": 0.8
+   },
+   "face_change_pct": 6.0,
+   "prop_in_hand_pct": 9.8,
+   "avg_planes": 2.4,
+   "fg_element_pct": 0.0,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "flat": 61.7,
+    "day": 33.8,
+    "interior_warm": 3.8,
+    "dusk": 0.8
+   },
+   "vfx_shot_pct": 32.3,
+   "vfx_frequency": {
+    "poof": 17,
+    "confetti": 10,
+    "snow": 8,
+    "snow puff": 3,
+    "leaves": 1,
+    "speed marks": 1,
+    "dust": 1,
+    "snow burst": 1,
+    "chairs flying": 1,
+    "whiteout": 1
+   },
+   "text_extras_pct": 20.3,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 0.98
+  },
+  "u7q3znavVPs": {
+   "channel": "VoidCast",
+   "n_shots": 118,
+   "scale_mix_pct": {
+    "medium": 58.5,
+    "wide": 17.8,
+    "full": 7.6,
+    "insert": 5.9,
+    "medium_close": 5.9,
+    "close": 4.2
+   },
+   "angle_mix_pct": {
+    "eye": 99.2,
+    "high": 0.8
+   },
+   "framing_mix_pct": {
+    "single": 48.3,
+    "two_shot": 33.1,
+    "group": 12.7,
+    "empty": 5.9
+   },
+   "two_shot_pct": 33.1,
+   "at_camera_gaze_pct": 84.7,
+   "reaction_shot_pct": 19.5,
+   "purpose_mix_pct": {
+    "setup": 44.1,
+    "reaction": 19.5,
+    "payoff": 11.9,
+    "reveal": 8.5,
+    "action": 6.8,
+    "ending": 5.9,
+    "hook": 2.5,
+    "transition": 0.8
+   },
+   "acting_mix_pct": {
+    "react": 40.7,
+    "hold_prop": 21.2,
+    "big_gesture": 9.3,
+    "sit": 8.5,
+    "other": 6.8,
+    "talk_gesture": 5.9,
+    "idle": 4.2,
+    "run": 2.5,
+    "fall": 0.8
+   },
+   "face_change_pct": 10.2,
+   "prop_in_hand_pct": 13.6,
+   "avg_planes": 2.27,
+   "fg_element_pct": 1.7,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "flat": 60.2,
+    "day": 39.8
+   },
+   "vfx_shot_pct": 7.6,
+   "vfx_frequency": {
+    "poof": 5,
+    "confetti": 3,
+    "steam": 1
+   },
+   "text_extras_pct": 68.6,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.08
+  },
+  "Pi-ihvGNFlA": {
+   "channel": "Unlucky Guy",
+   "n_shots": 93,
+   "scale_mix_pct": {
+    "wide": 39.8,
+    "medium": 24.7,
+    "close": 15.1,
+    "full": 11.8,
+    "insert": 6.5,
+    "medium_close": 1.1,
+    "extreme_close": 1.1
+   },
+   "angle_mix_pct": {
+    "eye": 47.3,
+    "high": 31.2,
+    "low": 19.4,
+    "dutch": 2.2
+   },
+   "framing_mix_pct": {
+    "single": 63.4,
+    "empty": 16.1,
+    "two_shot": 12.9,
+    "group": 7.5
+   },
+   "two_shot_pct": 12.9,
+   "at_camera_gaze_pct": 44.1,
+   "reaction_shot_pct": 10.8,
+   "purpose_mix_pct": {
+    "setup": 45.2,
+    "reveal": 11.8,
+    "payoff": 11.8,
+    "reaction": 10.8,
+    "action": 7.5,
+    "transition": 6.5,
+    "ending": 4.3,
+    "hook": 2.2
+   },
+   "acting_mix_pct": {
+    "idle": 21.5,
+    "sit": 18.3,
+    "other": 17.2,
+    "react": 11.8,
+    "walk": 10.8,
+    "hold_prop": 9.7,
+    "big_gesture": 6.5,
+    "talk_gesture": 4.3
+   },
+   "face_change_pct": 7.5,
+   "prop_in_hand_pct": 1.1,
+   "avg_planes": 2.67,
+   "fg_element_pct": 11.8,
+   "practicals_pct": 63.4,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_cool": 78.5,
+    "night": 20.4,
+    "day": 1.1
+   },
+   "vfx_shot_pct": 7.5,
+   "vfx_frequency": {
+    "dust": 2,
+    "silhouette": 1,
+    "steam": 1,
+    "speed": 1,
+    "paper slips": 1,
+    "phone icon": 1
+   },
+   "text_extras_pct": 7.5,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.62
+  },
+  "WO7ivvDieLs": {
+   "channel": "Unlucky Guy",
+   "n_shots": 91,
+   "scale_mix_pct": {
+    "medium": 41.8,
+    "wide": 16.5,
+    "insert": 16.5,
+    "full": 15.4,
+    "close": 8.8,
+    "medium_close": 1.1
+   },
+   "angle_mix_pct": {
+    "eye": 78.0,
+    "low": 16.5,
+    "high": 5.5
+   },
+   "framing_mix_pct": {
+    "single": 59.3,
+    "empty": 18.7,
+    "two_shot": 11.0,
+    "ots": 7.7,
+    "group": 3.3
+   },
+   "two_shot_pct": 11.0,
+   "at_camera_gaze_pct": 51.6,
+   "reaction_shot_pct": 16.5,
+   "purpose_mix_pct": {
+    "setup": 51.6,
+    "reaction": 16.5,
+    "reveal": 15.4,
+    "payoff": 7.7,
+    "action": 3.3,
+    "hook": 2.2,
+    "ending": 2.2,
+    "transition": 1.1
+   },
+   "acting_mix_pct": {
+    "walk": 27.5,
+    "other": 18.7,
+    "react": 16.5,
+    "hold_prop": 12.1,
+    "idle": 11.0,
+    "sit": 7.7,
+    "big_gesture": 3.3,
+    "talk_gesture": 2.2,
+    "run": 1.1
+   },
+   "face_change_pct": 8.8,
+   "prop_in_hand_pct": 6.6,
+   "avg_planes": 2.69,
+   "fg_element_pct": 17.6,
+   "practicals_pct": 100.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_cool": 76.9,
+    "flat": 15.4,
+    "night": 5.5,
+    "interior_warm": 2.2
+   },
+   "vfx_shot_pct": 22.0,
+   "vfx_frequency": {
+    "sepia flashback": 15,
+    "tears": 3,
+    "halo": 1,
+    "like icon": 1
+   },
+   "text_extras_pct": 13.2,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.63
+  },
+  "IZdvYk4Sr-w": {
+   "channel": "Unlucky Guy",
+   "n_shots": 115,
+   "scale_mix_pct": {
+    "medium": 28.7,
+    "wide": 20.0,
+    "insert": 18.3,
+    "full": 13.9,
+    "close": 10.4,
+    "medium_close": 5.2,
+    "extreme_close": 3.5
+   },
+   "angle_mix_pct": {
+    "eye": 60.0,
+    "low": 28.7,
+    "high": 11.3
+   },
+   "framing_mix_pct": {
+    "single": 52.2,
+    "empty": 26.1,
+    "two_shot": 17.4,
+    "group": 4.3
+   },
+   "two_shot_pct": 17.4,
+   "at_camera_gaze_pct": 61.7,
+   "reaction_shot_pct": 4.3,
+   "purpose_mix_pct": {
+    "setup": 45.2,
+    "reveal": 27.0,
+    "payoff": 13.9,
+    "ending": 5.2,
+    "reaction": 4.3,
+    "transition": 2.6,
+    "hook": 1.7
+   },
+   "acting_mix_pct": {
+    "idle": 29.6,
+    "other": 28.7,
+    "sit": 16.5,
+    "react": 8.7,
+    "walk": 7.8,
+    "hold_prop": 6.1,
+    "talk_gesture": 0.9,
+    "big_gesture": 0.9,
+    "fall": 0.9
+   },
+   "face_change_pct": 1.7,
+   "prop_in_hand_pct": 4.3,
+   "avg_planes": 2.57,
+   "fg_element_pct": 27.0,
+   "practicals_pct": 49.6,
+   "rim_pct": 14.8,
+   "haze_pct": 100.0,
+   "lighting_mix_pct": {
+    "interior_warm": 76.5,
+    "dusk": 20.0,
+    "flat": 2.6,
+    "night": 0.9
+   },
+   "vfx_shot_pct": 0.9,
+   "vfx_frequency": {
+    "tear": 1
+   },
+   "text_extras_pct": 5.2,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.47
+  },
+  "0-WREiPI2RA": {
+   "channel": "Dylan Stories",
+   "n_shots": 102,
+   "scale_mix_pct": {
+    "medium": 39.2,
+    "wide": 33.3,
+    "close": 12.7,
+    "extreme_close": 8.8,
+    "full": 2.9,
+    "insert": 2.0,
+    "medium_close": 1.0
+   },
+   "angle_mix_pct": {
+    "low": 92.2,
+    "high": 5.9,
+    "eye": 2.0
+   },
+   "framing_mix_pct": {
+    "group": 53.9,
+    "single": 34.3,
+    "two_shot": 7.8,
+    "empty": 3.9
+   },
+   "two_shot_pct": 7.8,
+   "at_camera_gaze_pct": 47.1,
+   "reaction_shot_pct": 17.6,
+   "purpose_mix_pct": {
+    "setup": 28.4,
+    "reveal": 18.6,
+    "reaction": 17.6,
+    "payoff": 11.8,
+    "ending": 11.8,
+    "action": 9.8,
+    "hook": 2.0
+   },
+   "acting_mix_pct": {
+    "other": 40.2,
+    "react": 35.3,
+    "idle": 17.6,
+    "run": 3.9,
+    "fight": 2.0,
+    "big_gesture": 1.0
+   },
+   "face_change_pct": 7.8,
+   "prop_in_hand_pct": 0.0,
+   "avg_planes": 2.53,
+   "fg_element_pct": 25.5,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 100.0,
+   "lighting_mix_pct": {
+    "day": 98.0,
+    "night": 2.0
+   },
+   "vfx_shot_pct": 57.8,
+   "vfx_frequency": {
+    "god rays": 34,
+    "bubbles": 11,
+    "bubble curtain": 7,
+    "kelp": 6,
+    "bubble chain": 1,
+    "bubble trail": 1,
+    "bubble snap": 1,
+    "tears": 1
+   },
+   "text_extras_pct": 0.0,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.57
+  },
+  "WuZQDWJbtqo": {
+   "channel": "Dylan Stories",
+   "n_shots": 95,
+   "scale_mix_pct": {
+    "medium": 31.6,
+    "wide": 21.1,
+    "close": 17.9,
+    "establishing": 13.7,
+    "full": 9.5,
+    "medium_close": 3.2,
+    "insert": 2.1,
+    "extreme_close": 1.1
+   },
+   "angle_mix_pct": {
+    "eye": 66.3,
+    "low": 16.8,
+    "high": 15.8,
+    "overhead": 1.1
+   },
+   "framing_mix_pct": {
+    "single": 51.6,
+    "empty": 29.5,
+    "two_shot": 11.6,
+    "group": 7.4
+   },
+   "two_shot_pct": 11.6,
+   "at_camera_gaze_pct": 34.7,
+   "reaction_shot_pct": 14.7,
+   "purpose_mix_pct": {
+    "setup": 31.6,
+    "payoff": 17.9,
+    "reaction": 14.7,
+    "action": 13.7,
+    "transition": 8.4,
+    "reveal": 8.4,
+    "ending": 3.2,
+    "hook": 2.1
+   },
+   "acting_mix_pct": {
+    "other": 36.8,
+    "react": 23.2,
+    "idle": 14.7,
+    "walk": 8.4,
+    "big_gesture": 5.3,
+    "hold_prop": 3.2,
+    "talk_gesture": 3.2,
+    "fall": 2.1,
+    "fight": 2.1,
+    "sit": 1.1
+   },
+   "face_change_pct": 8.4,
+   "prop_in_hand_pct": 3.2,
+   "avg_planes": 2.65,
+   "fg_element_pct": 22.1,
+   "practicals_pct": 5.3,
+   "rim_pct": 12.6,
+   "haze_pct": 100.0,
+   "lighting_mix_pct": {
+    "dusk": 49.5,
+    "interior_warm": 30.5,
+    "night": 11.6,
+    "day": 8.4
+   },
+   "vfx_shot_pct": 38.9,
+   "vfx_frequency": {
+    "fire": 13,
+    "embers": 12,
+    "smoke": 4,
+    "sun flare": 3,
+    "dust motes": 3,
+    "fire glow": 2,
+    "dust cloud": 1,
+    "sparks": 1,
+    "dust": 1,
+    "fire arrow": 1,
+    "fire spread": 1,
+    "tears": 1
+   },
+   "text_extras_pct": 0.0,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.36
+  },
+  "Lf7oQnDIvPE": {
+   "channel": "Dylan Stories",
+   "n_shots": 55,
+   "scale_mix_pct": {
+    "wide": 50.9,
+    "insert": 20.0,
+    "medium": 16.4,
+    "full": 5.5,
+    "establishing": 3.6,
+    "close": 1.8,
+    "extreme_close": 1.8
+   },
+   "angle_mix_pct": {
+    "low": 50.9,
+    "eye": 34.5,
+    "high": 9.1,
+    "overhead": 5.5
+   },
+   "framing_mix_pct": {
+    "single": 38.2,
+    "empty": 38.2,
+    "group": 12.7,
+    "two_shot": 10.9
+   },
+   "two_shot_pct": 10.9,
+   "at_camera_gaze_pct": 25.5,
+   "reaction_shot_pct": 9.1,
+   "purpose_mix_pct": {
+    "setup": 32.7,
+    "reveal": 23.6,
+    "action": 12.7,
+    "transition": 12.7,
+    "reaction": 9.1,
+    "hook": 3.6,
+    "ending": 3.6,
+    "payoff": 1.8
+   },
+   "acting_mix_pct": {
+    "other": 45.5,
+    "idle": 14.5,
+    "react": 14.5,
+    "big_gesture": 9.1,
+    "run": 7.3,
+    "walk": 3.6,
+    "talk_gesture": 3.6,
+    "sit": 1.8
+   },
+   "face_change_pct": 3.6,
+   "prop_in_hand_pct": 0.0,
+   "avg_planes": 3.02,
+   "fg_element_pct": 43.6,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 85.5,
+    "interior_warm": 10.9,
+    "night": 3.6
+   },
+   "vfx_shot_pct": 5.5,
+   "vfx_frequency": {
+    "petals": 1,
+    "light beam": 1,
+    "black clouds": 1
+   },
+   "text_extras_pct": 0.0,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 2.96
+  },
+  "wPHVQssBDjw": {
+   "channel": "W4llyRants",
+   "n_shots": 139,
+   "scale_mix_pct": {
+    "medium": 37.4,
+    "wide": 32.4,
+    "insert": 21.6,
+    "full": 5.0,
+    "medium_close": 2.2,
+    "close": 1.4
+   },
+   "angle_mix_pct": {
+    "eye": 44.6,
+    "low": 42.4,
+    "high": 12.9
+   },
+   "framing_mix_pct": {
+    "single": 38.8,
+    "empty": 29.5,
+    "two_shot": 14.4,
+    "ots": 10.8,
+    "group": 6.5
+   },
+   "two_shot_pct": 14.4,
+   "at_camera_gaze_pct": 36.7,
+   "reaction_shot_pct": 7.9,
+   "purpose_mix_pct": {
+    "setup": 46.0,
+    "payoff": 16.5,
+    "reveal": 10.1,
+    "reaction": 7.9,
+    "transition": 7.2,
+    "ending": 6.5,
+    "action": 4.3,
+    "hook": 1.4
+   },
+   "acting_mix_pct": {
+    "other": 30.9,
+    "idle": 29.5,
+    "walk": 12.2,
+    "react": 11.5,
+    "sit": 5.8,
+    "hold_prop": 5.0,
+    "big_gesture": 3.6,
+    "fight": 0.7,
+    "talk_gesture": 0.7
+   },
+   "face_change_pct": 1.4,
+   "prop_in_hand_pct": 2.9,
+   "avg_planes": 2.66,
+   "fg_element_pct": 28.8,
+   "practicals_pct": 100.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "night": 48.9,
+    "interior_warm": 33.1,
+    "day": 10.8,
+    "flat": 7.2
+   },
+   "vfx_shot_pct": 6.5,
+   "vfx_frequency": {
+    "sepia flashback": 9
+   },
+   "text_extras_pct": 37.4,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.17
+  },
+  "8GDSsSXn6Po": {
+   "channel": "W4llyRants",
+   "n_shots": 160,
+   "scale_mix_pct": {
+    "medium": 40.0,
+    "wide": 37.5,
+    "insert": 12.5,
+    "full": 5.0,
+    "close": 2.5,
+    "establishing": 2.5
+   },
+   "angle_mix_pct": {
+    "eye": 66.2,
+    "high": 28.1,
+    "low": 3.8,
+    "overhead": 1.9
+   },
+   "framing_mix_pct": {
+    "single": 38.8,
+    "two_shot": 26.9,
+    "empty": 20.6,
+    "group": 11.9,
+    "ots": 1.9
+   },
+   "two_shot_pct": 26.9,
+   "at_camera_gaze_pct": 45.6,
+   "reaction_shot_pct": 5.6,
+   "purpose_mix_pct": {
+    "setup": 51.9,
+    "reveal": 11.9,
+    "payoff": 11.2,
+    "transition": 10.0,
+    "reaction": 5.6,
+    "action": 5.6,
+    "ending": 2.5,
+    "hook": 1.2
+   },
+   "acting_mix_pct": {
+    "other": 25.0,
+    "hold_prop": 21.9,
+    "sit": 19.4,
+    "react": 11.9,
+    "walk": 11.2,
+    "talk_gesture": 6.2,
+    "idle": 3.8,
+    "run": 0.6
+   },
+   "face_change_pct": 4.4,
+   "prop_in_hand_pct": 20.0,
+   "avg_planes": 2.63,
+   "fg_element_pct": 18.1,
+   "practicals_pct": 13.8,
+   "rim_pct": 1.2,
+   "haze_pct": 5.6,
+   "lighting_mix_pct": {
+    "day": 38.1,
+    "night": 21.2,
+    "interior_warm": 18.8,
+    "dusk": 15.0,
+    "interior_cool": 6.2,
+    "flat": 0.6
+   },
+   "vfx_shot_pct": 16.2,
+   "vfx_frequency": {
+    "steam": 9,
+    "balloons": 3,
+    "flood": 3,
+    "mist": 3,
+    "wind": 3,
+    "rain": 2,
+    "siren light": 2,
+    "sepia flashback": 1
+   },
+   "text_extras_pct": 6.2,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.12
+  }
+ },
+ "by_channel": {
+  "GreenBroRants": {
+   "n_videos": 1,
+   "n_shots": 97,
+   "scale_mix_pct": {
+    "medium": 43.3,
+    "full": 27.8,
+    "wide": 13.4,
+    "insert": 6.2,
+    "close": 4.1,
+    "medium_close": 4.1,
+    "establishing": 1.0
+   },
+   "angle_mix_pct": {
+    "eye": 94.8,
+    "high": 5.2
+   },
+   "framing_mix_pct": {
+    "single": 42.3,
+    "two_shot": 32.0,
+    "group": 18.6,
+    "empty": 7.2
+   },
+   "two_shot_pct": 32.0,
+   "at_camera_gaze_pct": 34.0,
+   "reaction_shot_pct": 11.3,
+   "purpose_mix_pct": {
+    "setup": 50.5,
+    "reaction": 11.3,
+    "reveal": 9.3,
+    "transition": 8.2,
+    "payoff": 7.2,
+    "ending": 6.2,
+    "action": 5.2,
+    "hook": 2.1
+   },
+   "acting_mix_pct": {
+    "talk_gesture": 33.0,
+    "react": 14.4,
+    "hold_prop": 13.4,
+    "idle": 11.3,
+    "walk": 11.3,
+    "sit": 7.2,
+    "other": 6.2,
+    "fight": 3.1
+   },
+   "face_change_pct": 9.3,
+   "prop_in_hand_pct": 13.4,
+   "avg_planes": 2.59,
+   "fg_element_pct": 16.5,
+   "practicals_pct": 42.3,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_warm": 52.6,
+    "night": 24.7,
+    "day": 19.6,
+    "dusk": 3.1
+   },
+   "vfx_shot_pct": 11.3,
+   "vfx_frequency": {
+    "word graphic": 8,
+    "water splash": 1,
+    "water": 1,
+    "glow": 1
+   },
+   "text_extras_pct": 18.6,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.55
+  },
+  "Xenost": {
+   "n_videos": 4,
+   "n_shots": 194,
+   "scale_mix_pct": {
+    "medium": 47.4,
+    "full": 22.2,
+    "wide": 15.5,
+    "insert": 6.2,
+    "close": 5.7,
+    "medium_close": 2.1,
+    "establishing": 1.0
+   },
+   "angle_mix_pct": {
+    "eye": 80.4,
+    "high": 11.9,
+    "low": 6.2,
+    "overhead": 1.0,
+    "dutch": 0.5
+   },
+   "framing_mix_pct": {
+    "single": 55.7,
+    "two_shot": 27.3,
+    "empty": 7.2,
+    "ots": 5.2,
+    "group": 4.6
+   },
+   "two_shot_pct": 27.3,
+   "at_camera_gaze_pct": 51.5,
+   "reaction_shot_pct": 13.4,
+   "purpose_mix_pct": {
+    "setup": 45.4,
+    "action": 16.5,
+    "reaction": 13.4,
+    "payoff": 8.8,
+    "reveal": 7.7,
+    "ending": 3.1,
+    "hook": 2.6,
+    "transition": 2.6
+   },
+   "acting_mix_pct": {
+    "hold_prop": 16.5,
+    "react": 14.4,
+    "sit": 14.4,
+    "walk": 13.4,
+    "talk_gesture": 13.4,
+    "other": 8.8,
+    "big_gesture": 7.2,
+    "idle": 5.7,
+    "fall": 3.1,
+    "fight": 1.5,
+    "run": 1.5
+   },
+   "face_change_pct": 12.9,
+   "prop_in_hand_pct": 22.7,
+   "avg_planes": 2.61,
+   "fg_element_pct": 22.7,
+   "practicals_pct": 1.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 55.7,
+    "interior_warm": 43.3,
+    "dusk": 1.0
+   },
+   "vfx_shot_pct": 24.7,
+   "vfx_frequency": {
+    "speech bubble": 8,
+    "phone ring": 7,
+    "hearts": 6,
+    "smoke": 5,
+    "explosion meme": 4,
+    "sweat drop": 4,
+    "soundwave": 3,
+    "ripples": 2,
+    "confetti": 2,
+    "halo": 1,
+    "lightbulb idea": 1,
+    "sepia flashback": 1,
+    "sound waves": 1,
+    "splash": 1,
+    "x eyes": 1,
+    "speech bubbles": 1,
+    "question mark": 1,
+    "glow": 1,
+    "dust": 1,
+    "sparkle": 1,
+    "shake": 1,
+    "debris": 1
+   },
+   "text_extras_pct": 15.5,
+   "transition_pct": {
+    "cut": 97.4,
+    "smash_cut": 2.6
+   },
+   "avg_shot_dur": 1.17
+  },
+  "Ashyyy": {
+   "n_videos": 4,
+   "n_shots": 458,
+   "scale_mix_pct": {
+    "medium": 42.4,
+    "wide": 19.0,
+    "full": 17.0,
+    "close": 8.7,
+    "insert": 6.3,
+    "medium_close": 5.9,
+    "extreme_close": 0.7
+   },
+   "angle_mix_pct": {
+    "eye": 94.1,
+    "high": 3.3,
+    "low": 2.6
+   },
+   "framing_mix_pct": {
+    "single": 60.5,
+    "two_shot": 20.3,
+    "group": 10.5,
+    "empty": 7.9,
+    "ots": 0.9
+   },
+   "two_shot_pct": 20.3,
+   "at_camera_gaze_pct": 64.2,
+   "reaction_shot_pct": 15.3,
+   "purpose_mix_pct": {
+    "setup": 45.0,
+    "reaction": 15.3,
+    "payoff": 14.2,
+    "reveal": 9.2,
+    "action": 8.1,
+    "ending": 3.7,
+    "transition": 2.8,
+    "hook": 1.7
+   },
+   "acting_mix_pct": {
+    "idle": 19.7,
+    "react": 19.4,
+    "walk": 14.4,
+    "other": 11.1,
+    "big_gesture": 9.8,
+    "hold_prop": 8.1,
+    "talk_gesture": 7.2,
+    "sit": 6.8,
+    "run": 1.7,
+    "fight": 1.3,
+    "fall": 0.4
+   },
+   "face_change_pct": 6.3,
+   "prop_in_hand_pct": 5.2,
+   "avg_planes": 2.51,
+   "fg_element_pct": 15.9,
+   "practicals_pct": 2.4,
+   "rim_pct": 0.0,
+   "haze_pct": 3.9,
+   "lighting_mix_pct": {
+    "day": 50.7,
+    "interior_warm": 21.4,
+    "night": 13.3,
+    "dusk": 12.4,
+    "interior_cool": 2.2
+   },
+   "vfx_shot_pct": 40.0,
+   "vfx_frequency": {
+    "wish bubble": 89,
+    "hitbox box": 58,
+    "blur cloud": 12,
+    "glow cloud": 10,
+    "sfx word": 7,
+    "smiley emoji": 6,
+    "door glow": 5,
+    "snow": 2,
+    "x4 sign": 2,
+    "reflection": 1,
+    "smoke": 1
+   },
+   "text_extras_pct": 53.7,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.28
+  },
+  "VoidCast": {
+   "n_videos": 4,
+   "n_shots": 502,
+   "scale_mix_pct": {
+    "medium": 54.4,
+    "wide": 18.5,
+    "full": 11.8,
+    "medium_close": 7.4,
+    "insert": 5.2,
+    "close": 1.8,
+    "establishing": 1.0
+   },
+   "angle_mix_pct": {
+    "eye": 96.2,
+    "low": 1.8,
+    "high": 1.8,
+    "dutch": 0.2
+   },
+   "framing_mix_pct": {
+    "single": 55.2,
+    "group": 19.3,
+    "two_shot": 17.5,
+    "empty": 8.0
+   },
+   "two_shot_pct": 17.5,
+   "at_camera_gaze_pct": 84.1,
+   "reaction_shot_pct": 18.5,
+   "purpose_mix_pct": {
+    "setup": 43.6,
+    "reaction": 18.5,
+    "reveal": 9.4,
+    "action": 8.6,
+    "payoff": 8.2,
+    "ending": 6.8,
+    "transition": 3.2,
+    "hook": 1.8
+   },
+   "acting_mix_pct": {
+    "react": 35.7,
+    "idle": 12.5,
+    "hold_prop": 10.4,
+    "sit": 9.6,
+    "other": 9.4,
+    "big_gesture": 8.2,
+    "talk_gesture": 5.0,
+    "walk": 3.6,
+    "run": 3.6,
+    "fall": 2.0,
+    "fight": 0.2
+   },
+   "face_change_pct": 9.0,
+   "prop_in_hand_pct": 8.6,
+   "avg_planes": 2.32,
+   "fg_element_pct": 1.0,
+   "practicals_pct": 0.4,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "flat": 55.4,
+    "interior_cool": 23.7,
+    "day": 18.7,
+    "interior_warm": 1.4,
+    "night": 0.6,
+    "dusk": 0.2
+   },
+   "vfx_shot_pct": 25.5,
+   "vfx_frequency": {
+    "poof": 45,
+    "drool": 30,
+    "confetti": 15,
+    "shadow silhouette": 10,
+    "snow": 8,
+    "sound rings": 5,
+    "dust": 5,
+    "snow puff": 3,
+    "spill": 1,
+    "moon": 1,
+    "blanket ghost": 1,
+    "leaves": 1,
+    "speed marks": 1,
+    "snow burst": 1,
+    "chairs flying": 1,
+    "whiteout": 1,
+    "steam": 1
+   },
+   "text_extras_pct": 25.9,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.02
+  },
+  "Unlucky Guy": {
+   "n_videos": 3,
+   "n_shots": 299,
+   "scale_mix_pct": {
+    "medium": 31.4,
+    "wide": 25.1,
+    "insert": 14.0,
+    "full": 13.7,
+    "close": 11.4,
+    "medium_close": 2.7,
+    "extreme_close": 1.7
+   },
+   "angle_mix_pct": {
+    "eye": 61.5,
+    "low": 22.1,
+    "high": 15.7,
+    "dutch": 0.7
+   },
+   "framing_mix_pct": {
+    "single": 57.9,
+    "empty": 20.7,
+    "two_shot": 14.0,
+    "group": 5.0,
+    "ots": 2.3
+   },
+   "two_shot_pct": 14.0,
+   "at_camera_gaze_pct": 53.2,
+   "reaction_shot_pct": 10.0,
+   "purpose_mix_pct": {
+    "setup": 47.2,
+    "reveal": 18.7,
+    "payoff": 11.4,
+    "reaction": 10.0,
+    "ending": 4.0,
+    "action": 3.3,
+    "transition": 3.3,
+    "hook": 2.0
+   },
+   "acting_mix_pct": {
+    "other": 22.1,
+    "idle": 21.4,
+    "walk": 14.7,
+    "sit": 14.4,
+    "react": 12.0,
+    "hold_prop": 9.0,
+    "big_gesture": 3.3,
+    "talk_gesture": 2.3,
+    "run": 0.3,
+    "fall": 0.3
+   },
+   "face_change_pct": 5.7,
+   "prop_in_hand_pct": 4.0,
+   "avg_planes": 2.64,
+   "fg_element_pct": 19.4,
+   "practicals_pct": 69.2,
+   "rim_pct": 5.7,
+   "haze_pct": 38.5,
+   "lighting_mix_pct": {
+    "interior_cool": 47.8,
+    "interior_warm": 30.1,
+    "night": 8.4,
+    "dusk": 7.7,
+    "flat": 5.7,
+    "day": 0.3
+   },
+   "vfx_shot_pct": 9.4,
+   "vfx_frequency": {
+    "sepia flashback": 15,
+    "tears": 3,
+    "dust": 2,
+    "silhouette": 1,
+    "steam": 1,
+    "speed": 1,
+    "paper slips": 1,
+    "phone icon": 1,
+    "halo": 1,
+    "like icon": 1,
+    "tear": 1
+   },
+   "text_extras_pct": 8.4,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.56
+  },
+  "Dylan Stories": {
+   "n_videos": 3,
+   "n_shots": 252,
+   "scale_mix_pct": {
+    "wide": 32.5,
+    "medium": 31.3,
+    "close": 12.3,
+    "full": 6.0,
+    "insert": 6.0,
+    "establishing": 6.0,
+    "extreme_close": 4.4,
+    "medium_close": 1.6
+   },
+   "angle_mix_pct": {
+    "low": 54.8,
+    "eye": 33.3,
+    "high": 10.3,
+    "overhead": 1.6
+   },
+   "framing_mix_pct": {
+    "single": 41.7,
+    "group": 27.4,
+    "empty": 21.0,
+    "two_shot": 9.9
+   },
+   "two_shot_pct": 9.9,
+   "at_camera_gaze_pct": 37.7,
+   "reaction_shot_pct": 14.7,
+   "purpose_mix_pct": {
+    "setup": 30.6,
+    "reveal": 15.9,
+    "reaction": 14.7,
+    "action": 11.9,
+    "payoff": 11.9,
+    "ending": 6.7,
+    "transition": 6.0,
+    "hook": 2.4
+   },
+   "acting_mix_pct": {
+    "other": 40.1,
+    "react": 26.2,
+    "idle": 15.9,
+    "big_gesture": 4.4,
+    "walk": 4.0,
+    "run": 3.2,
+    "talk_gesture": 2.0,
+    "fight": 1.6,
+    "hold_prop": 1.2,
+    "sit": 0.8,
+    "fall": 0.8
+   },
+   "face_change_pct": 7.1,
+   "prop_in_hand_pct": 1.2,
+   "avg_planes": 2.68,
+   "fg_element_pct": 28.2,
+   "practicals_pct": 2.0,
+   "rim_pct": 4.8,
+   "haze_pct": 78.2,
+   "lighting_mix_pct": {
+    "day": 61.5,
+    "dusk": 18.7,
+    "interior_warm": 13.9,
+    "night": 6.0
+   },
+   "vfx_shot_pct": 39.3,
+   "vfx_frequency": {
+    "god rays": 34,
+    "fire": 13,
+    "embers": 12,
+    "bubbles": 11,
+    "bubble curtain": 7,
+    "kelp": 6,
+    "smoke": 4,
+    "sun flare": 3,
+    "dust motes": 3,
+    "tears": 2,
+    "fire glow": 2,
+    "bubble chain": 1,
+    "bubble trail": 1,
+    "bubble snap": 1,
+    "dust cloud": 1,
+    "sparks": 1,
+    "dust": 1,
+    "fire arrow": 1,
+    "fire spread": 1,
+    "petals": 1,
+    "light beam": 1,
+    "black clouds": 1
+   },
+   "text_extras_pct": 0.0,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.8
+  },
+  "W4llyRants": {
+   "n_videos": 2,
+   "n_shots": 299,
+   "scale_mix_pct": {
+    "medium": 38.8,
+    "wide": 35.1,
+    "insert": 16.7,
+    "full": 5.0,
+    "close": 2.0,
+    "establishing": 1.3,
+    "medium_close": 1.0
+   },
+   "angle_mix_pct": {
+    "eye": 56.2,
+    "low": 21.7,
+    "high": 21.1,
+    "overhead": 1.0
+   },
+   "framing_mix_pct": {
+    "single": 38.8,
+    "empty": 24.7,
+    "two_shot": 21.1,
+    "group": 9.4,
+    "ots": 6.0
+   },
+   "two_shot_pct": 21.1,
+   "at_camera_gaze_pct": 41.5,
+   "reaction_shot_pct": 6.7,
+   "purpose_mix_pct": {
+    "setup": 49.2,
+    "payoff": 13.7,
+    "reveal": 11.0,
+    "transition": 8.7,
+    "reaction": 6.7,
+    "action": 5.0,
+    "ending": 4.3,
+    "hook": 1.3
+   },
+   "acting_mix_pct": {
+    "other": 27.8,
+    "idle": 15.7,
+    "hold_prop": 14.0,
+    "sit": 13.0,
+    "walk": 11.7,
+    "react": 11.7,
+    "talk_gesture": 3.7,
+    "big_gesture": 1.7,
+    "fight": 0.3,
+    "run": 0.3
+   },
+   "face_change_pct": 3.0,
+   "prop_in_hand_pct": 12.0,
+   "avg_planes": 2.65,
+   "fg_element_pct": 23.1,
+   "practicals_pct": 53.8,
+   "rim_pct": 0.7,
+   "haze_pct": 3.0,
+   "lighting_mix_pct": {
+    "night": 34.1,
+    "interior_warm": 25.4,
+    "day": 25.4,
+    "dusk": 8.0,
+    "flat": 3.7,
+    "interior_cool": 3.3
+   },
+   "vfx_shot_pct": 11.7,
+   "vfx_frequency": {
+    "sepia flashback": 10,
+    "steam": 9,
+    "balloons": 3,
+    "flood": 3,
+    "mist": 3,
+    "wind": 3,
+    "rain": 2,
+    "siren light": 2
+   },
+   "text_extras_pct": 20.7,
+   "transition_pct": {
+    "cut": 100.0
+   },
+   "avg_shot_dur": 1.14
+  }
+ },
+ "sensbloxx": null,
+ "pooled": {
+  "n_shots": 2101,
+  "scale_mix_pct": {
+   "medium": 42.4,
+   "wide": 23.1,
+   "full": 13.2,
+   "insert": 8.6,
+   "close": 6.4,
+   "medium_close": 4.1,
+   "establishing": 1.3,
+   "extreme_close": 0.9
+  },
+  "angle_mix_pct": {
+   "eye": 76.1,
+   "low": 14.4,
+   "high": 8.9,
+   "overhead": 0.4,
+   "dutch": 0.2
+  },
+  "framing_mix_pct": {
+   "single": 52.2,
+   "two_shot": 18.8,
+   "empty": 13.6,
+   "group": 13.5,
+   "ots": 1.9
+  },
+  "two_shot_pct": 18.8,
+  "at_camera_gaze_pct": 58.4,
+  "reaction_shot_pct": 13.7,
+  "purpose_mix_pct": {
+   "setup": 44.1,
+   "reaction": 13.7,
+   "reveal": 11.5,
+   "payoff": 11.2,
+   "action": 8.2,
+   "ending": 5.0,
+   "transition": 4.4,
+   "hook": 1.9
+  },
+  "acting_mix_pct": {
+   "react": 21.3,
+   "other": 17.7,
+   "idle": 15.5,
+   "walk": 10.0,
+   "hold_prop": 9.8,
+   "sit": 9.4,
+   "talk_gesture": 6.6,
+   "big_gesture": 6.0,
+   "run": 1.9,
+   "fall": 1.0,
+   "fight": 0.9
+  },
+  "face_change_pct": 7.2,
+  "prop_in_hand_pct": 8.3,
+  "avg_planes": 2.54,
+  "fg_element_pct": 16.0,
+  "practicals_pct": 20.4,
+  "rim_pct": 1.5,
+  "haze_pct": 16.1,
+  "lighting_mix_pct": {
+   "day": 32.6,
+   "interior_warm": 21.0,
+   "flat": 14.6,
+   "interior_cool": 13.4,
+   "night": 10.9,
+   "dusk": 7.5
+  },
+  "vfx_shot_pct": 25.3,
+  "vfx_frequency": {
+   "wish bubble": 89,
+   "hitbox box": 58,
+   "poof": 45,
+   "god rays": 34,
+   "drool": 30,
+   "sepia flashback": 26,
+   "confetti": 17,
+   "fire": 13,
+   "blur cloud": 12,
+   "embers": 12,
+   "steam": 11,
+   "bubbles": 11,
+   "smoke": 10,
+   "snow": 10,
+   "glow cloud": 10,
+   "shadow silhouette": 10,
+   "dust": 9,
+   "word graphic": 8,
+   "speech bubble": 8,
+   "phone ring": 7,
+   "sfx word": 7,
+   "bubble curtain": 7,
+   "hearts": 6,
+   "smiley emoji": 6,
+   "kelp": 6,
+   "door glow": 5,
+   "sound rings": 5,
+   "tears": 5,
+   "explosion meme": 4,
+   "sweat drop": 4,
+   "soundwave": 3,
+   "snow puff": 3,
+   "sun flare": 3,
+   "dust motes": 3,
+   "balloons": 3,
+   "flood": 3,
+   "mist": 3,
+   "wind": 3,
+   "glow": 2,
+   "halo": 2,
+   "ripples": 2,
+   "x4 sign": 2,
+   "fire glow": 2,
+   "rain": 2,
+   "siren light": 2,
+   "water splash": 1,
+   "water": 1,
+   "lightbulb idea": 1,
+   "sound waves": 1,
+   "splash": 1,
+   "x eyes": 1,
+   "speech bubbles": 1,
+   "question mark": 1,
+   "sparkle": 1,
+   "shake": 1,
+   "debris": 1,
+   "reflection": 1,
+   "spill": 1,
+   "moon": 1,
+   "blanket ghost": 1,
+   "leaves": 1,
+   "speed marks": 1,
+   "snow burst": 1,
+   "chairs flying": 1,
+   "whiteout": 1,
+   "silhouette": 1,
+   "speed": 1,
+   "paper slips": 1,
+   "phone icon": 1,
+   "like icon": 1,
+   "tear": 1,
+   "bubble chain": 1,
+   "bubble trail": 1,
+   "bubble snap": 1,
+   "dust cloud": 1,
+   "sparks": 1,
+   "fire arrow": 1,
+   "fire spread": 1,
+   "petals": 1,
+   "light beam": 1,
+   "black clouds": 1
+  },
+  "text_extras_pct": 24.3,
+  "transition_pct": {
+   "cut": 99.8,
+   "smash_cut": 0.2
+  },
+  "avg_shot_dur": 1.3
+ }
+}

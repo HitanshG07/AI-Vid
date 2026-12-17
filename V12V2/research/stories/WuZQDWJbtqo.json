@@ -1,0 +1,155 @@
+{
+ "id": "WuZQDWJbtqo",
+ "channel": "Dylan Stories",
+ "title": "We Build Our Giant 👷",
+ "views": 812908,
+ "duration_s": 129.7,
+ "premise_type": [
+  "odd-world-rule",
+  "war allegory",
+  "perspective twist"
+ ],
+ "hook": {
+  "first_sentence": "Every night, a giant walks out of the next valley to crush our town.",
+  "hook_type": "shock statement (threat)",
+  "seconds_to_first_concrete_stakes": 0
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 21,
+   "type": "rule",
+   "desc": "we answered a monster by building our own; life inside it described"
+  },
+  {
+   "t_start": 21,
+   "t_end": 34,
+   "type": "rule",
+   "desc": "two taboos; nightly ritual battle and repair"
+  },
+  {
+   "t_start": 34,
+   "t_end": 44,
+   "type": "escalation",
+   "desc": "arms-race lore; elders recall both were small once"
+  },
+  {
+   "t_start": 44,
+   "t_end": 53,
+   "type": "setup",
+   "desc": "narrator's post and a friend; knock ritual"
+  },
+  {
+   "t_start": 53,
+   "t_end": 68,
+   "type": "climax",
+   "desc": "narrator fires the decisive shot; enemy burns; cheering"
+  },
+  {
+   "t_start": 69,
+   "t_end": 80,
+   "type": "complication",
+   "desc": "small figures flee the burning enemy"
+  },
+  {
+   "t_start": 81,
+   "t_end": 107,
+   "type": "twist",
+   "desc": "taboo broken: enemy is also a crewed machine; a mirror child survivor"
+  },
+  {
+   "t_start": 108,
+   "t_end": 121,
+   "type": "twist",
+   "desc": "sees own side from outside -- a monster; nobody remembers who began"
+  },
+  {
+   "t_start": 122,
+   "t_end": 130,
+   "type": "stinger",
+   "desc": "enemy already rebuilding, bigger; ironic restatement of narrator's intent"
+  }
+ ],
+ "twist_at_pct": 0.62,
+ "n_escalations": 2,
+ "climax_at_pct": 0.46,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "no",
+  "named_characters": 2,
+  "protagonist_intro": "role-based (\"I'm the lookout in the left eye\") at 44s"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "\"so we...\" escalation parallels",
+   "\"wood, rope, and old sails\" repeated for the reveal",
+   "mirror rope-burns"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 7.0,
+  "wpm": 232.6
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.16,
+   -1,
+   1
+  ],
+  [
+   0.26,
+   -1,
+   1
+  ],
+  [
+   0.34,
+   0,
+   1
+  ],
+  [
+   0.41,
+   2,
+   3
+  ],
+  [
+   0.53,
+   -1,
+   2
+  ],
+  [
+   0.62,
+   -2,
+   3
+  ],
+  [
+   0.83,
+   -2,
+   3
+  ],
+  [
+   0.94,
+   -2,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "open",
+  "final_line_pattern": "ironic one-line restatement of the hero's goal after showing it failed"
+ },
+ "title_relation": "rule/object (title names the world mechanic)",
+ "retention_devices": [
+  "threat in first sentence",
+  "world-building montage",
+  "taboos stated (and broken)",
+  "early victory then reversal",
+  "mirror-character twist",
+  "unanswered origin question",
+  "ironic final line"
+ ]
+}

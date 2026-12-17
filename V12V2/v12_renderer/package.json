@@ -1,0 +1,17 @@
+{
+  "name": "studverse-v12v2-renderer",
+  "version": "12.2.0",
+  "private": true,
+  "type": "module",
+  "description": "StudVerse V12V2 WebGL2 cinema renderer (three.js + Playwright Chromium + FFmpeg)",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "gate05": "node render_v12.mjs --mode gate05",
+    "full": "node render_v12.mjs --mode full"
+  },
+  "dependencies": {
+    "n8ao": "1.10.3",
+    "playwright": "1.66.0",
+    "three": "0.170.0"
+  }
+}

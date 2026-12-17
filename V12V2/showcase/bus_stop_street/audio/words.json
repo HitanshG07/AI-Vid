@@ -1,0 +1,239 @@
+{
+ "words": [
+  {
+   "word": "Rain",
+   "start": 0.0,
+   "end": 1.0
+  },
+  {
+   "word": "hit",
+   "start": 1.0,
+   "end": 1.26
+  },
+  {
+   "word": "the",
+   "start": 1.26,
+   "end": 1.42
+  },
+  {
+   "word": "bus",
+   "start": 1.42,
+   "end": 1.6
+  },
+  {
+   "word": "stop",
+   "start": 1.6,
+   "end": 1.9
+  },
+  {
+   "word": "hard.",
+   "start": 1.9,
+   "end": 2.34
+  },
+  {
+   "word": "Mia",
+   "start": 3.82,
+   "end": 3.82
+  },
+  {
+   "word": "had",
+   "start": 3.82,
+   "end": 4.04
+  },
+  {
+   "word": "one",
+   "start": 4.04,
+   "end": 4.32
+  },
+  {
+   "word": "yellow",
+   "start": 4.32,
+   "end": 4.74
+  },
+  {
+   "word": "umbrella.",
+   "start": 4.74,
+   "end": 5.3
+  },
+  {
+   "word": "Then",
+   "start": 6.74,
+   "end": 6.9
+  },
+  {
+   "word": "Leo's",
+   "start": 6.9,
+   "end": 7.32
+  },
+  {
+   "word": "black",
+   "start": 7.32,
+   "end": 7.58
+  },
+  {
+   "word": "umbrella",
+   "start": 7.58,
+   "end": 8.16
+  },
+  {
+   "word": "snapped",
+   "start": 8.16,
+   "end": 8.52
+  },
+  {
+   "word": "in",
+   "start": 8.52,
+   "end": 8.76
+  },
+  {
+   "word": "half.",
+   "start": 8.76,
+   "end": 9.08
+  },
+  {
+   "word": "He",
+   "start": 10.34,
+   "end": 10.52
+  },
+  {
+   "word": "looked",
+   "start": 10.52,
+   "end": 10.68
+  },
+  {
+   "word": "at",
+   "start": 10.68,
+   "end": 10.82
+  },
+  {
+   "word": "the",
+   "start": 10.82,
+   "end": 10.96
+  },
+  {
+   "word": "floor,",
+   "start": 10.96,
+   "end": 11.32
+  },
+  {
+   "word": "soaking",
+   "start": 11.32,
+   "end": 11.74
+  },
+  {
+   "word": "wet.",
+   "start": 11.74,
+   "end": 12.12
+  },
+  {
+   "word": "Mia",
+   "start": 13.44,
+   "end": 13.7
+  },
+  {
+   "word": "did",
+   "start": 13.7,
+   "end": 13.9
+  },
+  {
+   "word": "not",
+   "start": 13.9,
+   "end": 14.08
+  },
+  {
+   "word": "say",
+   "start": 14.08,
+   "end": 14.34
+  },
+  {
+   "word": "a",
+   "start": 14.34,
+   "end": 14.52
+  },
+  {
+   "word": "word.",
+   "start": 14.52,
+   "end": 14.8
+  },
+  {
+   "word": "She",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "word": "just",
+   "start": 16.32,
+   "end": 16.52
+  },
+  {
+   "word": "held",
+   "start": 16.52,
+   "end": 16.8
+  },
+  {
+   "word": "her",
+   "start": 16.8,
+   "end": 16.98
+  },
+  {
+   "word": "umbrella",
+   "start": 16.98,
+   "end": 17.54
+  },
+  {
+   "word": "over",
+   "start": 17.54,
+   "end": 18.0
+  },
+  {
+   "word": "both",
+   "start": 18.0,
+   "end": 18.3
+  },
+  {
+   "word": "of",
+   "start": 18.3,
+   "end": 18.5
+  },
+  {
+   "word": "them.",
+   "start": 18.5,
+   "end": 18.88
+  },
+  {
+   "word": "Sharing",
+   "start": 20.28,
+   "end": 20.32
+  },
+  {
+   "word": "it",
+   "start": 20.32,
+   "end": 20.56
+  },
+  {
+   "word": "made",
+   "start": 20.56,
+   "end": 20.68
+  },
+  {
+   "word": "the",
+   "start": 20.68,
+   "end": 20.86
+  },
+  {
+   "word": "rain",
+   "start": 20.86,
+   "end": 21.1
+  },
+  {
+   "word": "feel",
+   "start": 21.1,
+   "end": 21.42
+  },
+  {
+   "word": "smaller.",
+   "start": 21.42,
+   "end": 21.96
+  }
+ ]
+}

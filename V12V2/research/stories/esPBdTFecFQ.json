@@ -1,0 +1,145 @@
+{
+ "id": "esPBdTFecFQ",
+ "channel": "Xenost",
+ "title": "Mom answered the PHONE!",
+ "views": 4094825,
+ "duration_s": 55.8,
+ "premise_type": [
+  "family comedy",
+  "discovered loophole"
+ ],
+ "hook": {
+  "first_sentence": "My mom has two voices, her normal voice and her phone voice.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 3
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 3,
+   "type": "rule",
+   "desc": "character quirk stated as a rule (two voices)"
+  },
+  {
+   "t_start": 3,
+   "t_end": 7,
+   "type": "inciting",
+   "desc": "kid breaks something precious; parent grabs weapon"
+  },
+  {
+   "t_start": 7,
+   "t_end": 16,
+   "type": "rule",
+   "desc": "phone call flips parent to sweet voice; kid deduces loophole (ringing = safe)"
+  },
+  {
+   "t_start": 16,
+   "t_end": 22,
+   "type": "escalation",
+   "desc": "kid exploits loophole with increasingly absurd helpers (relatives, a robot)"
+  },
+  {
+   "t_start": 23,
+   "t_end": 33,
+   "type": "escalation",
+   "desc": "split gag: sweet words vs destructive chase; kid states the contrast as a roast"
+  },
+  {
+   "t_start": 34,
+   "t_end": 46,
+   "type": "twist",
+   "desc": "baby sibling answers and turns it into a video call; whole family sees the real behaviour"
+  },
+  {
+   "t_start": 47,
+   "t_end": 50,
+   "type": "complication",
+   "desc": "parent uses sweet voice on kid = scarier"
+  },
+  {
+   "t_start": 51,
+   "t_end": 55,
+   "type": "stinger",
+   "desc": "kid hiding, gadget still calling; question to viewers"
+  }
+ ],
+ "twist_at_pct": 0.61,
+ "n_escalations": 3,
+ "climax_at_pct": null,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past with present framing",
+  "viewer_address": "yes (closing question)",
+  "named_characters": 1,
+  "protagonist_intro": "implied kid \"I\" via confession of breaking something"
+ },
+ "language": {
+  "reading_level": "grade 1-2",
+  "repetition_devices": [
+   "alternating sweet-line / violent-action pattern",
+   "\"Then ...\" chain",
+   "baby gibberish + \"That means\" translation"
+  ],
+  "sfx_words": [
+   "Grr, grr, grr"
+  ],
+  "median_sentence_words": 12.0,
+  "wpm": 280.6
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.05,
+   -1,
+   2
+  ],
+  [
+   0.13,
+   1,
+   1
+  ],
+  [
+   0.29,
+   1,
+   2
+  ],
+  [
+   0.41,
+   1,
+   3
+  ],
+  [
+   0.61,
+   0,
+   3
+  ],
+  [
+   0.84,
+   -1,
+   2
+  ],
+  [
+   0.91,
+   1,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "joke",
+  "final_line_pattern": "present-tense hiding image + gadget still running, then viewer question"
+ },
+ "title_relation": "object/event (the phone call) as clickbait exclamation",
+ "retention_devices": [
+  "problem in 3s",
+  "loophole discovery",
+  "rule-of-three escalation",
+  "baby-translation gag",
+  "public exposure reversal",
+  "ongoing-state stinger",
+  "comment question CTA"
+ ]
+}

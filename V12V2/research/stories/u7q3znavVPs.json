@@ -1,0 +1,142 @@
+{
+ "id": "u7q3znavVPs",
+ "channel": "VoidCast",
+ "title": "His Name Is NOT Derek 😳💀",
+ "views": 314506,
+ "duration_s": 127.9,
+ "premise_type": [
+  "friendship comedy",
+  "secret/mystery"
+ ],
+ "hook": {
+  "first_sentence": "The kid who sits next to me has been my friend for four years, and his name is not Derek.",
+  "hook_type": "secret confession (shock statement)",
+  "seconds_to_first_concrete_stakes": 26
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 17,
+   "type": "setup",
+   "desc": "confessed secret: narrator never knew his best friend's name; too late to ask"
+  },
+  {
+   "t_start": 18,
+   "t_end": 23,
+   "type": "escalation",
+   "desc": "past cover-up gag (wrong name on a cake)"
+  },
+  {
+   "t_start": 23,
+   "t_end": 34,
+   "type": "inciting",
+   "desc": "public deadline: must introduce him by name to the whole school"
+  },
+  {
+   "t_start": 35,
+   "t_end": 71,
+   "type": "escalation",
+   "desc": "string of failed investigations with friends (yearbook, skateboard, card, lunch lady, handshake)"
+  },
+  {
+   "t_start": 72,
+   "t_end": 87,
+   "type": "climax",
+   "desc": "on stage with a megaphone; blank"
+  },
+  {
+   "t_start": 88,
+   "t_end": 106,
+   "type": "twist",
+   "desc": "friend hands it back and reveals he never knew narrator's name either"
+  },
+  {
+   "t_start": 107,
+   "t_end": 119,
+   "type": "complication",
+   "desc": "authority figure mocks them, then is caught by the same problem"
+  },
+  {
+   "t_start": 120,
+   "t_end": 128,
+   "type": "stinger",
+   "desc": "they swap names, still use the wrong ones (loop)"
+  }
+ ],
+ "twist_at_pct": 0.71,
+ "n_escalations": 3,
+ "climax_at_pct": 0.56,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present opening, past events",
+  "viewer_address": "no",
+  "named_characters": 6,
+  "protagonist_intro": "\"the kid who sits next to me\" -- narrator defined by the secret"
+ },
+ "language": {
+  "reading_level": "grade 2-3",
+  "repetition_devices": [
+   "\"Good, thanks\" misheard-name gag returns on the teacher",
+   "\"superstar\" teacher catchphrase",
+   "mirror reveal (\"I'm not X\" / \"I'm not Y\")"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 5.0,
+  "wpm": 285.7
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.14,
+   0,
+   1
+  ],
+  [
+   0.18,
+   -1,
+   2
+  ],
+  [
+   0.27,
+   0,
+   2
+  ],
+  [
+   0.56,
+   -1,
+   3
+  ],
+  [
+   0.69,
+   2,
+   3
+  ],
+  [
+   0.84,
+   2,
+   2
+  ],
+  [
+   0.94,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "loop_to_start",
+  "final_line_pattern": "both choose to keep the wrong names; affectionate exchange of fake names"
+ },
+ "title_relation": "twist-hint (title states the secret)",
+ "retention_devices": [
+  "secret in first sentence",
+  "public deadline",
+  "failed-attempt montage",
+  "mirror twist",
+  "authority gets the same joke",
+  "wholesome loop"
+ ]
+}

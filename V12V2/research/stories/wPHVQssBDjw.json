@@ -1,0 +1,155 @@
+{
+ "id": "wPHVQssBDjw",
+ "channel": "W4llyRants",
+ "title": "In This Town, The Icecream Truck Decides Your Future",
+ "views": 149473,
+ "duration_s": 162.8,
+ "premise_type": [
+  "odd-world-rule",
+  "sacrifice",
+  "family secret"
+ ],
+ "hook": {
+  "first_sentence": "In this town, the ice cream truck only comes once per life.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 58
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 32,
+   "type": "rule",
+   "desc": "one-time childhood ritual decides destiny; tier gags; society built around it"
+  },
+  {
+   "t_start": 33,
+   "t_end": 49,
+   "type": "setup",
+   "desc": "mystery 1: ageless child driver with a catchphrase"
+  },
+  {
+   "t_start": 50,
+   "t_end": 68,
+   "type": "setup",
+   "desc": "mystery 2: forbidden blank option; one child vanished; grandparent's silent memento"
+  },
+  {
+   "t_start": 69,
+   "t_end": 89,
+   "type": "inciting",
+   "desc": "named narrator's turn; ritual is dying; driver pleads for a replacement"
+  },
+  {
+   "t_start": 90,
+   "t_end": 106,
+   "type": "twist",
+   "desc": "deduction: the vanished child became the driver; cost of the system"
+  },
+  {
+   "t_start": 107,
+   "t_end": 111,
+   "type": "escalation",
+   "desc": "narrator volunteers; parent yells"
+  },
+  {
+   "t_start": 112,
+   "t_end": 136,
+   "type": "twist",
+   "desc": "grandparent steps in; backstory pact she broke out of fear"
+  },
+  {
+   "t_start": 137,
+   "t_end": 157,
+   "type": "climax",
+   "desc": "grandparent takes the blank, becomes a child, joins her friend"
+  },
+  {
+   "t_start": 158,
+   "t_end": 163,
+   "type": "stinger",
+   "desc": "grandparent says the catchphrase to the narrator"
+  }
+ ],
+ "twist_at_pct": 0.55,
+ "n_escalations": 1,
+ "climax_at_pct": 0.84,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "no",
+  "named_characters": 4,
+  "protagonist_intro": "\"My name is X. Last week, I turned 10\" at 69s (late, after lore)"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "driver catchphrase planted and passed to grandparent",
+   "\"same freckles, same hat, same age\" triad",
+   "memento (empty cone) paid off"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 11.0,
+  "wpm": 226.3
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.2,
+   0,
+   1
+  ],
+  [
+   0.31,
+   -1,
+   2
+  ],
+  [
+   0.42,
+   -2,
+   2
+  ],
+  [
+   0.55,
+   -2,
+   2
+  ],
+  [
+   0.66,
+   -2,
+   3
+  ],
+  [
+   0.69,
+   0,
+   3
+  ],
+  [
+   0.84,
+   1,
+   3
+  ],
+  [
+   0.97,
+   1,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "catchphrase handed down through a new speaker"
+ },
+ "title_relation": "rule (title states the world rule)",
+ "retention_devices": [
+  "rule in first sentence",
+  "two stated mysteries (\"two things nobody talks about\")",
+  "memento object",
+  "dying-ritual deadline",
+  "volunteer-then-replaced",
+  "old pact backstory",
+  "catchphrase transfer"
+ ]
+}

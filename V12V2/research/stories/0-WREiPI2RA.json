@@ -1,0 +1,154 @@
+{
+ "id": "0-WREiPI2RA",
+ "channel": "Dylan Stories",
+ "title": "Everyone Swims Up 🏊",
+ "views": 2343991,
+ "duration_s": 160.4,
+ "premise_type": [
+  "odd-world-rule",
+  "cosmic mystery",
+  "perspective twist"
+ ],
+ "hook": {
+  "first_sentence": "Something huge is swimming up after all of us whoever it reaches is gone.",
+  "hook_type": "shock statement (threat)",
+  "seconds_to_first_concrete_stakes": 0
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 17,
+   "type": "rule",
+   "desc": "whole world must swim upward forever; customs built on it"
+  },
+  {
+   "t_start": 18,
+   "t_end": 22,
+   "type": "setup",
+   "desc": "narrator (fastest, at the bottom) wants to reach the top for a weak friend"
+  },
+  {
+   "t_start": 23,
+   "t_end": 65,
+   "type": "setup",
+   "desc": "lore of the giant below; daily ritual of pushing the friend's heel"
+  },
+  {
+   "t_start": 65,
+   "t_end": 80,
+   "type": "inciting",
+   "desc": "an elder stops and is erased by the giant without it noticing"
+  },
+  {
+   "t_start": 80,
+   "t_end": 87,
+   "type": "complication",
+   "desc": "theory: it does not want us, it wants the top"
+  },
+  {
+   "t_start": 87,
+   "t_end": 118,
+   "type": "escalation",
+   "desc": "night scouting; giant creeps closer to friend; friend sends him on; he chooses not to return"
+  },
+  {
+   "t_start": 118,
+   "t_end": 139,
+   "type": "escalation",
+   "desc": "strange threads and humming at the frontier"
+  },
+  {
+   "t_start": 139,
+   "t_end": 153,
+   "type": "twist",
+   "desc": "he looks down: tiny people swimming past his fingers -- he has become the giant to a smaller world"
+  },
+  {
+   "t_start": 153,
+   "t_end": 160,
+   "type": "stinger",
+   "desc": "he cannot stop; opening line returned in first person"
+  }
+ ],
+ "twist_at_pct": 0.87,
+ "n_escalations": 3,
+ "climax_at_pct": 0.87,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present",
+  "viewer_address": "no",
+  "named_characters": 3,
+  "protagonist_intro": "\"I'm the fastest [X] alive\" superlative self-intro (4s)"
+ },
+ "language": {
+  "reading_level": "grade 4 (dense, poetic)",
+  "repetition_devices": [
+   "\"race you to the top\" ritual",
+   "\"push her heel\" motif",
+   "first line echoed as last line in 1st person"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": "n/a (transcript unpunctuated)",
+  "wpm": 235.9
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   2
+  ],
+  [
+   0.11,
+   0,
+   1
+  ],
+  [
+   0.14,
+   -1,
+   1
+  ],
+  [
+   0.41,
+   -2,
+   3
+  ],
+  [
+   0.5,
+   0,
+   1
+  ],
+  [
+   0.54,
+   -1,
+   2
+  ],
+  [
+   0.74,
+   -1,
+   2
+  ],
+  [
+   0.87,
+   -2,
+   3
+  ],
+  [
+   0.95,
+   -2,
+   2
+  ]
+ ],
+ "ending": {
+  "type": "loop_to_start",
+  "final_line_pattern": "opening threat repeated, now spoken by the narrator as the threat"
+ },
+ "title_relation": "rule (title names the world mechanic)",
+ "retention_devices": [
+  "threat in first sentence",
+  "superlative self-intro",
+  "companion ritual",
+  "erasure demo",
+  "perspective-flip twist",
+  "bookend line"
+ ]
+}

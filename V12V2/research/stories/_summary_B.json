@@ -1,0 +1,485 @@
+{
+ "set": "B",
+ "n_videos": 21,
+ "ids": [
+  "_wan_yJrDDc",
+  "esPBdTFecFQ",
+  "CzgiP18Rqwo",
+  "MdNljQ9Ijqw",
+  "G7QXpcdkgbU",
+  "U4GDrwYhqw4",
+  "NMN-ODRoP2o",
+  "Iw0ystodzYY",
+  "XlYqBBiBhnA",
+  "ir-NFIcVdHU",
+  "pur_aSr0Ogk",
+  "nu8q49iw58w",
+  "u7q3znavVPs",
+  "Pi-ihvGNFlA",
+  "WO7ivvDieLs",
+  "IZdvYk4Sr-w",
+  "0-WREiPI2RA",
+  "WuZQDWJbtqo",
+  "Lf7oQnDIvPE",
+  "wPHVQssBDjw",
+  "8GDSsSXn6Po"
+ ],
+ "channels": {
+  "GreenBroRants": 1,
+  "Xenost": 4,
+  "Ashyyy": 4,
+  "VoidCast": 4,
+  "Unlucky Guy": 3,
+  "Dylan Stories": 3,
+  "W4llyRants": 2
+ },
+ "hook_types_pct": {
+  "rule statement": 76,
+  "shock statement": 14,
+  "mid-action": 5,
+  "status-quo": 5
+ },
+ "hooks_starting_in_this_world_or_place_rule": 16,
+ "median_seconds_to_stakes": 9,
+ "seconds_to_stakes_range": [
+  0,
+  58
+ ],
+ "median_beats": 9,
+ "twist_at_pct": {
+  "median": 0.7,
+  "min": 0.42,
+  "max": 0.87,
+  "n": 21
+ },
+ "climax_at_pct": {
+  "median": 0.7,
+  "min": 0.46,
+  "max": 0.95
+ },
+ "escalations": {
+  "median": 3,
+  "min": 1,
+  "max": 4
+ },
+ "ending_types_pct": {
+  "bittersweet": 19,
+  "joke": 19,
+  "moral": 19,
+  "loop_to_start": 14,
+  "karma": 10,
+  "cliffhanger": 10,
+  "open": 10
+ },
+ "pov_pct": {
+  "1st": 100
+ },
+ "viewer_address_pct": 48,
+ "median_named_characters": 3,
+ "sentence_words": {
+  "median": 7.0,
+  "min": 5.0,
+  "max": 12.0
+ },
+ "median_wpm": 266.5,
+ "by_length": {
+  "short_le90s": {
+   "n": 4,
+   "median_duration_s": 56.45,
+   "median_seconds_to_stakes": 3.5,
+   "median_beats": 8.0,
+   "median_escalations": 3.0,
+   "twist_pct_median": 0.61,
+   "climax_pct_median": 0.76,
+   "median_wpm": 291.3
+  },
+  "long_gt90s": {
+   "n": 17,
+   "median_duration_s": 148.3,
+   "median_seconds_to_stakes": 26,
+   "median_beats": 10,
+   "median_escalations": 2,
+   "twist_pct_median": 0.71,
+   "climax_pct_median": 0.69,
+   "median_wpm": 256.2
+  }
+ },
+ "premise_types": {
+  "odd-world-rule": 14,
+  "family comedy": 4,
+  "karma": 3,
+  "flaw-becomes-power": 3,
+  "mystery": 2,
+  "horror mystery": 2,
+  "horror": 2,
+  "perspective twist": 2,
+  "crime thriller": 1,
+  "loyalty": 1
+ },
+ "beat_templates": [
+  {
+   "name": "Flaw-Is-The-Key (odd-world underdog)",
+   "beats": [
+    [
+     "rule + comic world gags",
+     0,
+     12
+    ],
+    [
+     "\"My name's X, I'm N\" + personal flaw on the rule",
+     12,
+     25
+    ],
+    [
+     "flaw gag montage + mocking nickname/wound",
+     25,
+     35
+    ],
+    [
+     "villain/threat introduced with hyperbole",
+     35,
+     45
+    ],
+    [
+     "crisis only the flaw can survive",
+     45,
+     62
+    ],
+    [
+     "twist: flaw = immunity/power",
+     60,
+     66
+    ],
+    [
+     "climax: hero CHOOSES to help even those who mocked him",
+     63,
+     80
+    ],
+    [
+     "second twist (hidden rule or elder backstory)",
+     75,
+     88
+    ],
+    [
+     "\"For N years I wished X. Turns out Y.\" moral",
+     88,
+     94
+    ],
+    [
+     "comic callback stinger",
+     94,
+     100
+    ]
+   ],
+   "ids": [
+    "U4GDrwYhqw4",
+    "NMN-ODRoP2o",
+    "Iw0ystodzYY",
+    "XlYqBBiBhnA",
+    "nu8q49iw58w"
+   ]
+  },
+  {
+   "name": "Lost-Sibling Ritual Horror",
+   "beats": [
+    [
+     "ritual/rule with lethal consequence",
+     0,
+     20
+    ],
+    [
+     "sibling lost to the rule (wound)",
+     20,
+     30
+    ],
+    [
+     "uncanny figure with a repeated catchphrase",
+     30,
+     45
+    ],
+    [
+     "clue trail (personal belongings, song, knock)",
+     45,
+     60
+    ],
+    [
+     "hero deliberately enters the danger / is chosen",
+     55,
+     70
+    ],
+    [
+     "twist: the feared figure IS the lost sibling or the rescuer; real villain is the system/adults",
+     70,
+     80
+    ],
+    [
+     "reunion or spared + karma on corrupt adult",
+     80,
+     95
+    ],
+    [
+     "catchphrase reframed + in-world like-CTA",
+     95,
+     100
+    ]
+   ],
+   "ids": [
+    "Pi-ihvGNFlA",
+    "WO7ivvDieLs",
+    "Lf7oQnDIvPE",
+    "wPHVQssBDjw"
+   ]
+  },
+  {
+   "name": "Rumoured Monster -> Mundane Reveal (kid mystery comedy)",
+   "beats": [
+    [
+     "forbidden mystery/ritual + scary rumour from a victim",
+     0,
+     15
+    ],
+    [
+     "friends offer theories; victims return changed",
+     15,
+     40
+    ],
+    [
+     "hero's turn arrives",
+     40,
+     45
+    ],
+    [
+     "dodge/stealth plan with comic failures",
+     45,
+     65
+    ],
+    [
+     "brave leap into the unknown (choice)",
+     65,
+     70
+    ],
+    [
+     "twist: mundane explanation (dentist, asleep parents)",
+     70,
+     82
+    ],
+    [
+     "comic explanations of every planted clue",
+     82,
+     92
+    ],
+    [
+     "loop: hero now carries the same symptom / dare callback",
+     92,
+     100
+    ]
+   ],
+   "ids": [
+    "ir-NFIcVdHU",
+    "pur_aSr0Ogk",
+    "u7q3znavVPs"
+   ]
+  },
+  {
+   "name": "Rapid Gag Ladder (<60s family/karma comedy)",
+   "beats": [
+    [
+     "one-line quirk or scene set",
+     0,
+     5
+    ],
+    [
+     "problem/villain within 3-4s",
+     5,
+     10
+    ],
+    [
+     "loophole or literal rule discovered",
+     10,
+     28
+    ],
+    [
+     "3-4 escalating gags, each bigger",
+     28,
+     60
+    ],
+    [
+     "baby/sibling/pun power-move flips it",
+     60,
+     80
+    ],
+    [
+     "villain left in ongoing humiliating state",
+     80,
+     92
+    ],
+    [
+     "question or comment-word CTA",
+     92,
+     100
+    ]
+   ],
+   "ids": [
+    "esPBdTFecFQ",
+    "CzgiP18Rqwo",
+    "MdNljQ9Ijqw",
+    "G7QXpcdkgbU"
+   ]
+  },
+  {
+   "name": "Perspective Flip (the monster is us)",
+   "beats": [
+    [
+     "shock threat stated as world law",
+     0,
+     13
+    ],
+    [
+     "society built around the threat",
+     13,
+     35
+    ],
+    [
+     "hero role + companion ritual",
+     35,
+     45
+    ],
+    [
+     "erasure/victory set-piece",
+     45,
+     55
+    ],
+    [
+     "hero crosses the taboo boundary",
+     55,
+     85
+    ],
+    [
+     "twist: viewpoint flips -- hero/our side is the monster to someone else",
+     68,
+     90
+    ],
+    [
+     "ironic or bookended last line, unresolved",
+     90,
+     100
+    ]
+   ],
+   "ids": [
+    "0-WREiPI2RA",
+    "WuZQDWJbtqo"
+   ]
+  },
+  {
+   "name": "Countdown Verification (deadline horror)",
+   "beats": [
+    [
+     "rule broken in first 3 lines, pointed at hero",
+     0,
+     5
+    ],
+    [
+     "rule mechanics + comic past cases",
+     5,
+     20
+    ],
+    [
+     "timestamped checks of each loved one",
+     20,
+     37
+    ],
+    [
+     "twist: the threat is the thing hero let in/loved",
+     37,
+     56
+    ],
+    [
+     "time-stamped struggle to fix it",
+     56,
+     70
+    ],
+    [
+     "deadline hits; reality rewrites",
+     70,
+     90
+    ],
+    [
+     "opening line echoed with chilling exception + warning CTA",
+     90,
+     100
+    ]
+   ],
+   "ids": [
+    "IZdvYk4Sr-w",
+    "8GDSsSXn6Po"
+   ]
+  },
+  {
+   "name": "Rule-As-Weapon (crime/loyalty)",
+   "beats": [
+    [
+     "class rule + why it is valuable to power",
+     0,
+     17
+    ],
+    [
+     "hero serves villain for family debt; kind mentor; catchphrase",
+     17,
+     33
+    ],
+    [
+     "overheard secret",
+     33,
+     42
+    ],
+    [
+     "hidden second betrayal",
+     42,
+     49
+    ],
+    [
+     "villain closes in, rule-object protected",
+     49,
+     70
+    ],
+    [
+     "rule fires as weapon, villain undone by own words",
+     70,
+     82
+    ],
+    [
+     "collapse + debt cleared",
+     82,
+     94
+    ],
+    [
+     "catchphrase returned with new meaning",
+     94,
+     100
+    ]
+   ],
+   "ids": [
+    "_wan_yJrDDc",
+    "Lf7oQnDIvPE"
+   ]
+  }
+ ],
+ "sensbloxx_contrast": {
+  "note": "Set B has no SensBloxx videos; contrast from first-4/last-3 sentences + speech metrics of 8 SensBloxx top videos (YC7kiScw35Q XgHrK-zRj2k kVLq4xxQKUE WKVdYOh0Xls 50yE_fuZ5yo BYXLtwaE-kw wqS5del6NU0 UnG4zUR9p9s)",
+  "sensbloxx": {
+   "hook_formula": "\"In this world, <rule>.\" then \"You see, <how it works>\" in sentence 2-3 (8/8)",
+   "wpm_median": 205,
+   "words_median": 405,
+   "duration_s": "106-136",
+   "ending": "warm present-tense ritual tag: \"Now, every <time>, <character> <does gentle thing>\" -- object/ritual commemorates the event",
+   "tone": "wholesome, reconciliation, few dark twists"
+  },
+  "set_B": {
+   "hook_formula": "\"In this world/In our town/Every <X>\" rule (76%); \"You see\" only 1/21",
+   "wpm_median": 266.5,
+   "duration_s": "56-179 (two modes: ~56s comedy, ~150s drama)",
+   "ending": "spread across moral/joke/bittersweet/loop/cliffhanger; darker twists (horror, sacrifice, perspective flip)",
+   "tone": "more twist-dense, more callbacks/catchphrases, in-world CTAs"
+  }
+ }
+}

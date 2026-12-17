@@ -1,0 +1,44 @@
+{
+ "words": [
+  {
+   "word": "Mia",
+   "start": 0.3,
+   "end": 0.7
+  },
+  {
+   "word": "waits",
+   "start": 0.871,
+   "end": 1.271
+  },
+  {
+   "word": "in",
+   "start": 1.443,
+   "end": 1.843
+  },
+  {
+   "word": "the",
+   "start": 2.014,
+   "end": 2.414
+  },
+  {
+   "word": "rain",
+   "start": 2.586,
+   "end": 2.986
+  },
+  {
+   "word": "with",
+   "start": 3.157,
+   "end": 3.557
+  },
+  {
+   "word": "her",
+   "start": 3.728,
+   "end": 4.128
+  },
+  {
+   "word": "umbrella.",
+   "start": 4.3,
+   "end": 4.3
+  }
+ ]
+}

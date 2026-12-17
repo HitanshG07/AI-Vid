@@ -1,0 +1,2129 @@
+{
+ "set": "A",
+ "n_videos": 21,
+ "pooled_shot_weighted": {
+  "n_shots": 1464,
+  "scale_mix_pct": {
+   "medium": 32.4,
+   "wide": 26.7,
+   "medium_close": 14.1,
+   "insert": 9.6,
+   "full": 8.5,
+   "establishing": 5.3,
+   "close": 2.7,
+   "pov": 0.3,
+   "extreme_close": 0.3
+  },
+  "angle_mix_pct": {
+   "eye": 67.2,
+   "high": 20.5,
+   "low": 11.5,
+   "overhead": 0.8
+  },
+  "framing_mix_pct": {
+   "single": 45.9,
+   "empty": 23.8,
+   "two_shot": 14.3,
+   "group": 12.4,
+   "ots": 3.5
+  },
+  "two_shot_pct": 14.3,
+  "empty_frame_pct": 23.8,
+  "at_camera_gaze_pct": 32.7,
+  "at_camera_gaze_pct_of_face_visible": 56.6,
+  "reaction_shot_pct": 7.0,
+  "react_acting_pct": 13.5,
+  "face_change_pct": 19.2,
+  "reveal_followed_by_reaction_within_2_pct": 35.4,
+  "avg_planes": 2.67,
+  "fg_element_pct": 27.0,
+  "practicals_pct": 16.7,
+  "rim_pct": 0.1,
+  "haze_pct": 12.8,
+  "lighting_mix_pct": {
+   "day": 26.1,
+   "interior_warm": 24.2,
+   "night": 16.7,
+   "dusk": 13.8,
+   "flat": 12.1,
+   "interior_cool": 7.1
+  },
+  "vfx_shot_pct": 22.1,
+  "vfx_frequency_pct": {
+   "glow": 11.6,
+   "particles": 4.0,
+   "rain": 2.3,
+   "flash": 1.6,
+   "smoke": 1.1,
+   "speedlines": 0.8,
+   "fire": 0.7,
+   "bubbles": 0.7,
+   "snow": 0.7,
+   "spray": 0.5,
+   "shake": 0.3,
+   "fog": 0.2,
+   "steam": 0.1
+  },
+  "text_extras_pct": 11.3,
+  "transition_mix_pct": {
+   "cut": 99.2,
+   "smash_cut": 0.8
+  },
+  "purpose_mix_pct": {
+   "setup": 51.6,
+   "action": 19.6,
+   "reveal": 7.7,
+   "payoff": 7.2,
+   "reaction": 7.0,
+   "transition": 2.5,
+   "ending": 2.5,
+   "hook": 1.8
+  },
+  "prop_in_hand_pct": 7.7,
+  "avg_shot_dur_s": 1.92,
+  "avg_dur_by_scale": {
+   "establishing": 2.83,
+   "wide": 2.13,
+   "insert": 1.76,
+   "medium": 1.65,
+   "close": 1.76,
+   "medium_close": 1.49,
+   "full": 2.54,
+   "pov": 3.21,
+   "extreme_close": 4.68
+  }
+ },
+ "pooled_video_weighted": {
+  "two_shot_pct": 13.19,
+  "at_camera_gaze_pct": 28.04,
+  "reaction_shot_pct": 5.6,
+  "fg_element_pct": 26.83,
+  "practicals_pct": 14.2,
+  "haze_pct": 18.87,
+  "text_extras_pct": 14.1,
+  "empty_frame_pct": 24.84,
+  "vfx_shot_pct": 26.4,
+  "avg_planes": 2.68,
+  "face_change_pct": 13.72
+ },
+ "by_channel": {
+  "SensBloxx": {
+   "n_shots": 411,
+   "scale_mix_pct": {
+    "wide": 36.0,
+    "medium": 19.5,
+    "full": 14.8,
+    "establishing": 9.7,
+    "insert": 8.8,
+    "medium_close": 7.1,
+    "close": 2.4,
+    "pov": 1.0,
+    "extreme_close": 0.7
+   },
+   "angle_mix_pct": {
+    "eye": 60.8,
+    "high": 26.0,
+    "low": 11.7,
+    "overhead": 1.5
+   },
+   "framing_mix_pct": {
+    "single": 35.5,
+    "empty": 29.4,
+    "group": 23.6,
+    "two_shot": 10.2,
+    "ots": 1.2
+   },
+   "two_shot_pct": 10.2,
+   "empty_frame_pct": 29.4,
+   "at_camera_gaze_pct": 18.2,
+   "at_camera_gaze_pct_of_face_visible": 32.9,
+   "reaction_shot_pct": 4.6,
+   "react_acting_pct": 10.7,
+   "face_change_pct": 6.6,
+   "reveal_followed_by_reaction_within_2_pct": 28.1,
+   "avg_planes": 2.7,
+   "fg_element_pct": 25.8,
+   "practicals_pct": 12.7,
+   "rim_pct": 0.2,
+   "haze_pct": 29.9,
+   "lighting_mix_pct": {
+    "day": 27.3,
+    "flat": 23.4,
+    "interior_warm": 18.7,
+    "night": 15.6,
+    "dusk": 14.1,
+    "interior_cool": 1.0
+   },
+   "vfx_shot_pct": 34.1,
+   "vfx_frequency_pct": {
+    "glow": 14.1,
+    "rain": 8.3,
+    "particles": 2.9,
+    "bubbles": 2.4,
+    "smoke": 2.2,
+    "fire": 2.2,
+    "spray": 1.7,
+    "flash": 1.7,
+    "speedlines": 0.7,
+    "steam": 0.5,
+    "snow": 0.5,
+    "fog": 0.5,
+    "shake": 0.2
+   },
+   "text_extras_pct": 11.7,
+   "transition_mix_pct": {
+    "cut": 99.0,
+    "smash_cut": 1.0
+   },
+   "purpose_mix_pct": {
+    "setup": 42.8,
+    "action": 26.3,
+    "reveal": 7.8,
+    "payoff": 7.8,
+    "reaction": 4.6,
+    "transition": 4.1,
+    "ending": 3.4,
+    "hook": 3.2
+   },
+   "prop_in_hand_pct": 5.8,
+   "avg_shot_dur_s": 3.43,
+   "avg_dur_by_scale": {
+    "establishing": 4.01,
+    "wide": 3.26,
+    "insert": 3.32,
+    "medium": 3.29,
+    "close": 2.63,
+    "medium_close": 3.54,
+    "full": 3.57,
+    "pov": 3.74,
+    "extreme_close": 7.32
+   }
+  },
+  "Gneef": {
+   "n_shots": 653,
+   "scale_mix_pct": {
+    "medium": 36.0,
+    "wide": 24.2,
+    "medium_close": 21.1,
+    "insert": 7.5,
+    "full": 4.4,
+    "establishing": 3.5,
+    "close": 2.9,
+    "pov": 0.2,
+    "extreme_close": 0.2
+   },
+   "angle_mix_pct": {
+    "eye": 74.7,
+    "high": 19.6,
+    "low": 4.9,
+    "overhead": 0.8
+   },
+   "framing_mix_pct": {
+    "single": 50.2,
+    "empty": 20.7,
+    "two_shot": 17.3,
+    "group": 7.2,
+    "ots": 4.6
+   },
+   "two_shot_pct": 17.3,
+   "empty_frame_pct": 20.7,
+   "at_camera_gaze_pct": 34.0,
+   "at_camera_gaze_pct_of_face_visible": 59.2,
+   "reaction_shot_pct": 10.7,
+   "react_acting_pct": 15.5,
+   "face_change_pct": 27.9,
+   "reveal_followed_by_reaction_within_2_pct": 37.3,
+   "avg_planes": 2.65,
+   "fg_element_pct": 31.7,
+   "practicals_pct": 19.0,
+   "rim_pct": 0.0,
+   "haze_pct": 8.6,
+   "lighting_mix_pct": {
+    "interior_warm": 32.5,
+    "day": 27.7,
+    "night": 19.9,
+    "interior_cool": 8.4,
+    "dusk": 6.4,
+    "flat": 5.1
+   },
+   "vfx_shot_pct": 22.8,
+   "vfx_frequency_pct": {
+    "glow": 15.5,
+    "particles": 4.1,
+    "flash": 1.5,
+    "snow": 1.2,
+    "speedlines": 1.1,
+    "smoke": 0.8,
+    "shake": 0.3,
+    "fire": 0.2,
+    "fog": 0.2
+   },
+   "text_extras_pct": 7.8,
+   "transition_mix_pct": {
+    "cut": 99.7,
+    "smash_cut": 0.3
+   },
+   "purpose_mix_pct": {
+    "setup": 52.1,
+    "action": 19.0,
+    "reaction": 10.7,
+    "reveal": 7.8,
+    "payoff": 5.2,
+    "transition": 2.1,
+    "ending": 1.8,
+    "hook": 1.2
+   },
+   "prop_in_hand_pct": 9.0,
+   "avg_shot_dur_s": 1.26,
+   "avg_dur_by_scale": {
+    "full": 1.25,
+    "medium_close": 1.17,
+    "medium": 1.25,
+    "wide": 1.29,
+    "insert": 1.32,
+    "establishing": 1.59,
+    "close": 1.42,
+    "pov": 1.1,
+    "extreme_close": 0.43
+   }
+  },
+  "GreenBroRants": {
+   "n_shots": 400,
+   "scale_mix_pct": {
+    "medium": 40.0,
+    "wide": 21.2,
+    "insert": 14.0,
+    "medium_close": 10.0,
+    "full": 8.5,
+    "establishing": 3.5,
+    "close": 2.5,
+    "extreme_close": 0.2
+   },
+   "angle_mix_pct": {
+    "eye": 61.5,
+    "low": 22.0,
+    "high": 16.2,
+    "overhead": 0.2
+   },
+   "framing_mix_pct": {
+    "single": 49.5,
+    "empty": 23.2,
+    "two_shot": 13.8,
+    "group": 9.5,
+    "ots": 4.0
+   },
+   "two_shot_pct": 13.8,
+   "empty_frame_pct": 23.2,
+   "at_camera_gaze_pct": 45.5,
+   "at_camera_gaze_pct_of_face_visible": 74.6,
+   "reaction_shot_pct": 3.5,
+   "react_acting_pct": 13.0,
+   "face_change_pct": 18.0,
+   "reveal_followed_by_reaction_within_2_pct": 40.0,
+   "avg_planes": 2.67,
+   "fg_element_pct": 20.8,
+   "practicals_pct": 17.0,
+   "rim_pct": 0.0,
+   "haze_pct": 2.2,
+   "lighting_mix_pct": {
+    "dusk": 25.5,
+    "day": 22.2,
+    "interior_warm": 16.2,
+    "night": 12.8,
+    "flat": 12.0,
+    "interior_cool": 11.2
+   },
+   "vfx_shot_pct": 8.5,
+   "vfx_frequency_pct": {
+    "particles": 5.0,
+    "glow": 2.8,
+    "flash": 1.5,
+    "smoke": 0.5,
+    "shake": 0.5,
+    "speedlines": 0.2
+   },
+   "text_extras_pct": 16.5,
+   "transition_mix_pct": {
+    "cut": 98.8,
+    "smash_cut": 1.2
+   },
+   "purpose_mix_pct": {
+    "setup": 59.8,
+    "action": 13.8,
+    "payoff": 10.0,
+    "reveal": 7.5,
+    "reaction": 3.5,
+    "ending": 2.8,
+    "transition": 1.5,
+    "hook": 1.2
+   },
+   "prop_in_hand_pct": 7.5,
+   "avg_shot_dur_s": 1.44,
+   "avg_dur_by_scale": {
+    "extreme_close": 1.0,
+    "medium": 1.41,
+    "wide": 1.73,
+    "close": 1.53,
+    "full": 1.78,
+    "medium_close": 1.09,
+    "insert": 1.13,
+    "establishing": 1.52
+   }
+  }
+ },
+ "per_video": {
+  "YC7kiScw35Q": {
+   "channel": "SensBloxx",
+   "first3": [
+    "establishing/hook",
+    "establishing/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "medium/payoff",
+    "insert/ending"
+   ],
+   "n_shots": 38,
+   "scale_mix_pct": {
+    "wide": 39.5,
+    "establishing": 15.8,
+    "full": 15.8,
+    "insert": 7.9,
+    "medium": 7.9,
+    "medium_close": 7.9,
+    "close": 2.6,
+    "pov": 2.6
+   },
+   "angle_mix_pct": {
+    "eye": 50.0,
+    "high": 31.6,
+    "low": 18.4
+   },
+   "framing_mix_pct": {
+    "single": 36.8,
+    "empty": 34.2,
+    "group": 23.7,
+    "ots": 5.3
+   },
+   "two_shot_pct": 0.0,
+   "empty_frame_pct": 34.2,
+   "at_camera_gaze_pct": 7.9,
+   "at_camera_gaze_pct_of_face_visible": 12.0,
+   "reaction_shot_pct": 5.3,
+   "react_acting_pct": 13.2,
+   "face_change_pct": 7.9,
+   "reveal_followed_by_reaction_within_2_pct": 66.7,
+   "avg_planes": 2.66,
+   "fg_element_pct": 28.9,
+   "practicals_pct": 2.6,
+   "rim_pct": 2.6,
+   "haze_pct": 28.9,
+   "lighting_mix_pct": {
+    "day": 78.9,
+    "dusk": 10.5,
+    "interior_warm": 10.5
+   },
+   "vfx_shot_pct": 7.9,
+   "vfx_frequency_pct": {
+    "spray": 7.9,
+    "particles": 2.6
+   },
+   "text_extras_pct": 5.3,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 36.8,
+    "action": 31.6,
+    "transition": 7.9,
+    "reveal": 7.9,
+    "reaction": 5.3,
+    "payoff": 5.3,
+    "hook": 2.6,
+    "ending": 2.6
+   },
+   "prop_in_hand_pct": 5.3,
+   "avg_shot_dur_s": 3.57,
+   "avg_dur_by_scale": {
+    "establishing": 5.14,
+    "wide": 2.66,
+    "insert": 5.62,
+    "medium": 3.33,
+    "close": 4.0,
+    "medium_close": 3.57,
+    "full": 3.21,
+    "pov": 4.17
+   }
+  },
+  "XgHrK-zRj2k": {
+   "channel": "SensBloxx",
+   "first3": [
+    "establishing/hook",
+    "full/setup",
+    "medium_close/setup"
+   ],
+   "last2": [
+    "wide/ending",
+    "full/ending"
+   ],
+   "n_shots": 44,
+   "scale_mix_pct": {
+    "wide": 36.4,
+    "full": 20.5,
+    "establishing": 18.2,
+    "insert": 13.6,
+    "medium": 9.1,
+    "medium_close": 2.3
+   },
+   "angle_mix_pct": {
+    "eye": 56.8,
+    "high": 25.0,
+    "low": 15.9,
+    "overhead": 2.3
+   },
+   "framing_mix_pct": {
+    "empty": 43.2,
+    "single": 31.8,
+    "group": 22.7,
+    "two_shot": 2.3
+   },
+   "two_shot_pct": 2.3,
+   "empty_frame_pct": 43.2,
+   "at_camera_gaze_pct": 13.6,
+   "at_camera_gaze_pct_of_face_visible": 26.1,
+   "reaction_shot_pct": 9.1,
+   "react_acting_pct": 9.1,
+   "face_change_pct": 9.1,
+   "reveal_followed_by_reaction_within_2_pct": 100.0,
+   "avg_planes": 2.66,
+   "fg_element_pct": 29.5,
+   "practicals_pct": 13.6,
+   "rim_pct": 0.0,
+   "haze_pct": 50.0,
+   "lighting_mix_pct": {
+    "day": 43.2,
+    "night": 36.4,
+    "interior_warm": 9.1,
+    "dusk": 4.5,
+    "flat": 4.5,
+    "interior_cool": 2.3
+   },
+   "vfx_shot_pct": 56.8,
+   "vfx_frequency_pct": {
+    "glow": 25.0,
+    "fire": 18.2,
+    "smoke": 15.9,
+    "steam": 4.5,
+    "flash": 4.5,
+    "rain": 2.3,
+    "spray": 2.3,
+    "particles": 2.3
+   },
+   "text_extras_pct": 11.4,
+   "transition_mix_pct": {
+    "cut": 97.7,
+    "smash_cut": 2.3
+   },
+   "purpose_mix_pct": {
+    "setup": 34.1,
+    "action": 29.5,
+    "payoff": 13.6,
+    "reaction": 9.1,
+    "transition": 4.5,
+    "ending": 4.5,
+    "hook": 2.3,
+    "reveal": 2.3
+   },
+   "prop_in_hand_pct": 6.8,
+   "avg_shot_dur_s": 2.88,
+   "avg_dur_by_scale": {
+    "establishing": 3.2,
+    "full": 3.5,
+    "medium_close": 3.07,
+    "wide": 2.55,
+    "insert": 2.35,
+    "medium": 2.96
+   }
+  },
+  "kVLq4xxQKUE": {
+   "channel": "SensBloxx",
+   "first3": [
+    "wide/hook",
+    "establishing/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "medium/payoff",
+    "wide/ending"
+   ],
+   "n_shots": 33,
+   "scale_mix_pct": {
+    "wide": 45.5,
+    "medium": 18.2,
+    "full": 15.2,
+    "medium_close": 12.1,
+    "establishing": 3.0,
+    "insert": 3.0,
+    "extreme_close": 3.0
+   },
+   "angle_mix_pct": {
+    "eye": 75.8,
+    "high": 21.2,
+    "low": 3.0
+   },
+   "framing_mix_pct": {
+    "single": 33.3,
+    "two_shot": 27.3,
+    "group": 24.2,
+    "empty": 12.1,
+    "ots": 3.0
+   },
+   "two_shot_pct": 27.3,
+   "empty_frame_pct": 12.1,
+   "at_camera_gaze_pct": 30.3,
+   "at_camera_gaze_pct_of_face_visible": 40.0,
+   "reaction_shot_pct": 6.1,
+   "react_acting_pct": 9.1,
+   "face_change_pct": 12.1,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.61,
+   "fg_element_pct": 21.2,
+   "practicals_pct": 3.0,
+   "rim_pct": 0.0,
+   "haze_pct": 24.2,
+   "lighting_mix_pct": {
+    "day": 54.5,
+    "interior_warm": 30.3,
+    "flat": 12.1,
+    "dusk": 3.0
+   },
+   "vfx_shot_pct": 51.5,
+   "vfx_frequency_pct": {
+    "bubbles": 15.2,
+    "rain": 15.2,
+    "glow": 12.1,
+    "particles": 9.1,
+    "spray": 3.0,
+    "flash": 3.0
+   },
+   "text_extras_pct": 3.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 42.4,
+    "action": 24.2,
+    "reveal": 12.1,
+    "reaction": 6.1,
+    "payoff": 6.1,
+    "hook": 3.0,
+    "transition": 3.0,
+    "ending": 3.0
+   },
+   "prop_in_hand_pct": 0.0,
+   "avg_shot_dur_s": 3.61,
+   "avg_dur_by_scale": {
+    "wide": 2.98,
+    "establishing": 3.73,
+    "full": 4.25,
+    "medium": 3.15,
+    "insert": 3.57,
+    "medium_close": 4.94,
+    "extreme_close": 7.1
+   }
+  },
+  "WKVdYOh0Xls": {
+   "channel": "SensBloxx",
+   "first3": [
+    "medium/hook",
+    "wide/setup",
+    "close/setup"
+   ],
+   "last2": [
+    "medium_close/reaction",
+    "full/ending"
+   ],
+   "n_shots": 25,
+   "scale_mix_pct": {
+    "wide": 28.0,
+    "medium": 24.0,
+    "full": 24.0,
+    "medium_close": 12.0,
+    "close": 4.0,
+    "establishing": 4.0,
+    "insert": 4.0
+   },
+   "angle_mix_pct": {
+    "eye": 44.0,
+    "high": 40.0,
+    "low": 12.0,
+    "overhead": 4.0
+   },
+   "framing_mix_pct": {
+    "group": 32.0,
+    "single": 32.0,
+    "two_shot": 24.0,
+    "empty": 8.0,
+    "ots": 4.0
+   },
+   "two_shot_pct": 24.0,
+   "empty_frame_pct": 8.0,
+   "at_camera_gaze_pct": 20.0,
+   "at_camera_gaze_pct_of_face_visible": 26.3,
+   "reaction_shot_pct": 4.0,
+   "react_acting_pct": 24.0,
+   "face_change_pct": 4.0,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.76,
+   "fg_element_pct": 32.0,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 52.0,
+   "lighting_mix_pct": {
+    "flat": 56.0,
+    "day": 28.0,
+    "interior_warm": 16.0
+   },
+   "vfx_shot_pct": 48.0,
+   "vfx_frequency_pct": {
+    "rain": 48.0
+   },
+   "text_extras_pct": 4.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 48.0,
+    "action": 32.0,
+    "hook": 4.0,
+    "transition": 4.0,
+    "reveal": 4.0,
+    "reaction": 4.0,
+    "ending": 4.0
+   },
+   "prop_in_hand_pct": 8.0,
+   "avg_shot_dur_s": 4.22,
+   "avg_dur_by_scale": {
+    "medium": 5.13,
+    "wide": 3.34,
+    "close": 1.8,
+    "establishing": 2.7,
+    "medium_close": 5.03,
+    "full": 4.95,
+    "insert": 2.03
+   }
+  },
+  "50yE_fuZ5yo": {
+   "channel": "SensBloxx",
+   "first3": [
+    "wide/hook",
+    "wide/setup",
+    "medium/setup"
+   ],
+   "last2": [
+    "full/payoff",
+    "wide/ending"
+   ],
+   "n_shots": 28,
+   "scale_mix_pct": {
+    "wide": 32.1,
+    "medium": 32.1,
+    "full": 25.0,
+    "medium_close": 7.1,
+    "insert": 3.6
+   },
+   "angle_mix_pct": {
+    "eye": 53.6,
+    "high": 28.6,
+    "low": 17.9
+   },
+   "framing_mix_pct": {
+    "single": 50.0,
+    "empty": 25.0,
+    "group": 21.4,
+    "two_shot": 3.6
+   },
+   "two_shot_pct": 3.6,
+   "empty_frame_pct": 25.0,
+   "at_camera_gaze_pct": 17.9,
+   "at_camera_gaze_pct_of_face_visible": 27.8,
+   "reaction_shot_pct": 7.1,
+   "react_acting_pct": 7.1,
+   "face_change_pct": 7.1,
+   "reveal_followed_by_reaction_within_2_pct": 50.0,
+   "avg_planes": 2.71,
+   "fg_element_pct": 21.4,
+   "practicals_pct": 10.7,
+   "rim_pct": 0.0,
+   "haze_pct": 3.6,
+   "lighting_mix_pct": {
+    "night": 39.3,
+    "dusk": 32.1,
+    "day": 21.4,
+    "interior_warm": 3.6,
+    "interior_cool": 3.6
+   },
+   "vfx_shot_pct": 82.1,
+   "vfx_frequency_pct": {
+    "glow": 71.4,
+    "bubbles": 14.3,
+    "snow": 7.1,
+    "particles": 3.6
+   },
+   "text_extras_pct": 0.0,
+   "transition_mix_pct": {
+    "cut": 96.4,
+    "smash_cut": 3.6
+   },
+   "purpose_mix_pct": {
+    "setup": 39.3,
+    "action": 32.1,
+    "reveal": 7.1,
+    "reaction": 7.1,
+    "payoff": 7.1,
+    "hook": 3.6,
+    "ending": 3.6
+   },
+   "prop_in_hand_pct": 7.1,
+   "avg_shot_dur_s": 3.99,
+   "avg_dur_by_scale": {
+    "wide": 4.96,
+    "medium": 3.7,
+    "full": 3.37,
+    "medium_close": 4.27,
+    "insert": 1.58
+   }
+  },
+  "BYXLtwaE-kw": {
+   "channel": "SensBloxx",
+   "first3": [
+    "establishing/hook",
+    "medium_close/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "medium/payoff",
+    "full/ending"
+   ],
+   "n_shots": 42,
+   "scale_mix_pct": {
+    "wide": 40.5,
+    "medium": 19.0,
+    "establishing": 16.7,
+    "medium_close": 11.9,
+    "pov": 4.8,
+    "full": 4.8,
+    "insert": 2.4
+   },
+   "angle_mix_pct": {
+    "eye": 54.8,
+    "high": 21.4,
+    "low": 19.0,
+    "overhead": 4.8
+   },
+   "framing_mix_pct": {
+    "single": 35.7,
+    "group": 28.6,
+    "empty": 26.2,
+    "two_shot": 9.5
+   },
+   "two_shot_pct": 9.5,
+   "empty_frame_pct": 26.2,
+   "at_camera_gaze_pct": 11.9,
+   "at_camera_gaze_pct_of_face_visible": 23.8,
+   "reaction_shot_pct": 4.8,
+   "react_acting_pct": 7.1,
+   "face_change_pct": 4.8,
+   "reveal_followed_by_reaction_within_2_pct": 20.0,
+   "avg_planes": 2.71,
+   "fg_element_pct": 23.8,
+   "practicals_pct": 26.2,
+   "rim_pct": 0.0,
+   "haze_pct": 40.5,
+   "lighting_mix_pct": {
+    "night": 35.7,
+    "dusk": 23.8,
+    "interior_warm": 21.4,
+    "flat": 19.0
+   },
+   "vfx_shot_pct": 16.7,
+   "vfx_frequency_pct": {
+    "glow": 11.9,
+    "flash": 4.8
+   },
+   "text_extras_pct": 14.3,
+   "transition_mix_pct": {
+    "cut": 95.2,
+    "smash_cut": 4.8
+   },
+   "purpose_mix_pct": {
+    "action": 35.7,
+    "setup": 31.0,
+    "reveal": 11.9,
+    "transition": 7.1,
+    "reaction": 4.8,
+    "payoff": 4.8,
+    "hook": 2.4,
+    "ending": 2.4
+   },
+   "prop_in_hand_pct": 7.1,
+   "avg_shot_dur_s": 2.83,
+   "avg_dur_by_scale": {
+    "establishing": 3.25,
+    "medium_close": 1.71,
+    "wide": 2.45,
+    "medium": 3.72,
+    "pov": 3.54,
+    "full": 3.17,
+    "insert": 2.53
+   }
+  },
+  "wqS5del6NU0": {
+   "channel": "SensBloxx",
+   "first3": [
+    "establishing/hook",
+    "establishing/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "insert/ending",
+    "wide/ending"
+   ],
+   "n_shots": 43,
+   "scale_mix_pct": {
+    "wide": 46.5,
+    "medium": 14.0,
+    "establishing": 11.6,
+    "insert": 9.3,
+    "full": 9.3,
+    "medium_close": 4.7,
+    "pov": 2.3,
+    "close": 2.3
+   },
+   "angle_mix_pct": {
+    "eye": 53.5,
+    "high": 30.2,
+    "low": 16.3
+   },
+   "framing_mix_pct": {
+    "empty": 51.2,
+    "group": 23.3,
+    "single": 23.3,
+    "two_shot": 2.3
+   },
+   "two_shot_pct": 2.3,
+   "empty_frame_pct": 51.2,
+   "at_camera_gaze_pct": 7.0,
+   "at_camera_gaze_pct_of_face_visible": 21.4,
+   "reaction_shot_pct": 7.0,
+   "react_acting_pct": 9.3,
+   "face_change_pct": 7.0,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.81,
+   "fg_element_pct": 30.2,
+   "practicals_pct": 14.0,
+   "rim_pct": 0.0,
+   "haze_pct": 16.3,
+   "lighting_mix_pct": {
+    "dusk": 37.2,
+    "interior_warm": 25.6,
+    "flat": 14.0,
+    "night": 14.0,
+    "day": 9.3
+   },
+   "vfx_shot_pct": 7.0,
+   "vfx_frequency_pct": {
+    "spray": 4.7,
+    "fire": 2.3
+   },
+   "text_extras_pct": 18.6,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "action": 41.9,
+    "setup": 37.2,
+    "reaction": 7.0,
+    "ending": 4.7,
+    "hook": 2.3,
+    "transition": 2.3,
+    "reveal": 2.3,
+    "payoff": 2.3
+   },
+   "prop_in_hand_pct": 2.3,
+   "avg_shot_dur_s": 2.99,
+   "avg_dur_by_scale": {
+    "establishing": 3.48,
+    "wide": 2.7,
+    "insert": 2.97,
+    "medium_close": 5.0,
+    "medium": 3.42,
+    "full": 2.19,
+    "pov": 3.7,
+    "close": 2.17
+   }
+  },
+  "UnG4zUR9p9s": {
+   "channel": "SensBloxx",
+   "first3": [
+    "medium_close/hook",
+    "establishing/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "wide/payoff",
+    "establishing/ending"
+   ],
+   "n_shots": 31,
+   "scale_mix_pct": {
+    "wide": 41.9,
+    "medium": 16.1,
+    "insert": 9.7,
+    "full": 9.7,
+    "medium_close": 6.5,
+    "establishing": 6.5,
+    "extreme_close": 6.5,
+    "close": 3.2
+   },
+   "angle_mix_pct": {
+    "eye": 51.6,
+    "high": 38.7,
+    "low": 9.7
+   },
+   "framing_mix_pct": {
+    "empty": 41.9,
+    "single": 35.5,
+    "group": 16.1,
+    "two_shot": 6.5
+   },
+   "two_shot_pct": 6.5,
+   "empty_frame_pct": 41.9,
+   "at_camera_gaze_pct": 16.1,
+   "at_camera_gaze_pct_of_face_visible": 41.7,
+   "reaction_shot_pct": 3.2,
+   "react_acting_pct": 19.4,
+   "face_change_pct": 9.7,
+   "reveal_followed_by_reaction_within_2_pct": 25.0,
+   "avg_planes": 2.61,
+   "fg_element_pct": 29.0,
+   "practicals_pct": 3.2,
+   "rim_pct": 0.0,
+   "haze_pct": 58.1,
+   "lighting_mix_pct": {
+    "flat": 58.1,
+    "interior_warm": 22.6,
+    "night": 9.7,
+    "day": 6.5,
+    "interior_cool": 3.2
+   },
+   "vfx_shot_pct": 54.8,
+   "vfx_frequency_pct": {
+    "rain": 48.4,
+    "flash": 3.2,
+    "shake": 3.2
+   },
+   "text_extras_pct": 0.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 41.9,
+    "action": 25.8,
+    "reveal": 12.9,
+    "payoff": 9.7,
+    "hook": 3.2,
+    "reaction": 3.2,
+    "ending": 3.2
+   },
+   "prop_in_hand_pct": 6.5,
+   "avg_shot_dur_s": 3.96,
+   "avg_dur_by_scale": {
+    "medium_close": 2.48,
+    "establishing": 4.33,
+    "wide": 4.86,
+    "medium": 0.9,
+    "insert": 2.64,
+    "close": 1.05,
+    "extreme_close": 7.43,
+    "full": 5.91
+   }
+  },
+  "cOmMqbA7Sto": {
+   "channel": "SensBloxx",
+   "first3": [
+    "establishing/hook",
+    "medium/hook",
+    "wide/setup"
+   ],
+   "last2": [
+    "close/payoff",
+    "full/ending"
+   ],
+   "n_shots": 44,
+   "scale_mix_pct": {
+    "wide": 29.5,
+    "medium": 20.5,
+    "full": 15.9,
+    "insert": 11.4,
+    "establishing": 9.1,
+    "close": 9.1,
+    "medium_close": 4.5
+   },
+   "angle_mix_pct": {
+    "eye": 75.0,
+    "low": 13.6,
+    "high": 11.4
+   },
+   "framing_mix_pct": {
+    "single": 36.4,
+    "group": 29.5,
+    "empty": 20.5,
+    "two_shot": 11.4,
+    "ots": 2.3
+   },
+   "two_shot_pct": 11.4,
+   "empty_frame_pct": 20.5,
+   "at_camera_gaze_pct": 29.5,
+   "at_camera_gaze_pct_of_face_visible": 59.1,
+   "reaction_shot_pct": 2.3,
+   "react_acting_pct": 9.1,
+   "face_change_pct": 2.3,
+   "reveal_followed_by_reaction_within_2_pct": 25.0,
+   "avg_planes": 2.68,
+   "fg_element_pct": 20.5,
+   "practicals_pct": 9.1,
+   "rim_pct": 0.0,
+   "haze_pct": 20.5,
+   "lighting_mix_pct": {
+    "day": 43.2,
+    "flat": 31.8,
+    "interior_warm": 13.6,
+    "night": 6.8,
+    "interior_cool": 2.3,
+    "dusk": 2.3
+   },
+   "vfx_shot_pct": 34.1,
+   "vfx_frequency_pct": {
+    "glow": 25.0,
+    "particles": 6.8,
+    "rain": 2.3,
+    "bubbles": 2.3
+   },
+   "text_extras_pct": 6.8,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 45.5,
+    "action": 25.0,
+    "transition": 9.1,
+    "reveal": 9.1,
+    "hook": 4.5,
+    "reaction": 2.3,
+    "payoff": 2.3,
+    "ending": 2.3
+   },
+   "prop_in_hand_pct": 0.0,
+   "avg_shot_dur_s": 2.82,
+   "avg_dur_by_scale": {
+    "establishing": 4.62,
+    "medium": 2.33,
+    "wide": 2.49,
+    "insert": 3.01,
+    "full": 3.24,
+    "close": 2.88,
+    "medium_close": 1.48
+   }
+  },
+  "8l1zj0TW8QQ": {
+   "channel": "SensBloxx",
+   "first3": [
+    "wide/hook",
+    "close/setup",
+    "establishing/setup"
+   ],
+   "last2": [
+    "full/payoff",
+    "wide/ending"
+   ],
+   "n_shots": 30,
+   "scale_mix_pct": {
+    "medium": 33.3,
+    "wide": 23.3,
+    "full": 16.7,
+    "insert": 13.3,
+    "establishing": 10.0,
+    "close": 3.3
+   },
+   "angle_mix_pct": {
+    "eye": 76.7,
+    "high": 20.0,
+    "low": 3.3
+   },
+   "framing_mix_pct": {
+    "empty": 33.3,
+    "single": 26.7,
+    "two_shot": 26.7,
+    "group": 13.3
+   },
+   "two_shot_pct": 26.7,
+   "empty_frame_pct": 33.3,
+   "at_camera_gaze_pct": 16.7,
+   "at_camera_gaze_pct_of_face_visible": 33.3,
+   "reaction_shot_pct": 0.0,
+   "react_acting_pct": 6.7,
+   "face_change_pct": 0.0,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.77,
+   "fg_element_pct": 33.3,
+   "practicals_pct": 40.0,
+   "rim_pct": 0.0,
+   "haze_pct": 13.3,
+   "lighting_mix_pct": {
+    "dusk": 50.0,
+    "night": 33.3,
+    "interior_warm": 6.7,
+    "day": 6.7,
+    "flat": 3.3
+   },
+   "vfx_shot_pct": 30.0,
+   "vfx_frequency_pct": {
+    "speedlines": 10.0,
+    "particles": 10.0,
+    "smoke": 6.7,
+    "fog": 3.3
+   },
+   "text_extras_pct": 10.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 66.7,
+    "action": 10.0,
+    "payoff": 10.0,
+    "hook": 3.3,
+    "transition": 3.3,
+    "reveal": 3.3,
+    "ending": 3.3
+   },
+   "prop_in_hand_pct": 13.3,
+   "avg_shot_dur_s": 4.95,
+   "avg_dur_by_scale": {
+    "wide": 5.82,
+    "close": 4.87,
+    "establishing": 5.66,
+    "full": 3.77,
+    "medium": 3.97,
+    "insert": 6.83
+   }
+  },
+  "2kPDRdjkY2M": {
+   "channel": "SensBloxx",
+   "first3": [
+    "full/hook",
+    "wide/setup",
+    "full/setup"
+   ],
+   "last2": [
+    "wide/ending",
+    "wide/ending"
+   ],
+   "n_shots": 40,
+   "scale_mix_pct": {
+    "wide": 30.0,
+    "medium": 22.5,
+    "full": 15.0,
+    "insert": 15.0,
+    "medium_close": 7.5,
+    "establishing": 7.5,
+    "close": 2.5
+   },
+   "angle_mix_pct": {
+    "eye": 75.0,
+    "high": 22.5,
+    "overhead": 2.5
+   },
+   "framing_mix_pct": {
+    "single": 45.0,
+    "empty": 22.5,
+    "group": 20.0,
+    "two_shot": 12.5
+   },
+   "two_shot_pct": 12.5,
+   "empty_frame_pct": 22.5,
+   "at_camera_gaze_pct": 20.0,
+   "at_camera_gaze_pct_of_face_visible": 30.8,
+   "reaction_shot_pct": 2.5,
+   "react_acting_pct": 5.0,
+   "face_change_pct": 5.0,
+   "reveal_followed_by_reaction_within_2_pct": 50.0,
+   "avg_planes": 2.73,
+   "fg_element_pct": 20.0,
+   "practicals_pct": 17.5,
+   "rim_pct": 0.0,
+   "haze_pct": 32.5,
+   "lighting_mix_pct": {
+    "interior_warm": 47.5,
+    "flat": 40.0,
+    "day": 12.5
+   },
+   "vfx_shot_pct": 22.5,
+   "vfx_frequency_pct": {
+    "glow": 17.5,
+    "flash": 2.5,
+    "fog": 2.5
+   },
+   "text_extras_pct": 15.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 52.5,
+    "payoff": 22.5,
+    "reveal": 10.0,
+    "ending": 5.0,
+    "hook": 2.5,
+    "action": 2.5,
+    "transition": 2.5,
+    "reaction": 2.5
+   },
+   "prop_in_hand_pct": 7.5,
+   "avg_shot_dur_s": 3.21,
+   "avg_dur_by_scale": {
+    "full": 2.65,
+    "wide": 3.7,
+    "insert": 2.0,
+    "medium_close": 5.05,
+    "medium": 2.98,
+    "establishing": 4.39,
+    "close": 0.9
+   }
+  },
+  "GFCJH8zKq6U": {
+   "channel": "SensBloxx",
+   "first3": [
+    "medium/hook",
+    "insert/setup",
+    "medium/setup"
+   ],
+   "last2": [
+    "wide/action",
+    "medium_close/payoff"
+   ],
+   "n_shots": 13,
+   "scale_mix_pct": {
+    "medium": 38.5,
+    "wide": 30.8,
+    "medium_close": 15.4,
+    "insert": 7.7,
+    "full": 7.7
+   },
+   "angle_mix_pct": {
+    "eye": 53.8,
+    "high": 38.5,
+    "overhead": 7.7
+   },
+   "framing_mix_pct": {
+    "single": 53.8,
+    "group": 30.8,
+    "empty": 15.4
+   },
+   "two_shot_pct": 0.0,
+   "empty_frame_pct": 15.4,
+   "at_camera_gaze_pct": 53.8,
+   "at_camera_gaze_pct_of_face_visible": 87.5,
+   "reaction_shot_pct": 0.0,
+   "react_acting_pct": 23.1,
+   "face_change_pct": 15.4,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.54,
+   "fg_element_pct": 15.4,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "flat": 100.0
+   },
+   "vfx_shot_pct": 0.0,
+   "vfx_frequency_pct": {},
+   "text_extras_pct": 100.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 53.8,
+    "action": 15.4,
+    "reveal": 15.4,
+    "hook": 7.7,
+    "payoff": 7.7
+   },
+   "prop_in_hand_pct": 15.4,
+   "avg_shot_dur_s": 3.0,
+   "avg_dur_by_scale": {
+    "medium": 3.14,
+    "insert": 4.73,
+    "full": 2.43,
+    "medium_close": 1.88,
+    "wide": 3.11
+   }
+  },
+  "uhjYl95nK3M": {
+   "channel": "Gneef",
+   "first3": [
+    "full/hook",
+    "medium_close/hook",
+    "medium/setup"
+   ],
+   "last2": [
+    "establishing/payoff",
+    "medium/ending"
+   ],
+   "n_shots": 93,
+   "scale_mix_pct": {
+    "medium": 31.2,
+    "medium_close": 26.9,
+    "wide": 15.1,
+    "insert": 11.8,
+    "close": 7.5,
+    "full": 4.3,
+    "establishing": 3.2
+   },
+   "angle_mix_pct": {
+    "high": 50.5,
+    "eye": 39.8,
+    "low": 8.6,
+    "overhead": 1.1
+   },
+   "framing_mix_pct": {
+    "two_shot": 40.9,
+    "single": 39.8,
+    "empty": 9.7,
+    "group": 7.5,
+    "ots": 2.2
+   },
+   "two_shot_pct": 40.9,
+   "empty_frame_pct": 9.7,
+   "at_camera_gaze_pct": 21.5,
+   "at_camera_gaze_pct_of_face_visible": 33.9,
+   "reaction_shot_pct": 16.1,
+   "react_acting_pct": 18.3,
+   "face_change_pct": 31.2,
+   "reveal_followed_by_reaction_within_2_pct": 50.0,
+   "avg_planes": 2.54,
+   "fg_element_pct": 33.3,
+   "practicals_pct": 8.6,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_warm": 59.1,
+    "day": 20.4,
+    "interior_cool": 12.9,
+    "night": 7.5
+   },
+   "vfx_shot_pct": 11.8,
+   "vfx_frequency_pct": {
+    "glow": 6.5,
+    "particles": 4.3,
+    "flash": 1.1
+   },
+   "text_extras_pct": 0.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 51.6,
+    "action": 21.5,
+    "reaction": 16.1,
+    "payoff": 3.2,
+    "hook": 2.2,
+    "transition": 2.2,
+    "reveal": 2.2,
+    "ending": 1.1
+   },
+   "prop_in_hand_pct": 18.3,
+   "avg_shot_dur_s": 1.45,
+   "avg_dur_by_scale": {
+    "full": 1.32,
+    "medium_close": 1.37,
+    "medium": 1.39,
+    "wide": 1.55,
+    "insert": 1.62,
+    "establishing": 1.4,
+    "close": 1.61
+   }
+  },
+  "c6WMDv-vQ2c": {
+   "channel": "Gneef",
+   "first3": [
+    "wide/hook",
+    "medium/setup",
+    "medium/setup"
+   ],
+   "last2": [
+    "medium_close/ending",
+    "medium_close/ending"
+   ],
+   "n_shots": 147,
+   "scale_mix_pct": {
+    "medium": 42.9,
+    "medium_close": 22.4,
+    "wide": 19.7,
+    "full": 8.8,
+    "insert": 3.4,
+    "close": 2.0,
+    "pov": 0.7
+   },
+   "angle_mix_pct": {
+    "eye": 85.7,
+    "high": 10.2,
+    "low": 4.1
+   },
+   "framing_mix_pct": {
+    "single": 62.6,
+    "empty": 12.9,
+    "two_shot": 12.2,
+    "ots": 6.8,
+    "group": 5.4
+   },
+   "two_shot_pct": 12.2,
+   "empty_frame_pct": 12.9,
+   "at_camera_gaze_pct": 36.7,
+   "at_camera_gaze_pct_of_face_visible": 51.9,
+   "reaction_shot_pct": 10.9,
+   "react_acting_pct": 17.7,
+   "face_change_pct": 25.9,
+   "reveal_followed_by_reaction_within_2_pct": 37.5,
+   "avg_planes": 2.79,
+   "fg_element_pct": 32.7,
+   "practicals_pct": 28.6,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "night": 32.7,
+    "interior_cool": 29.3,
+    "interior_warm": 28.6,
+    "day": 8.2,
+    "flat": 1.4
+   },
+   "vfx_shot_pct": 23.1,
+   "vfx_frequency_pct": {
+    "particles": 11.6,
+    "glow": 8.8,
+    "speedlines": 4.1,
+    "flash": 2.0,
+    "shake": 0.7
+   },
+   "text_extras_pct": 22.4,
+   "transition_mix_pct": {
+    "cut": 99.3,
+    "smash_cut": 0.7
+   },
+   "purpose_mix_pct": {
+    "setup": 52.4,
+    "action": 21.8,
+    "reaction": 10.9,
+    "payoff": 6.8,
+    "reveal": 5.4,
+    "ending": 1.4,
+    "hook": 0.7,
+    "transition": 0.7
+   },
+   "prop_in_hand_pct": 12.2,
+   "avg_shot_dur_s": 1.17,
+   "avg_dur_by_scale": {
+    "wide": 1.15,
+    "medium": 1.18,
+    "insert": 0.89,
+    "medium_close": 1.17,
+    "full": 1.27,
+    "pov": 1.1,
+    "close": 1.12
+   }
+  },
+  "wgPkoxzWP7I": {
+   "channel": "Gneef",
+   "first3": [
+    "medium/hook",
+    "wide/setup",
+    "medium/setup"
+   ],
+   "last2": [
+    "medium/ending",
+    "medium/ending"
+   ],
+   "n_shots": 154,
+   "scale_mix_pct": {
+    "medium": 44.2,
+    "medium_close": 31.8,
+    "wide": 14.9,
+    "full": 5.8,
+    "insert": 3.2
+   },
+   "angle_mix_pct": {
+    "eye": 85.1,
+    "high": 10.4,
+    "low": 3.9,
+    "overhead": 0.6
+   },
+   "framing_mix_pct": {
+    "single": 62.3,
+    "two_shot": 13.6,
+    "ots": 9.7,
+    "group": 7.1,
+    "empty": 7.1
+   },
+   "two_shot_pct": 13.6,
+   "empty_frame_pct": 7.1,
+   "at_camera_gaze_pct": 53.9,
+   "at_camera_gaze_pct_of_face_visible": 73.5,
+   "reaction_shot_pct": 15.6,
+   "react_acting_pct": 20.1,
+   "face_change_pct": 41.6,
+   "reveal_followed_by_reaction_within_2_pct": 56.2,
+   "avg_planes": 2.76,
+   "fg_element_pct": 27.9,
+   "practicals_pct": 19.5,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "interior_warm": 46.8,
+    "day": 41.6,
+    "night": 11.7
+   },
+   "vfx_shot_pct": 34.4,
+   "vfx_frequency_pct": {
+    "glow": 27.9,
+    "snow": 5.2,
+    "particles": 1.9,
+    "fire": 0.6,
+    "flash": 0.6
+   },
+   "text_extras_pct": 8.4,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 57.1,
+    "reaction": 15.6,
+    "reveal": 10.4,
+    "action": 9.1,
+    "payoff": 4.5,
+    "transition": 1.3,
+    "ending": 1.3,
+    "hook": 0.6
+   },
+   "prop_in_hand_pct": 11.7,
+   "avg_shot_dur_s": 1.12,
+   "avg_dur_by_scale": {
+    "medium": 1.08,
+    "wide": 1.19,
+    "medium_close": 1.1,
+    "full": 1.19,
+    "insert": 1.48
+   }
+  },
+  "2U7jPU0kw6Q": {
+   "channel": "Gneef",
+   "first3": [
+    "medium/hook",
+    "medium_close/hook",
+    "insert/setup"
+   ],
+   "last2": [
+    "close/ending",
+    "medium/ending"
+   ],
+   "n_shots": 122,
+   "scale_mix_pct": {
+    "medium": 32.8,
+    "medium_close": 20.5,
+    "insert": 18.9,
+    "wide": 17.2,
+    "close": 7.4,
+    "full": 2.5,
+    "extreme_close": 0.8
+   },
+   "angle_mix_pct": {
+    "eye": 85.2,
+    "high": 11.5,
+    "low": 2.5,
+    "overhead": 0.8
+   },
+   "framing_mix_pct": {
+    "single": 41.8,
+    "two_shot": 29.5,
+    "empty": 20.5,
+    "group": 5.7,
+    "ots": 2.5
+   },
+   "two_shot_pct": 29.5,
+   "empty_frame_pct": 20.5,
+   "at_camera_gaze_pct": 39.3,
+   "at_camera_gaze_pct_of_face_visible": 59.3,
+   "reaction_shot_pct": 9.0,
+   "react_acting_pct": 14.8,
+   "face_change_pct": 32.8,
+   "reveal_followed_by_reaction_within_2_pct": 60.0,
+   "avg_planes": 2.51,
+   "fg_element_pct": 13.9,
+   "practicals_pct": 35.2,
+   "rim_pct": 0.0,
+   "haze_pct": 23.0,
+   "lighting_mix_pct": {
+    "night": 46.7,
+    "interior_warm": 27.0,
+    "flat": 23.0,
+    "day": 3.3
+   },
+   "vfx_shot_pct": 27.9,
+   "vfx_frequency_pct": {
+    "glow": 26.2,
+    "particles": 2.5,
+    "flash": 0.8,
+    "shake": 0.8,
+    "fog": 0.8
+   },
+   "text_extras_pct": 4.1,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 62.3,
+    "action": 10.7,
+    "reaction": 9.0,
+    "reveal": 8.2,
+    "payoff": 5.7,
+    "hook": 1.6,
+    "ending": 1.6,
+    "transition": 0.8
+   },
+   "prop_in_hand_pct": 4.9,
+   "avg_shot_dur_s": 1.39,
+   "avg_dur_by_scale": {
+    "medium": 1.51,
+    "medium_close": 1.15,
+    "insert": 1.25,
+    "close": 1.38,
+    "wide": 1.67,
+    "full": 1.26,
+    "extreme_close": 0.43
+   }
+  },
+  "Wb65YXFMrXE": {
+   "channel": "Gneef",
+   "first3": [
+    "establishing/hook",
+    "medium/hook",
+    "wide/setup"
+   ],
+   "last2": [
+    "medium/ending",
+    "medium/ending"
+   ],
+   "n_shots": 137,
+   "scale_mix_pct": {
+    "wide": 51.8,
+    "medium": 25.5,
+    "establishing": 14.6,
+    "medium_close": 4.4,
+    "insert": 3.6
+   },
+   "angle_mix_pct": {
+    "eye": 65.7,
+    "high": 26.3,
+    "low": 6.6,
+    "overhead": 1.5
+   },
+   "framing_mix_pct": {
+    "empty": 51.8,
+    "single": 38.0,
+    "group": 10.2
+   },
+   "two_shot_pct": 0.0,
+   "empty_frame_pct": 51.8,
+   "at_camera_gaze_pct": 12.4,
+   "at_camera_gaze_pct_of_face_visible": 94.4,
+   "reaction_shot_pct": 2.9,
+   "react_acting_pct": 6.6,
+   "face_change_pct": 8.0,
+   "reveal_followed_by_reaction_within_2_pct": 0.0,
+   "avg_planes": 2.56,
+   "fg_element_pct": 49.6,
+   "practicals_pct": 0.7,
+   "rim_pct": 0.0,
+   "haze_pct": 20.4,
+   "lighting_mix_pct": {
+    "day": 59.9,
+    "dusk": 30.7,
+    "interior_warm": 7.3,
+    "flat": 2.2
+   },
+   "vfx_shot_pct": 12.4,
+   "vfx_frequency_pct": {
+    "glow": 5.1,
+    "smoke": 3.6,
+    "flash": 2.9,
+    "speedlines": 0.7
+   },
+   "text_extras_pct": 0.0,
+   "transition_mix_pct": {
+    "cut": 99.3,
+    "smash_cut": 0.7
+   },
+   "purpose_mix_pct": {
+    "setup": 37.2,
+    "action": 32.8,
+    "reveal": 10.9,
+    "transition": 5.8,
+    "payoff": 5.1,
+    "ending": 3.6,
+    "reaction": 2.9,
+    "hook": 1.5
+   },
+   "prop_in_hand_pct": 0.0,
+   "avg_shot_dur_s": 1.28,
+   "avg_dur_by_scale": {
+    "establishing": 1.62,
+    "medium": 1.28,
+    "wide": 1.21,
+    "medium_close": 0.97,
+    "insert": 1.29
+   }
+  },
+  "m3Yp035uj_8": {
+   "channel": "GreenBroRants",
+   "first3": [
+    "extreme_close/hook",
+    "medium/setup",
+    "wide/setup"
+   ],
+   "last2": [
+    "full/ending",
+    "full/ending"
+   ],
+   "n_shots": 84,
+   "scale_mix_pct": {
+    "medium": 31.0,
+    "full": 17.9,
+    "medium_close": 16.7,
+    "wide": 11.9,
+    "close": 11.9,
+    "insert": 8.3,
+    "extreme_close": 1.2,
+    "establishing": 1.2
+   },
+   "angle_mix_pct": {
+    "eye": 86.9,
+    "high": 9.5,
+    "low": 3.6
+   },
+   "framing_mix_pct": {
+    "single": 57.1,
+    "empty": 19.0,
+    "two_shot": 13.1,
+    "group": 8.3,
+    "ots": 2.4
+   },
+   "two_shot_pct": 13.1,
+   "empty_frame_pct": 19.0,
+   "at_camera_gaze_pct": 58.3,
+   "at_camera_gaze_pct_of_face_visible": 86.0,
+   "reaction_shot_pct": 3.6,
+   "react_acting_pct": 13.1,
+   "face_change_pct": 17.9,
+   "reveal_followed_by_reaction_within_2_pct": 40.0,
+   "avg_planes": 2.7,
+   "fg_element_pct": 33.3,
+   "practicals_pct": 3.6,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "day": 48.8,
+    "night": 36.9,
+    "interior_warm": 14.3
+   },
+   "vfx_shot_pct": 7.1,
+   "vfx_frequency_pct": {
+    "particles": 6.0,
+    "glow": 2.4,
+    "flash": 1.2
+   },
+   "text_extras_pct": 25.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 61.9,
+    "action": 13.1,
+    "payoff": 9.5,
+    "reveal": 6.0,
+    "reaction": 3.6,
+    "ending": 3.6,
+    "hook": 1.2,
+    "transition": 1.2
+   },
+   "prop_in_hand_pct": 15.5,
+   "avg_shot_dur_s": 1.7,
+   "avg_dur_by_scale": {
+    "extreme_close": 1.0,
+    "medium": 1.62,
+    "wide": 1.98,
+    "close": 1.53,
+    "full": 2.42,
+    "medium_close": 1.14,
+    "insert": 1.36,
+    "establishing": 2.9
+   }
+  },
+  "XP_I6hRnWRM": {
+   "channel": "GreenBroRants",
+   "first3": [
+    "full/hook",
+    "insert/hook",
+    "insert/setup"
+   ],
+   "last2": [
+    "medium/ending",
+    "wide/ending"
+   ],
+   "n_shots": 142,
+   "scale_mix_pct": {
+    "medium": 43.7,
+    "insert": 19.0,
+    "wide": 16.2,
+    "medium_close": 9.9,
+    "establishing": 6.3,
+    "full": 4.9
+   },
+   "angle_mix_pct": {
+    "low": 52.1,
+    "eye": 31.0,
+    "high": 16.2,
+    "overhead": 0.7
+   },
+   "framing_mix_pct": {
+    "single": 63.4,
+    "empty": 30.3,
+    "two_shot": 4.9,
+    "group": 0.7,
+    "ots": 0.7
+   },
+   "two_shot_pct": 4.9,
+   "empty_frame_pct": 30.3,
+   "at_camera_gaze_pct": 50.7,
+   "at_camera_gaze_pct_of_face_visible": 85.7,
+   "reaction_shot_pct": 6.3,
+   "react_acting_pct": 17.6,
+   "face_change_pct": 27.5,
+   "reveal_followed_by_reaction_within_2_pct": 45.5,
+   "avg_planes": 2.49,
+   "fg_element_pct": 4.2,
+   "practicals_pct": 0.0,
+   "rim_pct": 0.0,
+   "haze_pct": 0.0,
+   "lighting_mix_pct": {
+    "dusk": 69.7,
+    "day": 16.2,
+    "night": 13.4,
+    "flat": 0.7
+   },
+   "vfx_shot_pct": 5.6,
+   "vfx_frequency_pct": {
+    "flash": 2.8,
+    "glow": 2.1,
+    "particles": 1.4,
+    "shake": 1.4,
+    "smoke": 0.7
+   },
+   "text_extras_pct": 2.8,
+   "transition_mix_pct": {
+    "cut": 96.5,
+    "smash_cut": 3.5
+   },
+   "purpose_mix_pct": {
+    "setup": 57.7,
+    "action": 15.5,
+    "reveal": 7.7,
+    "payoff": 7.0,
+    "reaction": 6.3,
+    "transition": 2.8,
+    "hook": 1.4,
+    "ending": 1.4
+   },
+   "prop_in_hand_pct": 0.7,
+   "avg_shot_dur_s": 0.98,
+   "avg_dur_by_scale": {
+    "full": 0.96,
+    "insert": 0.98,
+    "establishing": 1.09,
+    "wide": 1.11,
+    "medium": 0.99,
+    "medium_close": 0.7
+   }
+  },
+  "-Ws8fE6Nxi8": {
+   "channel": "GreenBroRants",
+   "first3": [
+    "wide/hook",
+    "insert/setup",
+    "establishing/setup"
+   ],
+   "last2": [
+    "medium/ending",
+    "medium/ending"
+   ],
+   "n_shots": 63,
+   "scale_mix_pct": {
+    "medium": 46.0,
+    "wide": 42.9,
+    "medium_close": 4.8,
+    "full": 3.2,
+    "insert": 1.6,
+    "establishing": 1.6
+   },
+   "angle_mix_pct": {
+    "eye": 47.6,
+    "high": 46.0,
+    "low": 6.3
+   },
+   "framing_mix_pct": {
+    "single": 54.0,
+    "group": 17.5,
+    "empty": 14.3,
+    "two_shot": 7.9,
+    "ots": 6.3
+   },
+   "two_shot_pct": 7.9,
+   "empty_frame_pct": 14.3,
+   "at_camera_gaze_pct": 38.1,
+   "at_camera_gaze_pct_of_face_visible": 60.0,
+   "reaction_shot_pct": 0.0,
+   "react_acting_pct": 7.9,
+   "face_change_pct": 6.3,
+   "reveal_followed_by_reaction_within_2_pct": 100.0,
+   "avg_planes": 2.89,
+   "fg_element_pct": 44.4,
+   "practicals_pct": 7.9,
+   "rim_pct": 0.0,
+   "haze_pct": 11.1,
+   "lighting_mix_pct": {
+    "flat": 55.6,
+    "day": 39.7,
+    "interior_warm": 3.2,
+    "dusk": 1.6
+   },
+   "vfx_shot_pct": 6.3,
+   "vfx_frequency_pct": {
+    "particles": 4.8,
+    "smoke": 1.6
+   },
+   "text_extras_pct": 19.0,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 71.4,
+    "action": 15.9,
+    "reveal": 4.8,
+    "payoff": 3.2,
+    "ending": 3.2,
+    "hook": 1.6
+   },
+   "prop_in_hand_pct": 3.2,
+   "avg_shot_dur_s": 1.95,
+   "avg_dur_by_scale": {
+    "wide": 2.04,
+    "insert": 0.93,
+    "establishing": 3.17,
+    "medium": 1.96,
+    "full": 1.35,
+    "medium_close": 1.29
+   }
+  },
+  "gKybXeqRjaM": {
+   "channel": "GreenBroRants",
+   "first3": [
+    "establishing/hook",
+    "establishing/setup",
+    "medium_close/setup"
+   ],
+   "last2": [
+    "medium/ending",
+    "medium/ending"
+   ],
+   "n_shots": 111,
+   "scale_mix_pct": {
+    "medium": 38.7,
+    "wide": 22.5,
+    "insert": 18.9,
+    "full": 9.0,
+    "medium_close": 8.1,
+    "establishing": 2.7
+   },
+   "angle_mix_pct": {
+    "eye": 89.2,
+    "low": 6.3,
+    "high": 4.5
+   },
+   "framing_mix_pct": {
+    "two_shot": 28.8,
+    "single": 23.4,
+    "empty": 22.5,
+    "group": 17.1,
+    "ots": 8.1
+   },
+   "two_shot_pct": 28.8,
+   "empty_frame_pct": 22.5,
+   "at_camera_gaze_pct": 33.3,
+   "at_camera_gaze_pct_of_face_visible": 58.7,
+   "reaction_shot_pct": 1.8,
+   "react_acting_pct": 9.9,
+   "face_change_pct": 12.6,
+   "reveal_followed_by_reaction_within_2_pct": 18.2,
+   "avg_planes": 2.76,
+   "fg_element_pct": 18.9,
+   "practicals_pct": 54.1,
+   "rim_pct": 0.0,
+   "haze_pct": 1.8,
+   "lighting_mix_pct": {
+    "interior_warm": 45.9,
+    "interior_cool": 40.5,
+    "flat": 10.8,
+    "dusk": 1.8,
+    "night": 0.9
+   },
+   "vfx_shot_pct": 14.4,
+   "vfx_frequency_pct": {
+    "particles": 9.0,
+    "glow": 5.4,
+    "flash": 0.9,
+    "speedlines": 0.9
+   },
+   "text_extras_pct": 26.1,
+   "transition_mix_pct": {
+    "cut": 100.0
+   },
+   "purpose_mix_pct": {
+    "setup": 54.1,
+    "payoff": 18.0,
+    "action": 10.8,
+    "reveal": 9.9,
+    "ending": 3.6,
+    "reaction": 1.8,
+    "hook": 0.9,
+    "transition": 0.9
+   },
+   "prop_in_hand_pct": 12.6,
+   "avg_shot_dur_s": 1.56,
+   "avg_dur_by_scale": {
+    "establishing": 1.79,
+    "medium_close": 1.57,
+    "full": 1.5,
+    "wide": 1.87,
+    "medium": 1.52,
+    "insert": 1.25
+   }
+  }
+ },
+ "notes": "Coded from MID frames at grid resolution. transition_in defaults to cut unless a flash/whiteout frame or hard tonal jump was visible; rim_light rarely detectable at this resolution (undercounted). subjects=9 means crowd. Long Gneef/GreenBroRants videos dominate shot-weighted pools; see pooled_video_weighted and by_channel."
+}

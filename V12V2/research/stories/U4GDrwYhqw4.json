@@ -1,0 +1,170 @@
+{
+ "id": "U4GDrwYhqw4",
+ "channel": "Ashyyy",
+ "title": "Parental Controls 🧑‍🍼",
+ "views": 1206725,
+ "duration_s": 139.7,
+ "premise_type": [
+  "odd-world-rule",
+  "flaw-becomes-power",
+  "coming-of-age"
+ ],
+ "hook": {
+  "first_sentence": "In this world, anything too scary for your age gets blurred out.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 22
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 19,
+   "type": "rule",
+   "desc": "world rule, its mechanics (dial, age tiers) and comic side-effects"
+  },
+  {
+   "t_start": 19,
+   "t_end": 28,
+   "type": "setup",
+   "desc": "named narrator states age and his flaw: setting never updated by a parent"
+  },
+  {
+   "t_start": 28,
+   "t_end": 47,
+   "type": "setup",
+   "desc": "montage of flaw consequences, ends in a mocking nickname"
+  },
+  {
+   "t_start": 47,
+   "t_end": 55,
+   "type": "setup",
+   "desc": "countdown to the day the flaw expires"
+  },
+  {
+   "t_start": 55,
+   "t_end": 76,
+   "type": "inciting",
+   "desc": "monstrous villain paralyses the town with the exact thing the rule filters"
+  },
+  {
+   "t_start": 77,
+   "t_end": 92,
+   "type": "escalation",
+   "desc": "flawed narrator walks up to villain, sees only a harmless comic blob, pats it"
+  },
+  {
+   "t_start": 92,
+   "t_end": 104,
+   "type": "twist",
+   "desc": "countdown hits zero at the worst moment; filter drops; full horror seen"
+  },
+  {
+   "t_start": 106,
+   "t_end": 125,
+   "type": "climax",
+   "desc": "memory of the harmless version makes him laugh; villain falls apart, revealed small and fake"
+  },
+  {
+   "t_start": 126,
+   "t_end": 133,
+   "type": "resolution",
+   "desc": "town recovers; \"Turns out\" moral reframes the flaw"
+  },
+  {
+   "t_start": 134,
+   "t_end": 140,
+   "type": "stinger",
+   "desc": "asks to have the flaw back; parent repeats her stalling catchphrase"
+  }
+ ],
+ "twist_at_pct": 0.66,
+ "n_escalations": 1,
+ "climax_at_pct": 0.76,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for world, past for events",
+  "viewer_address": "light (generic \"you\")",
+  "named_characters": 2,
+  "protagonist_intro": "\"My name's X. I'm [age]\" + flaw stated in the same breath (~19s)"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "quack sound as filter gag recurring",
+   "parent stalling catchphrase opens and closes",
+   "\"Turns out\" moral",
+   "\"I'd patted it\" emotional callback"
+  ],
+  "sfx_words": [
+   "Quack"
+  ],
+  "median_sentence_words": 6.0,
+  "wpm": 266.5
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.14,
+   -1,
+   1
+  ],
+  [
+   0.2,
+   -1,
+   1
+  ],
+  [
+   0.34,
+   1,
+   1
+  ],
+  [
+   0.39,
+   -2,
+   3
+  ],
+  [
+   0.55,
+   0,
+   2
+  ],
+  [
+   0.66,
+   -2,
+   3
+  ],
+  [
+   0.76,
+   2,
+   3
+  ],
+  [
+   0.9,
+   2,
+   1
+  ],
+  [
+   0.96,
+   1,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "moral",
+  "final_line_pattern": "\"I spent N years wishing X. Turns out Y.\" then comic callback loop"
+ },
+ "title_relation": "rule (title names the world mechanic)",
+ "retention_devices": [
+  "rule in first sentence",
+  "gag montage",
+  "mocking nickname",
+  "countdown (birthday at midnight)",
+  "villain introduced at ~40%",
+  "countdown expires at worst moment",
+  "flaw-is-strength reveal",
+  "catchphrase loop ending"
+ ]
+}

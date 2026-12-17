@@ -1,0 +1,174 @@
+{
+ "id": "uhjYl95nK3M",
+ "title": "Tangled 🎀",
+ "channel": "Gneef",
+ "views": 19812805,
+ "duration_s": 134.9,
+ "premise_type": "odd-world-rule / romance with dark twist",
+ "hook": {
+  "first_sentence": "In this world, if you ever cut your hair, you die.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 0
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 20,
+   "type": "setup",
+   "desc": "lethal body rule + rare loophole"
+  },
+  {
+   "t_start": 20,
+   "t_end": 23,
+   "type": "setup",
+   "desc": "hero's defensive flaw (never let anyone close)"
+  },
+  {
+   "t_start": 23,
+   "t_end": 38,
+   "type": "inciting",
+   "desc": "accident binds hero to a classmate"
+  },
+  {
+   "t_start": 38,
+   "t_end": 50,
+   "type": "complication",
+   "desc": "forced proximity; resentment"
+  },
+  {
+   "t_start": 50,
+   "t_end": 58,
+   "type": "complication",
+   "desc": "secret: hero quietly undoing the bond"
+  },
+  {
+   "t_start": 58,
+   "t_end": 76,
+   "type": "midpoint",
+   "desc": "bonding; intimacy grows"
+  },
+  {
+   "t_start": 76,
+   "t_end": 83,
+   "type": "twist",
+   "desc": "hero stops undoing it on purpose"
+  },
+  {
+   "t_start": 83,
+   "t_end": 93,
+   "type": "complication",
+   "desc": "family move forces \"one must be cut\""
+  },
+  {
+   "t_start": 93,
+   "t_end": 102,
+   "type": "climax",
+   "desc": "partner poised to cut hero to save self"
+  },
+  {
+   "t_start": 102,
+   "t_end": 116,
+   "type": "twist",
+   "desc": "confession: it was already loose"
+  },
+  {
+   "t_start": 116,
+   "t_end": 135,
+   "type": "twist",
+   "desc": "loophole logic -> partner betrays anyway; opening line inverted"
+  }
+ ],
+ "n_beats": 11,
+ "twist_at_pct": 0.882,
+ "n_escalations": 3,
+ "climax_at_pct": 0.942,
+ "narrator": {
+  "pov": "1st",
+  "tense": "past",
+  "address_viewer": "y",
+  "named_characters": 1,
+  "protagonist_intro": "via defensive flaw, no name line"
+ },
+ "language": {
+  "median_sentence_words": 11,
+  "wpm": 293.5,
+  "reading_level_fk_grade": 3.5,
+  "repetition_callback_devices": [
+   "opening line callback inverted at end",
+   "secret held by hero only",
+   "legal-loophole reasoning"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.15,
+   -1,
+   1
+  ],
+  [
+   0.17,
+   -1,
+   2
+  ],
+  [
+   0.28,
+   -1,
+   1
+  ],
+  [
+   0.37,
+   0,
+   1
+  ],
+  [
+   0.43,
+   2,
+   2
+  ],
+  [
+   0.56,
+   1,
+   2
+  ],
+  [
+   0.62,
+   -2,
+   2
+  ],
+  [
+   0.69,
+   -2,
+   3
+  ],
+  [
+   0.76,
+   1,
+   3
+  ],
+  [
+   0.86,
+   -2,
+   3
+  ]
+ ],
+ "ending": {
+  "type": "loop_to_start",
+  "final_line_pattern": "repeats the opening flaw sentence, then a dark finality turn"
+ },
+ "title_relation": "object (hair) / twist-hint",
+ "retention_devices": [
+  "secret the audience holds",
+  "ticking move date",
+  "gut-punch final line"
+ ],
+ "shots": {
+  "n": 93,
+  "cuts_per_min": 41.4
+ }
+}

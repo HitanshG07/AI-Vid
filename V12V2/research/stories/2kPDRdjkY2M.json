@@ -1,0 +1,163 @@
+{
+ "id": "2kPDRdjkY2M",
+ "title": "The Detention Realm",
+ "channel": "SensBloxx",
+ "views": 55282,
+ "duration_s": 128.4,
+ "premise_type": "odd-world-rule / mystery rescue",
+ "hook": {
+  "first_sentence": "In this world, detention happens in another dimension.",
+  "hook_type": "rule statement",
+  "seconds_to_stakes": 28
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 19,
+   "type": "setup",
+   "desc": "punishment happens in another dimension; boring"
+  },
+  {
+   "t_start": 19,
+   "t_end": 28,
+   "type": "setup",
+   "desc": "good hero vs troublemaker friend"
+  },
+  {
+   "t_start": 28,
+   "t_end": 33,
+   "type": "inciting",
+   "desc": "friend never returns; adults cover it up"
+  },
+  {
+   "t_start": 33,
+   "t_end": 41,
+   "type": "escalation",
+   "desc": "hero misbehaves on purpose to enter"
+  },
+  {
+   "t_start": 41,
+   "t_end": 56,
+   "type": "escalation",
+   "desc": "realm is endless; faded forgotten kids"
+  },
+  {
+   "t_start": 56,
+   "t_end": 63,
+   "type": "complication",
+   "desc": "friend found; time distortion"
+  },
+  {
+   "t_start": 63,
+   "t_end": 73,
+   "type": "rule",
+   "desc": "real rule revealed: only being missed opens the door"
+  },
+  {
+   "t_start": 73,
+   "t_end": 83,
+   "type": "twist",
+   "desc": "hero says it; door opens"
+  },
+  {
+   "t_start": 83,
+   "t_end": 107,
+   "type": "climax",
+   "desc": "hero learns every name; town re-remembers; mass return"
+  },
+  {
+   "t_start": 107,
+   "t_end": 128,
+   "type": "resolution",
+   "desc": "institution reformed into care"
+  }
+ ],
+ "n_beats": 10,
+ "twist_at_pct": 0.53,
+ "n_escalations": 2,
+ "climax_at_pct": 0.74,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present world / past events",
+  "address_viewer": "y",
+  "named_characters": 6,
+  "protagonist_intro": "\"My name is X, and I've never had [thing]\""
+ },
+ "language": {
+  "median_sentence_words": 4.0,
+  "wpm": 202.6,
+  "reading_level_fk_grade": 2.5,
+  "repetition_callback_devices": [
+   "name roll-call",
+   "\"Do you remember X?\" anaphora",
+   "fragment stacking"
+  ],
+  "sfx_words": {}
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   0,
+   1
+  ],
+  [
+   0.15,
+   0,
+   1
+  ],
+  [
+   0.22,
+   -2,
+   2
+  ],
+  [
+   0.26,
+   0,
+   2
+  ],
+  [
+   0.32,
+   -2,
+   2
+  ],
+  [
+   0.44,
+   -1,
+   2
+  ],
+  [
+   0.49,
+   -1,
+   2
+  ],
+  [
+   0.57,
+   2,
+   3
+  ],
+  [
+   0.65,
+   2,
+   3
+  ],
+  [
+   0.83,
+   2,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "moral",
+  "final_line_pattern": "system replaced by kindness"
+ },
+ "title_relation": "names the place",
+ "retention_devices": [
+  "cover-up",
+  "hidden \"real rule\"",
+  "mass payoff"
+ ],
+ "shots": {
+  "n": 40,
+  "cuts_per_min": 18.7
+ }
+}

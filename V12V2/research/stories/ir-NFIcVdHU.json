@@ -1,0 +1,166 @@
+{
+ "id": "ir-NFIcVdHU",
+ "channel": "VoidCast",
+ "title": "Everyone Comes Back SMILING 🚪😳",
+ "views": 2982198,
+ "duration_s": 128.1,
+ "premise_type": [
+  "mystery",
+  "school horror-comedy",
+  "local ritual rule"
+ ],
+ "hook": {
+  "first_sentence": "In our school, the year you turn 10, the speaker says your name, and you have to pick a door.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 4
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 19,
+   "type": "rule",
+   "desc": "local ritual rule: two doors, everyone returns changed (garbled catchphrase, gifts)"
+  },
+  {
+   "t_start": 20,
+   "t_end": 37,
+   "type": "escalation",
+   "desc": "friend 1 goes, returns changed; group theorises it is a replacement"
+  },
+  {
+   "t_start": 37,
+   "t_end": 53,
+   "type": "escalation",
+   "desc": "friend 2 promised to tell; returns unable to explain (broken words)"
+  },
+  {
+   "t_start": 53,
+   "t_end": 56,
+   "type": "inciting",
+   "desc": "narrator's name is called"
+  },
+  {
+   "t_start": 57,
+   "t_end": 72,
+   "type": "complication",
+   "desc": "narrator fakes the changed state to dodge; fools adults"
+  },
+  {
+   "t_start": 73,
+   "t_end": 82,
+   "type": "complication",
+   "desc": "a gag makes him laugh normally; the system notices (\"nice try\")"
+  },
+  {
+   "t_start": 82,
+   "t_end": 98,
+   "type": "climax",
+   "desc": "flees through the other door into darkness; masked figure with a shiny tool"
+  },
+  {
+   "t_start": 99,
+   "t_end": 106,
+   "type": "twist",
+   "desc": "mundane reveal: it is an annual medical visit; numbness explains everything"
+  },
+  {
+   "t_start": 107,
+   "t_end": 117,
+   "type": "resolution",
+   "desc": "comic explanations; friend's broken words finally make sense"
+  },
+  {
+   "t_start": 118,
+   "t_end": 128,
+   "type": "stinger",
+   "desc": "next kid begs to know; narrator tries -- and can only say the garbled catchphrase (loop)"
+  }
+ ],
+ "twist_at_pct": 0.79,
+ "n_escalations": 4,
+ "climax_at_pct": 0.66,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present opening, past events",
+  "viewer_address": "no",
+  "named_characters": 5,
+  "protagonist_intro": "\"this year, I'm [age]\" -- eligible for the scary rule (4s)"
+ },
+ "language": {
+  "reading_level": "grade 2-3",
+  "repetition_devices": [
+   "garbled catchphrase x5",
+   "friend broken-word clue paid off (\"I said that!\")",
+   "recurring teacher name/cast across channel"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 6.0,
+  "wpm": 286.3
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.16,
+   -1,
+   2
+  ],
+  [
+   0.29,
+   -1,
+   2
+  ],
+  [
+   0.41,
+   -2,
+   3
+  ],
+  [
+   0.44,
+   1,
+   2
+  ],
+  [
+   0.57,
+   -2,
+   2
+  ],
+  [
+   0.64,
+   -2,
+   3
+  ],
+  [
+   0.77,
+   1,
+   2
+  ],
+  [
+   0.84,
+   1,
+   1
+  ],
+  [
+   0.92,
+   1,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "loop_to_start",
+  "final_line_pattern": "narrator becomes the next garbled returnee; same catchphrase closes the story"
+ },
+ "title_relation": "twist-hint (title describes the eerie symptom)",
+ "retention_devices": [
+  "rule in first sentence",
+  "\"this year I'm eligible\" personal stakes in 4s",
+  "escalating victims (friend 1, friend 2, me)",
+  "unexplained catchphrase",
+  "deception plan",
+  "mundane twist",
+  "loop ending"
+ ]
+}

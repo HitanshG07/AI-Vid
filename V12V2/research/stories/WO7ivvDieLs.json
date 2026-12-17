@@ -1,0 +1,179 @@
+{
+ "id": "WO7ivvDieLs",
+ "channel": "Unlucky Guy",
+ "title": "Hall Pass 🚪",
+ "views": 794633,
+ "duration_s": 148.3,
+ "premise_type": [
+  "odd-world-rule",
+  "horror mystery",
+  "time-loop family twist"
+ ],
+ "hook": {
+  "first_sentence": "In our school, you never leave class without the hall pass.",
+  "hook_type": "rule statement",
+  "seconds_to_first_concrete_stakes": 30
+ },
+ "beats": [
+  {
+   "t_start": 0,
+   "t_end": 29,
+   "type": "rule",
+   "desc": "institutional rule, its uncanny enforcer, and its lethal consequence (endless corridor); eerie lore"
+  },
+  {
+   "t_start": 30,
+   "t_end": 40,
+   "type": "inciting",
+   "desc": "backstory: narrator's sibling broke the rule and vanished"
+  },
+  {
+   "t_start": 41,
+   "t_end": 58,
+   "type": "setup",
+   "desc": "old caretaker with a repeated catchphrase and too-long stares; suspicion"
+  },
+  {
+   "t_start": 58,
+   "t_end": 70,
+   "type": "escalation",
+   "desc": "spying turns up personal clues only the sibling would know (song, habit)"
+  },
+  {
+   "t_start": 70,
+   "t_end": 81,
+   "type": "escalation",
+   "desc": "archive reveals the rule began when a nameless boy appeared decades ago"
+  },
+  {
+   "t_start": 81,
+   "t_end": 94,
+   "type": "escalation",
+   "desc": "anniversary: narrator deliberately breaks the rule; caretaker begs"
+  },
+  {
+   "t_start": 94,
+   "t_end": 103,
+   "type": "escalation",
+   "desc": "corridor stretches back through time; decor ages"
+  },
+  {
+   "t_start": 103,
+   "t_end": 113,
+   "type": "climax",
+   "desc": "caretaker catches him and gives him the object; enforcer lets them pass"
+  },
+  {
+   "t_start": 114,
+   "t_end": 130,
+   "type": "twist",
+   "desc": "token on caretaker's wrist: he is the lost sibling, aged decades, who built the safety system"
+  },
+  {
+   "t_start": 130,
+   "t_end": 145,
+   "type": "resolution",
+   "desc": "reunion; routine rebuilt around the catchphrase"
+  },
+  {
+   "t_start": 146,
+   "t_end": 148,
+   "type": "stinger",
+   "desc": "like-CTA phrased as in-world threat"
+  }
+ ],
+ "twist_at_pct": 0.77,
+ "n_escalations": 4,
+ "climax_at_pct": 0.69,
+ "narrator": {
+  "pov": "1st",
+  "tense": "present for rules, past for events",
+  "viewer_address": "yes (generic \"you\" + CTA)",
+  "named_characters": 2,
+  "protagonist_intro": "via lost big sibling (\"my big brother X went...\")"
+ },
+ "language": {
+  "reading_level": "grade 3-4",
+  "repetition_devices": [
+   "caretaker catchphrase x4, shortened at end",
+   "planted clues (song, pudding, smell) paid off",
+   "\"Nobody...\" lore anaphora"
+  ],
+  "sfx_words": [],
+  "median_sentence_words": 7.0,
+  "wpm": 236.5
+ },
+ "emotion_curve": [
+  [
+   0.0,
+   -1,
+   1
+  ],
+  [
+   0.2,
+   -2,
+   2
+  ],
+  [
+   0.28,
+   -1,
+   1
+  ],
+  [
+   0.39,
+   -1,
+   2
+  ],
+  [
+   0.47,
+   -1,
+   2
+  ],
+  [
+   0.55,
+   -2,
+   3
+  ],
+  [
+   0.63,
+   -2,
+   3
+  ],
+  [
+   0.69,
+   1,
+   3
+  ],
+  [
+   0.77,
+   2,
+   3
+  ],
+  [
+   0.88,
+   2,
+   2
+  ],
+  [
+   0.98,
+   0,
+   1
+  ]
+ ],
+ "ending": {
+  "type": "bittersweet",
+  "final_line_pattern": "reunited but sibling lost his childhood; catchphrase as last line + in-world like-CTA"
+ },
+ "title_relation": "object (title names the rule object)",
+ "retention_devices": [
+  "rule + lethal consequence in 3 lines",
+  "lost-sibling wound",
+  "suspicious mentor",
+  "clue trail",
+  "anniversary deadline",
+  "deliberate rule-break",
+  "identity twist via token",
+  "catchphrase payoff",
+  "in-world CTA"
+ ]
+}
