@@ -117,7 +117,8 @@ def lint(ep: Path, audio=True) -> list:
             fail("L2", "gender", f"{name}: missing gender")
         for k in ("shirt", "pants"):
             if c.get(k):
-                p = OUTFITS / c[k]
+                local_p = ep / "outfits" / c[k]
+                p = local_p if local_p.exists() else OUTFITS / c[k]
                 if not p.exists():
                     fail("L2", "outfit", f"{name}: {c[k]} missing")
                 elif png_size(p) != (585, 559):

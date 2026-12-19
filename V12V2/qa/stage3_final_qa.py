@@ -40,12 +40,18 @@ def loudness(v):
 
 def grab(v, frames):
     """Decode the given frame indices as small grayscale arrays {frame: array}."""
-    sel = "+".join(f"eq(n\\,{f})" for f in frames)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(v), "-vf", f"select='{sel}',scale={GW}:{GH}",
-                        "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True)
-    buf = np.frombuffer(r.stdout, np.uint8).astype(np.float32)
-    n = len(buf) // (GW * GH)
-    return {f: buf[i * GW * GH:(i + 1) * GW * GH] for i, f in zip(range(n), sorted(frames))}
+    ordered = sorted(set(frames))
+    out = {}
+    for start in range(0, len(ordered), 24):
+        chunk = ordered[start:start + 24]
+        sel = "+".join(f"eq(n\\,{f})" for f in chunk)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(v), "-vf", f"select='{sel}',scale={GW}:{GH}",
+                            "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True)
+        buf = np.frombuffer(r.stdout, np.uint8).astype(np.float32)
+        n = len(buf) // (GW * GH)
+        for i, f in zip(range(n), chunk):
+            out[f] = buf[i * GW * GH:(i + 1) * GW * GH]
+    return out
 
 
 def ghosts(v, cuts):

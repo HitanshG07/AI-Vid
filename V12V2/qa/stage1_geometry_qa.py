@@ -60,11 +60,27 @@ def _bvh_and_verts(obs, dg):
     return BVHTree.FromPolygons(verts, polys), pts
 
 
-def arm_gap(a, b, dg):
+def arm_gap(a, b, dg, ignore_touch=None):
     """Exact clearance (studs) between actor a's arms and every body part of actor b (0 when intersecting)."""
-    arms, arm_pts = _bvh_and_verts([bpy.data.objects[f"{a}_{p}"] for p in ("RightArm", "LeftArm")], dg)
-    body, _ = _bvh_and_verts([bpy.data.objects[f"{b}_{p}"] for p in ("Torso", "Head", "RightArm", "LeftArm",
-                                                                    "RightLeg", "LeftLeg")], dg)
+    side_a, side_b = ignore_touch if ignore_touch else (None, None)
+    a_parts = [("RightArm", "R"), ("LeftArm", "L")]
+    b_parts = ["Torso", "Head", "RightArm", "LeftArm", "RightLeg", "LeftLeg"]
+    # Check non-touching arms against full body; if ignore_touch, exclude only the touching fist-to-fist arm pair
+    if side_a and side_b:
+        a_other = [p for p, sd in a_parts if sd != side_a]
+        b_other = [p for p in b_parts if p != ("RightArm" if side_b == "R" else "LeftArm")]
+        gaps = []
+        if a_other:
+            arms, arm_pts = _bvh_and_verts([bpy.data.objects[f"{a}_{p}"] for p in a_other], dg)
+            body, _ = _bvh_and_verts([bpy.data.objects[f"{b}_{p}"] for p in b_parts], dg)
+            gaps.append(0.0 if arms.overlap(body) else min((body.find_nearest(p)[3] for p in arm_pts), default=9.0))
+        a_touch = "RightArm" if side_a == "R" else "LeftArm"
+        arms_t, arm_pts_t = _bvh_and_verts([bpy.data.objects[f"{a}_{a_touch}"]], dg)
+        body_nb, _ = _bvh_and_verts([bpy.data.objects[f"{b}_{p}"] for p in b_other], dg)
+        gaps.append(0.0 if arms_t.overlap(body_nb) else min((body_nb.find_nearest(p)[3] for p in arm_pts_t), default=9.0))
+        return min(gaps)
+    arms, arm_pts = _bvh_and_verts([bpy.data.objects[f"{a}_{p}"] for p, _ in a_parts], dg)
+    body, _ = _bvh_and_verts([bpy.data.objects[f"{b}_{p}"] for p in b_parts], dg)
     if arms.overlap(body):
         return 0.0
     return min((body.find_nearest(p)[3] for p in arm_pts), default=9.0)
@@ -121,7 +137,8 @@ def main(ep: Path):
         fail("L3", "untextured_set_mesh", f"{len(untextured)}: {untextured[:8]}")
     # 5: rain
     rain = [o for o in sc.objects if o.get("v12_rain")]
-    if story["set"].get("rain"):
+    has_rain = bool(story["set"].get("rain")) or any(ke.get("rain") for ke in story["set"].get("kit_envs", {}).values())
+    if has_rain:
         if len(rain) < 2:
             fail("L4", "rain_layers", f"{len(rain)} rain layers")
         for o in rain:
@@ -134,6 +151,8 @@ def main(ep: Path):
                 fail("L4", "rain_static", f"{o.name} does not fall")
 
     # per-shot geometry
+    hc_specs = story.get("hand_contact", [])
+    hc_max_err = 0.0
     occ, min_gap, max_step, flare = {}, 9e9, 0.0, 0.0
     for s in M["shots"]:
         subj = s["subject"]
@@ -151,8 +170,17 @@ def main(ep: Path):
             fail("L1", "occlusion", f"shot {s['id']} subject {subj} {worst:.0%} rays blocked")
         named = [n for n in cast if n in s["narration"].lower()]
         prev = {}
+        active_hc = [hc for hc in hc_specs if s["id"] in hc.get("shots", [])]
         for f in range(s["f0"], s["f1"] + 1, 2):
             sc.frame_set(f)
+            for hc in active_hc:
+                (aa, ab), (ha, hb) = hc["actors"], hc["hands"]
+                pa = bpy.data.objects[f"{aa}_Grip{ha}"].matrix_world.translation
+                pb = bpy.data.objects[f"{ab}_Grip{hb}"].matrix_world.translation
+                d_hc = (pa - pb).length
+                hc_max_err = max(hc_max_err, d_hc)
+                if d_hc > hc.get("max_dist", GRIP_TOL):
+                    fail("L2", "hand_contact", f"{aa}_{ha}<->{ab}_{hb} dist {d_hc:.4f} > {hc.get('max_dist', GRIP_TOL)} at f{f}")
             for n in everyone:
                 r = everyone[n]
                 p = r.matrix_world.translation.copy()
@@ -170,7 +198,13 @@ def main(ep: Path):
                     for b in vis:
                         if a == b or (everyone[a].matrix_world.translation - everyone[b].matrix_world.translation).length > 6.0:
                             continue
-                        g = arm_gap(a, b, dg)
+                        ignore_touch = None
+                        for hc in active_hc:
+                            if hc["actors"] == [a, b]:
+                                ignore_touch = tuple(hc["hands"])
+                            elif hc["actors"] == [b, a]:
+                                ignore_touch = (hc["hands"][1], hc["hands"][0])
+                        g = arm_gap(a, b, dg, ignore_touch=ignore_touch)
                         min_gap = min(min_gap, g)
                         if g < ARM_GAP:
                             fail("L2", "arm_clip", f"{a} arm within {g:.3f} studs of {b} at f{f}")
@@ -185,7 +219,7 @@ def main(ep: Path):
                             if ab > FLARE_MAX:
                                 fail("L2", "a_pose", f"{n} arm {side} flared {ab:.0f} deg at f{f}")
     stats.update({"occlusion": occ, "min_arm_gap": round(min_gap, 3), "max_root_step": round(max_step, 3),
-                  "max_rest_flare_deg": round(flare, 1)})
+                  "max_rest_flare_deg": round(flare, 1), "hand_contact_max_err": round(hc_max_err, 5)})
 
     # 6/10: grips (authored), then exported GLB re-import
     held = {pid: p for pid, p in story.get("props", {}).items() if "holder" in p}

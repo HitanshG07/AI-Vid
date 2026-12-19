@@ -26,10 +26,18 @@ def build(ctx):
     tl = ctx.timeline
     s = ctx.story["set"]
     out = {"props": {}, "holding": {}, "rain": [], "puddles": [], "cones": []}
-    if s.get("rain"):
-        x0, x1 = ctx.set["x_range"]
-        out["rain"] = vfx.rain(coll, x0, x1, tl.total_frames, tl.fps, exclude=ctx.set["no_rain"])
-        out["puddles"] = vfx.puddles(coll, ctx.set["puddles"])
+    has_rain = bool(s.get("rain")) or any(ke.get("rain") for ke in s.get("kit_envs", {}).values())
+    if has_rain:
+        if "kits" in ctx.set:
+            rain_kit = next((kn for kn, kv in s.get("kit_envs", {}).items() if kv.get("rain")), s["kit"])
+            kinfo = ctx.set["kits"][rain_kit]
+            x0, x1 = kinfo["x_range"]
+            out["rain"] = vfx.rain(coll, x0, x1, tl.total_frames, tl.fps, exclude=kinfo["no_rain"])
+            out["puddles"] = vfx.puddles(coll, kinfo["puddles"])
+        else:
+            x0, x1 = ctx.set["x_range"]
+            out["rain"] = vfx.rain(coll, x0, x1, tl.total_frames, tl.fps, exclude=ctx.set["no_rain"])
+            out["puddles"] = vfx.puddles(coll, ctx.set["puddles"])
     for i, p in enumerate(ctx.set.get("lamps", [])):
         out["cones"].append(vfx.light_cone(coll, f"lamp{i}", (p[0], p[1], p[2] - 0.4), p[2] - 0.4, 3.6))
     for pid, spec in ctx.story.get("props", {}).items():
@@ -54,11 +62,24 @@ def build(ctx):
                 b.parent = ob
                 b.location = (0, 0, 3.3)          # under the canopy apex, >1 stud from the fist (no point-light hotspot)
         else:
-            x, y, z, yaw = spec["at"] if "at" in spec else ctx.set["marks"][spec["mark"]]
+            pk = spec.get("kit") or s["kit"]
+            ox, oy, _oz = ctx.set.get("kit_offsets", {}).get(pk, (0.0, 0.0, 0.0))
+            marks = ctx.set.get("kits", {}).get(pk, ctx.set)["marks"]
+            if "at" in spec:
+                ax, ay, az, yaw = spec["at"]
+                x, y, z = ax + ox, ay + oy, az
+            else:
+                x, y, z, yaw = marks[spec["mark"]]
             ob.location = (x, y, z)
             ob.rotation_euler.z = math.radians(yaw)
-        f_show = _word_frame(ctx, spec["from_word"]) if "from_word" in spec else 0
-        f_hide = _word_frame(ctx, spec["to_word"]) if "to_word" in spec else None
+        if "from_shot" in spec:
+            f_show = next(sh.f0 for sh in tl.shots if sh.id == spec["from_shot"])
+        else:
+            f_show = _word_frame(ctx, spec["from_word"]) if "from_word" in spec else 0
+        if "to_shot" in spec:
+            f_hide = next(sh.f1 for sh in tl.shots if sh.id == spec["to_shot"]) + 1
+        else:
+            f_hide = _word_frame(ctx, spec["to_word"]) if "to_word" in spec else None
         if f_show > 0 or f_hide is not None:
             rig.set_gltf_visibility(ob, f_show, f_hide)
         out["props"][pid] = {"obj": ob, "spec": spec, "f_show": f_show, "f_hide": f_hide}

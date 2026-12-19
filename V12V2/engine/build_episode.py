@@ -62,11 +62,47 @@ def build(ep_dir: Path):
     log["solve_s"] = round(time.time() - t0, 1)
     # baked light probe at the actors' mean mark, head height (bounce light + sky occlusion for the rasterizer)
     from engine import light_probe
-    used = {sh.spec.get("actors", {}).get(n, {}).get("mark") for sh in tl.shots for n in story["cast"]} - {None}
-    pts = [ctx.set["marks"][m] for m in used] or [(0, 0, ctx.set["ground_z"], 0)]
-    probe_pt = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), ctx.set["ground_z"] + 4.5)
-    light_probe.bake(ctx, probe_pt, out / "probe.exr")
-    ctx.set["env"]["probe"] = "probe.exr"
+    if len(ctx.set.get("kits", {})) > 1:
+        from engine.layers.layer_set_lighting import HDRI_DIR, blurred_hdri
+        nt = bpy.context.scene.world.node_tree
+        envs = [nd for nd in nt.nodes if nd.type == "TEX_ENVIRONMENT"]
+        bgs = [nd for nd in nt.nodes if nd.type == "BACKGROUND"]
+        maps = [nd for nd in nt.nodes if nd.type == "MAPPING"]
+        for kname, kdata in ctx.set["kits"].items():
+            wc = kdata["world_cfg"]
+            if len(envs) >= 2:
+                envs[0].image = bpy.data.images.load(str(HDRI_DIR / f"{wc['hdri']}.exr"), check_existing=True)
+                envs[1].image = bpy.data.images.load(str(blurred_hdri(wc["hdri"])), check_existing=True)
+            for b in bgs:
+                b.inputs["Strength"].default_value = wc["strength"]
+            for mp in maps:
+                mp.inputs["Rotation"].default_value = (0, 0, __import__("math").radians(wc["rotation"]))
+            # Activate only this kit's lights for the probe bake
+            klights = set(kdata["lights"])
+            hidden_l = []
+            for o in bpy.context.scene.objects:
+                if o.type == "LIGHT" and o.name not in klights and not o.hide_render:
+                    o.hide_render = True
+                    hidden_l.append(o)
+            used = {sh.spec.get("actors", {}).get(n, {}).get("mark")
+                    for sh in tl.shots if (sh.spec.get("kit") or story["set"]["kit"]) == kname for n in story["cast"]} - {None}
+            pts = [kdata["marks"][m] for m in used if m in kdata["marks"]]
+            if not pts:
+                ox, oy, _oz = ctx.set["kit_offsets"][kname]
+                pts = [(ox, oy, ctx.set["ground_z"], 0)]
+            probe_pt = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), ctx.set["ground_z"] + 4.5)
+            pname = f"probe_{kname}.exr"
+            light_probe.bake(ctx, probe_pt, out / pname)
+            kdata["env"]["probe"] = pname
+            for o in hidden_l:
+                o.hide_render = False
+        ctx.set["env"]["probe"] = ctx.set["kits"][story["set"]["kit"]]["env"]["probe"]
+    else:
+        used = {sh.spec.get("actors", {}).get(n, {}).get("mark") for sh in tl.shots for n in story["cast"]} - {None}
+        pts = [ctx.set["marks"][m] for m in used] or [(0, 0, ctx.set["ground_z"], 0)]
+        probe_pt = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), ctx.set["ground_z"] + 4.5)
+        light_probe.bake(ctx, probe_pt, out / "probe.exr")
+        ctx.set["env"]["probe"] = "probe.exr"
     log["probe_s"] = round(time.time() - t0, 1)
     bpy.context.scene.frame_start, bpy.context.scene.frame_end = 0, tl.total_frames - 1
     bpy.ops.wm.save_as_mainfile(filepath=str(out / "scene.blend"))

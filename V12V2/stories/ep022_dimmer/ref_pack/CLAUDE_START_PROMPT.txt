@@ -1,0 +1,24 @@
+# EPISODE 022 ("DIMMER") — START-TO-END PRODUCTION PROMPT (STUDVERSE V12V2)
+
+Extract `studverse_v12_ep022_dimmer_pack.zip` into `stories/ep022_dimmer/ref_pack/` on branch `claude-v12` and inspect ALL visual look-dev references first:
+- `ref_pack/lookdev/ep022_lookdev_board.jpg` (master 6-panel art direction board)
+- `ref_pack/lookdev/01_act1_elements_day.png` through `06_act5_ritual_ending.png` (individual 9:16 act references)
+- `ref_pack/ep022_script.txt` (finalized ~445-word narration script, originality web-checked)
+- `ref_pack/ep022_shot_blueprint.json` (complete 36-shot timing, set kit, camera, VFX, and BGM-duck plan)
+- `ref_pack/ep022_power_vfx_spec.md` (procedural Three.js 4-beat impact frame & 5-element VFX spec)
+
+## MANDATORY V12V2 RULES & TARGETS
+1. **Runtime & Pacing:** 120–132 s (inside 106–136 s band), 36 shots, ~205 WPM narration (Kokoro speed tuned to ~200–210 WPM, ~0.12 s inter-sentence gap, WER = 0.000).
+2. **Captions & Audio:** 100% continuous 1-word `Montserrat Bold` captions (zero blank gaps, burned in via FFmpeg after rendering). Master to `-14.0 LUFS / <= -1.0 dBTP` via clean gain + true-peak limiter (no dynamic `loudnorm`). Use `-12 dB` partial BGM ducks (NOT hard 3s silences) at Shot 25 (Twist 1) and Shot 30 (Twist 2), plus timed elemental SFX.
+3. **Pure Starter R6 & Look-Dev Fidelity:** Match the outfits, color contrast, wet-street reflections, and lighting arc of `ref_pack/lookdev/01`–`06` using pure Starter Blocky R6 rigs, allow-listed UGC hair, cloned 48-face `FaceDecal` planes, and `±6–8°` natural resting arms.
+4. **Rule Signs & Set Kits:** Keep `BRIGHTEST HEROES / PROTECT THE CITY` (Shot 1) and `MISSING: ARLO — RANK S` (Shot 9) >= 8% inside every frame edge (pan <= 0.05). Use `day_street` (S1–11), `warm_interior` (S12–17, visual-review kit), and `night_street` (S18–36).
+5. **Procedural VFX & GLB Cap:** Implement `v12_renderer/power_vfx.js` per `ep022_power_vfx_spec.md` (4-beat impact formula: anticipation -> 1–3f impact frame -> 2–4f hit-stop -> shockwave + point light + shake; reverse dark-indigo `dimmer_pulse` for Mira). Keep exported `.glb <= 25 MB` by keeping elemental VFX procedural in Three.js and instancing background R6 crowds.
+
+## EXECUTION STAGES (STRICT ORDER)
+- **Stage 0:** Generate narration from `ep022_script.txt`, `words.json`, ducked BGM + elemental SFX mix, and 100% continuous ASS captions. Run `stage0_lint.py` until **PASS**.
+- **Build + Stage 1:** Build `v12_renderer/power_vfx.js` + all 4 layers for `stories/ep022_dimmer/`, export `.glb <= 25 MB`, and run `stage1_geometry_qa.py` until **PASS** (zero occlusion, zero crowd clipping, verified Arlo/Mira hand contact in Shot 32).
+- **Gate 0.5 (HARD STOP):** Render `gate05.mp4`, 3-frames-per-shot `audit.jpg` (START/MID/END), and an impact-frame contact strip for Shots 4, 5, 6, 19, 20, 23, 28, 30. Visually inspect every shot yourself (including `warm_interior` S12–17 and sign margins) against `ref_pack/lookdev/ep022_lookdev_board.jpg`, fix any defects via `failure_router.py`, and **STOP at Gate 0.5** for my visual approval.
+- **Full 1080p Master + Stage 3 + Thumbnail (ONLY after Gate 0.5 approval):** Render `1080×1920 @ 30 fps` `yuv420p` TV-range BT.709 master, run `stage3_final_qa.py` (**PASS**), build caption-free 2-panel `thumbnail.jpg` (top: blinding overload clash with `BRIGHTER = STRONGER...`; bottom: Mira holding kneeling Arlo's hand in warm gold with `#FFE600` `SHE TURNED IT DOWN!`), and sign `qa/qa_receipt.json`.
+- **Upload Hold:** Do **NOT** upload to YouTube until I explicitly send `"approve"`.
+
+Begin with Stage 0, `power_vfx.js`, Blender build, Stage 1, and Gate 0.5—then stop at Gate 0.5 for my review.

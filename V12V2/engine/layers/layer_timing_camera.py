@@ -26,13 +26,24 @@ CANDIDATES = [(0, 0, 0), (0, -1, 0), (15, 1, 0), (-15, 1, 0), (0, 1, 1.5), (30, 
 def _eye(ctx, name, f):
     p = ctx.rigs["plans"][name]
     (x, y), yaw, _ = anim.root_at(p, f)
-    return (x, y, ctx.rigs["ground_z"] + HEAD_CENTER[2] + 0.1), yaw
+    dz = anim.root_dz_at(p, f)
+    return (x, y, ctx.rigs["ground_z"] + dz + HEAD_CENTER[2] + 0.1), yaw
 
 
 def _world_base(ctx, sp, variant=(0, 1, 0)):
     """Character-free shot: a named kit view (ctx.set['views']) or explicit pos/aim/focal."""
-    v = dict(ctx.set.get("views", {}).get(sp.get("view"), {}))
-    v.update({k: sp[k] for k in ("pos", "aim", "focal") if k in sp})
+    k = sp.get("kit") or ctx.story["set"]["kit"]
+    kset = ctx.set.get("kits", {}).get(k, ctx.set)
+    ox, oy, _oz = ctx.set.get("kit_offsets", {}).get(k, (0.0, 0.0, 0.0))
+    v = dict(kset.get("views", {}).get(sp.get("view"), {}))
+    if "pos" in sp:
+        p = sp["pos"]
+        v["pos"] = (p[0] + ox, p[1] + oy, p[2])
+    if "aim" in sp:
+        a = sp["aim"]
+        v["aim"] = (a[0] + ox, a[1] + oy, a[2])
+    if "focal" in sp:
+        v["focal"] = sp["focal"]
     pos = tuple(v["pos"])
     pos = (pos[0], pos[1], pos[2] + variant[2])
     aim = tuple(v["aim"])
@@ -134,13 +145,21 @@ def _skip(o, subject):
     return root.get("v12_actor") == subject
 
 
-def scene_bvh(subject, dg):
+def scene_bvh(subject, dg, near=None, max_dist=120.0):
     verts, polys = [], []
+    nv = Vector(near) if near is not None else None
     for o in bpy.context.scene.objects:
         if o.type != "MESH" or _skip(o, subject):
             continue
         if o.matrix_world.to_scale().length < 1e-4:              # scale-0 hidden props / absent actors
             continue
+        if nv is not None and (o.matrix_world.translation - nv).length > max_dist:
+            # Check world bounding box center for batched static meshes whose origin is at world 0
+            pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            ctr = sum(pts, Vector()) / 8.0
+            rad = max((p - ctr).length for p in pts) if pts else 0.0
+            if (ctr - nv).length - rad > max_dist:
+                continue
         ev = o.evaluated_get(dg)
         me = ev.to_mesh()
         mw = ev.matrix_world
@@ -183,7 +202,7 @@ def check_shot(ctx, shot, track=None):
     for f in (shot.f0, (shot.f0 + shot.f1) // 2, shot.f1):
         bpy.context.scene.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
-        bvh = scene_bvh(shot.spec["subject"], dg)
+        bvh = scene_bvh(shot.spec["subject"], dg, near=track[f]["pos"])
         worst = max(worst, blocked_fraction(track[f]["pos"], actor, bvh))
     return worst
 

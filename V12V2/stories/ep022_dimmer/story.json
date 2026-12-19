@@ -1,0 +1,751 @@
+{
+ "episode_id": "ep022_dimmer",
+ "title": "Brighter Means Stronger",
+ "fps": 30,
+ "tail_sec": 0.6,
+ "meaning": "True strength is knowing when to turn the brightness down so nobody gets hurt.",
+ "narration": "In this world, the brighter your power glows, the higher you rank. You see, every power is an element. And every element shines. Green Spark kids get free lunch. Blue Ice guards freeze a whole crosswalk, and glow like diamonds. Orange Fire heroes melt the rain in mid air. Cyan Lightning ranks wave once, and night turns into day. And at the very top? Rank S. Gold Solar. Only one man ever got it. His name was Arlo. And there's only one rule: never let your light go out. If you go dark, you drop to the bottom. But here's the weird part. Three months ago, Arlo walked down Maple Avenue... and vanished. My name is Mira. And I have zero glow. I can't make a single spark. I can only dim things by one shade. Rex, our loudest Lightning hero, called me Shadow Switch. Every night he laughed. \"Try turning off a street lamp, Mira!\" I worked late in Grandpa's little lamp shop. He always told me one thing. \"A bright bulb only hurts when it can't turn down.\" I thought it was just old talk. Then Friday night hit. A roaring white sphere slammed onto Maple Avenue. BOOM! Every window rattled. The sky turned blinding white. Fire ran in first, WHOOSH! A wall of bright orange flame. The storm swallowed it whole. And grew twice as big. Ice blasted a freezing blue beam, it bounced off like a mirror! Then Rex stepped up, crackling cyan. \"Watch a real hero!\" CRACK! A blinding lightning bolt slammed right in. And the entire street went pure white. Nobody could even open their eyes. That's when I saw the truth. Every single element glowed. Every single blast was feeding it. Nobody could stop it. Nobody except me. I pulled my hood down and walked straight into the glare. My hands shook. One shade down. The white storm flickered. Another step. Two shades down. The roar dropped to a whisper. Three shades down... and I froze. There was no monster inside. It was Arlo. On his knees, crying, blinding himself. \"Please,\" he whispered. \"It won't turn off. I can't sleep. I'm scared to hurt anyone.\" He didn't vanish. He was hiding. So I reached out and held his hand. Four shades down. Five. Down to one soft, warm glow. The whole street finally breathed. Rex stepped forward, quiet for once. His sparks went soft. He didn't laugh anymore. Now, every night on Maple Avenue, the brightest heroes leave one lamp dimmed. For the girl who taught the city how to see in the dark.",
+ "audio": {
+  "voice": "Leda (en-US)",
+  "skip_kokoro_tts": true,
+  "bgm_segments": [
+   {"act": "Acts 1-2 (Storybook World & Lamp Shop)", "from_word": 0, "to_word": 186, "file": "roblox-story-bg.mp3", "db": -20, "crossfade_sec": 1.5},
+   {"act": "Act 3 + Climax (Solar Overload & Elemental Clash)", "from_word": 187, "to_word": 326, "file": "bgm_act3_overload_clash.mp3", "db": -19, "crossfade_sec": 1.2},
+   {"act": "Acts 4-5 (Arlo Reveal & Dimmed Streetlamp Ritual)", "from_word": 327, "to_word": 430, "file": "bgm_act4_5_warm_dimmer.mp3", "db": -19, "crossfade_sec": 1.8}
+  ],
+  "rain_db": -25,
+  "rain_from_word": 187,
+  "footstep_db": -17,
+  "bgm_drops": [
+   {"word": 272, "sec": 2.5, "db": 12},
+   {"word": 327, "sec": 3.0, "db": 12}
+  ],
+  "sfx": [
+   {"word": 23, "file": "ignite_shimmer.wav", "db": -10},
+   {"word": 32, "file": "hiss_crack.wav", "db": -9},
+   {"word": 42, "file": "whoosh.wav", "db": -10},
+   {"word": 52, "file": "thunder.wav", "db": -9},
+   {"word": 98, "file": "bass_hit.wav", "db": -9},
+   {"word": 130, "file": "chime_soft.wav", "db": -11},
+   {"word": 131, "file": "lamp_click_dim.wav", "db": -11},
+   {"word": 199, "file": "drone_smash.wav", "db": -7},
+   {"word": 212, "file": "ignite_shimmer_big.wav", "db": -8},
+   {"word": 230, "file": "glass_clink.wav", "db": -8},
+   {"word": 244, "file": "lightning_charge.wav", "db": -9},
+   {"word": 251, "file": "thunder.wav", "db": -6},
+   {"word": 272, "file": "heartbeat.wav", "db": -9},
+   {"word": 309, "file": "whoosh_hit.wav", "db": -9},
+   {"word": 318, "file": "whoosh_rewind.wav", "db": -9},
+   {"word": 327, "file": "bass_hit_warm.wav", "db": -8},
+   {"word": 329, "file": "dimmer_step3.wav", "db": -10},
+   {"word": 380, "file": "resolution_chord.wav", "db": -10},
+   {"word": 418, "file": "music_end_chime.wav", "db": -11}
+  ],
+  "master": "audio/master.wav"
+ },
+ "caption_emphasis": [4, 11, 22, 65, 67, 77, 87, 94, 112, 121, 144, 186, 199, 212, 251, 277, 294, 311, 320, 329, 340, 375, 385, 417],
+ "set": {
+  "kit": "day_street",
+  "hdri": "clear_day",
+  "hdri_strength": 0.75,
+  "hdri_rotation": 120,
+  "rain": false,
+  "rim_energy": 1800,
+  "rim_color": [0.78, 0.86, 1.0],
+  "fog": {"color": [0.68, 0.76, 0.88], "density": 0.006},
+  "kit_envs": {
+   "day_street": {
+    "hdri": "clear_day",
+    "hdri_strength": 0.75,
+    "hdri_rotation": 120,
+    "rain": false,
+    "fog": {"color": [0.68, 0.76, 0.88], "density": 0.006},
+    "exposure": 0.0
+   },
+   "warm_interior": {
+    "hdri": "twilight_night",
+    "hdri_strength": 0.3,
+    "hdri_rotation": 40,
+    "rain": false,
+    "fog": {"color": [0.22, 0.16, 0.12], "density": 0.003},
+    "exposure": 0.1
+   },
+   "night_street": {
+    "hdri": "twilight_night",
+    "hdri_strength": 0.22,
+    "hdri_rotation": 140,
+    "rain": true,
+    "fog": {"color": [0.22, 0.28, 0.42], "density": 0.015},
+    "exposure": 0.0
+   }
+  }
+ },
+ "cast": {
+  "mira": {
+   "gender": "female",
+   "hair": "brown_bun",
+   "skin": [0.96, 0.8, 0.69],
+   "shirt": "mira_shirt.png",
+   "pants": "mira_pants.png"
+  },
+  "arlo": {
+   "gender": "male",
+   "hair": "short_wavy_brown",
+   "skin": [0.94, 0.77, 0.66],
+   "shirt": "arlo_shirt.png",
+   "pants": "arlo_pants.png"
+  },
+  "rex": {
+   "gender": "male",
+   "hair": "spiky_blonde",
+   "skin": [0.96, 0.8, 0.69],
+   "shirt": "rex_shirt.png",
+   "pants": "rex_pants.png"
+  },
+  "vex": {
+   "gender": "male",
+   "hair": "vintage_50s_brown",
+   "skin": [0.92, 0.74, 0.62],
+   "shirt": "vex_shirt.png",
+   "pants": "vex_pants.png"
+  },
+  "kira": {
+   "gender": "female",
+   "hair": "girl_long",
+   "hair_tint": [0.76, 0.9, 1.0],
+   "skin": [0.85, 0.92, 0.98],
+   "shirt": "kira_shirt.png",
+   "pants": "kira_pants.png"
+  },
+  "grandpa": {
+   "gender": "male",
+   "hair": "vintage_50s_brown",
+   "hair_tint": [0.68, 0.68, 0.7],
+   "skin": [0.94, 0.78, 0.68],
+   "shirt": "grandpa_shirt.png",
+   "pants": "grandpa_pants.png"
+  },
+  "rookie": {
+   "gender": "male",
+   "hair": "short_wavy_brown",
+   "hair_tint": [0.45, 0.28, 0.16],
+   "skin": [0.87, 0.68, 0.55],
+   "shirt": "rookie_shirt.png",
+   "pants": "rookie_pants.png"
+  }
+ },
+ "hand_contact": [
+  {"actors": ["mira", "arlo"], "hands": ["R", "L"], "shots": [32, 33], "max_dist": 0.035}
+ ],
+ "props": {
+  "sign_brightest": {
+   "asset": "sign",
+   "kit": "day_street",
+   "text": "BRIGHTEST HEROES|PROTECT THE CITY",
+   "width": 4.8,
+   "at": [-5.2, 1.9, 0.25, 0],
+   "from_word": 0,
+   "to_word": 12,
+   "from_shot": 1,
+   "to_shot": 1
+  },
+  "sign_rank": {
+   "asset": "sign",
+   "kit": "day_street",
+   "text": "RANK S: ARLO|RANK A: REX / VEX|RANK 0: DARK",
+   "width": 4.6,
+   "at": [12.0, 2.2, 0.25, 0],
+   "from_word": 78,
+   "to_word": 98,
+   "from_shot": 8,
+   "to_shot": 8
+  },
+  "sign_missing": {
+   "asset": "sign",
+   "kit": "day_street",
+   "text": "MISSING: ARLO|RANK S",
+   "width": 4.2,
+   "at": [-12.0, 2.2, 0.25, 0],
+   "from_word": 98,
+   "to_word": 103,
+   "from_shot": 9,
+   "to_shot": 9
+  },
+  "shop_desk_lamp": {
+   "asset": "desk_lamp",
+   "kit": "warm_interior",
+   "at": [-10.8, 5.8, 3.03, 0]
+  }
+ },
+ "shots": [
+  {
+   "id": 1,
+   "words": [0, 11],
+   "kit": "day_street",
+   "subject": "world",
+   "move": "push_in",
+   "move_amount": 0.04,
+   "pos": [-5.2, -9.4, 4.4],
+   "aim": [-5.2, 1.9, 4.45],
+   "focal": 35
+  },
+  {
+   "id": 2,
+   "words": [12, 22],
+   "kit": "day_street",
+   "subject": "world",
+   "pos": [-22.0, -7.5, 6.2],
+   "aim": [6.0, 2.5, 2.8],
+   "focal": 35,
+   "move": "pan_right",
+   "move_amount": 0.06,
+   "actors": {
+    "rookie": {"mark": "left_a", "pose": "wave_R", "face": "happy", "gaze": "forward"},
+    "vex": {"mark": "mia_share", "pose": "rest", "face": "calm", "gaze": "actor:rookie"}
+   }
+  },
+  {
+   "id": 3,
+   "words": [23, 28],
+   "kit": "day_street",
+   "preset": "three_quarter_50",
+   "subject": "rookie",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "vfx_cue": {"preset": "mint_sparks", "actor": "rookie", "hand": "R", "hit_word": 25},
+   "actors": {
+    "vex": {"present": false},
+    "rookie": {"mark": "left_b", "pose": "cast_R", "face": "happy", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 4,
+   "words": [29, 39],
+   "kit": "day_street",
+   "preset": "wide_35",
+   "subject": "kira",
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "shake_words": [32],
+   "vfx_cue": {"preset": "ice_lance", "actor": "kira", "hand": "R", "hit_word": 32, "impact_frames": 2, "hit_stop": 2, "target_pos": [4.0, -4.5, 0.25]},
+   "actors": {
+    "rookie": {"present": false},
+    "kira": {"mark": "right_a", "pose": "cast_R", "face": "proud", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 5,
+   "words": [40, 48],
+   "kit": "day_street",
+   "preset": "three_quarter_50",
+   "subject": "vex",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.12,
+   "shake_words": [42],
+   "vfx_cue": {"preset": "fire_blast", "actor": "vex", "hand": "R", "hit_word": 42, "impact_frames": 2, "hit_stop": 2, "target_pos": [1.5, -3.5, 3.8]},
+   "actors": {
+    "kira": {"present": false},
+    "vex": {"mark": "leo_spot", "pose": "cast_R", "face": "smug", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 6,
+   "words": [49, 58],
+   "kit": "day_street",
+   "preset": "wide_35",
+   "subject": "rex",
+   "cam_dz": -0.5,
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.12,
+   "shake_words": [52],
+   "vfx_cue": {"preset": "lightning_strike", "actor": "rex", "hand": "R", "hit_word": 52, "impact_frames": 2, "hit_stop": 2, "target_pos": [4.5, -4.0, 9.0]},
+   "actors": {
+    "vex": {"present": false},
+    "rex": {"mark": "mia_share", "pose": "wave_R", "face": "big_smile", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 7,
+   "words": [59, 77],
+   "kit": "day_street",
+   "preset": "wide_35",
+   "subject": "arlo",
+   "cam_dz": -0.6,
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "vfx_cue": {"preset": "solar_calm_gold", "actor": "arlo", "hand": "R", "hit_word": 66},
+   "actors": {
+    "rex": {"present": false},
+    "arlo": {"mark": "leo_spot", "pose": "rest", "face": "calm", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 8,
+   "words": [78, 97],
+   "kit": "day_street",
+   "subject": "world",
+   "move": "tilt_down",
+   "move_amount": 0.04,
+   "pos": [12.0, -9.4, 4.6],
+   "aim": [12.0, 2.2, 4.5],
+   "focal": 35,
+   "actors": {
+    "arlo": {"present": false}
+   }
+  },
+  {
+   "id": 9,
+   "words": [98, 102],
+   "kit": "day_street",
+   "subject": "world",
+   "move": "push_in",
+   "move_amount": 0.04,
+   "transition_in": {"type": "flash_black", "frames": 2},
+   "grade": "desat",
+   "pos": [-12.0, -9.0, 4.4],
+   "aim": [-12.0, 2.2, 4.45],
+   "focal": 35
+  },
+  {
+   "id": 10,
+   "words": [103, 110],
+   "kit": "day_street",
+   "subject": "world",
+   "view": "street_low",
+   "move": "push_in",
+   "move_amount": 0.1,
+   "grade": "desat"
+  },
+  {
+   "id": 11,
+   "words": [111, 112],
+   "kit": "day_street",
+   "subject": "world",
+   "view": "lamp_up",
+   "move": "tilt_up",
+   "move_amount": 0.08
+  },
+  {
+   "id": 12,
+   "words": [113, 121],
+   "kit": "warm_interior",
+   "preset": "three_quarter_50",
+   "subject": "mira",
+   "camera_yaw": 185,
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "actors": {
+    "mira": {"mark": "mira_lamp", "pose": "rest", "face": "worried", "gaze": "camera"},
+    "grandpa": {"mark": "shop_grandpa", "pose": "rest", "face": "gentle_smile", "gaze": "actor:mira"}
+   }
+  },
+  {
+   "id": 13,
+   "words": [122, 127],
+   "kit": "warm_interior",
+   "preset": "close_85",
+   "subject": "mira",
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "actors": {
+    "mira": {"pose": "hands_chest", "face": "sad", "gaze": "down"}
+   }
+  },
+  {
+   "id": 14,
+   "words": [128, 135],
+   "kit": "warm_interior",
+   "preset": "three_quarter_50",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "dimmer_pulse_subtle", "actor": "mira", "hand": "R", "hit_word": 131, "target_pos": [-10.8, 5.8, 4.1]},
+   "actors": {
+    "mira": {"pose": "reach_R", "face": "stern", "gaze": "left"}
+   }
+  },
+  {
+   "id": 15,
+   "words": [136, 155],
+   "kit": "night_street",
+   "preset": "two_shot_50",
+   "subject": "rex",
+   "subject2": "mira",
+   "camera_yaw": 180,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "grade": "sepia",
+   "vfx_cue": {"preset": "lightning_sparks", "actor": "rex", "hand": "R", "hit_word": 146},
+   "actors": {
+    "grandpa": {"present": false},
+    "rex": {"mark": "leo_spot", "pose": "point_R", "face": "big_smile", "gaze": "actor:mira"},
+    "mira": {"mark": "mia_share", "pose": "sad", "face": "ashamed", "gaze": "down"}
+   }
+  },
+  {
+   "id": 16,
+   "words": [156, 179],
+   "kit": "warm_interior",
+   "preset": "three_quarter_50",
+   "subject": "grandpa",
+   "subject2": "mira",
+   "camera_yaw": 180,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "actors": {
+    "rex": {"present": false},
+    "grandpa": {"mark": "shop_grandpa", "pose": "rest", "face": "gentle_smile", "gaze": "down"},
+    "mira": {"mark": "mira_lamp", "pose": "rest", "face": "listening", "gaze": "actor:grandpa"}
+   },
+   "events": [
+    {"word": 164, "actor": "grandpa", "gaze": "actor:mira", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 17,
+   "words": [180, 186],
+   "kit": "warm_interior",
+   "preset": "close_85",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "actors": {
+    "mira": {"pose": "rest", "face": "neutral", "gaze": "up"}
+   }
+  },
+  {
+   "id": 18,
+   "words": [187, 190],
+   "kit": "night_street",
+   "subject": "world",
+   "view": "street_high",
+   "move": "tilt_up",
+   "move_amount": 0.08,
+   "actors": {
+    "grandpa": {"present": false},
+    "mira": {"present": false}
+   }
+  },
+  {
+   "id": 19,
+   "words": [191, 207],
+   "kit": "night_street",
+   "subject": "world",
+   "pos": [-1.5, -16.0, 3.8],
+   "aim": [1.5, -2.5, 5.8],
+   "focal": 35,
+   "move": "handheld",
+   "shake_words": [199],
+   "transition_in": {"type": "flash_white", "frames": 4},
+   "vfx_cue": {"preset": "solar_overload", "hit_word": 199, "impact_frames": 4, "target_pos": [1.5, -2.5, 5.8]}
+  },
+  {
+   "id": 20,
+   "words": [208, 228],
+   "kit": "night_street",
+   "preset": "wide_35",
+   "subject": "vex",
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.12,
+   "shake_words": [212],
+   "vfx_cue": {"preset": "fire_blast", "actor": "vex", "hand": "R", "hit_word": 212, "impact_frames": 2, "hit_stop": 3, "target_pos": [2.8, -1.8, 6.2], "storm_target": true},
+   "actors": {
+    "vex": {"mark": "left_c", "yaw": 148, "pose": "cast_both", "face": "furious", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 21,
+   "words": [229, 240],
+   "kit": "night_street",
+   "preset": "wide_35",
+   "subject": "kira",
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "shake_words": [230],
+   "vfx_cue": {"preset": "ice_lance", "actor": "kira", "hand": "R", "hit_word": 229, "impact_frames": 2, "hit_stop": 2, "target_pos": [2.2, -2.2, 0.8]},
+   "actors": {
+    "vex": {"present": false},
+    "kira": {"mark": "left_c", "yaw": 152, "pose": "cast_R", "face": "strain", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 22,
+   "words": [241, 250],
+   "kit": "night_street",
+   "preset": "close_85",
+   "subject": "rex",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "vfx_cue": {"preset": "lightning_charge", "actor": "rex", "hand": "R", "hit_word": 244},
+   "actors": {
+    "kira": {"present": false},
+    "rex": {"mark": "left_c", "yaw": 195, "pose": "cast_R", "face": "smug", "gaze": "up"}
+   },
+   "events": [
+    {"word": 247, "actor": "rex", "gaze": "forward", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 23,
+   "words": [251, 265],
+   "kit": "night_street",
+   "preset": "wide_35",
+   "subject": "rex",
+   "cam_dz": -0.5,
+   "side": -1,
+   "move": "handheld",
+   "shake_words": [251],
+   "vfx_cue": {"preset": "lightning_strike", "actor": "rex", "hand": "R", "hit_word": 251, "impact_frames": 3, "hit_stop": 4, "target_pos": [2.8, -1.8, 6.2], "storm_target": true},
+   "actors": {
+    "rex": {"mark": "left_c", "yaw": 160, "pose": "cast_both", "face": "effort", "gaze": "up"}
+   }
+  },
+  {
+   "id": 24,
+   "words": [266, 271],
+   "kit": "night_street",
+   "preset": "wide_35",
+   "subject": "rex",
+   "subject2": "vex",
+   "camera_yaw": 180,
+   "move": "pull_out",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "solar_overload_max", "hit_word": 266, "target_pos": [1.5, 0.5, 9.2]},
+   "actors": {
+    "rex": {"mark": "left_b", "yaw": 180, "pose": "shield_eyes", "face": "scared", "gaze": "down"},
+    "vex": {"mark": "mia_share", "yaw": 180, "pose": "shield_eyes", "face": "scared", "gaze": "down"}
+   }
+  },
+  {
+   "id": 25,
+   "words": [272, 281],
+   "kit": "night_street",
+   "preset": "close_85",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.12,
+   "actors": {
+    "rex": {"present": false},
+    "vex": {"present": false},
+    "mira": {"mark": "right_a", "yaw": 195, "pose": "rest", "face": "gasp", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 26,
+   "words": [282, 287],
+   "kit": "night_street",
+   "preset": "over_shoulder_50",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "solar_overload_pulse", "hit_word": 282, "target_pos": [1.5, -5.5, 6.5]},
+   "actors": {
+    "mira": {"mark": "mia_spot", "yaw": 115, "pose": "rest", "face": "thinking", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 27,
+   "words": [288, 305],
+   "kit": "night_street",
+   "preset": "wide_35",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "follow": true,
+   "actors": {
+    "mira": {"mark": "mia_spot", "yaw": 195, "pose": "rest", "face": "stern", "gaze": "down"}
+   },
+   "events": [
+    {"word": 299, "actor": "mira", "walk_to": "mia_share", "gaze": "forward", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 28,
+   "words": [306, 315],
+   "kit": "night_street",
+   "preset": "three_quarter_50",
+   "subject": "mira",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "shake_words": [309],
+   "vfx_cue": {"preset": "dimmer_pulse_step1", "actor": "mira", "hand": "R", "hit_word": 309, "impact_frames": 2, "target_pos": [0.0, 3.0, 3.8]},
+   "actors": {
+    "mira": {"mark": "mia_share", "yaw": 170, "pose": "cast_both", "face": "effort", "gaze": "down"}
+   },
+   "events": [
+    {"word": 312, "actor": "mira", "gaze": "forward", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 29,
+   "words": [316, 326],
+   "kit": "night_street",
+   "preset": "three_quarter_50",
+   "subject": "mira",
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.1,
+   "shake_words": [318],
+   "vfx_cue": {"preset": "dimmer_pulse_step2", "actor": "mira", "hand": "R", "hit_word": 318, "impact_frames": 2, "target_pos": [0.0, 3.0, 3.8]},
+   "actors": {
+    "mira": {"mark": "mia_share", "yaw": 165, "pose": "cast_both", "face": "strain", "gaze": "down"}
+   }
+  },
+  {
+   "id": 30,
+   "words": [327, 340],
+   "kit": "night_street",
+   "preset": "close_85",
+   "subject": "arlo",
+   "cam_dz": -1.1,
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.12,
+   "transition_in": {"type": "flash_white", "frames": 3},
+   "vfx_cue": {"preset": "dimmer_pulse_step3", "actor": "arlo", "hand": "L", "hit_word": 329, "impact_frames": 2, "target_pos": [0.0, 1.8, 3.0]},
+   "actors": {
+    "mira": {"present": false},
+    "arlo": {"mark": "arlo_kneel", "pose": "kneel_bow", "face": "crying", "gaze": "down"}
+   },
+   "events": [
+    {"word": 333, "actor": "arlo", "gaze": "forward", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 31,
+   "words": [341, 367],
+   "kit": "night_street",
+   "preset": "close_85",
+   "subject": "arlo",
+   "cam_dz": -1.1,
+   "side": -1,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "solar_tremble", "actor": "arlo", "hand": "L", "hit_word": 347},
+   "actors": {
+    "arlo": {"mark": "arlo_kneel", "pose": "kneel_bow", "face": "crying", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 32,
+   "words": [368, 375],
+   "kit": "night_street",
+   "preset": "two_shot_50",
+   "subject": "arlo",
+   "subject2": "mira",
+   "camera_yaw": 194,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "actors": {
+    "arlo": {"mark": "arlo_kneel", "pose": "kneel_hold_L", "face": "sad", "gaze": "actor:mira"},
+    "mira": {"mark": "mira_kneel", "pose": "kneel_hold_R", "face": "gentle_smile", "gaze": "actor:arlo"}
+   }
+  },
+  {
+   "id": 33,
+   "words": [376, 385],
+   "kit": "night_street",
+   "preset": "two_shot_50",
+   "subject": "arlo",
+   "subject2": "mira",
+   "camera_yaw": 194,
+   "move": "dolly_right",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "dimmer_pulse_calm", "actor": "mira", "hand": "R", "hit_word": 379, "target_pos": [1.5, 1.0, 2.8]},
+   "actors": {
+    "arlo": {"mark": "arlo_kneel", "pose": "kneel_hold_L", "face": "sad", "gaze": "down"},
+    "mira": {"mark": "mira_kneel", "pose": "kneel_hold_R", "face": "gentle_smile", "gaze": "actor:arlo"}
+   },
+   "events": [
+    {"word": 380, "actor": "arlo", "face": "relieved", "gaze": "actor:mira", "style": "smooth"}
+   ]
+  },
+  {
+   "id": 34,
+   "words": [386, 390],
+   "kit": "night_street",
+   "subject": "world",
+   "pos": [-20.0, -5.0, 2.8],
+   "aim": [10.0, 2.0, 2.8],
+   "focal": 35,
+   "move": "pan_right",
+   "move_amount": 0.06,
+   "actors": {
+    "arlo": {"mark": "arlo_kneel", "yaw": 175, "pose": "rest", "face": "relieved", "gaze": "actor:mira"},
+    "mira": {"mark": "mira_kneel", "yaw": 185, "pose": "rest", "face": "gentle_smile", "gaze": "actor:arlo"},
+    "kira": {"mark": "right_a", "yaw": 195, "pose": "rest", "face": "relieved", "gaze": "forward"}
+   }
+  },
+  {
+   "id": 35,
+   "words": [391, 404],
+   "kit": "night_street",
+   "preset": "three_quarter_50",
+   "subject": "rex",
+   "side": 1,
+   "move": "push_in",
+   "move_amount": 0.08,
+   "vfx_cue": {"preset": "lightning_fade", "actor": "rex", "hand": "R", "hit_word": 397},
+   "actors": {
+    "arlo": {"present": false},
+    "mira": {"present": false},
+    "kira": {"present": false},
+    "rex": {"mark": "mia_share", "pose": "rest", "face": "ashamed", "gaze": "down"}
+   }
+  },
+  {
+   "id": 36,
+   "words": [405, 430],
+   "kit": "night_street",
+   "subject": "world",
+   "pos": [-27.5, -5.5, 4.0],
+   "aim": [-8.5, 1.2, 5.4],
+   "focal": 28,
+   "move": "pull_out",
+   "move_amount": 0.05,
+   "actors": {
+    "arlo": {"at": [-14.2, 2.3, 155], "pose": "rest", "face": "gentle_smile", "gaze": "actor:mira"},
+    "mira": {"at": [-11.8, 2.1, 175], "pose": "rest", "face": "gentle_smile", "gaze": "actor:arlo"},
+    "rex": {"at": [-9.0, 2.6, 140], "pose": "rest", "face": "calm", "gaze": "actor:mira"}
+   }
+  }
+ ],
+ "crowd": [
+  {
+   "kit": "day_street",
+   "seed": 21,
+   "standers": 5,
+   "walkers": 2,
+   "area": [-22, 22, 1.8, 4.2],
+   "keep_clear": [[-5.2, 1.9, 2.5], [12.0, 2.2, 2.5], [-12.0, 2.2, 2.5]],
+   "umbrella_share": 0.0,
+   "walk_lane_y": [6.5]
+  },
+  {
+   "kit": "night_street",
+   "seed": 22,
+   "standers": 5,
+   "walkers": 2,
+   "area": [-22, 22, 1.8, 4.2],
+   "keep_clear": [[0.0, 1.8, 6.0], [3.1, 1.8, 6.0], [-14.2, 2.3, 2.5], [-11.8, 2.1, 2.5], [-9.0, 2.6, 2.5]],
+   "umbrella_share": 0.5,
+   "walk_lane_y": [6.5]
+  }
+ ]
+}

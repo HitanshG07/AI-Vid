@@ -274,11 +274,28 @@ def _wrap(text, n):
     return out + [cur]
 
 
+def desk_lamp(name, coll):
+    """Brass banker/shop desk lamp with warm glowing shade (for warm_interior lamp shop)."""
+    root = _root(name, coll)
+    brass = flat("M_brass", (0.78, 0.62, 0.28), rough=0.25, metal=0.9)
+    shade_m = flat("M_lamp_shade_warm", (1.0, 0.88, 0.62), emit=(1.0, 0.82, 0.45), strength=6.0)
+    _child(cylinder(f"{name}_base", 0.45, 0.14, (0, 0, 0.07), brass, coll, 16), root)
+    _child(cylinder(f"{name}_stem", 0.07, 1.25, (0, 0, 0.72), brass, coll, 10), root)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.58, radius2=0.24, depth=0.45)
+    sh = _mesh_from_bm(f"{name}_shade", bm, shade_m, coll)
+    sh.location = (0.0, -0.25, 1.32)
+    sh.rotation_euler.x = math.radians(18)
+    sh["v12_emissive"] = True
+    _child(sh, root)
+    return root
+
+
 BUILDERS = {
     "umbrella_yellow_open": lambda n, c: umbrella(n, c, (1.0, 0.82, 0.08), "open"),
     "umbrella_yellow_closed": lambda n, c: umbrella(n, c, (1.0, 0.82, 0.08), "closed"),
     "umbrella_black_intact": lambda n, c: umbrella(n, c, (0.06, 0.06, 0.07), "open"),
     "umbrella_black_snapped": lambda n, c: umbrella(n, c, (0.06, 0.06, 0.07), "snapped"),
     "bench": bench, "bus_shelter": bus_shelter, "boss_doors": boss_doors, "folder": folder,
-    "wristwatch": wristwatch, "streetlamp": streetlamp, "potted_plant": potted_plant,
+    "wristwatch": wristwatch, "streetlamp": streetlamp, "potted_plant": potted_plant, "desk_lamp": desk_lamp,
 }

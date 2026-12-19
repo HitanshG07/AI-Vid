@@ -100,16 +100,32 @@ def light(coll, name, kind, loc, color, energy, aim=None, spot_deg=70, shadow=Tr
     return ob
 
 
-def _mirror_group(objs, coll, y, name):
-    """Turn a facade built facing -Y at y=0 into one facing +Y at world y."""
+def _rotate_group(objs, coll, loc, rot_z, name):
+    """Place a facade built facing -Y at y=0 at world `loc` rotated by `rot_z` around Z."""
     piv = bpy.data.objects.new(name, None)
     coll.objects.link(piv)
     for o in objs:
         if o.parent is None:
             o.parent = piv
-    piv.location = (0, y, 0)
-    piv.rotation_euler.z = math.pi
+    piv.location = loc
+    piv.rotation_euler.z = rot_z
     return piv
+
+
+def _mirror_group(objs, coll, y, name):
+    """Turn a facade built facing -Y at y=0 into one facing +Y at world y."""
+    return _rotate_group(objs, coll, (0, y, 0), math.pi, name)
+
+
+def _parent_kit_root(coll, kname: str):
+    """Parent all top-level non-light kit objects under `kit_root_<kname>` so the renderer can toggle entire kits cleanly."""
+    kroot = bpy.data.objects.new(f"kit_root_{kname}", None)
+    coll.objects.link(kroot)
+    kroot.location = (0.0, 0.0, 0.0)
+    for o in list(coll.objects):
+        if o != kroot and o.parent is None and o.type != "LIGHT":
+            o.parent = kroot
+    return kroot
 
 
 def kit_bus_stop_street(ctx, coll):
@@ -166,65 +182,82 @@ def kit_bus_stop_street(ctx, coll):
 # shared actor marks so any story's blocking (leo_spot / mia_spot / mia_share pair 5.1 studs apart) runs on every kit
 def _std_marks(z, x0=0.6, y=1.6):
     return {"leo_spot": (x0, y, z, 195), "mia_spot": (x0 + 7.8, y + 1.0, z, 200), "mia_share": (x0 + 5.1, y + 0.1, z, 165),
-            "left_a": (x0 - 6.0, y + 0.5, z, 180), "left_b": (x0 - 1.2, y + 0.5, z, 180)}
+            "left_a": (x0 - 6.0, y + 0.5, z, 180), "left_b": (x0 - 1.2, y + 0.5, z, 180),
+            "left_c": (-3.5, 1.8, z, 165), "right_a": (7.0, 2.0, z, 200),
+            "arlo_kneel": (0.0, 1.8, z, 165), "mira_kneel": (3.1093, 1.7395, z, 195)}
 
 
-def _street(ctx, coll, night):
-    """Shared street layout for day_street / night_street (no shelter: an open shopping street)."""
+def _street(ctx, coll, night, prefix="ds"):
+    """Shared street layout for day_street / night_street (enclosed avenue + 400x400 horizon apron)."""
     st = kit.street(coll, -60, 60, 0.0, 14.0, 8.0)
     z = st["walk_z"]
-    lit = 0.45 if night else 0.0
-    kit.facade("ds_bakery", coll, -28, -8, 8.0, floors=4, seed=11, lit=lit,
+    # Continuous matte dark asphalt apron (400x400 at Z=-0.04) so ground never drops off into sky at the horizon
+    kit.box(f"{prefix}_horizon_ground", (400.0, 400.0, 0.08), (0.0, -6.0, -0.08),
+            kit.flat("M_horizon_asphalt", (0.045, 0.048, 0.055), rough=0.92), coll)
+    # zebra crosswalk across the street (x = -2..10, y = -13..-1)
+    cw_mat = kit.flat("M_crosswalk", (0.86, 0.85, 0.82), rough=0.6)
+    for k in range(5):
+        bar = kit.box(f"{prefix}_cw_{k}", (1.3, 10.5, 0.02), (-1.0 + k * 2.6, -7.0, 0.01), cw_mat, coll)
+        bar["v12_emissive"] = True
+    lit = 0.55 if night else 0.0
+    kit.facade(f"{prefix}_west_ext", coll, -60, -28, 8.0, floors=5, seed=10, lit=lit)
+    kit.facade(f"{prefix}_bakery", coll, -28, -8, 8.0, floors=4, seed=11, lit=lit,
                shop={"sign": "BAKERY", "awning": (0.75, 0.42, 0.12), "glow": (1.0, 0.82, 0.55)})
-    kit.facade("ds_mid", coll, -8, 6, 8.0, floors=5, seed=12, lit=lit)
-    kit.facade("ds_toys", coll, 6, 30, 8.0, floors=4, seed=13, lit=lit,
+    kit.facade(f"{prefix}_mid", coll, -8, 6, 8.0, floors=5, seed=12, lit=lit)
+    kit.facade(f"{prefix}_toys", coll, 6, 30, 8.0, floors=4, seed=13, lit=lit,
                shop={"sign": "TOYS", "awning": (0.2, 0.5, 0.62), "glow": (1.0, 0.88, 0.66)})
-    across = kit.facade("ds_across", coll, -30, 30, 0.0, floors=5, seed=14, lit=lit * 0.8,
+    kit.facade(f"{prefix}_east_ext", coll, 30, 60, 8.0, floors=5, seed=16, lit=lit)
+    across = kit.facade(f"{prefix}_across", coll, -60, 60, 0.0, floors=5, seed=14, lit=lit * 0.8,
                         shop={"sign": "MARKET", "awning": (0.3, 0.55, 0.28)})
-    _mirror_group(across, coll, -22.0, "ds_across_street")
-    kit.skyline(coll, y=70, seed=15)
+    _mirror_group(across, coll, -22.0, f"{prefix}_across_street")
+    # Closing T-intersection buildings at both +X and -X ends of the avenue (far past all cameras)
+    end_east = kit.facade(f"{prefix}_end_east", coll, -16, 26, 0.0, floors=6, seed=17, lit=lit * 0.85)
+    _rotate_group(end_east, coll, (58.0, 0.0, 0.0), -math.pi / 2, f"{prefix}_end_east_piv")
+    end_west = kit.facade(f"{prefix}_end_west", coll, -26, 16, 0.0, floors=6, seed=18, lit=lit * 0.85)
+    _rotate_group(end_west, coll, (-58.0, 0.0, 0.0), math.pi / 2, f"{prefix}_end_west_piv")
+    kit.skyline(coll, y=70, x0=-140, x1=140, seed=15)
     lamps = []
     for i, x in enumerate((-16.0, 15.0, 26.0)):                 # clear of the actor marks (x -5..9)
-        lp = props.streetlamp(f"ds_lamp_{i}", coll)
+        lp = props.streetlamp(f"{prefix}_lamp_{i}", coll)
         lp.location = (x, 1.2, z)
         lamps.append((x, 1.2, z + lp["v12_lamp_z"]))
     for i, (x, y) in enumerate(((-5.5, 6.6), (11.0, 6.6), (-21, 6.4))):
-        props.potted_plant(f"ds_planter_{i}", coll).location = (x, y, z)
-    b = props.bench("ds_bench", coll, 5.0)
+        props.potted_plant(f"{prefix}_planter_{i}", coll).location = (x, y, z)
+    b = props.bench(f"{prefix}_bench", coll, 5.0)
     b.location, b.rotation_euler.z = (-9.0, 6.0, z), math.pi
-    views = {"street_high": {"pos": (-4.0, -34.0, 15.0), "aim": (3.0, 6.0, 5.0), "focal": 35},
-             "street_low": {"pos": (-2.0, -9.0, 0.6), "aim": (6.0, 4.0, 2.5), "focal": 35},
+    views = {"street_high": {"pos": (-24.0, -7.0, 8.0), "aim": (10.0, 0.0, 3.5), "focal": 35},
+             "street_low": {"pos": (-16.0, -6.0, 2.2), "aim": (10.0, 2.0, 2.6), "focal": 35},
              "lamp_up": {"pos": (13.0, -3.5, z + 1.4), "aim": (15.0, 1.2, z + 8.5), "focal": 35},
              "shop_sign": {"pos": (-18.0, -6.0, 6.0), "aim": (-18.0, 7.0, 5.9), "focal": 85}}
     return z, lamps, views
 
 
-def kit_day_street(ctx, coll):
-    z, lamps, views = _street(ctx, coll, night=False)
-    L = ctx.collection("L3_set")
-    lights = [light(L, "key_sun", "SUN", (-25, -30, 45), (1.0, 0.94, 0.84), 4.0, aim=(0, 0, 0), shadow=True)]
+def kit_day_street(ctx, coll, light_coll=None):
+    z, lamps, views = _street(ctx, coll, night=False, prefix="ds")
+    L = light_coll or ctx.collection("L3_set")
+    lights = [light(L, "ds_key_sun", "SUN", (-25, -30, 45), (1.0, 0.94, 0.84), 4.0, aim=(0, 0, 0), shadow=True)]
     return {"marks": _std_marks(z), "no_rain": [], "lamps": [], "puddles": [], "lights": [l.name for l in lights],
             "ground_z": z, "x_range": (-34, 34), "wet_road": None, "views": views}
 
 
-def kit_night_street(ctx, coll):
-    z, lamps, views = _street(ctx, coll, night=True)
-    L = ctx.collection("L3_set")
-    lights = [light(L, "key_moon", "SUN", (20, -30, 40), (0.5, 0.64, 1.0), 0.6, aim=(0, 0, 0), shadow=True)]
+def kit_night_street(ctx, coll, light_coll=None):
+    z, lamps, views = _street(ctx, coll, night=True, prefix="ns")
+    L = light_coll or ctx.collection("L3_set")
+    lights = [light(L, "ns_key_moon", "SUN", (20, -30, 40), (0.5, 0.64, 1.0), 0.6, aim=(0, 0, 0), shadow=True)]
     for i, p in enumerate(lamps):
-        lights.append(light(L, f"lamp_{i}", "SPOT", p, (1.0, 0.68, 0.36), 15000, aim=(p[0], p[1] - 0.5, 0),
+        lights.append(light(L, f"ns_lamp_{i}", "SPOT", p, (1.0, 0.68, 0.36), 8000, aim=(p[0], p[1] - 0.5, 0),
                             spot_deg=80, shadow=True, radius=0.4))
     for i, x in enumerate((-18.0, 18.0)):
-        lights.append(light(L, f"shop_{i}", "POINT", (x, 9.0, 2.6), (1.0, 0.78, 0.5), 4000, shadow=False, radius=1.0))
+        lights.append(light(L, f"ns_shop_{i}", "POINT", (x, 9.0, 2.6), (1.0, 0.78, 0.5), 3500, shadow=False, radius=1.0))
     puddles = [(-8, -2.5, 0, 1.6), (5, -6, 0, 2.2), (11, -1.8, 0, 1.3), (-15, -8, 0, 2.6), (-3.5, -4.0, 0, 1.4)]
     return {"marks": _std_marks(z), "no_rain": [(-28, -8, 5.5, 8.0, 7.0), (6, 30, 5.5, 8.0, 7.0)], "lamps": lamps,
             "puddles": puddles, "lights": [l.name for l in lights], "ground_z": z, "x_range": (-34, 34),
             "wet_road": (-60.0, 60.0, -21.0, -0.35, 0.0), "views": views}
 
 
-def kit_warm_interior(ctx, coll):
-    """Cozy cafe room, open fourth wall toward -Y (the lens side). Dusk-blue windows, warm pendants, a lit back room
-    through the door (never a black void). Floor top z = 0.25 like the street kits."""
+def kit_warm_interior(ctx, coll, light_coll=None):
+    """Cozy cafe / lamp-shop room, open fourth wall toward -Y (the lens side). Dusk-blue windows, warm pendants,
+    lit back room through the door (never a black void). Floor top z = 0.25 like the street kits."""
     z = 0.25
     wood, plaster = kit.pbr("M_wood", "wood_planks"), kit.pbr("M_stone_wall_in", "stone_wall")   # grey stone keeps the room from going all-orange
     dark = kit.pbr("M_wood_dark", "wood_planks")
@@ -239,10 +272,12 @@ def kit_warm_interior(ctx, coll):
         kit.box(f"in_back_{nm}_lo", (x1 - x0, 0.6, 3.5), ((x0 + x1) / 2, 19, 1.75), plaster, coll, tile=6)
         kit.box(f"in_back_{nm}_hi", (x1 - x0, 0.6, 3.0), ((x0 + x1) / 2, 19, 11.5), plaster, coll, tile=6)
         pane = kit.box(f"in_{nm}_pane", (x1 - x0, 0.1, 6.5), ((x0 + x1) / 2, 19.25, 6.75),
-                       kit.flat("M_window_dusk", (0.25, 0.38, 0.62), emit=(0.3, 0.45, 0.75), strength=1.4), coll)
+                       kit.flat("M_window_dusk", (0.09, 0.14, 0.28), emit=(0.10, 0.16, 0.34), strength=0.65), coll)
         pane["v12_emissive"] = True
         kit.box(f"in_{nm}_mull", (0.15, 0.2, 6.5), ((x0 + x1) / 2, 19.0, 6.75), dark, coll, tile=2)
     kit.box("in_door_head", (4, 0.6, 5.0), (5, 19, 10.5), plaster, coll, tile=6)
+    kit.box("in_ext_backdrop", (44, 0.4, 18), (0, 27.5, 8.0),
+            kit.flat("M_ext_twilight", (0.04, 0.06, 0.12), rough=0.95), coll)
     # back room seen through the door: floor + warm wall (lit, not a void)
     kit.box("in_back_room_floor", (8, 6, 0.5), (5, 22.5, 0), wood, coll, tile=4)
     br = kit.box("in_back_room_wall", (8, 0.4, 9), (5, 25.5, 4.5),
@@ -251,7 +286,7 @@ def kit_warm_interior(ctx, coll):
     for sx in (-1, 1):
         kit.box(f"in_back_room_side{sx}", (0.4, 6, 9), (5 + sx * 4, 22.5, 4.5), plaster, coll, tile=6)
     kit.box("in_back_room_ceiling", (8, 6, 0.4), (5, 22.5, 9.2), plaster, coll, tile=6)
-    # furniture: counter, tables, bench, shelves, plants
+    # furniture: counter, tables, bench, shelves, plants, shelf lanterns
     kit.box("in_counter", (10, 2.2, 3.4), (-9, 15.5, 1.95), dark, coll, tile=2)
     kit.box("in_counter_top", (10.4, 2.6, 0.25), (-9, 15.5, 3.75), wood, coll, tile=2)
     for i, (x, y) in enumerate(((-11, 6), (11, 7), (12, 13))):
@@ -259,14 +294,18 @@ def kit_warm_interior(ctx, coll):
         kit.box(f"in_table{i}_leg", (0.4, 0.4, 2.7), (x, y, 1.6), dark, coll, tile=2)
     b = props.bench("in_bench", coll, 5.0)
     b.location, b.rotation_euler.z = (13.5, 17.0, z), math.pi
+    lantern_mat = kit.flat("M_shelf_lantern", (1.0, 0.85, 0.52), emit=(1.0, 0.8, 0.45), strength=3.2)
     for i, zz in enumerate((5.5, 7.5, 9.5)):
         kit.box(f"in_shelf{i}", (6, 1.0, 0.25), (-15, 18.2, zz), dark, coll, tile=2)
+        for lx in (-16.8, -15.0, -13.2):
+            ln = kit.cylinder(f"in_slantern_{i}_{int(abs(lx)*10)}", 0.22, 0.55, (lx, 18.1, zz + 0.4), lantern_mat, coll, 10)
+            ln["v12_emissive"] = True
     for i, (x, y) in enumerate(((-16, 16), (16, 3))):
         props.potted_plant(f"in_plant{i}", coll).location = (x, y, z)
-    sign = kit.text_mesh("in_menu_sign", "OPEN", 1.2, (-9, 18.6, 7.5),
-                         kit.flat("M_sign_neon", (1.0, 0.6, 0.35), emit=(1.0, 0.55, 0.3), strength=4.0), coll)
+    sign = kit.text_mesh("in_menu_sign", "OPEN", 0.7, (12.0, 18.6, 8.8),
+                         kit.flat("M_sign_neon", (1.0, 0.6, 0.35), emit=(1.0, 0.55, 0.3), strength=3.0), coll)
     sign["v12_emissive"] = True
-    L = ctx.collection("L3_set")
+    L = light_coll or ctx.collection("L3_set")
     lights = []
     pend = kit.flat("M_pendant", (1.0, 0.85, 0.6), emit=(1.0, 0.8, 0.5), strength=10.0)
     for i, (x, y) in enumerate(((-9, 8), (2, 6), (11, 9))):
@@ -274,36 +313,122 @@ def kit_warm_interior(ctx, coll):
         shade = kit.box(f"in_pendant{i}_shade", (0.9, 0.9, 0.6), (x, y, 10.0), pend, coll)
         shade["v12_emissive"] = True
         lights.append(light(L, f"pendant_{i}", "POINT", (x, y, 9.4), (1.0, 0.86, 0.68), 2000, shadow=True, radius=0.4))
-    lights.append(light(L, "window_fill", "SPOT", (-2, 26, 8), (0.5, 0.64, 1.0), 16000, aim=(0, 6, 2),
+    lights.append(light(L, "window_fill", "SPOT", (-2, 26, 8), (0.35, 0.48, 0.82), 5500, aim=(0, 6, 2),
                         spot_deg=70, shadow=True, radius=1.5))
     lights.append(light(L, "back_room", "POINT", (5, 23, 6), (1.0, 0.76, 0.48), 1500, shadow=False, radius=1.0))
     views = {"room_wide": {"pos": (0.0, -16.0, 7.0), "aim": (0.0, 12.0, 4.0), "focal": 35},
              "door_glow": {"pos": (5.0, 8.0, 4.0), "aim": (5.0, 25.0, 4.0), "focal": 50},
              "window_dusk": {"pos": (-6.0, 10.0, 5.0), "aim": (-6.0, 19.0, 7.0), "focal": 50},
-             "menu_sign": {"pos": (-9.0, 11.0, 7.5), "aim": (-9.0, 18.6, 7.5), "focal": 85}}
-    return {"marks": _std_marks(z), "no_rain": [], "lamps": [], "puddles": [], "lights": [l.name for l in lights],
+             "menu_sign": {"pos": (12.0, 11.0, 8.8), "aim": (12.0, 18.6, 8.8), "focal": 85}}
+    marks = _std_marks(z)
+    marks.update({"shop_counter": (-9.0, 17.5, z, 180), "shop_grandpa": (-5.2, 9.2, z, 195),
+                  "mira_lamp": (-8.0, 5.0, z, 185)})
+    return {"marks": marks, "no_rain": [], "lamps": [], "puddles": [], "lights": [l.name for l in lights],
             "ground_z": z, "x_range": (-17, 17), "wet_road": None, "views": views,
             "env_extra": {"bounce_gain": 2.0, "ground_sky": 1.0, "probe_gain": 1.0}}   # per-kit viewer constants (interior sweep 2026-12-17)
 
 
 KITS = {"bus_stop_street": kit_bus_stop_street, "day_street": kit_day_street, "night_street": kit_night_street,
         "warm_interior": kit_warm_interior}
+KIT_OFFSETS = {"bus_stop_street": (0.0, 0.0, 0.0), "day_street": (0.0, 0.0, 0.0),
+               "warm_interior": (200.0, 0.0, 0.0), "night_street": (-200.0, 0.0, 0.0)}
+
+
+def _shift_kit_data(out: dict, ox: float, oy: float):
+    if ox == 0.0 and oy == 0.0:
+        return
+    out["marks"] = {k: (v[0] + ox, v[1] + oy, v[2], v[3]) for k, v in out["marks"].items()}
+    out["lamps"] = [(p[0] + ox, p[1] + oy, p[2]) for p in out["lamps"]]
+    out["puddles"] = [(x + ox, y + oy, z, r) for x, y, z, r in out["puddles"]]
+    out["no_rain"] = [(a + ox, b + ox, c + oy, d + oy, zr) for a, b, c, d, zr in out["no_rain"]]
+    out["x_range"] = (out["x_range"][0] + ox, out["x_range"][1] + ox)
+    if out.get("wet_road"):
+        x0, x1, y0, y1, zr = out["wet_road"]
+        out["wet_road"] = (x0 + ox, x1 + ox, y0 + oy, y1 + oy, zr)
+    for v in out.get("views", {}).values():
+        v["pos"] = [v["pos"][0] + ox, v["pos"][1] + oy, v["pos"][2]]
+        v["aim"] = [v["aim"][0] + ox, v["aim"][1] + oy, v["aim"][2]]
+
+
+def _build_env_dict(s_env: dict, wet_road, rain_flag: bool, extra: dict):
+    env = {"hdri_sharp": f"hdri/{s_env['hdri']}.exr",
+           "hdri_blur": f"V12V2/assets/hdri_blur/{s_env['hdri']}_blur.exr",
+           "strength": float(s_env.get("hdri_strength", 0.4)),
+           "rotation_deg": float(s_env.get("hdri_rotation", 0)),
+           "fog": s_env.get("fog", {"color": [0.36, 0.41, 0.5], "density": 0.011}),
+           "exposure": float(s_env.get("exposure", 0.0)),
+           "rain": bool(rain_flag)}
+    env.update(extra)
+    if wet_road:
+        x0, x1, y0, y1, zr = wet_road
+        env["wet"] = {"center": [(x0 + x1) / 2, zr, -(y0 + y1) / 2], "size": [x1 - x0, y1 - y0]}
+    return env
 
 
 def build(ctx):
     s = ctx.story["set"]
     coll = ctx.collection("L3_set")
-    env = world(bpy.context.scene, s.get("hdri", "storm_overcast"), float(s.get("hdri_strength", 0.4)),
-                float(s.get("hdri_rotation", 0)))
-    out = KITS[s["kit"]](ctx, coll)
-    env.update(out.pop("env_extra", {}))
-    if out.get("wet_road"):
-        x0, x1, y0, y1, zr = out["wet_road"]          # three.js planar reflector extent (Y-up: z = -y)
-        env["wet"] = {"center": [(x0 + x1) / 2, zr, -(y0 + y1) / 2], "size": [x1 - x0, y1 - y0]}
-    env.update({"fog": s.get("fog", {"color": [0.36, 0.41, 0.5], "density": 0.011}),
-                "exposure": float(s.get("exposure", 0.0))})
-    out["env"] = env
-    out["batched_groups"] = kit.batch_static(coll)
+    used_kits = [s["kit"]]
+    for sh in ctx.story.get("shots", []):
+        k = sh.get("kit")
+        if k and k not in used_kits:
+            used_kits.append(k)
+    if len(used_kits) == 1:
+        env = world(bpy.context.scene, s.get("hdri", "storm_overcast"), float(s.get("hdri_strength", 0.4)),
+                    float(s.get("hdri_rotation", 0)))
+        out = KITS[s["kit"]](ctx, coll)
+        env.update(out.pop("env_extra", {}))
+        if out.get("wet_road"):
+            x0, x1, y0, y1, zr = out["wet_road"]
+            env["wet"] = {"center": [(x0 + x1) / 2, zr, -(y0 + y1) / 2], "size": [x1 - x0, y1 - y0]}
+        env.update({"fog": s.get("fog", {"color": [0.36, 0.41, 0.5], "density": 0.011}),
+                    "exposure": float(s.get("exposure", 0.0))})
+        out["env"] = env
+        out["batched_groups"] = kit.batch_static(coll)
+        _parent_kit_root(coll, s["kit"])
+        out["kits"] = {s["kit"]: out}
+        out["kit_offsets"] = {s["kit"]: (0.0, 0.0, 0.0)}
+    else:
+        from mathutils import Vector
+        kit_envs = s.get("kit_envs", {})
+        # Primary world HDRI uses the default/night hdri; blurred exrs are pre-generated for every used kit
+        first_env = {**s, **kit_envs.get(s["kit"], {})}
+        world(bpy.context.scene, first_env.get("hdri", "clear_day"), float(first_env.get("hdri_strength", 0.4)),
+              float(first_env.get("hdri_rotation", 0)))
+        kits_out, all_lights, all_puddles, all_no_rain, all_lamps = {}, [], [], [], []
+        batched = 0
+        for kname in used_kits:
+            ox, oy, oz = KIT_OFFSETS.get(kname, (0.0, 0.0, 0.0))
+            kcoll = bpy.data.collections.new(f"L3_{kname}")
+            coll.children.link(kcoll)
+            k_spec = {**s, **kit_envs.get(kname, {})}
+            blurred_hdri(k_spec.get("hdri", "storm_overcast"))
+            kout = KITS[kname](ctx, kcoll)
+            for o in kcoll.all_objects:
+                if o.parent is None:
+                    o.location = (o.location.x + ox, o.location.y + oy, o.location.z + oz)
+            for ln in kout["lights"]:
+                lo = bpy.data.objects[ln]
+                lo.location = (lo.location.x + ox, lo.location.y + oy, lo.location.z + oz)
+            _shift_kit_data(kout, ox, oy)
+            extra = kout.pop("env_extra", {})
+            kout["env"] = _build_env_dict(k_spec, kout.get("wet_road"), bool(k_spec.get("rain", False)), extra)
+            kout["world_cfg"] = {"hdri": k_spec.get("hdri", "storm_overcast"),
+                                 "strength": float(k_spec.get("hdri_strength", 0.4)),
+                                 "rotation": float(k_spec.get("hdri_rotation", 0))}
+            batched += kit.batch_static(kcoll)
+            _parent_kit_root(kcoll, kname)
+            kits_out[kname] = kout
+            all_lights.extend(kout["lights"])
+            all_puddles.extend(kout["puddles"])
+            all_no_rain.extend(kout["no_rain"])
+            all_lamps.extend(kout["lamps"])
+        primary = kits_out[s["kit"]]
+        out = {"marks": primary["marks"], "no_rain": all_no_rain, "lamps": all_lamps, "puddles": all_puddles,
+               "lights": all_lights, "ground_z": primary["ground_z"], "x_range": primary["x_range"],
+               "wet_road": primary.get("wet_road"), "views": primary["views"], "env": primary["env"],
+               "batched_groups": batched, "kits": kits_out,
+               "kit_offsets": {k: KIT_OFFSETS.get(k, (0.0, 0.0, 0.0)) for k in used_kits}}
     for o in coll.all_objects:
         o["v12_layer"] = "L3"
     ctx.set = out

@@ -4,6 +4,7 @@
 //   await V12.grab(quality)                                 -> base64 JPEG (or PNG when quality === 'png')
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -12,6 +13,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
+import { createPowerVfx } from './power_vfx.js';
 
 const V12 = {};
 // Tone mapping = Blender's exact AgX, baked by tools/bake_agx_lut.py into agx_lut65.bin (brief item 12). The old
@@ -24,6 +26,8 @@ const SHELTER_SKY = 1.0;        // with a baked probe, canopy sky-dimming measur
 const PROP_BOUNCE_GAIN = 2.0;   // calibration sweep 2026-12-17: 1.0 -> MAE .043, 2.0 -> .038, 3.0 -> .040
 window.V12 = V12;
 let renderer, scene, camera, composer, mixer, M, faceMats = {}, bokeh, n8ao = null, rainMats = [], blobs = [], canopies = [], actorMats = {};
+let bloomPass = null, agxPass = null, vfxMgr = null, activeKit = null;
+let kitState = null, kitRoots = {}, lightMap = {}, rainMeshes = [], haloObjs = [], wetObjs = {}, stdMats = [];
 
 const VIGNETTE = {
   uniforms: { tDiffuse: { value: null }, amount: { value: 0.28 } },
@@ -105,7 +109,7 @@ function blobMaterial() {
 function coneMaterial(color) {
   // soft additive light shaft: bright near the lamp (uv.y = 1), fades to the ground and at grazing angles
   return new THREE.ShaderMaterial({
-    uniforms: { color: { value: new THREE.Color(...color) }, strength: { value: 0.33 } },
+    uniforms: { color: { value: new THREE.Color(...color) }, strength: { value: 0.14 } },
     vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vW; varying vec3 vApex;
       void main(){ vUv = uv; vW = (modelMatrix * vec4(position,1.0)).xyz; vApex = modelMatrix[3].xyz; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal);
         vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
@@ -204,13 +208,24 @@ V12.load = async (manifestUrl, opts = {}) => {
   scene.backgroundIntensity = env.strength;
   if (env.fog && opts.fog !== false) scene.fog = new THREE.FogExp2(new THREE.Color(...env.fog.color), env.fog.density);
 
-  const gltf = await new GLTFLoader().loadAsync(base + M.glb);
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath('/V12V2/v12_renderer/node_modules/three/examples/jsm/libs/draco/gltf/');
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setDRACOLoader(dracoLoader);
+  const gltf = await gltfLoader.loadAsync(base + M.glb);
   scene.add(gltf.scene);
   const shadowSet = new Set(M.shadow_lights || []);
-  const report = { faceTexUuids: {}, meshes: 0, lights: 0, rainMeshes: 0, cones: 0 };
+  lightMap = {}; rainMeshes = []; haloObjs = []; wetObjs = {}; stdMats = []; kitState = null; kitRoots = {}; activeKit = null;
+  const report = { faceTexUuids: {}, meshes: 0, lights: 0, rainMeshes: 0, cones: 0, kitRoots: [] };
   gltf.scene.traverse((o) => {
+    if (o.name && o.name.startsWith('kit_root_')) {
+      const kr = o.name.slice(9);
+      kitRoots[kr] = o;
+      report.kitRoots.push(kr);
+    }
     if (o.isLight) {
       report.lights++;
+      lightMap[o.name] = o;
       // glTF COMPAT export gives W/4pi; Blender's radiometric point/spot response is 1/pi of three's -> match Cycles
       if (o.isPointLight || o.isSpotLight) o.intensity /= Math.PI;
       // canopy bounce lights stand in for light re-bounced off the canopy underside (2nd bounce, absent in raster)
@@ -233,7 +248,7 @@ V12.load = async (manifestUrl, opts = {}) => {
     }
     const n = o.name || '';
     const mat = o.material;
-    if (n.startsWith('rain')) { o.castShadow = false; o.receiveShadow = false; rainFade(mat); report.rainMeshes++; return; }
+    if (n.startsWith('rain')) { o.castShadow = false; o.receiveShadow = false; rainFade(mat); rainMeshes.push(o); report.rainMeshes++; return; }
     if (n.startsWith('vcone') && opts.post === false) { o.visible = false; return; }   // parity frames: no stylized shafts
     if (n.startsWith('vcone')) { o.material = coneMaterial(o.userData.v12_vcone || [1, .8, .5]); o.castShadow = false; o.receiveShadow = false; o.renderOrder = 10; report.cones++; return; }
     if (mat && mat.name && mat.name.startsWith('FaceDecalMat_')) {
@@ -256,18 +271,30 @@ V12.load = async (manifestUrl, opts = {}) => {
   });
 
   if (opts.post !== false) {
-    if (env.wet) {
-      const [cx, cy, cz] = env.wet.center, [sx, sz] = env.wet.size;
+    const addWet = (w, key = '_default') => {
+      const [cx, cy, cz] = w.center, [sx, sz] = w.size;
       const mirror = new Reflector(new THREE.PlaneGeometry(sx, sz), { textureWidth: W / 2, textureHeight: H / 2,
         clipBias: 0.003, shader: wetShader() });
       mirror.material.transparent = true; mirror.material.depthWrite = false;
       mirror.rotation.x = -Math.PI / 2; mirror.position.set(cx, cy + 0.012, cz); mirror.renderOrder = 1;
-      scene.add(mirror); report.wetReflector = true;
-    }
-    for (const p of M.lamps || []) {
-      const q = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), haloMaterial());
-      q.position.set(p[0], p[1], p[2]); q.renderOrder = 11; q.userData.billboard = true; scene.add(q);
-      report.halos = (report.halos || 0) + 1;
+      scene.add(mirror); wetObjs[key] = mirror; report.wetReflector = true;
+    };
+    if (M.kits) {
+      for (const [kn, kd] of Object.entries(M.kits)) {
+        if (kd.env && kd.env.wet) addWet(kd.env.wet, kn);
+        for (const p of kd.lamps || []) {
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), haloMaterial());
+          q.position.set(p[0], p[1], p[2]); q.renderOrder = 11; q.userData.billboard = true; q.userData.kit = kn;
+          scene.add(q); haloObjs.push(q); report.halos = (report.halos || 0) + 1;
+        }
+      }
+    } else {
+      if (env.wet) addWet(env.wet);
+      for (const p of M.lamps || []) {
+        const q = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), haloMaterial());
+        q.position.set(p[0], p[1], p[2]); q.renderOrder = 11; q.userData.billboard = true; scene.add(q);
+        haloObjs.push(q); report.halos = (report.halos || 0) + 1;
+      }
     }
   }
   {   // contact occlusion under the feet: a lighting stand-in (the body blocks sky light on the ground), all modes
@@ -304,8 +331,26 @@ V12.load = async (manifestUrl, opts = {}) => {
     o.material.envMapIntensity = envBase * k;
     o.material.userData.envK = k;
     o.material.needsUpdate = true;
+    stdMats.push(o.material);
   });
   V12.envBase = envBase;
+
+  if (M.kits) {
+    kitState = {};
+    for (const [kn, kd] of Object.entries(M.kits)) {
+      const ke = kd.env;
+      const [ks, kb] = await Promise.all([loadExr('/assets/' + ke.hdri_sharp), loadExr('/' + ke.hdri_blur)]);
+      const kp = ke.probe && opts.probe !== false ? await loadExr(base + ke.probe) : null;
+      const krot = THREE.MathUtils.degToRad(ke.rotation_deg || 0);
+      const kyaw = (opts.envYawSign ?? -1) * krot + Math.PI / 2 + (opts.envYawOffset || 0);
+      kitState[kn] = {
+        env: ke, bgTex: ks, envTex: pmrem.fromEquirectangular(kp || kb).texture,
+        envRotY: kp ? Math.PI / 2 + (opts.envYawOffset || 0) : kyaw, bgRotY: kyaw,
+        envBase: kp ? (opts.probeGain ?? ke.probe_gain ?? 1.0) : ke.strength,
+        lightNames: new Set(kd.lights || []),
+      };
+    }
+  }
 
   mixer = new THREE.AnimationMixer(gltf.scene);
   if (gltf.animations.length) gltf.animations.forEach((a) => { const act = mixer.clipAction(a); act.setLoop(THREE.LoopOnce); act.clampWhenFinished = true; act.play(); });   // never wrap to frame 0 at the clip end
@@ -327,13 +372,16 @@ V12.load = async (manifestUrl, opts = {}) => {
   bokeh = new BokehPass(scene, camera, { focus: 10, aperture: 0.0002, maxblur: 0.006 });
   bokeh.enabled = false;
   composer.addPass(bokeh);
+  bloomPass = null;
   if (opts.post !== false) {
     const b = post.bloom || {};
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), b.strength ?? 0.22, b.radius ?? 0.4, b.threshold ?? 0.9));
+    bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), b.strength ?? 0.22, b.radius ?? 0.4, b.threshold ?? 0.9);
+    composer.addPass(bloomPass);
     const v = new ShaderPass(VIGNETTE); v.uniforms.amount.value = post.vignette ?? 0.28; composer.addPass(v);
   }
   const exposure = Math.pow(2, (M.env.exposure || 0) + (opts.ev ?? AGX_PARITY_EV));
-  if (useLut) composer.addPass(await blenderAgxPass(exposure));     // linear HDR -> Blender AgX -> sRGB display
+  agxPass = null;
+  if (useLut) { agxPass = await blenderAgxPass(exposure); composer.addPass(agxPass); }     // linear HDR -> Blender AgX -> sRGB display
   else composer.addPass(new OutputPass());
   if (opts.post !== false) {
     const g = new ShaderPass(GRADE); const pg = post.grade || {};
@@ -342,6 +390,9 @@ V12.load = async (manifestUrl, opts = {}) => {
     g.userData = { baseSat: g.uniforms.sat.value };
     composer.addPass(g); gradePass = g;
   }
+  vfxMgr = (M.vfx_cues && M.vfx_cues.length && opts.post !== false)
+    ? createPowerVfx(scene, gltf.scene, M, { bloomPass, agxPass, gradePass, camera, renderer })
+    : null;
   // warm-up: compile every program now (was ~4.2 s stalled inside the first rendered frame)
   V12.frame(0); renderer.getContext().finish();
   report.ready = true;
@@ -359,9 +410,39 @@ function applyFaces(f) {
   }
 }
 
+function switchKit(kname) {
+  if (!kitState || !kitState[kname] || activeKit === kname) return;
+  activeKit = kname;
+  const ks = kitState[kname];
+  scene.background = ks.bgTex;
+  scene.backgroundIntensity = ks.env.strength;
+  scene.backgroundRotation.set(0, ks.bgRotY, 0);
+  scene.environment = ks.envTex;
+  scene.environmentRotation.set(0, ks.envRotY, 0);
+  scene.environmentIntensity = ks.envBase;
+  V12.envBase = ks.envBase;
+  for (const m of stdMats) {
+    m.envMap = ks.envTex;
+    m.envMapRotation.copy(scene.environmentRotation);
+    m.envMapIntensity = ks.envBase * (m.userData.envK ?? 1);
+  }
+  for (const [krk, kro] of Object.entries(kitRoots)) kro.visible = (krk === kname);
+  for (const [ln, lo] of Object.entries(lightMap)) {
+    if (/^(rim_main|.*_bounce)$/.test(ln)) continue;
+    lo.visible = ks.lightNames.has(ln);
+  }
+  for (const ro of rainMeshes) ro.visible = !!ks.env.rain;
+  for (const ho of haloObjs) ho.visible = !ho.userData.kit || ho.userData.kit === kname;
+  for (const [wk, wm] of Object.entries(wetObjs)) wm.visible = wk === kname;
+  if (scene.fog && scene.fog.isFogExp2 && ks.env.fog) {
+    scene.fog.color.set(...ks.env.fog.color);
+  }
+}
+
 V12.frame = (f) => {
   f = Math.max(0, Math.min(M.total_frames - 1, f | 0));
-  mixer.setTime(f / M.fps);
+  const hsTime = vfxMgr ? vfxMgr.getHitStopTime(f) : null;
+  mixer.setTime(hsTime !== null ? hsTime : f / M.fps);
   const c = M.camera.frames[f];
   camera.position.set(c[0], c[1], c[2]);
   camera.quaternion.set(c[3], c[4], c[5], c[6]);
@@ -369,7 +450,9 @@ V12.frame = (f) => {
   camera.updateProjectionMatrix();
   applyFaces(f);
   const shot = M.shots.find((s) => s.f0 <= f && f <= s.f1) || M.shots[0];
-  if (scene.fog && scene.fog.isFogExp2) scene.fog.density = shot.fog ?? M.env.fog.density;   // per-act haze
+  if (kitState && shot.kit) switchKit(shot.kit);
+  const activeFog = (kitState && shot.kit && kitState[shot.kit]) ? kitState[shot.kit].env.fog : M.env.fog;
+  if (scene.fog && scene.fog.isFogExp2) scene.fog.density = shot.fog ?? activeFog.density;   // per-act haze
   if (gradePass) {
     const gp = GRADE_PRESETS[shot.grade || 'none'] || GRADE_PRESETS.none;
     gradePass.uniforms.sat.value = gradePass.userData.baseSat * gp.sat;
@@ -414,6 +497,15 @@ V12.frame = (f) => {
       if (cp.y > hp.y && Math.hypot(cp.x - hp.x, cp.z - hp.z) < 2.6) { under = true; break; }
     }
     for (const m of am.mats) m.envMapIntensity = V12.envBase * (m.userData.envK ?? 1) * (under ? (OPTS.shelterSky ?? SHELTER_SKY) : 1.0);
+  }
+  if (vfxMgr) {
+    if (agxPass) {
+      const kitExp = (kitState && shot.kit && kitState[shot.kit]) ? (kitState[shot.kit].env.exposure || 0) : (M.env.exposure || 0);
+      agxPass.uniforms.exposure.value = Math.pow(2, kitExp + (OPTS.ev ?? AGX_PARITY_EV));
+    }
+    vfxMgr.update(f, activeKit);
+  } else if (agxPass && kitState && shot.kit && kitState[shot.kit]) {
+    agxPass.uniforms.exposure.value = Math.pow(2, (kitState[shot.kit].env.exposure || 0) + (OPTS.ev ?? AGX_PARITY_EV));
   }
   composer.render();
 };
